@@ -1481,6 +1481,36 @@
   .d2-feat .nl-form{ margin-top:auto; } .d2-feat .nl-form .nl-msg:empty{ display:none; }
   .d2-calinfo{ padding:12px 14px; border-radius:12px; background:var(--accent-soft); display:flex; flex-direction:column; gap:6px; }
   .d2-calinfo b{ font-size:.84rem; } .d2-calinfo p{ margin:0; font-size:.8rem; line-height:1.5; color:var(--text); }
+  /* tighter dashboard */
+  .d2-row{ padding:7px 0; gap:10px; }
+  .d2-date{ width:40px; height:40px; border-radius:11px; }
+  .d2-nextbar{ padding-bottom:6px; }
+  .d2-nextfilter button, .d2-addfrist{ min-height:28px; }
+  .d2-weekcourse{ display:flex; align-items:center; gap:6px; margin-top:7px; font-size:.78rem; color:var(--text); min-width:0; }
+  .d2-weekcourse[hidden]{ display:none; }
+  .d2-weekcourse .d2-nc-t > span{ color:var(--text-2); }
+  .d2-weekcourse .d2-nc-i svg{ width:15px; height:15px; }
+  .d2-calinfo{ background:#FFF1E0; } .d2-calinfo b{ color:#8A4205; }
+  :root[data-theme="dark"] .d2-calinfo{ background:#3A2614; } :root[data-theme="dark"] .d2-calinfo b{ color:#FDBA74; }
+  /* compact mode: noticeably denser */
+  .d2-compact .d2-greet h1{ font-size:1.75rem; }
+  .d2-compact .d2-greet p{ font-size:.8rem; }
+  .d2.d2-compact{ gap:12px; }
+  .d2-compact .d2-card{ padding:12px 14px; border-radius:16px; }
+  .d2-compact .d2-head{ margin-bottom:8px !important; }
+  .d2-compact .d2-h{ font-size:1.08rem; }
+  .d2-compact .d2-quick{ gap:7px; }
+  .d2-compact .d2-tool{ padding:9px 10px; gap:4px; border-radius:12px; }
+  .d2-compact .d2-tool .d2-ico{ width:32px; height:32px; border-radius:9px; }
+  .d2-compact .d2-tool .d2-ico svg{ width:17px; height:17px; }
+  .d2-compact .d2-row{ padding:5px 0; }
+  .d2-compact .d2-date{ width:34px; height:34px; border-radius:9px; }
+  .d2-compact .d2-date b{ font-size:.92rem; }
+  .d2-compact .d2-rt b{ font-size:.8rem; }
+  .d2-compact .d2-chip{ padding:4px 8px; font-size:.68rem; }
+  .d2-compact .d2-weekly{ padding:8px 12px; }
+  .d2-compact .d2-witem{ padding:6px 9px; }
+  .d2-compact .d2-feat{ padding:14px; gap:8px; }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -1553,6 +1583,7 @@
             <div class="d2-week">
               <div class="d2-week-top"><b id="d2WeekLabel"></b><span id="d2WeekSub"></span></div>
               <div class="d2-bar"><span id="d2WeekBar"></span></div>
+              <div class="d2-weekcourse" id="d2WeekCourse" hidden></div>
             </div>
             <button type="button" class="d2-btn ghost d2-custbtn" id="d2CustBtn" data-goatcounter-click="customize-open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></svg><span data-de="Anpassen" data-en="Customize"></span></button>
           </div>
@@ -1657,7 +1688,7 @@
             </div>
             <div class="d2-feat">
               <span class="d2-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-48-56a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z"/></svg></span>
-              <div style="flex:1"><b data-de="Kalender und Stundenplan" data-en="Calendar and timetable"></b><p data-de="Deine eigenen Fristen und die HSG-Fristen als Abo in Apple, Google oder Outlook. Dazu dein Stundenplan aus Compass direkt im Dashboard." data-en="Your own deadlines and the HSG deadlines as a subscription in Apple, Google or Outlook. Plus your Compass timetable right on the dashboard."></p><p class="d2-small" style="margin-top:8px"><a id="d2CalSub" href="webcal://sgunihub.ch/hsg-fristen.ics" data-goatcounter-click="calendar-subscribe" data-de="Nur HSG-Fristen abonnieren" data-en="Subscribe to HSG deadlines only"></a> · <a id="d2CalGoogle" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fsgunihub.ch%2Fhsg-fristen.ics" target="_blank" rel="noopener" data-goatcounter-click="calendar-google" data-de="HSG-Fristen in Google" data-en="HSG deadlines in Google"></a> · <a href="hsg-fristen.ics" download data-goatcounter-click="calendar-download" data-de="Datei herunterladen" data-en="Download the file"></a></p></div>
+              <div style="flex:1"><b data-de="Kalender und Stundenplan" data-en="Calendar and timetable"></b><p data-de="Deine Fristen als Kalender-Abo und dein Compass-Stundenplan direkt im Dashboard." data-en="Your deadlines as a calendar subscription and your Compass timetable right on the dashboard."></p><p class="d2-small" style="margin-top:8px"><span data-de="Nur HSG-Fristen:" data-en="HSG deadlines only:"></span> <a id="d2CalSub" href="webcal://sgunihub.ch/hsg-fristen.ics" data-goatcounter-click="calendar-subscribe">Apple / Outlook</a> · <a id="d2CalGoogle" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fsgunihub.ch%2Fhsg-fristen.ics" target="_blank" rel="noopener" data-goatcounter-click="calendar-google">Google</a></p></div>
               <button type="button" class="d2-btn ghost" id="d2CalSetup" data-goatcounter-click="calendar-setup" data-de="Kalender einrichten" data-en="Set up calendar"></button>
             </div>
             <div class="d2-feat">
@@ -1765,6 +1796,11 @@
               <label class="d2-calopt"><input type="radio" name="d2CalHsg" value="1" checked><span><b data-de="Meine Fristen und HSG-Fristen" data-en="My deadlines and HSG deadlines"></b><small data-de="Alles in einem Abo. Für alle, die den Compass-Kalender nicht abonniert haben." data-en="Everything in one subscription. If you haven't subscribed to the Compass calendar."></small></span></label>
               <label class="d2-calopt"><input type="radio" name="d2CalHsg" value="0"><span><b data-de="Nur meine Fristen" data-en="Only my deadlines"></b><small data-de="Wenn du den Compass-Kalender schon abonniert hast. So gibt es nichts doppelt." data-en="If you already subscribe to the Compass calendar. Nothing shows up twice."></small></span></label>
             </div>
+            <div class="d2-calinfo">
+              <b data-de="Wichtig für Apple Kalender" data-en="Important for Apple Calendar"></b>
+              <p data-de="Neue Abos stehen bei Apple standardmässig auf «Jede Woche» aktualisieren. Stelle beim Abonnieren «Automatisch aktualisieren» auf «Alle 5 Minuten» oder «Jede Stunde». Nachträglich geht das per Rechtsklick auf das Abo, Informationen." data-en="Apple sets new subscriptions to refresh «Every week» by default. When subscribing, set «Auto-refresh» to «Every 5 minutes» or «Every hour». You can change it later: right-click the subscription, Get Info."></p>
+              <p data-de="Google Kalender lädt Abos selbst nur alle 12 bis 24 Stunden neu, das lässt sich nicht ändern." data-en="Google Calendar reloads subscriptions only every 12 to 24 hours on its own, and this can't be changed."></p>
+            </div>
             <div class="d2-safe-b" id="d2CalNew">
               <button type="button" class="d2-btn" id="d2CalCreate" data-goatcounter-click="calsub-create"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-48-56a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z"/></svg><span data-de="Abo erstellen" data-en="Create subscription"></span></button>
             </div>
@@ -1774,11 +1810,6 @@
               <button type="button" class="d2-btn ghost" id="d2CalCopy" data-goatcounter-click="calsub-copy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg><span data-de="Link kopieren" data-en="Copy link"></span></button>
             </div>
             <p class="d2-addnote" id="d2CalNote" hidden></p>
-            <div class="d2-calinfo">
-              <b data-de="Wann sich dein Kalender aktualisiert" data-en="When your calendar updates"></b>
-              <p data-de="Kalender-Apps holen Abos nicht sofort, sondern in Abständen. Neue, geänderte oder gelöschte Fristen erscheinen deshalb mit Verzögerung: in Apple Kalender meist innerhalb einer Stunde, in Google Kalender teils erst nach 12 bis 24 Stunden." data-en="Calendar apps don't fetch subscriptions instantly but at intervals. New, changed or deleted deadlines therefore show up with a delay: usually within an hour in Apple Calendar, sometimes only after 12 to 24 hours in Google Calendar."></p>
-              <p data-de="Tipp für Apple: Rechtsklick auf das Abo, Informationen, bei «Automatisch aktualisieren» «Alle 5 Minuten» wählen." data-en="Tip for Apple: right-click the subscription, Get Info, and set «Auto-refresh» to «Every 5 minutes»."></p>
-            </div>
             <button type="button" class="d2-qskip" id="d2CalDelete" hidden data-goatcounter-click="calsub-delete" data-de="Abo und gespeicherte Fristen löschen" data-en="Delete subscription and stored deadlines"></button>
             <p class="d2-addnote" data-de="Gespeichert werden nur deine eigenen Fristen (Titel, Datum, Art) unter einem zufälligen Schlüssel. Kein Name, keine E-Mail." data-en="Only your own deadlines (title, date, type) are stored, under a random key. No name, no email."></p>
           </section>
@@ -5515,6 +5546,7 @@ SOFTWARE.`;
       const v = calSub(); if(!v) return; v.hsg = r.value === '1'; store.set(SUB_KEY, v); renderCal();
       calNote('Die Auswahl gehört zum Link. Hast du schon abonniert, entferne das alte Abo im Kalender und abonniere den neuen Link.', 'The choice is part of the link. If you already subscribed, remove the old one in your calendar and subscribe to the new link.');
     }));
+    $('d2CalApple').addEventListener('click', () => calNote('Wähle im Apple-Dialog bei «Automatisch aktualisieren» «Alle 5 Minuten» oder «Jede Stunde», sonst aktualisiert Apple nur einmal pro Woche.', 'In the Apple dialog, set «Auto-refresh» to «Every 5 minutes» or «Every hour», otherwise Apple only refreshes once a week.'));
     $('d2CalCopy').addEventListener('click', () => { const v = calSub(); if(!v) return; const u = subUrl(v, 'https');
       (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => calNote('Link kopiert. In Outlook: Kalender hinzufügen, Aus dem Internet.', 'Link copied. In Outlook: Add calendar, From the internet.')).catch(() => window.prompt('Link', u)); });
     $('d2CalDelete').addEventListener('click', () => {
@@ -5559,11 +5591,12 @@ SOFTWARE.`;
       return c.ev.map(x => ({ c:x, st:new Date(x.s), en2:new Date(x.e), key:new Date(x.s) }));
     }
     function renderNextCourse(classes, now, en, loc){
-      const el = $('d2NextCourse'), nx = classes.find(o => o.en2 > now && !o.c.allDay && o.st - now < 7 * DAY);
+      $('d2NextCourse').hidden = true;
+      const el = $('d2WeekCourse'), nx = classes.find(o => o.en2 > now && !o.c.allDay && o.st - now < 7 * DAY);
       if(!cmpUrl() || !nx){ el.hidden = true; return; }
       const d0 = new Date(now); d0.setHours(0,0,0,0); const d1 = new Date(nx.st); d1.setHours(0,0,0,0); const dd = Math.round((d1 - d0) / DAY);
       const when = nx.st <= now ? (en ? 'Now' : 'Jetzt') : dd === 0 ? (en ? 'Today' : 'Heute') : dd === 1 ? (en ? 'Tomorrow' : 'Morgen') : nx.st.toLocaleDateString(loc, { weekday:'long' });
-      el.innerHTML = `<span class="d2-nc-i">${IC.chalk}</span><span class="d2-nc-t"><b>${esc(when)} ${nx.st.toLocaleTimeString(loc, { hour:'2-digit', minute:'2-digit' })}</b> ${esc(nx.c.t)}${nx.c.loc ? `<small> · ${esc(nx.c.loc)}</small>` : ''}</span>`;
+      el.innerHTML = `<span class="d2-nc-i">${IC.chalk}</span><span class="d2-nc-t"><span>${en ? 'Next class' : 'Nächster Kurs'}:</span> <b>${esc(when)} ${nx.st.toLocaleTimeString(loc, { hour:'2-digit', minute:'2-digit' })}</b> ${esc(nx.c.t)}${nx.c.loc ? `<small> · ${esc(nx.c.loc)}</small>` : ''}</span>`;
       el.hidden = false;
     }
     async function loadCompass(u, quiet){
