@@ -5310,8 +5310,7 @@ SOFTWARE.`;
       }).filter(o => o.en2 >= now).sort((a, b) => a.key - b.key);
       const mine = deadlines.map(m => { const st = new Date(m.d + 'T' + (m.tm || '00:00')); return { m, st, key: st, en2: m.tm ? st : new Date(m.d + 'T23:59') }; })
         .filter(o => o.en2 >= now).sort((a, b) => a.key - b.key);
-      const fl = $('d2NextFilter'); fl.hidden = !deadlines.length;
-      if(!deadlines.length) nextFilter = 'all';
+      const fl = $('d2NextFilter'); fl.hidden = false;
       fl.querySelectorAll('[data-nf]').forEach(b => { b.classList.toggle('on', b.dataset.nf === nextFilter); b.setAttribute('aria-selected', b.dataset.nf === nextFilter); });
       $('d2NfMine').dataset.de = `Meine (${mine.length})`; $('d2NfMine').dataset.en = `Mine (${mine.length})`;
       $('d2MineIcs').hidden = !mine.length;
