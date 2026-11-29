@@ -1373,7 +1373,7 @@
     .quiz-on .d2-quiz{ display:flex; flex-direction:column; flex:1; gap:14px; }
     .quiz-on .d2-quizmeta{ display:inline; }
   }
-  @media (max-width: 900px){ .d2-quizagain{ display:none !important; } }
+  @media (max-width: 900px){ .d2-quizagain:not(.d2-sharerow){ display:none !important; } }
   .d2-qq{ margin:0; font-family:var(--font-display); font-size:1.25rem; font-weight:600; }
   .d2-qgrid{ display:grid; gap:10px; flex:1; grid-auto-rows:1fr; }
   .d2-qgrid.c3{ grid-template-columns:repeat(3,minmax(0,1fr)); } .d2-qgrid.c4{ grid-template-columns:repeat(4,minmax(0,1fr)); }
@@ -1440,6 +1440,13 @@
   .d2-shareside .d2-check[hidden]{ display:none; }
   @media (max-width: 640px){ .d2-sharebody{ grid-template-columns:minmax(0,1fr); } .d2-sharepreview{ max-width:220px; margin:0 auto; } }
   .d2-shareside label.d2-check{ display:flex; align-items:center; gap:10px; font-size:.86rem; font-weight:600; color:var(--text); cursor:pointer; }
+  .d2-nextbar{ display:flex; align-items:center; gap:8px; padding-bottom:8px; }
+  .d2-nextbar .d2-nextfilter{ margin:0; }
+  .d2-addfrist{ margin-left:auto; min-height:30px; padding:0 10px; font-size:.74rem; gap:4px; border-width:1px; }
+  .d2-addfrist svg{ width:13px !important; height:13px !important; }
+  .d2-panel .d2-quizagain + .d2-quizagain{ margin-top:-8px; }
+  .d2-nextfilter[hidden]{ display:none; }
+  .d2-nextfoot [hidden]{ display:none; }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -1513,10 +1520,7 @@
               <div class="d2-week-top"><b id="d2WeekLabel"></b><span id="d2WeekSub"></span></div>
               <div class="d2-bar"><span id="d2WeekBar"></span></div>
             </div>
-            <span class="d2-greet-btns">
-              <button type="button" class="d2-btn ghost d2-custbtn" id="d2ShareBtn" data-goatcounter-click="share-open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"/></svg><span data-de="Teilen" data-en="Share"></span></button>
-              <button type="button" class="d2-btn ghost d2-custbtn" id="d2CustBtn" data-goatcounter-click="customize-open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></svg><span data-de="Anpassen" data-en="Customize"></span></button>
-            </span>
+            <button type="button" class="d2-btn ghost d2-custbtn" id="d2CustBtn" data-goatcounter-click="customize-open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></svg><span data-de="Anpassen" data-en="Customize"></span></button>
           </div>
         </section>
 
@@ -1542,12 +1546,15 @@
           <section class="d2-card">
             <div class="d2-head" style="margin-bottom:8px">
               <h2 class="d2-h" data-de="Als Nächstes" data-en="Coming up"></h2>
-              <button type="button" class="d2-addfrist" id="d2AddDl" data-goatcounter-click="deadline-open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg><span data-de="Frist" data-en="Deadline"></span></button>
+              <span class="d2-meta" data-de="HSG-Semesterkalender" data-en="HSG academic calendar"></span>
             </div>
-            <div class="d2-seg d2-nextfilter" id="d2NextFilter" role="tablist" hidden>
-              <button type="button" role="tab" data-nf="all" data-de="Alle" data-en="All"></button>
-              <button type="button" role="tab" data-nf="hsg" data-de="HSG" data-en="HSG"></button>
-              <button type="button" role="tab" data-nf="mine" id="d2NfMine"></button>
+            <div class="d2-nextbar">
+              <div class="d2-seg d2-nextfilter" id="d2NextFilter" role="tablist" hidden>
+                <button type="button" role="tab" data-nf="all" data-de="Alle" data-en="All"></button>
+                <button type="button" role="tab" data-nf="hsg" data-de="HSG" data-en="HSG"></button>
+                <button type="button" role="tab" data-nf="mine" id="d2NfMine"></button>
+              </div>
+              <button type="button" class="d2-addfrist" id="d2AddDl" data-goatcounter-click="deadline-open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg><span data-de="Frist" data-en="Deadline"></span></button>
             </div>
             <div id="d2Next"></div>
             <div class="d2-nextfoot">
@@ -1759,6 +1766,11 @@
             <div><b data-de="Schnellzugriff neu einrichten" data-en="Set up quick access again"></b>
               <p data-de="Drei kurze Fragen, danach schlägt sg/unihub passende Kacheln vor. Nur am Computer." data-en="Three quick questions, then sg/unihub suggests matching tiles. Desktop only."></p></div>
             <button type="button" class="d2-btn ghost" id="d2PQuiz" data-goatcounter-click="quiz-restart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></svg><span data-de="Quiz starten" data-en="Start quiz"></span></button>
+          </div>
+          <div class="d2-quizagain d2-sharerow">
+            <div><b data-de="Dein Dashboard teilen" data-en="Share your dashboard"></b>
+              <p data-de="Erstellt eine Instagram-Story in deiner Akzentfarbe." data-en="Creates an Instagram story in your accent colour."></p></div>
+            <button type="button" class="d2-btn ghost" id="d2ShareBtn" data-goatcounter-click="share-open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"/></svg><span data-de="Story erstellen" data-en="Create story"></span></button>
           </div>
           <div class="d2-addbtns" style="margin-top:auto">
             <button type="button" class="d2-btn ghost" id="d2PReset" data-de="Zurücksetzen" data-en="Reset layout"></button>
@@ -5824,7 +5836,7 @@ SOFTWARE.`;
     function openShare(){ $('d2ShareName').checked = !!layout.name; $('d2ShareName').closest('label').hidden = !layout.name; $('d2ShareTodos').checked = false;
       $('d2ShareModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang); renderShare(); }
     function closeShare(){ $('d2ShareModal').hidden = true; document.body.style.overflow = ''; }
-    $('d2ShareBtn').addEventListener('click', openShare);
+    $('d2ShareBtn').addEventListener('click', () => { closePanel(); openShare(); });
     $('d2ShareClose').addEventListener('click', closeShare);
     $('d2ShareModal').addEventListener('click', e => { if(e.target === $('d2ShareModal')) closeShare(); });
     ['d2ShareName','d2ShareTodos'].forEach(id => $(id).addEventListener('change', renderShare));
