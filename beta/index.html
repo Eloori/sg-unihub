@@ -1478,6 +1478,7 @@
   .d2-qextra small{ display:block; font-size:.78rem; color:var(--text-2); font-weight:500; margin-top:4px; line-height:1.45; }
   .d2-qextra.on small{ color:var(--text); }
   .d2-qgrid.c2{ flex:0 0 auto; grid-auto-rows:auto; } .d2-qgrid.c2 .d2-qopt{ min-height:150px; }
+  .d2-feat .nl-form{ margin-top:auto; } .d2-feat .nl-form .nl-msg:empty{ display:none; }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -1592,7 +1593,7 @@
             <div id="d2Next"></div>
             <div class="d2-nextfoot">
               <button type="button" class="d2-linkbtn" id="d2ToCal" data-goatcounter-click="next-calendar" data-de="Alle HSG-Termine abonnieren" data-en="Subscribe to all HSG dates"></button>
-              <button type="button" class="d2-linkbtn mine" id="d2MineIcs" data-goatcounter-click="calendar-open" data-de="Mein Kalender" data-en="My calendar"></button>
+              <button type="button" class="d2-linkbtn mine" id="d2MineIcs" data-goatcounter-click="calendar-open" data-de="Kalender &amp; Stundenplan" data-en="Calendar &amp; timetable"></button>
             </div>
           </section>
         </div>
@@ -1654,9 +1655,8 @@
             </div>
             <div class="d2-feat">
               <span class="d2-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-48-56a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z"/></svg></span>
-              <div style="flex:1"><b data-de="HSG-Fristen im Kalender" data-en="HSG deadlines in your calendar"></b><p data-de="Alle wichtigen Semesterdaten automatisch in Apple oder Google Kalender, jeweils mit Link zur richtigen Seite." data-en="All key semester dates automatically in Apple or Google Calendar, each with a link to the right page."></p></div>
-              <a class="d2-btn ghost" id="d2CalSub" href="webcal://sgunihub.ch/hsg-fristen.ics" data-goatcounter-click="calendar-subscribe" data-de="Kalender abonnieren" data-en="Subscribe to calendar"></a>
-              <span class="d2-small"><a id="d2CalGoogle" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fsgunihub.ch%2Fhsg-fristen.ics" target="_blank" rel="noopener" data-goatcounter-click="calendar-google" data-de="In Google Kalender öffnen" data-en="Open in Google Calendar"></a> · <a href="hsg-fristen.ics" download data-goatcounter-click="calendar-download" data-de="Datei herunterladen" data-en="Download the file"></a></span>
+              <div style="flex:1"><b data-de="Kalender und Stundenplan" data-en="Calendar and timetable"></b><p data-de="Deine eigenen Fristen und die HSG-Fristen als Abo in Apple, Google oder Outlook. Dazu dein Stundenplan aus Compass direkt im Dashboard." data-en="Your own deadlines and the HSG deadlines as a subscription in Apple, Google or Outlook. Plus your Compass timetable right on the dashboard."></p><p class="d2-small" style="margin-top:8px"><a id="d2CalSub" href="webcal://sgunihub.ch/hsg-fristen.ics" data-goatcounter-click="calendar-subscribe" data-de="Nur HSG-Fristen abonnieren" data-en="Subscribe to HSG deadlines only"></a> · <a id="d2CalGoogle" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fsgunihub.ch%2Fhsg-fristen.ics" target="_blank" rel="noopener" data-goatcounter-click="calendar-google" data-de="HSG-Fristen in Google" data-en="HSG deadlines in Google"></a> · <a href="hsg-fristen.ics" download data-goatcounter-click="calendar-download" data-de="Datei herunterladen" data-en="Download the file"></a></p></div>
+              <button type="button" class="d2-btn ghost" id="d2CalSetup" data-goatcounter-click="calendar-setup" data-de="Kalender einrichten" data-en="Set up calendar"></button>
             </div>
             <div class="d2-feat">
               <span class="d2-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg></span>
@@ -1753,10 +1753,10 @@
       <div class="d2-modal" id="d2CalModal" hidden>
         <div class="d2-dialog d2-caldlg" role="dialog" aria-modal="true" aria-labelledby="d2CalTitle">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-            <h3 class="d2-h sm" id="d2CalTitle" data-de="Mein Kalender" data-en="My calendar"></h3>
+            <h3 class="d2-h sm" id="d2CalTitle" data-de="Kalender und Stundenplan" data-en="Calendar and timetable"></h3>
             <button type="button" class="ctrl-btn" id="d2CalClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
           </div>
-          <section class="d2-calsec" id="d2CalSub">
+          <section class="d2-calsec" id="d2CalSubSec">
             <b class="d2-calh"><span class="d2-calno">1</span><span data-de="Persönliches Kalender-Abo" data-en="Personal calendar subscription"></span></b>
             <p data-de="Deine eigenen Fristen erscheinen automatisch in Apple, Google oder Outlook Kalender. Neue und gelöschte Fristen werden übernommen, je nach Kalender-App mit einigen Stunden Verzögerung." data-en="Your own deadlines show up automatically in Apple, Google or Outlook calendar. New and deleted deadlines carry over, with a delay of a few hours depending on the app."></p>
             <div class="d2-calopts" role="radiogroup">
@@ -1850,6 +1850,11 @@
             <div><b data-de="Schnellzugriff neu einrichten" data-en="Set up quick access again"></b>
               <p data-de="Drei kurze Fragen, danach schlägt sg/unihub passende Kacheln vor. Nur am Computer." data-en="Three quick questions, then sg/unihub suggests matching tiles. Desktop only."></p></div>
             <button type="button" class="d2-btn ghost" id="d2PQuiz" data-goatcounter-click="quiz-restart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></svg><span data-de="Quiz starten" data-en="Start quiz"></span></button>
+          </div>
+          <div class="d2-quizagain d2-sharerow">
+            <div><b data-de="Kalender und Stundenplan" data-en="Calendar and timetable"></b>
+              <p data-de="Persönliches Kalender-Abo und Stundenplan aus Compass." data-en="Personal calendar subscription and Compass timetable."></p></div>
+            <button type="button" class="d2-btn ghost" id="d2PCal" data-goatcounter-click="calendar-open-panel"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-48-56a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z"/></svg><span data-de="Einrichten" data-en="Set up"></span></button>
           </div>
           <div class="d2-quizagain d2-sharerow">
             <div><b data-de="Dein Dashboard teilen" data-en="Share your dashboard"></b>
@@ -5624,6 +5629,8 @@ SOFTWARE.`;
     $('d2DlIcs').addEventListener('click', () => { const m = readDl(); if(!m) return; downloadIcs([m], 'sgunihub-frist.ics'); saveDl(m); });
     $('d2DlGoogle').addEventListener('click', () => { const m = readDl(); if(!m) return; window.open(googleUrl(m), '_blank', 'noopener'); saveDl(m); });
     $('d2MineIcs').addEventListener('click', () => openCal());
+    $('d2CalSetup').addEventListener('click', () => openCal());
+    $('d2PCal').addEventListener('click', () => { closePanel(); openCal(); });
 
     // ---------- To-dos (stored in this browser only) ----------
     let todos = store.get(TODO_KEY, []);
