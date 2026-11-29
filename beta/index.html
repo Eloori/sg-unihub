@@ -1479,6 +1479,8 @@
   .d2-qextra.on small{ color:var(--text); }
   .d2-qgrid.c2{ flex:0 0 auto; grid-auto-rows:auto; } .d2-qgrid.c2 .d2-qopt{ min-height:150px; }
   .d2-feat .nl-form{ margin-top:auto; } .d2-feat .nl-form .nl-msg:empty{ display:none; }
+  .d2-calinfo{ padding:12px 14px; border-radius:12px; background:var(--accent-soft); display:flex; flex-direction:column; gap:6px; }
+  .d2-calinfo b{ font-size:.84rem; } .d2-calinfo p{ margin:0; font-size:.8rem; line-height:1.5; color:var(--text); }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -1740,7 +1742,7 @@
               <button type="button" class="d2-btn ghost" id="d2DlGoogle" data-goatcounter-click="deadline-google"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-48-56a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z"/></svg><span data-de="Google Kalender" data-en="Google Calendar"></span></button>
             </div>
             <p class="d2-addnote" data-de="Beide Knöpfe speichern die Frist auch hier." data-en="Both buttons also save the deadline here."></p>
-            <p class="d2-subbednote" data-de="Du hast ein persönliches Kalender-Abo. Die Frist landet nach dem Speichern automatisch in deinem Kalender." data-en="You have a personal calendar subscription. The deadline goes into your calendar automatically once saved."></p>
+            <p class="d2-subbednote" data-de="Du hast ein persönliches Kalender-Abo. Die Frist landet automatisch in deinem Kalender, sobald deine Kalender-App das Abo neu lädt (Apple meist innerhalb einer Stunde, Google bis zu 24 Stunden)." data-en="You have a personal calendar subscription. The deadline goes into your calendar automatically once your calendar app reloads the subscription (Apple usually within an hour, Google up to 24 hours)."></p>
           </div>
           <p class="d2-adderr" id="d2DlErr" hidden></p>
           <div class="d2-addbtns">
@@ -1772,6 +1774,11 @@
               <button type="button" class="d2-btn ghost" id="d2CalCopy" data-goatcounter-click="calsub-copy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg><span data-de="Link kopieren" data-en="Copy link"></span></button>
             </div>
             <p class="d2-addnote" id="d2CalNote" hidden></p>
+            <div class="d2-calinfo">
+              <b data-de="Wann sich dein Kalender aktualisiert" data-en="When your calendar updates"></b>
+              <p data-de="Kalender-Apps holen Abos nicht sofort, sondern in Abständen. Neue, geänderte oder gelöschte Fristen erscheinen deshalb mit Verzögerung: in Apple Kalender meist innerhalb einer Stunde, in Google Kalender teils erst nach 12 bis 24 Stunden." data-en="Calendar apps don't fetch subscriptions instantly but at intervals. New, changed or deleted deadlines therefore show up with a delay: usually within an hour in Apple Calendar, sometimes only after 12 to 24 hours in Google Calendar."></p>
+              <p data-de="Tipp für Apple: Rechtsklick auf das Abo, Informationen, bei «Automatisch aktualisieren» «Alle 5 Minuten» wählen." data-en="Tip for Apple: right-click the subscription, Get Info, and set «Auto-refresh» to «Every 5 minutes»."></p>
+            </div>
             <button type="button" class="d2-qskip" id="d2CalDelete" hidden data-goatcounter-click="calsub-delete" data-de="Abo und gespeicherte Fristen löschen" data-en="Delete subscription and stored deadlines"></button>
             <p class="d2-addnote" data-de="Gespeichert werden nur deine eigenen Fristen (Titel, Datum, Art) unter einem zufälligen Schlüssel. Kein Name, keine E-Mail." data-en="Only your own deadlines (title, date, type) are stored, under a random key. No name, no email."></p>
           </section>
@@ -5457,7 +5464,11 @@ SOFTWARE.`;
       if(m && !confirmDel(m)) return;
       deadlines = deadlines.filter(x => x.id !== b.dataset.dldel); store.set(DL_KEY, deadlines); syncSub(); renderNext(); applyLang(lang);
     });
-    function confirmDel(m){ return window.confirm(L() === 'en' ? `Delete "${m.t}"?` : `"${m.t}" löschen?`); }
+    function confirmDel(m){
+      const sub = typeof calSub === 'function' && calSub();
+      const extra = sub ? (L() === 'en' ? '\n\nIt disappears from your calendar the next time your calendar app reloads the subscription (Apple usually within an hour, Google up to 24 hours).' : '\n\nAus deinem Kalender verschwindet sie, sobald deine Kalender-App das Abo neu lädt (Apple meist innerhalb einer Stunde, Google bis zu 24 Stunden).') : '';
+      return window.confirm((L() === 'en' ? `Delete "${m.t}"?` : `"${m.t}" löschen?`) + extra);
+    }
 
     // ---------- Personal calendar subscription (server keeps own deadlines only) ----------
     const FN = 'https://labmwidiwbwxdvnehbsa.supabase.co/functions/v1/';
