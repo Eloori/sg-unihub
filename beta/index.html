@@ -1872,7 +1872,7 @@
             <button type="button" class="ctrl-btn" id="d2PanelClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
           </div>
           <label class="d2-fl"><span data-de="Dein Name für die Begrüssung" data-en="Your name for the greeting"></span>
-            <input class="d2-input" id="d2PName" maxlength="10" autocomplete="given-name" data-de-ph="Optional" data-en-ph="Optional"></label>
+            <input class="d2-input" id="d2PName" maxlength="12" autocomplete="given-name" data-de-ph="Optional" data-en-ph="Optional"></label>
           <div class="d2-fl"><span data-de="Bereiche: Reihenfolge ziehen, ein- und ausblenden" data-en="Sections: drag to reorder, switch on or off"></span>
             <div class="d2-blocks" id="d2PBlocks"></div></div>
           <div class="d2-fl"><span data-de="Akzentfarbe" data-en="Accent colour"></span><div class="d2-swatches" id="d2PAccent" role="radiogroup"></div></div>
@@ -5195,7 +5195,7 @@ SOFTWARE.`;
     const LAYOUT_DEFAULT = { name:'', order:BLOCKS.slice(), hidden:{}, accent:'', tiles:8, compact:false };
     let layout = Object.assign({}, LAYOUT_DEFAULT, store.get(LAYOUT_KEY, {}));
     layout.order = (layout.order || []).filter(b => BLOCKS.includes(b)); BLOCKS.forEach(b => { if(!layout.order.includes(b)) layout.order.push(b); });
-    layout.hidden = layout.hidden || {}; layout.name = String(layout.name || '').slice(0, 10); layout.tiles = layout.tiles === 12 ? 12 : 8;
+    layout.hidden = layout.hidden || {}; layout.name = String(layout.name || '').slice(0, 12); layout.tiles = layout.tiles === 12 ? 12 : 8;
     const saveLayout = () => store.set(LAYOUT_KEY, layout);
 
     // Tools by name (deal duplicates such as Ecoreps are skipped: the tool entry wins).
@@ -6187,7 +6187,7 @@ SOFTWARE.`;
     $('d2PQuiz').addEventListener('click', () => { closePanel(); startQuiz(); const c = $('d2QuickCard'); if(c) c.scrollIntoView({ behavior:'smooth', block:'center' }); });
     $('d2PanelClose').addEventListener('click', closePanel); $('d2PDone').addEventListener('click', closePanel); $('d2PanelBg').addEventListener('click', closePanel);
     document.addEventListener('keydown', e => { if(e.key !== 'Escape') return; if(!$('d2Panel').hidden) closePanel(); else if(!$('d2DlModal').hidden) closeDl(); else if(!$('d2ShareModal').hidden) closeShare(); else if(!$('d2CalModal').hidden) closeCal(); });
-    $('d2PName').addEventListener('input', () => { layout.name = $('d2PName').value.trim().slice(0, 10); saveLayout(); renderGreeting(); });
+    $('d2PName').addEventListener('input', () => { layout.name = $('d2PName').value.trim().slice(0, 12); saveLayout(); renderGreeting(); });
     $('d2PBlocks').addEventListener('click', e => {
       const t = e.target.closest('[data-tog]'), c = e.target.closest('[data-card-t]'), mv = e.target.closest('[data-mv]');
       if(t){ const b = t.dataset.tog; layout.hidden[b] = !layout.hidden[b]; trackEvent('layout-toggle-' + b); commit(); }
