@@ -1284,6 +1284,87 @@
   .d2-deal .d2-val{ display:inline-block; transform-origin:left center; transition:transform .35s cubic-bezier(.34,1.56,.64,1); }
   @media (prefers-reduced-motion: reduce){ .d2-ico, .d2-deal .d2-val, .d2-tool{ transition:none; } .d2-tool:hover .d2-ico, .d2-deal:hover .d2-val{ transform:none; } }
   @media (min-width:901px){ .brand{ font-size:1.5rem; line-height:1; } .brand-badge{ font-size:.74rem; } }
+  /* ---------- v1.4 personalisation ---------- */
+  .d2-greet-r{ display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+  .d2-custbtn{ min-height:40px; font-size:.84rem; gap:8px; }
+  .d2-custbtn svg, .d2-addfrist svg, .d2-safe-b .d2-btn svg{ width:17px; height:17px; }
+  [data-block][hidden], [data-card][hidden]{ display:none !important; }
+  #d2Row3{ grid-template-columns:repeat(var(--n,3),minmax(0,1fr)); }
+  .d2-weekly{ flex-direction:row; flex-wrap:wrap; align-items:stretch; gap:16px; padding:16px 20px; }
+  .d2-weekly-head{ display:flex; flex-direction:column; justify-content:center; gap:4px; min-width:160px; padding-right:16px; border-right:1px solid var(--line); }
+  .d2-weekly-head .d2-eyebrow{ margin:0; }
+  .d2-weekly-kw{ font-family:var(--font-display); font-size:1.2rem; font-weight:600; }
+  .d2-weekly-head .d2-linkbtn{ display:inline-flex; align-items:center; gap:4px; padding:0; border:0; margin:0; width:auto; font-size:.8rem; }
+  .d2-weekly-head .d2-linkbtn svg{ width:13px; height:13px; }
+  .d2-weekly-items{ flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; min-width:260px; }
+  .d2-witem{ display:flex; gap:12px; padding:12px; border-radius:14px; background:var(--bg); border:1px solid var(--line); color:var(--text); text-decoration:none; transition:border-color .2s; }
+  a.d2-witem:hover{ border-color:var(--accent); }
+  .d2-witem.warn{ background:#FFF1E0; border-color:#F6D9B5; }
+  :root[data-theme="dark"] .d2-witem.warn{ background:#3A2614; border-color:#5A3A1C; }
+  .d2-wi{ color:var(--accent); flex:none; } .d2-witem.warn .d2-wi{ color:#B45309; } :root[data-theme="dark"] .d2-witem.warn .d2-wi{ color:#FDBA74; }
+  .d2-wi svg{ width:20px; height:20px; }
+  .d2-witem b{ display:block; font-size:.86rem; line-height:1.3; }
+  .d2-witem small{ display:block; font-size:.76rem; color:var(--text-2); margin-top:2px; line-height:1.4; }
+  .d2-addfrist{ display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 12px; border-radius:99px; border:1px dashed #7C4DCC; background:#F1EAFD; color:#5B2FB0; font:inherit; font-size:.8rem; font-weight:700; cursor:pointer; }
+  :root[data-theme="dark"] .d2-addfrist{ background:#2E2347; color:#C9B0FA; border-color:#8B6AD8; }
+  .d2-seg{ display:flex; flex-wrap:wrap; gap:6px; }
+  .d2-seg button{ min-height:36px; padding:0 14px; border-radius:10px; border:1px solid var(--line); background:var(--surface); font:inherit; font-size:.82rem; font-weight:700; color:var(--text); cursor:pointer; }
+  .d2-seg button.on{ background:var(--accent); border-color:var(--accent); color:var(--accent-contrast); }
+  .d2-nextfilter{ margin-bottom:6px; } .d2-nextfilter button{ min-height:30px; padding:0 12px; font-size:.76rem; }
+  .d2-row.mine .d2-date{ background:#F1EAFD; } .d2-row.mine .d2-date small, .d2-row.mine .d2-date b{ color:#5B2FB0; }
+  :root[data-theme="dark"] .d2-row.mine .d2-date{ background:#2E2347; } :root[data-theme="dark"] .d2-row.mine .d2-date small, :root[data-theme="dark"] .d2-row.mine .d2-date b{ color:#C9B0FA; }
+  .d2-chip.mine{ background:#F1EAFD; color:#5B2FB0; } :root[data-theme="dark"] .d2-chip.mine{ background:#2E2347; color:#C9B0FA; }
+  .d2-row.mine{ position:relative; }
+  .d2-row .d2-dldel{ opacity:0; transition:opacity .15s; } .d2-row.mine:hover .d2-dldel, .d2-dldel:focus-visible{ opacity:1; }
+  @media (hover:none){ .d2-row .d2-dldel{ opacity:1; } }
+  .d2-nextfoot{ margin-top:auto; display:flex; justify-content:space-between; gap:10px; border-top:1px solid var(--line); }
+  .d2-nextfoot .d2-linkbtn{ border-top:0; width:auto; }
+  .d2-nextfoot .d2-linkbtn.mine{ color:#5B2FB0; } :root[data-theme="dark"] .d2-nextfoot .d2-linkbtn.mine{ color:#C9B0FA; }
+  .d2-dlform{ gap:14px; overflow:auto; }
+  .d2-fl{ display:flex; flex-direction:column; gap:6px; font-size:.8rem; font-weight:700; color:var(--text-2); }
+  .d2-fl .d2-input{ flex:none; width:100%; min-height:42px; font-size:.88rem; }
+  .d2-fl .d2-input:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+  .d2-fl2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .d2-safe{ border:1px solid var(--line); border-radius:16px; padding:14px 16px; background:var(--bg); display:flex; flex-direction:column; gap:12px; }
+  .d2-safe-t{ display:flex; gap:12px; align-items:flex-start; } .d2-safe-i{ color:#0B7A6E; flex:none; } .d2-safe-i svg{ width:22px; height:22px; }
+  :root[data-theme="dark"] .d2-safe-i{ color:#2DD9C4; }
+  .d2-safe-t b{ display:block; font-size:.88rem; } .d2-safe-t p{ margin:2px 0 0; font-size:.8rem; color:var(--text-2); line-height:1.5; }
+  .d2-safe-b{ display:flex; gap:8px; flex-wrap:wrap; } .d2-safe-b .d2-btn{ min-height:40px; font-size:.82rem; gap:8px; }
+  .d2-panelwrap{ position:fixed; inset:0; z-index:1000; }
+  .d2-panelwrap[hidden]{ display:none; }
+  .d2-panelbg{ position:absolute; inset:0; background:rgba(16,24,40,.35); }
+  .d2-panel{ position:absolute; top:0; right:0; bottom:0; width:min(460px,100%); background:var(--surface); box-shadow:-20px 0 50px rgba(16,24,40,.18); padding:24px; display:flex; flex-direction:column; gap:20px; overflow:auto; box-sizing:border-box; }
+  .d2-blocks{ display:flex; flex-direction:column; gap:6px; margin-top:4px; }
+  .d2-blk{ display:flex; align-items:center; gap:10px; min-height:50px; padding:6px 10px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--text); }
+  .d2-blk.off{ background:var(--bg); } .d2-blk.off .d2-blk-t > b{ color:var(--text-2); }
+  .d2-blk.drag{ box-shadow:0 10px 30px var(--shadow); border-color:var(--accent); position:relative; z-index:2; }
+  .d2-grip{ color:var(--text-2); cursor:grab; display:flex; touch-action:none; padding:6px 2px; } .d2-grip svg{ width:18px; height:18px; }
+  .d2-blk-t{ flex:1; min-width:0; } .d2-blk-t > b{ font-size:.88rem; }
+  .d2-subcards{ display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+  .d2-subc{ min-height:28px; padding:0 10px; border-radius:99px; border:1px solid var(--line); background:var(--bg); color:var(--text-2); font:inherit; font-size:.74rem; font-weight:700; cursor:pointer; text-decoration:line-through; }
+  .d2-subc.on{ background:var(--accent-soft); border-color:transparent; color:var(--accent); text-decoration:none; }
+  .d2-blk-mv{ display:flex; gap:2px; } .d2-blk-mv button{ width:28px; height:28px; border-radius:8px; border:0; background:transparent; color:var(--text-2); cursor:pointer; font-size:.9rem; }
+  .d2-blk-mv button:hover{ background:var(--bg); color:var(--text); }
+  .d2-switch{ width:42px; height:24px; border-radius:99px; background:#CBD3DE; position:relative; flex:none; border:0; padding:0; cursor:pointer; transition:background .2s; }
+  .d2-switch::after{ content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:99px; background:#fff; transition:left .2s; }
+  .d2-switch.on{ background:var(--accent); } .d2-switch.on::after{ left:21px; }
+  :root[data-theme="dark"] .d2-switch{ background:#3A414B; } :root[data-theme="dark"] .d2-switch.on{ background:var(--accent); }
+  .d2-swatches{ display:flex; gap:10px; margin-top:4px; }
+  .d2-swatches button{ width:36px; height:36px; border-radius:99px; border:3px solid var(--surface); background:var(--sw); box-shadow:0 0 0 1px var(--line); cursor:pointer; padding:0; }
+  .d2-swatches button[aria-checked="true"]{ box-shadow:0 0 0 2px var(--sw); }
+  .d2-backup{ border-top:1px solid var(--line); padding-top:18px; display:flex; flex-direction:column; gap:10px; }
+  .d2-backup b{ font-size:.9rem; } .d2-backup p{ margin:0; font-size:.8rem; color:var(--text-2); line-height:1.5; }
+  .d2.d2-compact{ gap:14px; } .d2-compact .d2-card{ padding:14px 16px; } .d2-compact .d2-top, .d2-compact #d2Row3{ gap:14px; }
+  .d2-compact .d2-tool{ padding:10px; gap:6px; } .d2-compact .d2-quick{ gap:8px; } .d2-compact .d2-h{ font-size:1.15rem; }
+  @media (max-width: 900px){
+    .d2-weekly-head{ border-right:0; padding-right:0; min-width:0; flex-direction:row; align-items:center; flex-wrap:wrap; gap:10px; }
+    .d2-weekly-items{ grid-template-columns:minmax(0,1fr); }
+    #d2Row3{ grid-template-columns:minmax(0,1fr); }
+    .d2-greet-r{ width:100%; } .d2-greet-r .d2-week{ flex:1; }
+  }
+  .d2-greet-r .d2-week{ width:340px; flex:0 1 340px; }
+  .d2-greet-r .d2-week{ width:400px; flex:0 1 400px; min-width:0; }
+  .d2-greet-r .d2-week-top b, .d2-greet-r .d2-week-top span{ white-space:nowrap; }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -1352,13 +1433,25 @@
             <p id="d2Date"></p>
             <h1 id="d2Hello"></h1>
           </div>
-          <div class="d2-week">
-            <div class="d2-week-top"><b id="d2WeekLabel"></b><span id="d2WeekSub"></span></div>
-            <div class="d2-bar"><span id="d2WeekBar"></span></div>
+          <div class="d2-greet-r">
+            <div class="d2-week">
+              <div class="d2-week-top"><b id="d2WeekLabel"></b><span id="d2WeekSub"></span></div>
+              <div class="d2-bar"><span id="d2WeekBar"></span></div>
+            </div>
+            <button type="button" class="d2-btn ghost d2-custbtn" id="d2CustBtn" data-goatcounter-click="customize-open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></svg><span data-de="Anpassen" data-en="Customize"></span></button>
           </div>
         </section>
 
-        <div class="d2-top">
+        <section class="d2-card d2-weekly" id="d2Weekly" data-block="weekly" hidden>
+          <div class="d2-weekly-head">
+            <span class="d2-eyebrow" data-de="Diese Woche" data-en="This week"></span>
+            <b class="d2-weekly-kw" id="d2WeeklyKw"></b>
+            <button type="button" class="d2-linkbtn" id="d2WeeklyNl" data-goatcounter-click="weekly-newsletter"><span data-de="News of the Week" data-en="News of the Week"></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
+          </div>
+          <div class="d2-weekly-items" id="d2WeeklyItems"></div>
+        </section>
+
+        <div class="d2-top" data-block="top">
           <section class="d2-card">
             <div class="d2-head">
               <h2 class="d2-h" data-de="Schnellzugriff" data-en="Quick access"></h2>
@@ -1367,17 +1460,25 @@
             <div class="d2-quick" id="d2Quick"></div>
           </section>
           <section class="d2-card">
-            <div class="d2-head" style="margin-bottom:4px">
+            <div class="d2-head" style="margin-bottom:8px">
               <h2 class="d2-h" data-de="Als Nächstes" data-en="Coming up"></h2>
-              <span class="d2-meta" data-de="HSG-Semesterkalender" data-en="HSG academic calendar"></span>
+              <button type="button" class="d2-addfrist" id="d2AddDl" data-goatcounter-click="deadline-open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg><span data-de="Frist" data-en="Deadline"></span></button>
+            </div>
+            <div class="d2-seg d2-nextfilter" id="d2NextFilter" role="tablist" hidden>
+              <button type="button" role="tab" data-nf="all" data-de="Alle" data-en="All"></button>
+              <button type="button" role="tab" data-nf="hsg" data-de="HSG" data-en="HSG"></button>
+              <button type="button" role="tab" data-nf="mine" id="d2NfMine"></button>
             </div>
             <div id="d2Next"></div>
-            <button type="button" class="d2-linkbtn" id="d2ToCal" data-goatcounter-click="next-calendar" data-de="Alle Termine im Kalender abonnieren" data-en="Subscribe to all dates in your calendar"></button>
+            <div class="d2-nextfoot">
+              <button type="button" class="d2-linkbtn" id="d2ToCal" data-goatcounter-click="next-calendar" data-de="Alle HSG-Termine abonnieren" data-en="Subscribe to all HSG dates"></button>
+              <button type="button" class="d2-linkbtn mine" id="d2MineIcs" hidden data-goatcounter-click="deadline-ics-all" data-de="Meine in Kalender" data-en="Mine to calendar"></button>
+            </div>
           </section>
         </div>
 
-        <div class="d2-three">
-          <section class="d2-card">
+        <div class="d2-three" id="d2Row3" data-block="three">
+          <section class="d2-card" data-card="todos">
             <h2 class="d2-h sm" style="margin-bottom:8px" data-de="Meine ToDos" data-en="My to-dos"></h2>
             <div class="d2-todos" id="d2Todos"></div>
             <form class="d2-add" id="d2TodoForm">
@@ -1385,7 +1486,7 @@
               <button class="d2-btn" type="submit" style="width:44px;padding:0" data-de-title="ToDo hinzufügen" data-en-title="Add to-do"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></button>
             </form>
           </section>
-          <section class="d2-card">
+          <section class="d2-card" data-card="events">
             <h2 class="d2-h sm" style="margin-bottom:8px" data-de="Nächste Events" data-en="Upcoming events"></h2>
             <div style="flex:1" id="d2Events"></div>
             <div class="d2-foot" style="margin-top:10px">
@@ -1393,7 +1494,7 @@
               <a class="muted" href="#contact" data-view-link="contact" data-de="Event eintragen" data-en="Add your event"></a>
             </div>
           </section>
-          <section class="d2-card">
+          <section class="d2-card" data-card="jobs">
             <h2 class="d2-h sm" style="margin-bottom:8px" data-de="Offene Stellen" data-en="Open positions"></h2>
             <div style="flex:1" id="d2Jobs"></div>
             <div class="d2-foot" style="margin-top:10px">
@@ -1403,7 +1504,7 @@
           </section>
         </div>
 
-        <section class="d2-card" id="tools">
+        <section class="d2-card" id="tools" data-block="tools">
           <div class="d2-head" style="margin-bottom:6px">
             <h2 class="d2-h" data-de="Alle Tools" data-en="All tools"></h2>
             <div class="d2-tabs" role="tablist" id="d2Tabs"></div>
@@ -1412,7 +1513,7 @@
           <div class="d2-tools" id="d2Tools"></div>
         </section>
 
-        <section class="d2-card" id="deals">
+        <section class="d2-card" id="deals" data-block="deals">
           <div class="d2-head">
             <div>
               <h2 class="d2-h" data-de="Studi-Deals St. Gallen" data-en="Student Deals St.Gallen"></h2>
@@ -1422,7 +1523,7 @@
           <div class="d2-deals" id="d2Deals"></div>
         </section>
 
-        <section class="d2-card" id="d2Always" style="padding:26px">
+        <section class="d2-card" id="d2Always" data-block="always" style="padding:26px">
           <p class="d2-eyebrow" data-de="Immer dabei" data-en="Always with you"></p>
           <h2 class="d2-h" style="font-size:1.5rem;margin-bottom:18px" data-de="Hol dir sg/unihub dorthin, wo du sowieso bist" data-en="Take sg/unihub wherever you already are"></h2>
           <div class="d2-three" style="gap:16px">
@@ -1450,7 +1551,7 @@
           </div>
         </section>
 
-        <section>
+        <section data-block="more">
           <h2 class="d2-h" style="margin-bottom:14px" data-de="Mehr auf sg/unihub" data-en="More on sg/unihub"></h2>
           <div class="d2-more">
             <a href="#guide" data-view-link="guide"><span class="d2-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg></span><span><b data-de="Neu an der HSG" data-en="New to HSG"></b><small data-de="Aufbau, Bidding, Austausch" data-en="Structure, bidding, exchange"></small></span><span class="arr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></a>
@@ -1490,6 +1591,75 @@
             </div>
           </form>
         </div>
+      </div>
+
+      <div class="d2-modal" id="d2DlModal" hidden>
+        <form class="d2-dialog d2-dlform" id="d2DlForm" role="dialog" aria-modal="true" aria-labelledby="d2DlTitle" novalidate>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+            <h3 class="d2-h sm" id="d2DlTitle" data-de="Eigene Frist hinzufügen" data-en="Add your own deadline"></h3>
+            <button type="button" class="ctrl-btn" id="d2DlClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+          </div>
+          <label class="d2-fl"><span data-de="Was steht an?" data-en="What's due?"></span>
+            <input class="d2-input" id="d2DlName" maxlength="60" autocomplete="off" data-de-ph="z. B. Abgabe Seminararbeit" data-en-ph="e.g. Seminar paper due"></label>
+          <div class="d2-fl2">
+            <label class="d2-fl"><span data-de="Datum" data-en="Date"></span><input class="d2-input" id="d2DlDate" type="date"></label>
+            <label class="d2-fl"><span data-de="Uhrzeit (optional)" data-en="Time (optional)"></span><input class="d2-input" id="d2DlTime" type="time"></label>
+          </div>
+          <div class="d2-fl"><span data-de="Art" data-en="Type"></span>
+            <div class="d2-seg" id="d2DlKind">
+              <button type="button" data-kind="exam" data-de="Prüfung" data-en="Exam"></button>
+              <button type="button" data-kind="due" data-de="Abgabe" data-en="Submission"></button>
+              <button type="button" data-kind="reg" data-de="Anmeldung" data-en="Registration"></button>
+              <button type="button" data-kind="other" data-de="Sonstiges" data-en="Other"></button>
+            </div></div>
+          <div class="d2-safe">
+            <div class="d2-safe-t"><span class="d2-safe-i"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg></span><div><b data-de="Damit du die Frist sicher nicht verpasst" data-en="So you never miss it"></b>
+              <p data-de="sg/unihub speichert sie nur in diesem Browser. Trag sie zusätzlich in deinen Kalender ein, mit Erinnerung einen Tag vorher." data-en="sg/unihub keeps it in this browser only. Add it to your calendar too, with a reminder one day before."></p></div></div>
+            <div class="d2-safe-b">
+              <button type="button" class="d2-btn ghost" id="d2DlIcs" data-goatcounter-click="deadline-ics"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-48-56a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z"/></svg><span data-de="Apple / Outlook" data-en="Apple / Outlook"></span></button>
+              <button type="button" class="d2-btn ghost" id="d2DlGoogle" data-goatcounter-click="deadline-google"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-48-56a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z"/></svg><span data-de="Google Kalender" data-en="Google Calendar"></span></button>
+            </div>
+            <p class="d2-addnote" data-de="Beide Knöpfe speichern die Frist auch hier." data-en="Both buttons also save the deadline here."></p>
+          </div>
+          <p class="d2-adderr" id="d2DlErr" hidden></p>
+          <div class="d2-addbtns">
+            <button type="button" class="d2-btn ghost" id="d2DlCancel" data-de="Abbrechen" data-en="Cancel"></button>
+            <button type="submit" class="d2-btn" data-de="Speichern" data-en="Save"></button>
+          </div>
+        </form>
+      </div>
+
+      <div class="d2-panelwrap" id="d2Panel" hidden>
+        <div class="d2-panelbg" id="d2PanelBg"></div>
+        <aside class="d2-panel" role="dialog" aria-modal="true" aria-labelledby="d2PanelTitle">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+            <h3 class="d2-h" id="d2PanelTitle" data-de="Dashboard anpassen" data-en="Customize dashboard"></h3>
+            <button type="button" class="ctrl-btn" id="d2PanelClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+          </div>
+          <label class="d2-fl"><span data-de="Dein Name für die Begrüssung" data-en="Your name for the greeting"></span>
+            <input class="d2-input" id="d2PName" maxlength="24" autocomplete="given-name" data-de-ph="Optional" data-en-ph="Optional"></label>
+          <div class="d2-fl"><span data-de="Bereiche: Reihenfolge ziehen, ein- und ausblenden" data-en="Sections: drag to reorder, switch on or off"></span>
+            <div class="d2-blocks" id="d2PBlocks"></div></div>
+          <div class="d2-fl"><span data-de="Akzentfarbe" data-en="Accent colour"></span><div class="d2-swatches" id="d2PAccent" role="radiogroup"></div></div>
+          <div class="d2-fl"><span data-de="Kacheln im Schnellzugriff" data-en="Quick access tiles"></span>
+            <div class="d2-seg" id="d2PTiles"><button type="button" data-tiles="8">8</button><button type="button" data-tiles="12">12</button></div></div>
+          <div class="d2-fl"><span data-de="Ansicht" data-en="Density"></span>
+            <div class="d2-seg" id="d2PDensity"><button type="button" data-dens="normal" data-de="Normal" data-en="Normal"></button><button type="button" data-dens="compact" data-de="Kompakt" data-en="Compact"></button></div></div>
+          <div class="d2-backup">
+            <b data-de="Sichern und übertragen" data-en="Back up and transfer"></b>
+            <p data-de="Schnellzugriff, eigene Links, ToDos, Fristen und Einstellungen liegen nur in diesem Browser. Mit einer Sicherungsdatei holst du alles zurück, auch auf einem neuen Laptop." data-en="Quick access, own links, to-dos, deadlines and settings live in this browser only. A backup file brings everything back, even on a new laptop."></p>
+            <div class="d2-safe-b">
+              <button type="button" class="d2-btn ghost" id="d2PExport" data-goatcounter-click="backup-export"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg><span data-de="Sicherung speichern" data-en="Save backup"></span></button>
+              <button type="button" class="d2-btn ghost" id="d2PImport" data-goatcounter-click="backup-import"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/></svg><span data-de="Wiederherstellen" data-en="Restore"></span></button>
+              <input type="file" id="d2PFile" accept=".json,application/json" hidden>
+            </div>
+            <p class="d2-adderr" id="d2PErr" hidden></p>
+          </div>
+          <div class="d2-addbtns" style="margin-top:auto">
+            <button type="button" class="d2-btn ghost" id="d2PReset" data-de="Zurücksetzen" data-en="Reset layout"></button>
+            <button type="button" class="d2-btn" id="d2PDone" data-de="Fertig" data-en="Done"></button>
+          </div>
+        </aside>
       </div>
 
       <!-- Previous dashboard (v1.2.x): kept hidden so older code paths (pinning, deep links, newsletter banner) keep working without errors. -->
@@ -1764,7 +1934,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.3.3): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.4.0): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -2166,7 +2336,7 @@
         <a href="#datenschutz" data-view-link="datenschutz" data-de="Datenschutz" data-en="Privacy Policy"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.3.3</p>
+      <p class="credit">Eloori Interactive · v1.4.0</p>
     </div>
   </footer>
 
@@ -4740,7 +4910,7 @@ SOFTWARE.`;
   (function(){
     const $ = id => document.getElementById(id);
     if(!$('d2Quick')) return;
-    const IC = {"swap": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z\"/></svg>", "close": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg>", "plus": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>", "briefcase": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v41.61A184,184,0,0,1,128,136a184.07,184.07,0,0,1-88-22.38V72Zm0,128H40V131.64A200.19,200.19,0,0,0,128,152a200.25,200.25,0,0,0,88-20.37V200ZM104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112Z\"/></svg>", "browser": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z\"/></svg>", "calplus": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-48-56a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z\"/></svg>", "mail": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z\"/></svg>", "arrow": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z\"/></svg>", "info": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z\"/></svg>", "path": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z\"/></svg>", "pen": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M248,92.68a15.86,15.86,0,0,0-4.69-11.31L174.63,12.68a16,16,0,0,0-22.63,0L123.57,41.11l-58,21.77A16.06,16.06,0,0,0,55.35,75.23L32.11,214.68A8,8,0,0,0,40,224a8.4,8.4,0,0,0,1.32-.11l139.44-23.24a16,16,0,0,0,12.35-10.17l21.77-58L243.31,104A15.87,15.87,0,0,0,248,92.68Zm-69.87,92.19L63.32,204l47.37-47.37a28,28,0,1,0-11.32-11.32L52,192.7,71.13,77.86,126,57.29,198.7,130ZM112,132a12,12,0,1,1,12,12A12,12,0,0,1,112,132Zm96-15.32L139.31,48l24-24L232,92.68Z\"/></svg>", "house": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M240,208H224V136l2.34,2.34A8,8,0,0,0,237.66,127L139.31,28.68a16,16,0,0,0-22.62,0L18.34,127a8,8,0,0,0,11.32,11.31L32,136v72H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM48,120l80-80,80,80v88H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48Zm96,88H112V160h32Z\"/></svg>", "cap": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z\"/></svg>", "search": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/></svg>", "notebook": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M184,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h64A8,8,0,0,1,184,112Zm-8,24H112a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm48-88V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM48,208H72V48H48Zm160,0V48H88V208H208Z\"/></svg>", "calendar": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z\"/></svg>", "compass": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM172.42,72.84l-64,32a8.05,8.05,0,0,0-3.58,3.58l-32,64A8,8,0,0,0,80,184a8.1,8.1,0,0,0,3.58-.84l64-32a8.05,8.05,0,0,0,3.58-3.58l32-64a8,8,0,0,0-10.74-10.74ZM138,138,97.89,158.11,118,118l40.15-20.07Z\"/></svg>", "user": {"link": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M240,88.23a54.43,54.43,0,0,1-16,37L189.25,160a54.27,54.27,0,0,1-38.63,16h-.05A54.63,54.63,0,0,1,96,119.84a8,8,0,0,1,16,.45A38.62,38.62,0,0,0,150.58,160h0a38.39,38.39,0,0,0,27.31-11.31l34.75-34.75a38.63,38.63,0,0,0-54.63-54.63l-11,11A8,8,0,0,1,135.7,59l11-11A54.65,54.65,0,0,1,224,48,54.86,54.86,0,0,1,240,88.23ZM109,185.66l-11,11A38.41,38.41,0,0,1,70.6,208h0a38.63,38.63,0,0,1-27.29-65.94L78,107.31A38.63,38.63,0,0,1,144,135.71a8,8,0,0,0,16,.45A54.86,54.86,0,0,0,144,96a54.65,54.65,0,0,0-77.27,0L32,130.75A54.62,54.62,0,0,0,70.56,224h0a54.28,54.28,0,0,0,38.64-16l11-11A8,8,0,0,0,109,185.66Z\"/></svg>", "globe": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z\"/></svg>", "star": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z\"/></svg>", "heart": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z\"/></svg>", "book-open": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z\"/></svg>", "graduation-cap": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z\"/></svg>", "briefcase": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v41.61A184,184,0,0,1,128,136a184.07,184.07,0,0,1-88-22.38V72Zm0,128H40V131.64A200.19,200.19,0,0,0,128,152a200.25,200.25,0,0,0,88-20.37V200ZM104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112Z\"/></svg>", "calendar-blank": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z\"/></svg>", "chat-circle": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z\"/></svg>", "music-notes": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M212.92,17.69a8,8,0,0,0-6.86-1.45l-128,32A8,8,0,0,0,72,56V166.08A36,36,0,1,0,88,196V110.25l112-28v51.83A36,36,0,1,0,216,164V24A8,8,0,0,0,212.92,17.69ZM52,216a20,20,0,1,1,20-20A20,20,0,0,1,52,216ZM88,93.75V62.25l112-28v31.5ZM180,184a20,20,0,1,1,20-20A20,20,0,0,1,180,184Z\"/></svg>", "coffee": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm40,8a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,120,64Zm32,0a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,152,64Zm96,56v8a40,40,0,0,1-37.51,39.91,96.59,96.59,0,0,1-27,40.09H208a8,8,0,0,1,0,16H32a8,8,0,0,1,0-16H56.54A96.3,96.3,0,0,1,24,136V88a8,8,0,0,1,8-8H208A40,40,0,0,1,248,120ZM200,96H40v40a80.27,80.27,0,0,0,45.12,72h69.76A80.27,80.27,0,0,0,200,136Zm32,24a24,24,0,0,0-16-22.62V136a95.78,95.78,0,0,1-1.2,15A24,24,0,0,0,232,128Z\"/></svg>", "barbell": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M248,120h-8V88a16,16,0,0,0-16-16H208V64a16,16,0,0,0-16-16H168a16,16,0,0,0-16,16v56H104V64A16,16,0,0,0,88,48H64A16,16,0,0,0,48,64v8H32A16,16,0,0,0,16,88v32H8a8,8,0,0,0,0,16h8v32a16,16,0,0,0,16,16H48v8a16,16,0,0,0,16,16H88a16,16,0,0,0,16-16V136h48v56a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16v-8h16a16,16,0,0,0,16-16V136h8a8,8,0,0,0,0-16ZM32,168V88H48v80Zm56,24H64V64H88V192Zm104,0H168V64h24V175.82c0,.06,0,.12,0,.18s0,.12,0,.18V192Zm32-24H208V88h16Z\"/></svg>", "airplane": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M235.58,128.84,160,91.06V48a32,32,0,0,0-64,0V91.06L20.42,128.84A8,8,0,0,0,16,136v32a8,8,0,0,0,9.57,7.84L96,161.76v18.93L82.34,194.34A8,8,0,0,0,80,200v32a8,8,0,0,0,11,7.43l37-14.81,37,14.81A8,8,0,0,0,176,232V200a8,8,0,0,0-2.34-5.66L160,180.69V161.76l70.43,14.08A8,8,0,0,0,240,168V136A8,8,0,0,0,235.58,128.84ZM224,158.24l-70.43-14.08A8,8,0,0,0,144,152v32a8,8,0,0,0,2.34,5.66L160,203.31v16.87l-29-11.61a8,8,0,0,0-5.94,0L96,220.18V203.31l13.66-13.65A8,8,0,0,0,112,184V152a8,8,0,0,0-9.57-7.84L32,158.24v-17.3l75.58-37.78A8,8,0,0,0,112,96V48a16,16,0,0,1,32,0V96a8,8,0,0,0,4.42,7.16L224,140.94Z\"/></svg>", "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z\"/></svg>", "chart-line": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0v94.37L90.73,98a8,8,0,0,1,10.07-.38l58.81,44.11L218.73,90a8,8,0,1,1,10.54,12l-64,56a8,8,0,0,1-10.07.38L96.39,114.29,40,163.63V200H224A8,8,0,0,1,232,208Z\"/></svg>", "folder": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM40,56H92.69l16,16H40ZM216,200H40V88H216Z\"/></svg>", "camera": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z\"/></svg>", "shopping-bag": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a48,48,0,0,1-96,0,8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0Z\"/></svg>"}};
+    const IC = {"swap": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z\"/></svg>", "close": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg>", "plus": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>", "briefcase": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v41.61A184,184,0,0,1,128,136a184.07,184.07,0,0,1-88-22.38V72Zm0,128H40V131.64A200.19,200.19,0,0,0,128,152a200.25,200.25,0,0,0,88-20.37V200ZM104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112Z\"/></svg>", "browser": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z\"/></svg>", "calplus": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-48-56a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z\"/></svg>", "mail": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z\"/></svg>", "arrow": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z\"/></svg>", "info": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z\"/></svg>", "path": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z\"/></svg>", "pen": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M248,92.68a15.86,15.86,0,0,0-4.69-11.31L174.63,12.68a16,16,0,0,0-22.63,0L123.57,41.11l-58,21.77A16.06,16.06,0,0,0,55.35,75.23L32.11,214.68A8,8,0,0,0,40,224a8.4,8.4,0,0,0,1.32-.11l139.44-23.24a16,16,0,0,0,12.35-10.17l21.77-58L243.31,104A15.87,15.87,0,0,0,248,92.68Zm-69.87,92.19L63.32,204l47.37-47.37a28,28,0,1,0-11.32-11.32L52,192.7,71.13,77.86,126,57.29,198.7,130ZM112,132a12,12,0,1,1,12,12A12,12,0,0,1,112,132Zm96-15.32L139.31,48l24-24L232,92.68Z\"/></svg>", "house": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M240,208H224V136l2.34,2.34A8,8,0,0,0,237.66,127L139.31,28.68a16,16,0,0,0-22.62,0L18.34,127a8,8,0,0,0,11.32,11.31L32,136v72H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM48,120l80-80,80,80v88H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48Zm96,88H112V160h32Z\"/></svg>", "cap": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z\"/></svg>", "search": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/></svg>", "notebook": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M184,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h64A8,8,0,0,1,184,112Zm-8,24H112a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm48-88V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM48,208H72V48H48Zm160,0V48H88V208H208Z\"/></svg>", "calendar": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z\"/></svg>", "compass": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM172.42,72.84l-64,32a8.05,8.05,0,0,0-3.58,3.58l-32,64A8,8,0,0,0,80,184a8.1,8.1,0,0,0,3.58-.84l64-32a8.05,8.05,0,0,0,3.58-3.58l32-64a8,8,0,0,0-10.74-10.74ZM138,138,97.89,158.11,118,118l40.15-20.07Z\"/></svg>", "user": {"link": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M240,88.23a54.43,54.43,0,0,1-16,37L189.25,160a54.27,54.27,0,0,1-38.63,16h-.05A54.63,54.63,0,0,1,96,119.84a8,8,0,0,1,16,.45A38.62,38.62,0,0,0,150.58,160h0a38.39,38.39,0,0,0,27.31-11.31l34.75-34.75a38.63,38.63,0,0,0-54.63-54.63l-11,11A8,8,0,0,1,135.7,59l11-11A54.65,54.65,0,0,1,224,48,54.86,54.86,0,0,1,240,88.23ZM109,185.66l-11,11A38.41,38.41,0,0,1,70.6,208h0a38.63,38.63,0,0,1-27.29-65.94L78,107.31A38.63,38.63,0,0,1,144,135.71a8,8,0,0,0,16,.45A54.86,54.86,0,0,0,144,96a54.65,54.65,0,0,0-77.27,0L32,130.75A54.62,54.62,0,0,0,70.56,224h0a54.28,54.28,0,0,0,38.64-16l11-11A8,8,0,0,0,109,185.66Z\"/></svg>", "globe": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z\"/></svg>", "star": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z\"/></svg>", "heart": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z\"/></svg>", "book-open": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z\"/></svg>", "graduation-cap": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z\"/></svg>", "briefcase": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v41.61A184,184,0,0,1,128,136a184.07,184.07,0,0,1-88-22.38V72Zm0,128H40V131.64A200.19,200.19,0,0,0,128,152a200.25,200.25,0,0,0,88-20.37V200ZM104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112Z\"/></svg>", "calendar-blank": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z\"/></svg>", "chat-circle": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z\"/></svg>", "music-notes": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M212.92,17.69a8,8,0,0,0-6.86-1.45l-128,32A8,8,0,0,0,72,56V166.08A36,36,0,1,0,88,196V110.25l112-28v51.83A36,36,0,1,0,216,164V24A8,8,0,0,0,212.92,17.69ZM52,216a20,20,0,1,1,20-20A20,20,0,0,1,52,216ZM88,93.75V62.25l112-28v31.5ZM180,184a20,20,0,1,1,20-20A20,20,0,0,1,180,184Z\"/></svg>", "coffee": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm40,8a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,120,64Zm32,0a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,152,64Zm96,56v8a40,40,0,0,1-37.51,39.91,96.59,96.59,0,0,1-27,40.09H208a8,8,0,0,1,0,16H32a8,8,0,0,1,0-16H56.54A96.3,96.3,0,0,1,24,136V88a8,8,0,0,1,8-8H208A40,40,0,0,1,248,120ZM200,96H40v40a80.27,80.27,0,0,0,45.12,72h69.76A80.27,80.27,0,0,0,200,136Zm32,24a24,24,0,0,0-16-22.62V136a95.78,95.78,0,0,1-1.2,15A24,24,0,0,0,232,128Z\"/></svg>", "barbell": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M248,120h-8V88a16,16,0,0,0-16-16H208V64a16,16,0,0,0-16-16H168a16,16,0,0,0-16,16v56H104V64A16,16,0,0,0,88,48H64A16,16,0,0,0,48,64v8H32A16,16,0,0,0,16,88v32H8a8,8,0,0,0,0,16h8v32a16,16,0,0,0,16,16H48v8a16,16,0,0,0,16,16H88a16,16,0,0,0,16-16V136h48v56a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16v-8h16a16,16,0,0,0,16-16V136h8a8,8,0,0,0,0-16ZM32,168V88H48v80Zm56,24H64V64H88V192Zm104,0H168V64h24V175.82c0,.06,0,.12,0,.18s0,.12,0,.18V192Zm32-24H208V88h16Z\"/></svg>", "airplane": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M235.58,128.84,160,91.06V48a32,32,0,0,0-64,0V91.06L20.42,128.84A8,8,0,0,0,16,136v32a8,8,0,0,0,9.57,7.84L96,161.76v18.93L82.34,194.34A8,8,0,0,0,80,200v32a8,8,0,0,0,11,7.43l37-14.81,37,14.81A8,8,0,0,0,176,232V200a8,8,0,0,0-2.34-5.66L160,180.69V161.76l70.43,14.08A8,8,0,0,0,240,168V136A8,8,0,0,0,235.58,128.84ZM224,158.24l-70.43-14.08A8,8,0,0,0,144,152v32a8,8,0,0,0,2.34,5.66L160,203.31v16.87l-29-11.61a8,8,0,0,0-5.94,0L96,220.18V203.31l13.66-13.65A8,8,0,0,0,112,184V152a8,8,0,0,0-9.57-7.84L32,158.24v-17.3l75.58-37.78A8,8,0,0,0,112,96V48a16,16,0,0,1,32,0V96a8,8,0,0,0,4.42,7.16L224,140.94Z\"/></svg>", "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z\"/></svg>", "chart-line": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0v94.37L90.73,98a8,8,0,0,1,10.07-.38l58.81,44.11L218.73,90a8,8,0,1,1,10.54,12l-64,56a8,8,0,0,1-10.07.38L96.39,114.29,40,163.63V200H224A8,8,0,0,1,232,208Z\"/></svg>", "folder": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM40,56H92.69l16,16H40ZM216,200H40V88H216Z\"/></svg>", "camera": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z\"/></svg>", "shopping-bag": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a48,48,0,0,1-96,0,8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0Z\"/></svg>"}, "download": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z\"/></svg>", "upload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z\"/></svg>", "shield": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z\"/></svg>", "sliders": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z\"/></svg>", "grip": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M104,60A12,12,0,1,1,92,48,12,12,0,0,1,104,60Zm60,12a12,12,0,1,0-12-12A12,12,0,0,0,164,72ZM92,116a12,12,0,1,0,12,12A12,12,0,0,0,92,116Zm72,0a12,12,0,1,0,12,12A12,12,0,0,0,164,116ZM92,184a12,12,0,1,0,12,12A12,12,0,0,0,92,184Zm72,0a12,12,0,1,0,12,12A12,12,0,0,0,164,184Z\"/></svg>", "news": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M88,112a8,8,0,0,1,8-8h80a8,8,0,0,1,0,16H96A8,8,0,0,1,88,112Zm8,40h80a8,8,0,0,0,0-16H96a8,8,0,0,0,0,16ZM232,64V184a24,24,0,0,1-24,24H32A24,24,0,0,1,8,184.11V88a8,8,0,0,1,16,0v96a8,8,0,0,0,16,0V64A16,16,0,0,1,56,48H216A16,16,0,0,1,232,64Zm-16,0H56V184a23.84,23.84,0,0,1-1.37,8H208a8,8,0,0,0,8-8Z\"/></svg>", "bulb": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Zm-16.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,104a9,9,0,0,0,1.35-.11A8,8,0,0,0,183.89,94.66Z\"/></svg>", "clock": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z\"/></svg>", "calendarx": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-50.34-74.34L139.31,152l18.35,18.34a8,8,0,0,1-11.32,11.32L128,163.31l-18.34,18.35a8,8,0,0,1-11.32-11.32L116.69,152,98.34,133.66a8,8,0,0,1,11.32-11.32L128,140.69l18.34-18.35a8,8,0,0,1,11.32,11.32Z\"/></svg>", "confetti": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M111.49,52.63a15.8,15.8,0,0,0-26,5.77L33,202.78A15.83,15.83,0,0,0,47.76,224a16,16,0,0,0,5.46-1l144.37-52.5a15.8,15.8,0,0,0,5.78-26Zm-8.33,135.21-35-35,13.16-36.21,58.05,58.05Zm-55,20,14-38.41,24.45,24.45ZM156,168.64,87.36,100l13-35.87,91.43,91.43ZM160,72a37.8,37.8,0,0,1,3.84-15.58C169.14,45.83,179.14,40,192,40c6.7,0,11-2.29,13.65-7.21A22,22,0,0,0,208,23.94,8,8,0,0,1,224,24c0,12.86-8.52,32-32,32-6.7,0-11,2.29-13.65,7.21A22,22,0,0,0,176,72.06,8,8,0,0,1,160,72ZM136,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm101.66,82.34a8,8,0,1,1-11.32,11.31l-16-16a8,8,0,0,1,11.32-11.32Zm4.87-42.75-24,8a8,8,0,0,1-5.06-15.18l24-8a8,8,0,0,1,5.06,15.18Z\"/></svg>"};
     let TERMINE = [{"s": "2026-10-15", "t": "Semestereinschreibung FS 2027", "e": "2026-11-30", "a": "Jetzt einschreiben", "u": "https://compass.unisg.ch/termenrollment", "h": 1, "te": "Enrolment spring 2027", "ae": "Enrol now"}, {"s": "2026-11-19", "t": "Bewerbung Partneruni HS27/FS28", "e": "2026-12-10", "st": "00:00", "et": "16:00", "a": "Zur Bewerbung", "u": "https://www.unisg.ch/de/studium/austauschprogramm/outgoing-hsg-studierende/", "h": 1, "te": "Partner uni application AS27/SS28", "ae": "Apply"}, {"s": "2026-11-30", "t": "Anmeldefrist Studienrichtungswechsel HS", "te": "Deadline: change of programme (autumn)"}, {"s": "2026-11-30", "t": "Anmeldefrist Zweitstudium HS", "te": "Deadline: second degree (autumn)"}, {"s": "2026-12-10", "t": "Prüfungsplan mit Räumen", "a": "Prüfungen ansehen", "u": "https://compass.unisg.ch/exams", "h": 1, "te": "Exam schedule with rooms", "ae": "View exams"}, {"s": "2026-12-11", "t": "Versand Semesterrechnung FS 2027", "te": "Semester invoice spring 2027 sent"}, {"s": "2026-12-19", "t": "Ende Lehrbetrieb Herbstsemester", "a": "Letzte Vorlesungswoche", "h": 1, "te": "Autumn lectures end", "ae": "Last week of lectures"}, {"s": "2027-01-15", "t": "Zahlungsfrist Semesterrechnung", "a": "Ohne Zahlung kein Bidding", "h": 1, "te": "Invoice payment deadline", "ae": "No payment, no bidding"}, {"s": "2027-01-15", "t": "Buchhaltungsprüfung Januar", "st": "09:15", "et": "12:15", "te": "Accounting exam January"}, {"s": "2027-01-18", "t": "Zentrale Prüfungen Herbstsemester", "e": "2027-02-20", "a": "Prüfungen ansehen", "u": "https://compass.unisg.ch/exams", "h": 1, "te": "Central exams (autumn)", "ae": "View exams"}, {"s": "2027-01-28", "t": "Noten dezentrale Prüfungen (BA)", "st": "11:00", "a": "Noten ansehen", "u": "https://compass.unisg.ch/achievementgraduations", "h": 1, "te": "Grades: decentral exams", "ae": "View grades"}, {"s": "2027-01-28", "t": "Noten Mid-Terms Herbstsemester", "a": "Noten ansehen", "u": "https://compass.unisg.ch/achievementgraduations", "te": "Grades mid-terms autumn semester", "ae": "View grades"}, {"s": "2027-01-28", "t": "Bidding FS: Vorrunde", "e": "2027-02-04", "st": "15:00", "et": "12:00", "a": "Zum Bidding", "u": "https://compass.unisg.ch/bidding", "h": 1, "te": "Bidding spring: pre-round", "ae": "Go to bidding"}, {"s": "2027-01-31", "t": "Frist Antrag Urlaubssemester FS", "te": "Deadline: leave of absence (spring)"}, {"s": "2027-02-01", "t": "Stipendien, Darlehen und Gebührenerlass FS27", "e": "2027-03-01", "te": "Scholarships, loans and fee waivers SS27"}, {"s": "2027-02-04", "t": "Bidding FS: 1. Hauptrunde", "e": "2027-02-10", "st": "15:00", "et": "12:00", "a": "Zum Bidding", "u": "https://compass.unisg.ch/bidding", "h": 1, "te": "Bidding spring: 1st main round", "ae": "Go to bidding"}, {"s": "2027-02-09", "t": "Noten Buchhaltungsprüfung Januar", "st": "08:00", "a": "Noten ansehen", "u": "https://compass.unisg.ch/achievementgraduations", "te": "Grades accounting exam January", "ae": "View grades"}, {"s": "2027-02-10", "t": "Bidding FS: 2. Hauptrunde", "e": "2027-02-15", "st": "15:00", "et": "12:00", "a": "Zum Bidding", "u": "https://compass.unisg.ch/bidding", "h": 1, "te": "Bidding spring: 2nd main round", "ae": "Go to bidding"}, {"s": "2027-02-15", "t": "Bidding FS: 3. Hauptrunde", "e": "2027-02-18", "st": "15:00", "et": "12:00", "a": "Zum Bidding", "u": "https://compass.unisg.ch/bidding", "h": 1, "te": "Bidding spring: 3rd main round", "ae": "Go to bidding"}, {"s": "2027-02-18", "t": "Bidding FS: 1. Wartelistenrunde", "e": "2027-02-22", "st": "15:00", "et": "12:00", "a": "Zum Bidding", "u": "https://compass.unisg.ch/bidding", "h": 1, "te": "Bidding spring: 1st waitlist round", "ae": "Go to bidding"}, {"s": "2027-02-22", "t": "Start Lehrbetrieb Frühjahrssemester", "a": "Vorlesungen bis 28. Mai", "h": 1, "te": "Spring lectures start", "ae": "Lectures until 28 May"}, {"s": "2027-02-22", "t": "Bidding FS: 2. Wartelistenrunde", "e": "2027-02-26", "st": "14:00", "et": "12:00", "a": "Zum Bidding", "u": "https://compass.unisg.ch/bidding", "te": "Bidding spring: 2nd waitlist round", "ae": "Go to bidding"}, {"s": "2027-02-26", "t": "Bidding FS: 3. Wartelistenrunde", "e": "2027-03-01", "st": "14:00", "et": "12:00", "a": "Zum Bidding", "u": "https://compass.unisg.ch/bidding", "te": "Bidding spring: 3rd waitlist round", "ae": "Go to bidding"}, {"s": "2027-03-01", "t": "Bidding FS: 4. Wartelistenrunde", "e": "2027-03-03", "st": "14:00", "et": "12:00", "a": "Zum Bidding", "u": "https://compass.unisg.ch/bidding", "te": "Bidding spring: 4th waitlist round", "ae": "Go to bidding"}, {"s": "2027-03-03", "t": "Bidding FS: 5. Wartelistenrunde", "e": "2027-03-05", "st": "14:00", "et": "12:00", "a": "Zum Bidding", "u": "https://compass.unisg.ch/bidding", "te": "Bidding spring: 5th waitlist round", "ae": "Go to bidding"}, {"s": "2027-03-04", "t": "Noten zentrale Prüfungen (BA)", "st": "11:00", "a": "Noten ansehen", "u": "https://compass.unisg.ch/achievementgraduations", "h": 1, "te": "Grades: central exams", "ae": "View grades"}, {"s": "2027-03-05", "t": "Frist freiwilliger 2. Versuch FS", "te": "Deadline: voluntary 2nd attempt (spring)"}, {"s": "2027-03-05", "t": "Bidding FS: Kursabmeldephase", "e": "2027-03-19", "st": "14:00", "et": "23:59", "a": "Kurse abmelden", "u": "https://compass.unisg.ch/bidding", "h": 1, "te": "Bidding: course drop phase", "ae": "Drop courses"}, {"s": "2027-03-08", "t": "Prüfungseinsicht zentrale Prüfungen", "e": "2027-03-22", "te": "Exam review central exams"}, {"s": "2027-03-12", "t": "Frist Exmatrikulation per Ende HS", "te": "Deadline: exmatriculation end of autumn"}, {"s": "2027-03-15", "t": "Semestereinschreibung HS 2027", "e": "2027-06-30", "a": "Jetzt einschreiben", "u": "https://compass.unisg.ch/termenrollment", "h": 1, "te": "Enrolment autumn 2027", "ae": "Enrol now"}, {"s": "2027-03-20", "t": "Buchhaltungsprüfung März", "st": "09:15", "et": "12:15", "te": "Accounting exam March"}, {"s": "2027-03-29", "t": "Kostenlose Prüfungsabmeldung FS", "e": "2027-04-12", "a": "Prüfungen verwalten", "u": "https://compass.unisg.ch/exams", "h": 1, "te": "Free exam deregistration (spring)", "ae": "Manage exams"}, {"s": "2027-04-02", "t": "Graduation Day Bachelor", "te": "Graduation Day Bachelor"}, {"s": "2027-04-05", "t": "Semester-Break Frühjahrssemester", "e": "2027-04-18", "h": 1, "te": "Spring semester break"}, {"s": "2027-04-16", "t": "Mid-Term-Prüfungen FS", "e": "2027-04-17", "a": "Prüfungen ansehen", "u": "https://compass.unisg.ch/exams", "h": 1, "te": "Mid-term exams spring", "ae": "View exams"}, {"s": "2027-05-28", "t": "Prüfungsplan FS mit Räumen", "a": "Prüfungen ansehen", "u": "https://compass.unisg.ch/exams", "h": 1, "te": "Spring exam schedule", "ae": "View exams"}, {"s": "2027-05-29", "t": "Ende Lehrbetrieb Frühjahrssemester", "a": "Danach Prüfungsphase", "h": 1, "te": "Spring lectures end", "ae": "Exam period follows"}, {"s": "2027-06-17", "t": "Buchhaltungsprüfung Juni", "st": "09:15", "et": "12:15", "te": "Accounting exam June"}, {"s": "2027-06-21", "t": "Zentrale Prüfungen Frühjahrssemester", "e": "2027-07-24", "a": "Prüfungen ansehen", "u": "https://compass.unisg.ch/exams", "h": 1, "te": "Central exams (spring)", "ae": "View exams"}, {"s": "2027-06-30", "t": "Frist Anmeldung Zusatzqualifikationen", "te": "Deadline: additional qualifications"}, {"s": "2027-07-08", "t": "Noten dezentrale Prüfungen FS (BA)", "st": "11:00", "a": "Noten ansehen", "u": "https://compass.unisg.ch/achievementgraduations", "h": 1, "te": "Grades: decentral exams", "ae": "View grades"}, {"s": "2027-07-21", "t": "Versand Semesterrechnung HS 2027", "te": "Semester invoice autumn 2027 sent"}, {"s": "2027-08-12", "t": "Noten zentrale Prüfungen FS (BA)", "st": "11:00", "a": "Noten ansehen", "u": "https://compass.unisg.ch/achievementgraduations", "h": 1, "te": "Grades: central exams", "ae": "View grades"}, {"s": "2027-08-13", "t": "Zahlungsfrist Semesterrechnung HS", "a": "Semesterrechnung HS 2027", "h": 1, "te": "Invoice payment deadline", "ae": "Autumn 2027 invoice"}];   // fallback; termine.json (from tools/update-termine.py) replaces it below
     // Club events for the "Events diese Woche" card: { date:'2027-02-24', time:'18:30', title, org, url, featured }
     const EVENTS = [
@@ -4757,6 +4927,14 @@ SOFTWARE.`;
     const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     const store = { get(k, d){ try{ const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; }catch(e){ return d; } },
                     set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+    // v1.4 personalisation: layout, name, accent, tile count, density. Browser only.
+    const LAYOUT_KEY = 'sgunihub-layout-v1', DL_KEY = 'sgunihub-deadlines-v1';
+    const BLOCKS = ['weekly','top','three','tools','deals','always','more'];
+    const LAYOUT_DEFAULT = { name:'', order:BLOCKS.slice(), hidden:{}, accent:'', tiles:8, compact:false };
+    let layout = Object.assign({}, LAYOUT_DEFAULT, store.get(LAYOUT_KEY, {}));
+    layout.order = (layout.order || []).filter(b => BLOCKS.includes(b)); BLOCKS.forEach(b => { if(!layout.order.includes(b)) layout.order.push(b); });
+    layout.hidden = layout.hidden || {}; layout.tiles = layout.tiles === 12 ? 12 : 8;
+    const saveLayout = () => store.set(LAYOUT_KEY, layout);
 
     // Tools by name (deal duplicates such as Ecoreps are skipped: the tool entry wins).
     const TOOLS = new Map(), CAT_OF = new Map();
@@ -4811,17 +4989,22 @@ SOFTWARE.`;
 
     // ---------- Quick access (swappable) ----------
     let quick = store.get(QUICK_KEY, QUICK_DEFAULT).filter(n => TOOLS.has(n));
-    QUICK_DEFAULT.forEach(n => { if(quick.length < 8 && !quick.includes(n)) quick.push(n); });
+    const QUICK_MORE = ['Courses','Biddit','Studienplan','Drucker','Mensa','Prüfungen','Noten','Room Booking','Bibliothek','SHSG','UniClubs','Club-Übersicht','Semestereinschreibung','Bidding'];
+    function fillQuick(){
+      [...QUICK_DEFAULT, ...QUICK_MORE, ...TOOLS.keys()].forEach(n => { if(quick.length < layout.tiles && TOOLS.has(n) && !quick.includes(n)) quick.push(n); });
+    }
+    fillQuick();
+    const shownQuick = () => quick.slice(0, layout.tiles);
     quick = quick.slice(0, 8);
     let picking = -1;
     function renderQuick(){
-      $('d2Quick').innerHTML = quick.map((n, i) => `<div class="d2-qa" data-q="${escDesc(n)}">${toolHTML(TOOLS.get(n))}
+      $('d2Quick').innerHTML = shownQuick().map((n, i) => `<div class="d2-qa" data-q="${escDesc(n)}">${toolHTML(TOOLS.get(n))}
         <button type="button" class="d2-swap" data-swap="${i}" data-de-title="${escDesc(TOOLS.get(n).label || n)} ersetzen" data-en-title="Replace ${escDesc(TOOLS.get(n).label || TOOLS.get(n).nameEn || n)}">${IC.swap}</button></div>`).join('');
     }
     function renderPick(){
       const raw = $('d2PickSearch').value.trim(), q = raw.toLowerCase();
       const shown = raw.length > 22 ? raw.slice(0, 20).trim() + '...' : raw;
-      const names = [...TOOLS.keys()].filter(n => !quick.includes(n) && (!q || (n + ' ' + (TOOLS.get(n).nameEn || '') + ' ' + catLabel(n).join(' ')).toLowerCase().includes(q)));
+      const names = [...TOOLS.keys()].filter(n => !shownQuick().includes(n) && (!q || (n + ' ' + (TOOLS.get(n).nameEn || '') + ' ' + catLabel(n).join(' ')).toLowerCase().includes(q)));
       names.sort((a, b) => (TOOLS.get(b).custom ? 1 : 0) - (TOOLS.get(a).custom ? 1 : 0));
       const add = `<button type="button" class="d2-add" data-addlink><span class="d2-ico" aria-hidden="true">${IC.plus}</span><span><b ${tx(raw ? `"${shown}" als eigenen Link hinzufügen` : 'Eigenen Link hinzufügen', raw ? `Add "${shown}" as your own link` : 'Add your own link')}></b><small ${tx('Name, Link und Symbol wählen', 'Pick a name, link and icon')}></small></span></button>`;
       const empty = q && !names.length ? `<p class="d2-pickempty" ${tx('Dieses Tool gibt es auf sg/unihub noch nicht. Füge es einfach selbst hinzu:', "This tool isn't on sg/unihub yet. Just add it yourself:")}></p>` : '';
@@ -4958,7 +5141,7 @@ SOFTWARE.`;
           const r0 = el.getBoundingClientRect(); el.style.transform = ''; const r1 = el.getBoundingClientRect();
           el.classList.remove('d2-dragging'); grid.classList.remove('d2-sorting');
           el.animate([{ transform:`translate(${r0.left - r1.left}px, ${r0.top - r1.top}px)` }, { transform:'none' }], { duration:160, easing:'ease-out' });
-          const order = [...grid.children].map(k => k.dataset.q);
+          const order = [...grid.children].map(k => k.dataset.q).concat(quick.slice(layout.tiles));
           grid.querySelectorAll('[data-swap]').forEach((b, i) => { b.dataset.swap = i; });
           if(order.join('|') !== quick.join('|')){ quick = order; store.set(QUICK_KEY, quick); trackEvent('quick-reorder'); }
           justDragged = true; setTimeout(() => { justDragged = false; }, 400);
@@ -4973,7 +5156,7 @@ SOFTWARE.`;
     // ---------- Greeting + semester week ----------
     function renderGreeting(){
       const now = new Date(), h = now.getHours(), en = L() === 'en';
-      $('d2Hello').textContent = en ? (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') : (h < 11 ? 'Guten Morgen' : h < 17 ? 'Guten Tag' : 'Guten Abend');
+      $('d2Hello').textContent = (en ? (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') : (h < 11 ? 'Guten Morgen' : h < 17 ? 'Guten Tag' : 'Guten Abend')) + (layout.name ? ', ' + layout.name : '');
       $('d2Date').textContent = now.toLocaleDateString(en ? 'en-GB' : 'de-CH', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
       const teach = TERMINE.filter(x => /^(Start|Ende) Lehrbetrieb/.test(x.t)).map(x => ({ start:/^Start/.test(x.t), d:new Date(x.s + 'T00:00') }));
       // Semester = from a teaching start (HS 2026: 14.09.2026) to the next teaching end.
@@ -4997,27 +5180,103 @@ SOFTWARE.`;
     }
 
     // ---------- Coming up ----------
+    let deadlines = (store.get(DL_KEY, []) || []).filter(x => x && x.id && x.t && /^\d{4}-\d{2}-\d{2}$/.test(x.d || ''));
+    let nextFilter = 'all';
+    const KIND = { exam:['Prüfung','Exam'], due:['Abgabe','Submission'], reg:['Anmeldung','Registration'], other:['Eigene Frist','Own deadline'] };
     function renderNext(){
       const now = new Date(), en = L() === 'en', loc = en ? 'en-GB' : 'de-CH';
       const dm = d => d.toLocaleDateString(loc, { day:'numeric', month:'long' });
-      const items = TERMINE.filter(x => x.h).map(x => {
+      const hsg = TERMINE.filter(x => x.h).map(x => {
         const st = new Date(x.s + 'T' + (x.st || '00:00'));
         const en2 = new Date((x.e || x.s) + 'T' + (x.et || ((x.e || !x.st) ? '23:59' : x.st)));
         return { x, st, en2 };
-      }).filter(o => o.en2 >= now).slice(0, 4);
-      $('d2Next').innerHTML = items.map(({ x, st, en2 }) => {
-        const running = st <= now, ref = running ? en2 : st, n = Math.ceil((ref - now) / DAY);
-        const when = running ? '' : (x.e ? dm(st) + (en ? ' to ' : ' bis ') + dm(en2) : (x.st ? dm(st) + ', ' + x.st : ''));
-        const left = running ? (n <= 0 ? (en ? 'ends today' : 'endet heute') : n === 1 ? (en ? 'ends tomorrow' : 'endet morgen') : (en ? `${n}d left` : `noch ${n} T.`))
+      }).filter(o => o.en2 >= now);
+      const mine = deadlines.map(m => { const st = new Date(m.d + 'T' + (m.tm || '00:00')); return { m, st, en2: m.tm ? st : new Date(m.d + 'T23:59') }; })
+        .filter(o => o.en2 >= now).sort((a, b) => a.st - b.st);
+      const fl = $('d2NextFilter'); fl.hidden = !deadlines.length;
+      if(!deadlines.length) nextFilter = 'all';
+      fl.querySelectorAll('[data-nf]').forEach(b => { b.classList.toggle('on', b.dataset.nf === nextFilter); b.setAttribute('aria-selected', b.dataset.nf === nextFilter); });
+      $('d2NfMine').dataset.de = `Meine (${mine.length})`; $('d2NfMine').dataset.en = `Mine (${mine.length})`;
+      $('d2MineIcs').hidden = !mine.length;
+      const list = (nextFilter === 'hsg' ? hsg : nextFilter === 'mine' ? mine : [...hsg, ...mine].sort((a, b) => a.st - b.st)).slice(0, 4);
+      const chipTxt = (running, n) => running ? (n <= 0 ? (en ? 'ends today' : 'endet heute') : n === 1 ? (en ? 'ends tomorrow' : 'endet morgen') : (en ? `${n}d left` : `noch ${n} T.`))
                              : (n <= 0 ? (en ? 'today' : 'heute') : n === 1 ? (en ? 'tomorrow' : 'morgen') : (en ? `in ${n}d` : `in ${n} T.`));
+      const days = d => { const a = new Date(now); a.setHours(0,0,0,0); const b = new Date(d); b.setHours(0,0,0,0); return Math.round((b - a) / DAY); };
+      $('d2Next').innerHTML = list.length ? list.map(o => {
+        if(o.m){
+          const n = days(o.st), k = KIND[o.m.k] || KIND.other;
+          return `<div class="d2-row mine"><div class="d2-date"><small>${o.st.toLocaleDateString(loc, { month:'short' }).replace('.', '')}</small><b>${o.st.getDate()}</b></div>
+            <div class="d2-rt"><b>${esc(o.m.t)}</b><span>${esc(en ? k[1] : k[0])}${o.m.tm ? ' · ' + esc(o.m.tm) : ''}</span></div>
+            <span class="d2-chip mine">${chipTxt(false, n)}</span>
+            <button type="button" class="d2-x d2-dldel" data-dldel="${esc(o.m.id)}" data-de-title="Frist löschen" data-en-title="Delete deadline">${IC.close}</button></div>`;
+        }
+        const { x, st, en2 } = o;
+        const running = st <= now, ref = running ? en2 : st, n = days(ref);
+        const when = running ? '' : (x.e ? dm(st) + (en ? ' to ' : ' bis ') + dm(en2) : (x.st ? dm(st) + ', ' + x.st : ''));
         const cls = n <= 7 ? 'warn' : running ? 'run' : '';
         const action = (en ? x.ae : x.a) || '';
         const line = x.u ? `<a href="${x.u}" target="_blank" rel="noopener" data-goatcounter-click="next-${slug(x.t)}">${esc(action)}</a>${when ? `<span> · ${esc(when)}</span>` : ''}`
                          : `<span>${esc(action)}${action && when && x.e ? ' · ' + esc(when) : (!action ? esc(when) : '')}</span>`;
         return `<div class="d2-row"><div class="d2-date"><small>${ref.toLocaleDateString(loc, { month:'short' }).replace('.', '')}</small><b>${ref.getDate()}</b></div>
-          <div class="d2-rt"><b>${esc(en ? x.te : x.t)}</b>${line}</div><span class="d2-chip ${cls}">${left}</span></div>`;
-      }).join('');
+          <div class="d2-rt"><b>${esc(en ? x.te : x.t)}</b>${line}</div><span class="d2-chip ${cls}">${chipTxt(running, n)}</span></div>`;
+      }).join('') : `<p class="d2-empty" ${tx('Keine eigenen Fristen. Mit "+ Frist" trägst du Prüfungen oder Abgaben ein.', 'No own deadlines yet. Use "+ Deadline" to add exams or submissions.')}></p>`;
     }
+    $('d2NextFilter').addEventListener('click', e => { const b = e.target.closest('[data-nf]'); if(!b) return; nextFilter = b.dataset.nf; renderNext(); applyLang(lang); });
+    $('d2Next').addEventListener('click', e => {
+      const b = e.target.closest('[data-dldel]'); if(!b) return;
+      const m = deadlines.find(x => x.id === b.dataset.dldel);
+      if(m && !confirmDel(m)) return;
+      deadlines = deadlines.filter(x => x.id !== b.dataset.dldel); store.set(DL_KEY, deadlines); renderNext(); applyLang(lang);
+    });
+    function confirmDel(m){ return window.confirm(L() === 'en' ? `Delete "${m.t}"?` : `"${m.t}" löschen?`); }
+
+    // ---------- Own deadlines: dialog + calendar export ----------
+    const pad = n => String(n).padStart(2, '0');
+    const icsDate = d => `${d.getUTCFullYear()}${pad(d.getUTCMonth()+1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
+    const ymd = s => s.replace(/-/g, '');
+    const nextDay = s => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + 1); return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`; };
+    const icsEsc = t => String(t).replace(/\\/g, '\\\\').replace(/[,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+    function icsEvent(m){
+      const k = KIND[m.k] || KIND.other, lines = ['BEGIN:VEVENT', `UID:${m.id}@sgunihub.ch`, `DTSTAMP:${icsDate(new Date())}`];
+      if(m.tm){ const st = new Date(m.d + 'T' + m.tm); lines.push(`DTSTART:${icsDate(st)}`, `DTEND:${icsDate(new Date(st.getTime() + 3600000))}`); }
+      else lines.push(`DTSTART;VALUE=DATE:${ymd(m.d)}`, `DTEND;VALUE=DATE:${nextDay(m.d)}`);
+      lines.push(`SUMMARY:${icsEsc(m.t)}`, `DESCRIPTION:${icsEsc(k[0] + ' · eingetragen auf sgunihub.ch')}`,
+        'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(m.t)}`, 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT');
+      return lines;
+    }
+    function downloadIcs(list, name){
+      const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Eloori Interactive//sg/unihub//DE', 'CALSCALE:GREGORIAN', ...list.flatMap(icsEvent), 'END:VCALENDAR'].join('\r\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type:'text/calendar' })); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }
+    function googleUrl(m){
+      const k = KIND[m.k] || KIND.other;
+      const dates = m.tm ? (() => { const st = new Date(m.d + 'T' + m.tm); return icsDate(st) + '/' + icsDate(new Date(st.getTime() + 3600000)); })() : ymd(m.d) + '/' + nextDay(m.d);
+      return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(m.t) + '&dates=' + dates + '&details=' + encodeURIComponent(k[0] + ' · sgunihub.ch');
+    }
+    let dlKind = 'due';
+    function openDl(){
+      $('d2DlName').value = ''; $('d2DlDate').value = ''; $('d2DlTime').value = ''; dlKind = 'due'; $('d2DlErr').hidden = true;
+      $('d2DlKind').querySelectorAll('[data-kind]').forEach(b => b.classList.toggle('on', b.dataset.kind === dlKind));
+      $('d2DlModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang); $('d2DlName').focus();
+    }
+    function closeDl(){ $('d2DlModal').hidden = true; document.body.style.overflow = ''; }
+    function readDl(){
+      const t = $('d2DlName').value.trim(), d = $('d2DlDate').value, tm = $('d2DlTime').value;
+      const err = !t ? ['Bitte gib an, was ansteht.', 'Please say what is due.'] : !/^\d{4}-\d{2}-\d{2}$/.test(d) ? ['Bitte wähle ein Datum.', 'Please pick a date.'] : null;
+      if(err){ const el = $('d2DlErr'); el.dataset.de = err[0]; el.dataset.en = err[1]; el.hidden = false; applyLang(lang); return null; }
+      return { id:'dl' + Date.now().toString(36), t:t.slice(0, 60), d, tm:/^\d{2}:\d{2}$/.test(tm) ? tm : '', k:dlKind };
+    }
+    function saveDl(m){ deadlines.push(m); store.set(DL_KEY, deadlines); trackEvent('deadline-added'); closeDl(); renderNext(); applyLang(lang); }
+    $('d2AddDl').addEventListener('click', openDl);
+    $('d2DlClose').addEventListener('click', closeDl); $('d2DlCancel').addEventListener('click', closeDl);
+    $('d2DlModal').addEventListener('click', e => { if(e.target === $('d2DlModal')) closeDl(); });
+    $('d2DlKind').addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if(!b) return; dlKind = b.dataset.kind; $('d2DlKind').querySelectorAll('[data-kind]').forEach(x => x.classList.toggle('on', x === b)); });
+    ['d2DlName','d2DlDate'].forEach(id => $(id).addEventListener('input', () => { $('d2DlErr').hidden = true; }));
+    $('d2DlForm').addEventListener('submit', e => { e.preventDefault(); const m = readDl(); if(m) saveDl(m); });
+    $('d2DlIcs').addEventListener('click', () => { const m = readDl(); if(!m) return; downloadIcs([m], 'sgunihub-frist.ics'); saveDl(m); });
+    $('d2DlGoogle').addEventListener('click', () => { const m = readDl(); if(!m) return; window.open(googleUrl(m), '_blank', 'noopener'); saveDl(m); });
+    $('d2MineIcs').addEventListener('click', () => { const now = new Date(); downloadIcs(deadlines.filter(m => new Date(m.d + 'T23:59') >= now), 'sgunihub-meine-fristen.ics'); });
 
     // ---------- To-dos (stored in this browser only) ----------
     let todos = store.get(TODO_KEY, []);
@@ -5186,7 +5445,126 @@ SOFTWARE.`;
       $('d2CalGoogle').href = 'https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(webcal);
     })();
 
-    function renderAll(){ renderGreeting(); renderQuick(); renderNext(); renderTodos(); renderEvents(); renderJobs(); renderDeals(); renderTools(); }
+    // ---------- "Diese Woche" (from woche.json, filled from News of the Week) ----------
+    let WEEK = null;
+    function renderWeekly(){
+      const el = $('d2Weekly'), now = new Date();
+      const ok = WEEK && Array.isArray(WEEK.items) && WEEK.items.length && new Date(WEEK.from + 'T00:00') <= now && now <= new Date(WEEK.to + 'T23:59');
+      el.dataset.empty = ok ? '' : '1';
+      applyLayout();
+      if(!ok) return;
+      $('d2WeeklyKw').textContent = (L() === 'en' ? 'Week ' : 'KW ') + WEEK.kw;
+      const icon = { frist:IC.clock, news:IC.news, tipp:IC.bulb };
+      $('d2WeeklyItems').innerHTML = WEEK.items.slice(0, 3).map(it => {
+        const inner = `<span class="d2-wi">${icon[it.kind] || IC.news}</span><span><b ${tx(it.t, it.te)}></b><small ${tx(it.s || '', it.se || it.s || '')}></small></span>`;
+        const cls = `d2-witem${it.kind === 'frist' ? ' warn' : ''}`;
+        return it.u ? `<a class="${cls}" href="${esc(it.u)}"${/^https?:/.test(it.u) ? ' target="_blank" rel="noopener"' : ''} data-goatcounter-click="weekly-${slug(it.t)}">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
+      }).join('');
+    }
+    $('d2WeeklyNl').addEventListener('click', () => { if(WEEK && WEEK.url) window.open(WEEK.url, '_blank', 'noopener'); else { const b = document.getElementById('nlOpen'); if(b) b.click(); } });
+    fetch('woche.json', { cache:'no-cache' }).then(r => r.ok ? r.json() : null).then(d => { if(d){ WEEK = d; renderWeekly(); applyLang(lang); } }).catch(() => {});
+
+    // ---------- Layout: order, visibility, accent, density ----------
+    const ACCENTS = {
+      navy:   { de:'Navy',     en:'Navy',     sw:'#1E3A5F', light:null, dark:null },
+      teal:   { de:'Türkis',   en:'Teal',     sw:'#0B7A6E', light:['#0B7A6E','#DDF3EF','#FFFFFF'], dark:['#2DD9C4','#123B36','#0B1F1C'] },
+      violet: { de:'Violett',  en:'Violet',   sw:'#6D3FC0', light:['#6D3FC0','#EFE7FB','#FFFFFF'], dark:['#B794F6','#2E2347','#1A1030'] },
+      wine:   { de:'Bordeaux', en:'Burgundy', sw:'#9B2C3B', light:['#9B2C3B','#F8E3E6','#FFFFFF'], dark:['#F28B9A','#3D1E24','#2A0E13'] },
+      gold:   { de:'Gold',     en:'Gold',     sw:'#8A5A00', light:['#8A5A00','#FBEFD6','#FFFFFF'], dark:['#F5C451','#3A2E12','#241A00'] }
+    };
+    const accentStyle = document.createElement('style'); accentStyle.id = 'd2AccentStyle'; document.body.appendChild(accentStyle);
+    function applyAccent(){
+      const a = ACCENTS[layout.accent];
+      accentStyle.textContent = a && a.light ? `:root{--accent:${a.light[0]};--accent-soft:${a.light[1]};--accent-contrast:${a.light[2]}}:root[data-theme="dark"]{--accent:${a.dark[0]};--accent-soft:${a.dark[1]};--accent-contrast:${a.dark[2]}}` : '';
+    }
+    function applyLayout(){
+      const root = document.querySelector('.d2'), greet = root.querySelector('.d2-greet');
+      let after = greet;
+      layout.order.forEach(b => { const el = root.querySelector(`[data-block="${b}"]`); if(el){ after.after(el); after = el; } });
+      root.querySelectorAll('[data-block]').forEach(el => {
+        const b = el.dataset.block;
+        el.hidden = !!layout.hidden[b] || (b === 'weekly' && el.dataset.empty !== '');
+      });
+      const row = $('d2Row3'); let n = 0;
+      row.querySelectorAll('[data-card]').forEach(c => { const off = !!layout.hidden['card-' + c.dataset.card]; c.hidden = off; if(!off) n++; });
+      row.style.setProperty('--n', n || 1); if(!n) row.hidden = true;
+      root.classList.toggle('d2-compact', !!layout.compact);
+    }
+    $('d2Weekly').dataset.empty = '1';
+
+    // ---------- Customize panel ----------
+    const BLOCK_NAMES = { weekly:['Diese Woche','This week'], top:['Schnellzugriff und Als Nächstes','Quick access and Coming up'], three:['ToDos, Events, Stellen','To-dos, events, jobs'],
+      tools:['Alle Tools','All tools'], deals:['Studi-Deals','Student deals'], always:['Immer dabei','Always with you'], more:['Mehr auf sg/unihub','More on sg/unihub'] };
+    const CARD_NAMES = { todos:['ToDos','To-dos'], events:['Events','Events'], jobs:['Stellen','Jobs'] };
+    let lastFocus = null;
+    function renderPanel(){
+      $('d2PName').value = layout.name || '';
+      $('d2PBlocks').innerHTML = layout.order.map(b => {
+        const fixed = b === 'top', on = !layout.hidden[b];
+        const sub = b === 'three' ? `<div class="d2-subcards">${Object.keys(CARD_NAMES).map(c => `<button type="button" class="d2-subc${layout.hidden['card-' + c] ? '' : ' on'}" data-card-t="${c}" aria-pressed="${!layout.hidden['card-' + c]}" ${tx(CARD_NAMES[c][0], CARD_NAMES[c][1])}></button>`).join('')}</div>` : '';
+        return `<div class="d2-blk${on ? '' : ' off'}" data-blk="${b}"><span class="d2-grip" data-grip aria-hidden="true">${IC.grip}</span>
+          <div class="d2-blk-t"><b ${tx(BLOCK_NAMES[b][0], BLOCK_NAMES[b][1])}></b>${sub}</div>
+          <span class="d2-blk-mv"><button type="button" data-mv="-1" aria-label="Nach oben">&#8593;</button><button type="button" data-mv="1" aria-label="Nach unten">&#8595;</button></span>
+          ${fixed ? '' : `<button type="button" class="d2-switch${on ? ' on' : ''}" role="switch" aria-checked="${on}" data-tog="${b}" aria-label="${esc(BLOCK_NAMES[b][0])}"></button>`}</div>`;
+      }).join('');
+      $('d2PAccent').innerHTML = Object.keys(ACCENTS).map(k => `<button type="button" role="radio" aria-checked="${(layout.accent || 'navy') === k}" data-acc="${k}" style="--sw:${ACCENTS[k].sw}" data-de-title="${ACCENTS[k].de}" data-en-title="${ACCENTS[k].en}"></button>`).join('');
+      $('d2PTiles').querySelectorAll('[data-tiles]').forEach(b => b.classList.toggle('on', +b.dataset.tiles === layout.tiles));
+      $('d2PDensity').querySelectorAll('[data-dens]').forEach(b => b.classList.toggle('on', (b.dataset.dens === 'compact') === !!layout.compact));
+      $('d2PErr').hidden = true;
+      applyLang(lang);
+    }
+    function openPanel(){ lastFocus = document.activeElement; renderPanel(); $('d2Panel').hidden = false; document.body.style.overflow = 'hidden'; $('d2PanelClose').focus(); }
+    function closePanel(){ $('d2Panel').hidden = true; document.body.style.overflow = ''; if(lastFocus) lastFocus.focus(); }
+    function commit(rerender){ saveLayout(); applyLayout(); if(rerender){ renderGreeting(); renderQuick(); } renderPanel(); }
+    $('d2CustBtn').addEventListener('click', openPanel);
+    $('d2PanelClose').addEventListener('click', closePanel); $('d2PDone').addEventListener('click', closePanel); $('d2PanelBg').addEventListener('click', closePanel);
+    document.addEventListener('keydown', e => { if(e.key !== 'Escape') return; if(!$('d2Panel').hidden) closePanel(); else if(!$('d2DlModal').hidden) closeDl(); });
+    $('d2PName').addEventListener('input', () => { layout.name = $('d2PName').value.trim().slice(0, 24); saveLayout(); renderGreeting(); });
+    $('d2PBlocks').addEventListener('click', e => {
+      const t = e.target.closest('[data-tog]'), c = e.target.closest('[data-card-t]'), mv = e.target.closest('[data-mv]');
+      if(t){ const b = t.dataset.tog; layout.hidden[b] = !layout.hidden[b]; trackEvent('layout-toggle-' + b); commit(); }
+      else if(c){ const k = 'card-' + c.dataset.cardT; layout.hidden[k] = !layout.hidden[k]; if(['todos','events','jobs'].every(x => layout.hidden['card-' + x])) layout.hidden[k] = false; commit(); }
+      else if(mv){ const b = mv.closest('[data-blk]').dataset.blk, i = layout.order.indexOf(b), j = i + +mv.dataset.mv;
+        if(j < 0 || j >= layout.order.length) return; layout.order.splice(i, 1); layout.order.splice(j, 0, b); commit();
+        const btn = $('d2PBlocks').querySelector(`[data-blk="${b}"] [data-mv="${mv.dataset.mv}"]`); if(btn) btn.focus(); }
+    });
+    // drag to reorder sections in the panel (pointer: mouse and touch on the grip)
+    (function(){
+      const box = $('d2PBlocks'); let dr = null;
+      box.addEventListener('pointerdown', e => { const g = e.target.closest('[data-grip]'); if(!g) return; e.preventDefault();
+        dr = { el:g.closest('[data-blk]'), id:e.pointerId }; dr.el.classList.add('drag'); try{ g.setPointerCapture(e.pointerId); }catch(err){} });
+      box.addEventListener('pointermove', e => { if(!dr || e.pointerId !== dr.id) return;
+        const kids = [...box.children], over = kids.find(k => { if(k === dr.el) return false; const r = k.getBoundingClientRect(); return e.clientY >= r.top && e.clientY <= r.bottom; });
+        if(over){ const a = kids.indexOf(dr.el), b = kids.indexOf(over); box.insertBefore(dr.el, a < b ? over.nextSibling : over); } });
+      const end = e => { if(!dr || e.pointerId !== dr.id) return; dr.el.classList.remove('drag'); dr = null;
+        layout.order = [...box.children].map(k => k.dataset.blk); commit(); };
+      box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+    })();
+    $('d2PAccent').addEventListener('click', e => { const b = e.target.closest('[data-acc]'); if(!b) return; layout.accent = b.dataset.acc === 'navy' ? '' : b.dataset.acc; applyAccent(); trackEvent('layout-accent-' + b.dataset.acc); commit(); });
+    $('d2PTiles').addEventListener('click', e => { const b = e.target.closest('[data-tiles]'); if(!b) return; layout.tiles = +b.dataset.tiles; fillQuick(); store.set(QUICK_KEY, quick); commit(true); });
+    $('d2PDensity').addEventListener('click', e => { const b = e.target.closest('[data-dens]'); if(!b) return; layout.compact = b.dataset.dens === 'compact'; commit(); });
+    $('d2PReset').addEventListener('click', () => { const name = layout.name; layout = Object.assign({}, LAYOUT_DEFAULT, { order:BLOCKS.slice(), hidden:{}, name }); applyAccent(); commit(true); });
+    // backup: every sgunihub-* key in this browser, as one JSON file
+    const BACKUP_SKIP = /autoreloaded|newsletter-dismiss/;
+    $('d2PExport').addEventListener('click', () => {
+      const data = {}; for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if(/^sgunihub-/.test(k) && !BACKUP_SKIP.test(k)) data[k] = localStorage.getItem(k); }
+      const blob = new Blob([JSON.stringify({ app:'sgunihub', v:1, at:new Date().toISOString(), data }, null, 2)], { type:'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `sgunihub-sicherung-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    });
+    $('d2PImport').addEventListener('click', () => $('d2PFile').click());
+    $('d2PFile').addEventListener('change', () => {
+      const f = $('d2PFile').files[0]; if(!f) return;
+      const fail = () => { const el = $('d2PErr'); el.dataset.de = 'Diese Datei ist keine gültige sg/unihub-Sicherung.'; el.dataset.en = 'This file is not a valid sg/unihub backup.'; el.hidden = false; applyLang(lang); };
+      f.text().then(t => { const j = JSON.parse(t);
+        if(!j || j.app !== 'sgunihub' || typeof j.data !== 'object') return fail();
+        Object.keys(j.data).forEach(k => { if(/^sgunihub-/.test(k) && typeof j.data[k] === 'string') localStorage.setItem(k, j.data[k]); });
+        location.reload();
+      }).catch(fail).finally(() => { $('d2PFile').value = ''; });
+    });
+    applyAccent(); applyLayout();
+
+    function renderAll(){ renderGreeting(); renderQuick(); renderNext(); renderTodos(); renderEvents(); renderJobs(); renderDeals(); renderTools(); renderWeekly(); }
     renderAll(); applyLang(lang); syncLangButtons(); deepLink();
     fetch('termine.json', { cache:'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
       if(Array.isArray(d) && d.length){ TERMINE = d; renderGreeting(); renderNext(); applyLang(lang); }
