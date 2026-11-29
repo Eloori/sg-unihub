@@ -5257,7 +5257,6 @@ SOFTWARE.`;
     }
     fillQuick();
     const shownQuick = () => quick.slice(0, layout.tiles);
-    quick = quick.slice(0, 8);
     let picking = -1;
     function renderQuick(){
       $('d2Quick').innerHTML = shownQuick().map((n, i) => `<div class="d2-qa" data-q="${escDesc(n)}">${toolHTML(TOOLS.get(n))}
@@ -5464,7 +5463,7 @@ SOFTWARE.`;
       if(!cmpUrl() && nextFilter === 'courses') nextFilter = 'all';
       fl.querySelectorAll('[data-nf]').forEach(b => { b.classList.toggle('on', b.dataset.nf === nextFilter); b.setAttribute('aria-selected', b.dataset.nf === nextFilter); });
       renderNextCourse(classes, now, en, loc);
-      const list = (nextFilter === 'hsg' ? hsg : nextFilter === 'mine' ? mine : nextFilter === 'courses' ? cmp : [...hsg, ...mine, ...exams].sort((a, b) => a.key - b.key)).slice(0, 4);
+      const list = (nextFilter === 'hsg' ? hsg : nextFilter === 'mine' ? mine : nextFilter === 'courses' ? cmp : [...hsg, ...mine, ...exams].sort((a, b) => a.key - b.key)).slice(0, layout.tiles === 12 ? (layout.compact ? 7 : 6) : 4);
       const chipTxt = (running, n) => running ? (n <= 0 ? (en ? 'ends today' : 'endet heute') : n === 1 ? (en ? 'ends tomorrow' : 'endet morgen') : (en ? `${n}d left` : `noch ${n} T.`))
                              : (n <= 0 ? (en ? 'today' : 'heute') : n === 1 ? (en ? 'tomorrow' : 'morgen') : (en ? `in ${n}d` : `in ${n} T.`));
       const days = d => { const a = new Date(now); a.setHours(0,0,0,0); const b = new Date(d); b.setHours(0,0,0,0); return Math.round((b - a) / DAY); };
@@ -6209,8 +6208,8 @@ SOFTWARE.`;
       box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
     })();
     $('d2PAccent').addEventListener('click', e => { const b = e.target.closest('[data-acc]'); if(!b) return; layout.accent = b.dataset.acc === 'navy' ? '' : b.dataset.acc; applyAccent(); trackEvent('layout-accent-' + b.dataset.acc); commit(); });
-    $('d2PTiles').addEventListener('click', e => { const b = e.target.closest('[data-tiles]'); if(!b) return; layout.tiles = +b.dataset.tiles; fillQuick(); store.set(QUICK_KEY, quick); commit(true); });
-    $('d2PDensity').addEventListener('click', e => { const b = e.target.closest('[data-dens]'); if(!b) return; layout.compact = b.dataset.dens === 'compact'; commit(); });
+    $('d2PTiles').addEventListener('click', e => { const b = e.target.closest('[data-tiles]'); if(!b) return; layout.tiles = +b.dataset.tiles; fillQuick(); store.set(QUICK_KEY, quick); commit(true); renderNext(); applyLang(lang); });
+    $('d2PDensity').addEventListener('click', e => { const b = e.target.closest('[data-dens]'); if(!b) return; layout.compact = b.dataset.dens === 'compact'; commit(); renderNext(); applyLang(lang); });
     $('d2PReset').addEventListener('click', () => { const name = layout.name; layout = Object.assign({}, LAYOUT_DEFAULT, { order:BLOCKS.slice(), hidden:{}, name }); applyAccent(); commit(true); });
     // backup: every sgunihub-* key in this browser, as one JSON file
     const BACKUP_SKIP = /autoreloaded|newsletter-dismiss/;
