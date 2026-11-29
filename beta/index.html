@@ -1511,6 +1511,12 @@
   .d2-compact .d2-weekly{ padding:8px 12px; }
   .d2-compact .d2-witem{ padding:6px 9px; }
   .d2-compact .d2-feat{ padding:14px; gap:8px; }
+  .d2-todo{ transition:opacity .45s ease .2s, transform .45s ease .2s; }
+  .d2-todo.d2-leave{ opacity:0; transform:translateX(10px); }
+  .d2-todo-done{ display:flex; justify-content:space-between; gap:10px; padding-top:6px; border-top:1px solid var(--line); }
+  .d2-todo-done button{ border:0; background:none; padding:4px 0; font:inherit; font-size:.76rem; font-weight:700; color:var(--text-2); cursor:pointer; }
+  .d2-todo-done button:hover{ color:var(--accent); }
+  @media (prefers-reduced-motion: reduce){ .d2-todo{ transition:none; } }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -1866,7 +1872,7 @@
             <button type="button" class="ctrl-btn" id="d2PanelClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
           </div>
           <label class="d2-fl"><span data-de="Dein Name für die Begrüssung" data-en="Your name for the greeting"></span>
-            <input class="d2-input" id="d2PName" maxlength="24" autocomplete="given-name" data-de-ph="Optional" data-en-ph="Optional"></label>
+            <input class="d2-input" id="d2PName" maxlength="10" autocomplete="given-name" data-de-ph="Optional" data-en-ph="Optional"></label>
           <div class="d2-fl"><span data-de="Bereiche: Reihenfolge ziehen, ein- und ausblenden" data-en="Sections: drag to reorder, switch on or off"></span>
             <div class="d2-blocks" id="d2PBlocks"></div></div>
           <div class="d2-fl"><span data-de="Akzentfarbe" data-en="Accent colour"></span><div class="d2-swatches" id="d2PAccent" role="radiogroup"></div></div>
@@ -5189,7 +5195,7 @@ SOFTWARE.`;
     const LAYOUT_DEFAULT = { name:'', order:BLOCKS.slice(), hidden:{}, accent:'', tiles:8, compact:false };
     let layout = Object.assign({}, LAYOUT_DEFAULT, store.get(LAYOUT_KEY, {}));
     layout.order = (layout.order || []).filter(b => BLOCKS.includes(b)); BLOCKS.forEach(b => { if(!layout.order.includes(b)) layout.order.push(b); });
-    layout.hidden = layout.hidden || {}; layout.tiles = layout.tiles === 12 ? 12 : 8;
+    layout.hidden = layout.hidden || {}; layout.name = String(layout.name || '').slice(0, 10); layout.tiles = layout.tiles === 12 ? 12 : 8;
     const saveLayout = () => store.set(LAYOUT_KEY, layout);
 
     // Tools by name (deal duplicates such as Ecoreps are skipped: the tool entry wins).
@@ -5678,15 +5684,29 @@ SOFTWARE.`;
 
     // ---------- To-dos (stored in this browser only) ----------
     let todos = store.get(TODO_KEY, []);
+    let showDone = store.get('sgunihub-todos-showdone', false) === true;
     function renderTodos(){
-      $('d2Todos').innerHTML = todos.length ? todos.map(t => `<div class="d2-todo${t.done ? ' done' : ''}">
+      const open = todos.filter(t => !t.done), done = todos.filter(t => t.done);
+      const row = t => `<div class="d2-todo${t.done ? ' done' : ''}">
           <input type="checkbox" id="d2t${t.id}" data-todo="${t.id}"${t.done ? ' checked' : ''}>
           <label for="d2t${t.id}">${esc(t.text)}</label>
-          <button type="button" class="d2-x" data-del="${t.id}" data-de-title="Entfernen" data-en-title="Remove">${IC.close}</button></div>`).join('')
-        : `<p class="d2-empty" ${tx('Noch nichts geplant. Deine ToDos bleiben nur in diesem Browser gespeichert.', 'Nothing planned yet. Your to-dos are only saved in this browser.')}></p>`;
+          <button type="button" class="d2-x" data-del="${t.id}" data-de-title="Entfernen" data-en-title="Remove">${IC.close}</button></div>`;
+      let html = (showDone ? todos : open).map(row).join('');
+      if(!html) html = `<p class="d2-empty" ${done.length ? tx('Alles erledigt. Stark!', 'All done. Nice!') : tx('Noch nichts geplant. Deine ToDos bleiben nur in diesem Browser gespeichert.', 'Nothing planned yet. Your to-dos are only saved in this browser.')}></p>`;
+      if(done.length) html += `<div class="d2-todo-done"><button type="button" data-showdone ${showDone ? tx(`Erledigte ausblenden (${done.length})`, `Hide completed (${done.length})`) : tx(`${done.length} erledigt, anzeigen`, `${done.length} completed, show`)}></button>${showDone ? `<button type="button" data-cleardone ${tx('Erledigte löschen', 'Delete completed')}></button>` : ''}</div>`;
+      $('d2Todos').innerHTML = html;
     }
+    $('d2Todos').addEventListener('click', e => {
+      if(e.target.closest('[data-showdone]')){ showDone = !showDone; store.set('sgunihub-todos-showdone', showDone); renderTodos(); applyLang(lang); }
+      else if(e.target.closest('[data-cleardone]')){ if(!window.confirm(L() === 'en' ? 'Delete all completed to-dos?' : 'Alle erledigten ToDos löschen?')) return; todos = todos.filter(t => !t.done); store.set(TODO_KEY, todos); showDone = false; store.set('sgunihub-todos-showdone', false); renderTodos(); applyLang(lang); }
+    });
     $('d2Todos').addEventListener('change', e => { const id = +e.target.dataset.todo; if(!id) return;
-      todos = todos.map(t => t.id === id ? { ...t, done: !t.done } : t); store.set(TODO_KEY, todos); renderTodos(); renderWeekly(); applyLang(lang); });
+      const was = todos.find(t => t.id === id); if(!was) return;
+      todos = todos.map(t => t.id === id ? { ...t, done: !t.done } : t); store.set(TODO_KEY, todos);
+      const rerender = () => { renderTodos(); renderWeekly(); applyLang(lang); };
+      if(!was.done && !showDone){ const el = e.target.closest('.d2-todo'); el.classList.add('done', 'd2-leave'); setTimeout(rerender, 700); }
+      else rerender();
+    });
     $('d2Todos').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if(!b) return;
       todos = todos.filter(t => t.id !== +b.dataset.del); store.set(TODO_KEY, todos); renderTodos(); renderWeekly(); applyLang(lang); });
     $('d2TodoForm').addEventListener('submit', e => { e.preventDefault(); const v = $('d2TodoInput').value.trim(); if(!v) return;
@@ -6167,7 +6187,7 @@ SOFTWARE.`;
     $('d2PQuiz').addEventListener('click', () => { closePanel(); startQuiz(); const c = $('d2QuickCard'); if(c) c.scrollIntoView({ behavior:'smooth', block:'center' }); });
     $('d2PanelClose').addEventListener('click', closePanel); $('d2PDone').addEventListener('click', closePanel); $('d2PanelBg').addEventListener('click', closePanel);
     document.addEventListener('keydown', e => { if(e.key !== 'Escape') return; if(!$('d2Panel').hidden) closePanel(); else if(!$('d2DlModal').hidden) closeDl(); else if(!$('d2ShareModal').hidden) closeShare(); else if(!$('d2CalModal').hidden) closeCal(); });
-    $('d2PName').addEventListener('input', () => { layout.name = $('d2PName').value.trim().slice(0, 24); saveLayout(); renderGreeting(); });
+    $('d2PName').addEventListener('input', () => { layout.name = $('d2PName').value.trim().slice(0, 10); saveLayout(); renderGreeting(); });
     $('d2PBlocks').addEventListener('click', e => {
       const t = e.target.closest('[data-tog]'), c = e.target.closest('[data-card-t]'), mv = e.target.closest('[data-mv]');
       if(t){ const b = t.dataset.tog; layout.hidden[b] = !layout.hidden[b]; trackEvent('layout-toggle-' + b); commit(); }
