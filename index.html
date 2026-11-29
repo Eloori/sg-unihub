@@ -1286,6 +1286,7 @@
   @media (min-width:901px){ .brand{ font-size:1.5rem; line-height:1; } .brand-badge{ font-size:.74rem; } }
   .d2-tip{ pointer-events:none; }
   @media (max-width: 900px){ .d2 > #tools{ order:1; } .d2 > :not(.d2-greet):not(.d2-top):not(#tools){ order:2; } }
+  .d2-feat .nl-form{ margin-top:auto; } .d2-feat .nl-form .nl-msg:empty{ display:none; }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -1435,9 +1436,8 @@
             </div>
             <div class="d2-feat">
               <span class="d2-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-48-56a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z"/></svg></span>
-              <div style="flex:1"><b data-de="HSG-Fristen im Kalender" data-en="HSG deadlines in your calendar"></b><p data-de="Alle wichtigen Semesterdaten automatisch in Apple oder Google Kalender, jeweils mit Link zur richtigen Seite." data-en="All key semester dates automatically in Apple or Google Calendar, each with a link to the right page."></p></div>
+              <div style="flex:1"><b data-de="HSG-Fristen im Kalender" data-en="HSG deadlines in your calendar"></b><p data-de="Alle wichtigen Semesterdaten automatisch in Apple oder Google Kalender, jeweils mit Link zur richtigen Seite." data-en="All key semester dates automatically in Apple or Google Calendar, each with a link to the right page."></p><p class="d2-small" style="margin-top:8px"><a id="d2CalGoogle" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fsgunihub.ch%2Fhsg-fristen.ics" target="_blank" rel="noopener" data-goatcounter-click="calendar-google" data-de="In Google Kalender öffnen" data-en="Open in Google Calendar"></a> · <a href="hsg-fristen.ics" download data-goatcounter-click="calendar-download" data-de="Datei herunterladen" data-en="Download the file"></a></p></div>
               <a class="d2-btn ghost" id="d2CalSub" href="webcal://sgunihub.ch/hsg-fristen.ics" data-goatcounter-click="calendar-subscribe" data-de="Kalender abonnieren" data-en="Subscribe to calendar"></a>
-              <span class="d2-small"><a id="d2CalGoogle" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fsgunihub.ch%2Fhsg-fristen.ics" target="_blank" rel="noopener" data-goatcounter-click="calendar-google" data-de="In Google Kalender öffnen" data-en="Open in Google Calendar"></a> · <a href="hsg-fristen.ics" download data-goatcounter-click="calendar-download" data-de="Datei herunterladen" data-en="Download the file"></a></span>
             </div>
             <div class="d2-feat">
               <span class="d2-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg></span>
@@ -1766,7 +1766,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.3.6): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.3.7): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -2168,7 +2168,7 @@
         <a href="#datenschutz" data-view-link="datenschutz" data-de="Datenschutz" data-en="Privacy Policy"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.3.6</p>
+      <p class="credit">Eloori Interactive · v1.3.7</p>
     </div>
   </footer>
 
