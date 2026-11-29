@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>sg/unihub – HSG Tools, Clubs &amp; Studierendenrabatte (St. Gallen)</title>
-<meta name="description" content="Der zentrale Hub für HSG-Studierende: Studien-Tools, Clubs, Karriere-Angebote und Studierendenrabatte – u.a. der Ecoreps-Rabattcode UNIHUB10.">
+<title>sg/unihub: HSG Tools, Fristen und Ecoreps Rabattcode UNIHUB10</title>
+<meta name="description" content="myHSG, Compass, StudyNet, Mensa, Fristen, Clubs und Jobs der Universität St.Gallen. Dazu Studi-Deals wie der Ecoreps Rabattcode UNIHUB10 für CHF 10 Rabatt.">
 <link rel="canonical" href="https://sgunihub.ch/">
 <meta name="robots" content="noindex, nofollow">
 <meta name="msvalidate.01" content="47256D578737CEA3D30920D80BAF3A15" />
@@ -15,15 +15,15 @@
  "hasPart":{"@type":"WebPage","name":"Arriving at HSG: exchange student housing in St. Gallen","url":"https://sgunihub.ch/arriving.html"}}
 </script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="sg/unihub – HSG Tools, Clubs &amp; Studierendenrabatte">
-<meta property="og:description" content="Der zentrale Hub für HSG-Studierende: Studien-Tools, Clubs, Karriere-Angebote und Studierendenrabatte – u.a. der Ecoreps-Rabattcode UNIHUB10.">
+<meta property="og:title" content="sg/unihub: HSG Tools, Fristen und Ecoreps Rabattcode UNIHUB10">
+<meta property="og:description" content="myHSG, Compass, StudyNet, Mensa, Fristen, Clubs und Jobs der Universität St.Gallen. Dazu Studi-Deals wie der Ecoreps Rabattcode UNIHUB10 für CHF 10 Rabatt.">
 <meta property="og:image" content="https://sgunihub.ch/social-preview.png">
 <meta property="og:url" content="https://sgunihub.ch/">
 <meta property="og:locale" content="de_CH">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="sg/unihub – HSG Tools, Clubs &amp; Studierendenrabatte">
-<meta name="twitter:description" content="Der zentrale Hub für HSG-Studierende: Studien-Tools, Clubs, Karriere-Angebote und Studierendenrabatte – u.a. der Ecoreps-Rabattcode UNIHUB10.">
+<meta name="twitter:title" content="sg/unihub: HSG Tools, Fristen und Ecoreps Rabattcode UNIHUB10">
+<meta name="twitter:description" content="myHSG, Compass, StudyNet, Mensa, Fristen, Clubs und Jobs der Universität St.Gallen. Dazu Studi-Deals wie der Ecoreps Rabattcode UNIHUB10 für CHF 10 Rabatt.">
 <meta name="twitter:image" content="https://sgunihub.ch/social-preview.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ItemList","name":"HSG Studierendenrabatte & Studi-Deals",
@@ -1114,7 +1114,7 @@
   .d2{ display:flex; flex-direction:column; gap:20px; }
   .d2-greet{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px; }
   .d2-greet p{ margin:0 0 2px; font-size:.88rem; color:var(--text-2); }
-  .d2-greet h1{ margin:0; font-family:var(--font-display); font-size:2.2rem; font-weight:600; line-height:1.15; }
+  .d2-greet .d2-hello{ margin:0; font-family:var(--font-display); font-size:2.2rem; font-weight:600; line-height:1.15; }
   .d2-week{ flex:0 1 360px; min-width:240px; }
   .d2-week-top{ display:flex; justify-content:space-between; gap:8px; font-size:.8rem; color:var(--text-2); margin-bottom:6px; }
   .d2-week-top b{ color:var(--text); }
@@ -1273,7 +1273,7 @@
     .d2-top, .d2-three, .d2-more{ grid-template-columns:minmax(0,1fr); }
     .d2-quick, .d2-deals, .d2-tools{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
   }
-  @media (max-width:640px){ .d2-greet h1{ font-size:1.8rem; } }
+  @media (max-width:640px){ .d2-greet .d2-hello{ font-size:1.8rem; } }
   /* Same playful hover as the previous tiles: the icon fills and tilts slightly. */
   .d2-ico{ transition:background .35s ease, color .35s ease, transform .35s cubic-bezier(.34,1.56,.64,1); }
   .d2-tool:hover .d2-ico, .d2-tool:focus-visible .d2-ico, .d2-job:hover .d2-ico, .d2-more a:hover .d2-ico, .d2-pick button:hover .d2-ico{
@@ -1493,7 +1493,7 @@
   .d2-calinfo{ background:#FFF1E0; } .d2-calinfo b{ color:#8A4205; }
   :root[data-theme="dark"] .d2-calinfo{ background:#3A2614; } :root[data-theme="dark"] .d2-calinfo b{ color:#FDBA74; }
   /* compact mode: noticeably denser */
-  .d2-compact .d2-greet h1{ font-size:1.75rem; }
+  .d2-compact .d2-greet .d2-hello{ font-size:1.75rem; }
   .d2-compact .d2-greet p{ font-size:.8rem; }
   .d2.d2-compact{ gap:12px; }
   .d2-compact .d2-card{ padding:12px 14px; border-radius:16px; }
@@ -1517,6 +1517,8 @@
   .d2-todo-done button{ border:0; background:none; padding:4px 0; font:inherit; font-size:.76rem; font-weight:700; color:var(--text-2); cursor:pointer; }
   .d2-todo-done button:hover{ color:var(--accent); }
   @media (prefers-reduced-motion: reduce){ .d2-todo{ transition:none; } }
+
+  .d2-sr{ position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -1583,7 +1585,8 @@
         <section class="d2-greet">
           <div>
             <p id="d2Date"></p>
-            <h1 id="d2Hello"></h1>
+            <h1 class="d2-sr" data-de="myHSG, Compass, StudyNet und alle HSG Tools, Fristen, Clubs und der Ecoreps Rabattcode UNIHUB10 für Studierende der Universität St.Gallen" data-en="myHSG, Compass, StudyNet and all HSG tools, deadlines, clubs and the Ecoreps discount code UNIHUB10 for students at the University of St.Gallen">myHSG, Compass, StudyNet und alle HSG Tools, Fristen, Clubs und der Ecoreps Rabattcode UNIHUB10 für Studierende der Universität St.Gallen</h1>
+            <h2 class="d2-hello" id="d2Hello"></h2>
           </div>
           <div class="d2-greet-r">
             <div class="d2-week">
@@ -2596,6 +2599,7 @@
         <a href="mailto:contact@sgunihub.ch" data-goatcounter-click="footer-email">contact@sgunihub.ch</a>
         <a href="#impressum" data-view-link="impressum" data-de="Impressum" data-en="Legal Notice"></a>
         <a href="#datenschutz" data-view-link="datenschutz" data-de="Datenschutz" data-en="Privacy Policy"></a>
+        <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
       <p class="credit">Eloori Interactive · v1.4.0</p>
