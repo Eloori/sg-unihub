@@ -6,26 +6,26 @@
   "items": [
     {
       "kind": "frist",
-      "t": "Partneruni-Bewerbung bis 10. Dezember, 16 Uhr",
-      "te": "Partner uni application until 10 Dec, 4 pm",
-      "s": "Für den Austausch HS27 oder FS28.",
-      "se": "For an exchange in autumn 2027 or spring 2028.",
+      "t": "Partneruni: Bewerbung bis 10.12.",
+      "te": "Partner uni: apply by 10 Dec",
+      "s": "Austausch HS27 oder FS28, bis 16 Uhr.",
+      "se": "Exchange autumn 27 or spring 28, by 4 pm.",
       "u": "https://www.unisg.ch/de/studium/austauschprogramm/outgoing-hsg-studierende/"
     },
     {
       "kind": "news",
-      "t": "sg/unihub hat ein neues Dashboard",
-      "te": "sg/unihub has a new dashboard",
+      "t": "Neues sg/unihub-Dashboard",
+      "te": "New sg/unihub dashboard",
       "s": "Jetzt auch als Chrome-Erweiterung.",
-      "se": "Now also as a Chrome extension.",
+      "se": "Now also a Chrome extension.",
       "u": "https://chromewebstore.google.com/detail/obfhjmonikoneiohobfocenglgnaeepl"
     },
     {
       "kind": "tipp",
       "t": "Cracking the Case Interview",
       "te": "Cracking the Case Interview",
-      "s": "Gratis-Webinar des Consulting Club, Di 18:00.",
-      "se": "Free Consulting Club webinar, Tue 18:00.",
+      "s": "Consulting Club, Di 18:00, gratis.",
+      "se": "Consulting Club, Tue 18:00, free.",
       "u": "https://uniclubs.ch/hsg/clubs/consulting-club/events/cracking-the-case-interview"
     }
   ]
