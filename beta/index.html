@@ -5594,7 +5594,10 @@ SOFTWARE.`;
     function applyLayout(){
       const root = document.querySelector('.d2'), greet = root.querySelector('.d2-greet');
       let after = greet;
-      layout.order.forEach(b => { const el = root.querySelector(`[data-block="${b}"]`); if(el){ after.after(el); after = el; } });
+      // On phones the default order puts "All tools" right after quick access and coming up.
+      const isDefault = layout.order.join() === BLOCKS.join();
+      const order = isDefault && !window.matchMedia('(min-width: 901px)').matches ? ['weekly','top','tools','three','deals','always','more'] : layout.order;
+      order.forEach(b => { const el = root.querySelector(`[data-block="${b}"]`); if(el){ after.after(el); after = el; } });
       root.querySelectorAll('[data-block]').forEach(el => {
         const b = el.dataset.block;
         el.hidden = !!layout.hidden[b] || (b === 'weekly' && el.dataset.empty !== '');
@@ -5900,6 +5903,7 @@ SOFTWARE.`;
       }).catch(fail).finally(() => { $('d2PFile').value = ''; });
     });
     applyAccent(); applyLayout();
+    window.matchMedia('(min-width: 901px)').addEventListener('change', applyLayout);
     if(!layout.quizDone && isDesktop() && !layout.hidden.top) quiz = { step:1, phase:'', needs:[] };
 
     function renderAll(){ renderGreeting(); renderQuick(); renderNext(); renderTodos(); renderEvents(); renderJobs(); renderDeals(); renderTools(); renderWeekly(); renderQuiz(); }
