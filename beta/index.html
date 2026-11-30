@@ -1520,6 +1520,21 @@
 
   .d2-sr{ position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 
+  /* quiz step 3: keep or drop suggested tiles */
+  .d2-qp{ position:relative; cursor:pointer; transition:border-color .2s, opacity .2s, background .2s; }
+  .d2-qp:hover{ border-color:var(--accent); }
+  .d2-qp.on{ border-color:var(--accent); background:var(--accent-soft); }
+  .d2-qp .d2-qcheck{ top:10px; right:10px; width:18px; height:18px; }
+  .d2-qp.on .d2-qcheck{ background:var(--accent); border-color:var(--accent); }
+  .d2-qp.on .d2-qcheck::after{ content:""; position:absolute; left:5px; top:1px; width:5px; height:10px; border:solid var(--accent-contrast); border-width:0 2px 2px 0; transform:rotate(45deg); }
+  .d2-qp.off{ border-style:dashed; background:transparent; }
+  .d2-qp.off .d2-ico, .d2-qp.off b{ opacity:.4; }
+  .d2-qself{ display:inline-flex; align-items:center; gap:4px; border:0; background:none; padding:0; color:var(--accent); font:inherit; font-size:.74rem; font-weight:700; cursor:pointer; }
+  .d2-qself svg{ width:13px; height:13px; }
+  .d2-qself:hover span{ text-decoration:underline; text-underline-offset:3px; }
+  .d2-qp b{ max-width:calc(100% - 4px); }
+  .d2-qp:focus{ outline:none; } .d2-qp:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
   .footer-social a:hover{ color:var(--accent); }
@@ -5261,7 +5276,7 @@ SOFTWARE.`;
     }
     fillQuick();
     const shownQuick = () => quick.slice(0, layout.tiles);
-    let picking = -1;
+    let picking = -1, qslot = -1;
     function renderQuick(){
       $('d2Quick').innerHTML = shownQuick().map((n, i) => `<div class="d2-qa" data-q="${escDesc(n)}">${toolHTML(TOOLS.get(n))}
         <button type="button" class="d2-swap" data-swap="${i}" data-de-title="${escDesc(TOOLS.get(n).label || n)} ersetzen" data-en-title="Replace ${escDesc(TOOLS.get(n).label || TOOLS.get(n).nameEn || n)}">${IC.swap}</button></div>`).join('');
@@ -5269,7 +5284,8 @@ SOFTWARE.`;
     function renderPick(){
       const raw = $('d2PickSearch').value.trim(), q = raw.toLowerCase();
       const shown = raw.length > 22 ? raw.slice(0, 20).trim() + '...' : raw;
-      const names = [...TOOLS.keys()].filter(n => !shownQuick().includes(n) && (!q || (n + ' ' + (TOOLS.get(n).nameEn || '') + ' ' + catLabel(n).join(' ')).toLowerCase().includes(q)));
+      const taken = qslot >= 0 && quiz ? quiz.sug : shownQuick();
+      const names = [...TOOLS.keys()].filter(n => !taken.includes(n) && (!q || (n + ' ' + (TOOLS.get(n).nameEn || '') + ' ' + catLabel(n).join(' ')).toLowerCase().includes(q)));
       names.sort((a, b) => (TOOLS.get(b).custom ? 1 : 0) - (TOOLS.get(a).custom ? 1 : 0));
       const add = `<button type="button" class="d2-add" data-addlink><span class="d2-ico" aria-hidden="true">${IC.plus}</span><span><b ${tx(raw ? `"${shown}" als eigenen Link hinzufügen` : 'Eigenen Link hinzufügen', raw ? `Add "${shown}" as your own link` : 'Add your own link')}></b><small ${tx('Name, Link und Symbol wählen', 'Pick a name, link and icon')}></small></span></button>`;
       const empty = q && !names.length ? `<p class="d2-pickempty" ${tx('Dieses Tool gibt es auf sg/unihub noch nicht. Füge es einfach selbst hinzu:', "This tool isn't on sg/unihub yet. Just add it yourself:")}></p>` : '';
@@ -5289,13 +5305,20 @@ SOFTWARE.`;
       renderPick();
       $('d2PickSearch').focus();
     }
-    const closePick = () => { $('d2Modal').hidden = true; picking = -1; };
+    function openQuizPick(i){
+      picking = -1; qslot = i;
+      $('d2ModalTitle').dataset.de = 'Tool auswählen'; $('d2ModalTitle').dataset.en = 'Choose a tool';
+      showAdd(false); $('d2PickSearch').value = ''; $('d2Modal').hidden = false; renderPick(); $('d2PickSearch').focus();
+    }
+    function quizSet(id){ if(!quiz || qslot < 0 || !quiz.sug) return; quiz.no.add(quiz.sug[qslot]); quiz.sug[qslot] = id; quiz.keep.add(id); trackEvent('quiz-self-pick'); }
+    const closePick = () => { $('d2Modal').hidden = true; picking = -1; qslot = -1; };
     $('d2Quick').addEventListener('click', e => { const b = e.target.closest('[data-swap]'); if(!b) return; e.preventDefault(); openPick(+b.dataset.swap); });
     $('d2PickList').addEventListener('click', e => {
       if(e.target.closest('[data-addlink]')){ openAdd(); return; }
       const del = e.target.closest('[data-delcustom]');
       if(del){ const id = del.dataset.delcustom; custom = custom.filter(c => c.id !== id); store.set(CUSTOM_KEY, custom); TOOLS.delete(id); renderPick(); return; }
-      const b = e.target.closest('[data-pick]'); if(!b || picking < 0) return;
+      const b = e.target.closest('[data-pick]'); if(b && qslot >= 0){ quizSet(b.dataset.pick); closePick(); renderQuiz(); return; }
+      if(!b || picking < 0) return;
       quick[picking] = b.dataset.pick; store.set(QUICK_KEY, quick); trackEvent(TOOLS.get(b.dataset.pick).custom ? 'quick-swap-custom' : 'quick-swap-' + slug(b.dataset.pick));
       closePick(); renderQuick(); applyLang(lang);
     });
@@ -5328,7 +5351,7 @@ SOFTWARE.`;
     $('d2AddName').addEventListener('input', () => { if(!addIcon) paintIcons(); });
     ['d2AddName','d2AddUrl'].forEach(id => $(id).addEventListener('input', () => { $('d2AddErr').hidden = true; }));
     $('d2IcoPick').addEventListener('click', e => { const b = e.target.closest('[data-ico]'); if(!b) return; addIcon = b.dataset.ico; paintIcons(); });
-    $('d2AddBack').addEventListener('click', () => { const i = picking; openPick(i); });
+    $('d2AddBack').addEventListener('click', () => { if(qslot >= 0){ openQuizPick(qslot); return; } const i = picking; openPick(i); });
     $('d2AddForm').addEventListener('submit', e => {
       e.preventDefault();
       const name = $('d2AddName').value.trim();
@@ -5339,7 +5362,8 @@ SOFTWARE.`;
       if(err){ const el = $('d2AddErr'); el.dataset.de = err[0]; el.dataset.en = err[1]; el.hidden = false; applyLang(lang); return; }
       const c = { id:'custom:' + Date.now().toString(36), name, url:u, icon:addIcon };
       custom.push(c); store.set(CUSTOM_KEY, custom); TOOLS.set(c.id, customItem(c));
-      if(picking >= 0){ quick[picking] = c.id; store.set(QUICK_KEY, quick); }
+      if(qslot >= 0) quizSet(c.id);
+      else if(picking >= 0){ quick[picking] = c.id; store.set(QUICK_KEY, quick); }
       trackEvent('custom-link-added');
       if($('d2AddSuggest').checked) trackEvent('suggest-link: ' + name.replace(/\s+/g, ' ') + ' | ' + u);
       closePick(); renderQuick(); if(quiz){ quiz.added = (quiz.added || 0) + 1; renderQuiz(); } applyLang(lang);
@@ -5966,6 +5990,18 @@ SOFTWARE.`;
       own.slice(0, layout.tiles - pick.length).forEach(n => pick.push(n));
       return pick;
     }
+    // Further candidates for deselected tiles: the rest of the matching lists first, then the usual defaults.
+    function quizMore(){
+      const lists = [Q_TOOLS[quiz.phase] || [], ...quiz.needs.map(k => Q_TOOLS[k] || [])], out = [];
+      const add = n => { if(TOOLS.has(n) && !TOOLS.get(n).custom && !out.includes(n)) out.push(n); };
+      for(let i = 0; i < 6; i++) lists.forEach(l => { if(l[i]) add(l[i]); });
+      [...QUICK_DEFAULT, ...QUICK_MORE, ...TOOLS.keys()].forEach(add);
+      return out.filter(n => !quiz.sug.includes(n) && !quiz.no.has(n));
+    }
+    function quizRefill(){
+      const pool = quizMore();
+      quiz.sug = quiz.sug.map(n => { if(quiz.keep.has(n)) return n; quiz.no.add(n); const r = pool.shift(); if(r){ quiz.keep.add(r); return r; } return n; });
+    }
     function opt(o, on, multi){ return `<button type="button" class="d2-qopt${on ? ' on' : ''}" ${multi ? `aria-pressed="${on}"` : `role="radio" aria-checked="${on}"`} data-qopt="${o.k}"><span class="d2-ico">${IC[o.ic]}</span><b ${tx(o.de, o.en)}></b>${multi ? '<span class="d2-qcheck" aria-hidden="true"></span>' : ''}</button>`; }
     function renderQuiz(){
       const card = $('d2QuickCard'), box = $('d2Quiz');
@@ -5994,27 +6030,36 @@ SOFTWARE.`;
           </div>
           <div class="d2-qfoot"><span></span><span class="d2-qbtns"><button type="button" class="d2-btn" data-qdone ${tx('Fertig', 'Done')}></button></span></div>`;
       } else {
-        const sug = quizSuggest();
-        html = `<p class="d2-qq" ${tx('Dein Vorschlag für den Schnellzugriff:', 'Your suggested quick access:')}></p>
-          <div class="d2-qprev">${sug.map(n => { const it = TOOLS.get(n); return `<span class="d2-qp"><span class="d2-ico">${icon(it)}</span><b ${nm(it)}></b></span>`; }).join('')}</div>
-          <p class="d2-qnote" ${tx('Du kannst danach jede Kachel tauschen oder verschieben. Eigene Links bleiben erhalten.', 'You can still swap or move every tile afterwards. Your own links are kept.')}></p>
-          <div class="d2-qfoot">${skip}<span class="d2-qbtns">${back}<button type="button" class="d2-btn" data-qapply ${tx('Übernehmen', 'Apply')}></button></span></div>`;
+        if(!quiz.sug){ quiz.sug = quizSuggest(); quiz.keep = new Set(quiz.sug); quiz.no = new Set(); }
+        const off = quiz.sug.filter(n => !quiz.keep.has(n)).length;
+        html = `<p class="d2-qq" ${tx('Dein Vorschlag. Behalte, was du magst:', 'Your suggestion. Keep what you like:')}></p>
+          <div class="d2-qprev">${quiz.sug.map((n, i) => { const it = TOOLS.get(n), on = quiz.keep.has(n);
+            return `<div class="d2-qp${on ? ' on' : ' off'}" role="checkbox" tabindex="0" aria-checked="${on}" data-qp="${i}"><span class="d2-qcheck" aria-hidden="true"></span><span class="d2-ico">${icon(it)}</span><b ${nm(it)}></b>${on ? '' : `<button type="button" class="d2-qself" data-qself="${i}">${IC.plus}<span ${tx('Selbst wählen', 'Choose')}></span></button>`}</div>`; }).join('')}</div>
+          <p class="d2-qnote" ${off ? tx(`${off} abgewählt. Lass dir Neues vorschlagen oder wähle selbst.`, `${off} deselected. Get new suggestions or choose yourself.`) : tx('Tippe eine Kachel an, um sie abzuwählen. Du kannst danach jede Kachel tauschen oder verschieben.', 'Tap a tile to deselect it. You can still swap or move every tile afterwards.')}></p>
+          <div class="d2-qfoot">${skip}<span class="d2-qbtns">${back}${off ? `<button type="button" class="d2-btn ghost" data-qrefill>${IC.swap}<span ${tx('Neue Vorschläge', 'New suggestions')}></span></button>` : ''}<button type="button" class="d2-btn" data-qapply ${tx('Übernehmen', 'Apply')}></button></span></div>`;
       }
       box.innerHTML = html; applyLang(lang);
     }
     function startQuiz(){ quiz = { step:1, phase:'', needs:[] }; renderQuiz(); trackEvent('quiz-start'); }
     function endQuiz(applied){ quiz = null; layout.quizDone = true; saveLayout(); renderQuiz(); if(applied) renderQuick(); applyLang(lang); }
+    $('d2Quiz').addEventListener('keydown', e => { if((e.key === ' ' || e.key === 'Enter') && e.target.matches('[data-qp]')){ e.preventDefault(); e.target.click(); } });
     $('d2Quiz').addEventListener('click', e => {
       if(!quiz) return;
       const o = e.target.closest('[data-qopt]');
       if(o && quiz.step === 1){ quiz.phase = o.dataset.qopt; quiz.step = 2; renderQuiz(); return; }
       if(o && quiz.step === 2){ const k = o.dataset.qopt, i = quiz.needs.indexOf(k);
         if(i >= 0) quiz.needs.splice(i, 1); else { if(quiz.needs.length >= 3) quiz.needs.shift(); quiz.needs.push(k); } renderQuiz(); return; }
-      if(e.target.closest('[data-qnext]')){ quiz.step = 3; renderQuiz(); return; }
+      if(e.target.closest('[data-qnext]')){ quiz.step = 3; quiz.sug = null; renderQuiz(); return; }
       if(e.target.closest('[data-qback]')){ quiz.step--; renderQuiz(); return; }
       if(e.target.closest('[data-qskip]')){ trackEvent('quiz-skip-' + quiz.step); endQuiz(quiz.step === 4); return; }
+      const self = e.target.closest('[data-qself]');
+      if(self){ openQuizPick(+self.dataset.qself); return; }
+      const tp = e.target.closest('[data-qp]');
+      if(tp && quiz.step === 3){ const n = quiz.sug[+tp.dataset.qp]; if(quiz.keep.has(n)) quiz.keep.delete(n); else quiz.keep.add(n); renderQuiz(); return; }
+      if(e.target.closest('[data-qrefill]')){ quizRefill(); trackEvent('quiz-refill'); renderQuiz(); return; }
       if(e.target.closest('[data-qapply]')){
-        const sug = quizSuggest(); quick = sug.concat(quick.filter(n => !sug.includes(n))).slice(0, Math.max(layout.tiles, 8)); fillQuick(); store.set(QUICK_KEY, quick);
+        if(quiz.sug.some(n => !quiz.keep.has(n))) quizRefill();
+        const sug = quiz.sug.filter(n => quiz.keep.has(n)); quick = sug.concat(quick.filter(n => !sug.includes(n))).slice(0, Math.max(layout.tiles, 8)); fillQuick(); store.set(QUICK_KEY, quick);
         trackEvent('quiz-apply-' + quiz.phase); quiz.step = 4; renderQuick(); renderQuiz();
         return;
       }
