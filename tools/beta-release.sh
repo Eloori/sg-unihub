@@ -19,7 +19,8 @@ m = re.sub(r'<lastmod>[0-9-]+</lastmod>', '<lastmod>'+datetime.date.today().isof
 open('sitemap.xml', 'w', encoding='utf-8').write(m)
 PY
 cp beta/woche.json woche.json
+cp beta/jsqr.js jsqr.js
 grep -q 'noindex' index.html arriving.html && { echo "Fehler: noindex noch drin"; exit 1; }
-git add index.html arriving.html woche.json sitemap.xml
+git add index.html arriving.html woche.json jsqr.js sitemap.xml
 git commit -q -m "$VER: neues Dashboard live (Beta uebernommen)"
 echo "Fertig. Jetzt noch: git push"
