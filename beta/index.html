@@ -1562,6 +1562,8 @@
   .d2-camv{ position:relative; width:100%; max-width:320px; }
   .d2-camv video{ display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:14px; background:#000; }
   .d2-camframe{ position:absolute; inset:18%; border:3px solid rgba(255,255,255,.9); border-radius:16px; pointer-events:none; }
+  .d2-seg.c3 button{ flex:1; }
+  .d2-fhint{ display:block; margin-top:6px; font-weight:500; font-size:.74rem; color:var(--text-2); line-height:1.4; }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -1963,6 +1965,9 @@
           <div class="d2-fl"><span data-de="Akzentfarbe" data-en="Accent colour"></span><div class="d2-swatches" id="d2PAccent" role="radiogroup"></div></div>
           <div class="d2-fl"><span data-de="Kacheln im Schnellzugriff" data-en="Quick access tiles"></span>
             <div class="d2-seg" id="d2PTiles"><button type="button" data-tiles="8">8</button><button type="button" data-tiles="12">12</button></div></div>
+          <div class="d2-fl"><span data-de="Erscheinungsbild" data-en="Appearance"></span>
+            <div class="d2-seg c3" id="d2PTheme"><button type="button" data-th="light" data-de="Hell" data-en="Light"></button><button type="button" data-th="dark" data-de="Dunkel" data-en="Dark"></button><button type="button" data-th="auto" data-de="Automatisch" data-en="Automatic"></button></div>
+            <small class="d2-fhint" data-de="Automatisch folgt deinem Gerät, zum Beispiel tagsüber hell und nachts dunkel." data-en="Automatic follows your device, for example light by day and dark at night."></small></div>
           <div class="d2-fl"><span data-de="Ansicht" data-en="Density"></span>
             <div class="d2-seg" id="d2PDensity"><button type="button" data-dens="normal" data-de="Normal" data-en="Normal"></button><button type="button" data-dens="compact" data-de="Kompakt" data-en="Compact"></button></div></div>
           <div class="d2-quizagain d2-sharerow">
@@ -4585,27 +4590,33 @@
     const meta = document.getElementById('themeColorMeta');
     if(meta) meta.setAttribute('content', resolvedTheme() === 'dark' ? '#121417' : '#F3F6FA');
   }
-  function setTheme(theme){
-    // Only the deliberate toggle (never the initial page load) gets the
-    // soft cross-fade, so switching feels smooth without ever making the
-    // first paint of the page flash or delay.
+  // Theme preference: 'light', 'dark' or 'auto' (follows the device, which on
+  // macOS/iOS can itself switch with day and night). The page always gets a
+  // concrete data-theme so every [data-theme="dark"] rule applies in auto too.
+  const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
+  function themePref(){ try{ const p = localStorage.getItem('sgunihub-theme'); return p === 'light' || p === 'dark' ? p : 'auto'; }catch(e){ return 'auto'; } }
+  function applyTheme(pref, animate){
+    // Only deliberate changes (never the initial page load) get the soft
+    // cross-fade, so the first paint never flashes or waits.
     const root = document.documentElement;
-    root.classList.add('theme-transition');
-    root.setAttribute('data-theme', theme);
-    try{ localStorage.setItem('sgunihub-theme', theme); }catch(e){}
+    if(animate) root.classList.add('theme-transition');
+    root.setAttribute('data-theme', pref === 'auto' ? (darkMQ.matches ? 'dark' : 'light') : pref);
     applyThemeIcon();
-    window.setTimeout(() => root.classList.remove('theme-transition'), 500);
+    if(animate) window.setTimeout(() => root.classList.remove('theme-transition'), 500);
   }
+  function setTheme(pref){
+    try{ localStorage.setItem('sgunihub-theme', pref); }catch(e){}
+    applyTheme(pref, true);
+    document.dispatchEvent(new CustomEvent('sgu-theme'));
+  }
+  window.sguTheme = { get: themePref, set: setTheme };
+  darkMQ.addEventListener('change', () => { if(themePref() === 'auto') applyTheme('auto', true); });
 
   let lang = 'de';
   try{ lang = localStorage.getItem('sgunihub-lang') || 'de'; }catch(e){}
   applyLang(lang);
 
-  try{
-    const storedTheme = localStorage.getItem('sgunihub-theme');
-    if(storedTheme) document.documentElement.setAttribute('data-theme', storedTheme);
-  }catch(e){}
-  applyThemeIcon();
+  applyTheme(themePref(), false);
 
   document.getElementById('langBtn').addEventListener('click', () => applyLang(lang = lang === 'de' ? 'en' : 'de'));
   document.getElementById('themeBtn').addEventListener('click', () => setTheme(resolvedTheme() === 'dark' ? 'light' : 'dark'));
@@ -6299,6 +6310,7 @@ SOFTWARE.`;
       $('d2PAccent').innerHTML = Object.keys(ACCENTS).map(k => `<button type="button" role="radio" aria-checked="${(layout.accent || 'navy') === k}" data-acc="${k}" style="--sw:${ACCENTS[k].sw}" data-de-title="${ACCENTS[k].de}" data-en-title="${ACCENTS[k].en}"></button>`).join('');
       $('d2PTiles').querySelectorAll('[data-tiles]').forEach(b => b.classList.toggle('on', +b.dataset.tiles === layout.tiles));
       $('d2PDensity').querySelectorAll('[data-dens]').forEach(b => b.classList.toggle('on', (b.dataset.dens === 'compact') === !!layout.compact));
+      renderThemeSeg();
       $('d2PErr').hidden = true;
       applyLang(lang);
     }
@@ -6332,6 +6344,9 @@ SOFTWARE.`;
     })();
     $('d2PAccent').addEventListener('click', e => { const b = e.target.closest('[data-acc]'); if(!b) return; layout.accent = b.dataset.acc === 'navy' ? '' : b.dataset.acc; applyAccent(); trackEvent('layout-accent-' + b.dataset.acc); commit(); });
     $('d2PTiles').addEventListener('click', e => { const b = e.target.closest('[data-tiles]'); if(!b) return; layout.tiles = +b.dataset.tiles; fillQuick(); store.set(QUICK_KEY, quick); commit(true); renderNext(); applyLang(lang); });
+    function renderThemeSeg(){ const p = window.sguTheme ? window.sguTheme.get() : 'auto'; $('d2PTheme').querySelectorAll('[data-th]').forEach(b => { b.classList.toggle('on', b.dataset.th === p); b.setAttribute('aria-pressed', b.dataset.th === p); }); }
+    $('d2PTheme').addEventListener('click', e => { const b = e.target.closest('[data-th]'); if(!b || !window.sguTheme) return; window.sguTheme.set(b.dataset.th); trackEvent('theme-' + b.dataset.th); });
+    document.addEventListener('sgu-theme', renderThemeSeg);
     $('d2PDensity').addEventListener('click', e => { const b = e.target.closest('[data-dens]'); if(!b) return; layout.compact = b.dataset.dens === 'compact'; commit(); renderNext(); applyLang(lang); });
     $('d2PReset').addEventListener('click', () => { const name = layout.name; layout = Object.assign({}, LAYOUT_DEFAULT, { order:BLOCKS.slice(), hidden:{}, name }); applyAccent(); commit(true); });
     // backup: every sgunihub-* key in this browser, as one JSON file
