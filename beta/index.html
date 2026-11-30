@@ -1564,6 +1564,9 @@
   .d2-camframe{ position:absolute; inset:18%; border:3px solid rgba(255,255,255,.9); border-radius:16px; pointer-events:none; }
   .d2-seg.c3 button{ flex:1; }
   .d2-fhint{ display:block; margin-top:6px; font-weight:500; font-size:.74rem; color:var(--text-2); line-height:1.4; }
+  .d2-approw{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border-radius:14px; background:var(--bg); border:1px solid var(--line); }
+  .d2-approw[hidden]{ display:none !important; }
+  .d2-approw b{ display:block; font-size:.88rem; } .d2-approw small{ display:block; margin-top:2px; font-size:.78rem; color:var(--text-2); line-height:1.45; }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -1965,6 +1968,11 @@
           <div class="d2-fl"><span data-de="Akzentfarbe" data-en="Accent colour"></span><div class="d2-swatches" id="d2PAccent" role="radiogroup"></div></div>
           <div class="d2-fl"><span data-de="Kacheln im Schnellzugriff" data-en="Quick access tiles"></span>
             <div class="d2-seg" id="d2PTiles"><button type="button" data-tiles="8">8</button><button type="button" data-tiles="12">12</button></div></div>
+          <div class="d2-approw" id="d2PAppRow" hidden>
+            <div><b data-de="Canvas in der App öffnen" data-en="Open Canvas in the app"></b>
+              <small data-de="Nur auf diesem Gerät. Die App Canvas Student muss installiert sein." data-en="This device only. The Canvas Student app must be installed."></small></div>
+            <button type="button" class="d2-switch" role="switch" aria-checked="false" id="d2PCanvasApp" aria-label="Canvas App"></button>
+          </div>
           <div class="d2-fl"><span data-de="Erscheinungsbild" data-en="Appearance"></span>
             <div class="d2-seg c3" id="d2PTheme"><button type="button" data-th="light" data-de="Hell" data-en="Light"></button><button type="button" data-th="dark" data-de="Dunkel" data-en="Dark"></button><button type="button" data-th="auto" data-de="Automatisch" data-en="Automatic"></button></div>
             <small class="d2-fhint" data-de="Automatisch folgt deinem Gerät, zum Beispiel tagsüber hell und nachts dunkel." data-en="Automatic follows your device, for example light by day and dark at night."></small></div>
@@ -6310,7 +6318,7 @@ SOFTWARE.`;
       $('d2PAccent').innerHTML = Object.keys(ACCENTS).map(k => `<button type="button" role="radio" aria-checked="${(layout.accent || 'navy') === k}" data-acc="${k}" style="--sw:${ACCENTS[k].sw}" data-de-title="${ACCENTS[k].de}" data-en-title="${ACCENTS[k].en}"></button>`).join('');
       $('d2PTiles').querySelectorAll('[data-tiles]').forEach(b => b.classList.toggle('on', +b.dataset.tiles === layout.tiles));
       $('d2PDensity').querySelectorAll('[data-dens]').forEach(b => b.classList.toggle('on', (b.dataset.dens === 'compact') === !!layout.compact));
-      renderThemeSeg();
+      renderThemeSeg(); renderAppRow();
       $('d2PErr').hidden = true;
       applyLang(lang);
     }
@@ -6344,6 +6352,18 @@ SOFTWARE.`;
     })();
     $('d2PAccent').addEventListener('click', e => { const b = e.target.closest('[data-acc]'); if(!b) return; layout.accent = b.dataset.acc === 'navy' ? '' : b.dataset.acc; applyAccent(); trackEvent('layout-accent-' + b.dataset.acc); commit(); });
     $('d2PTiles').addEventListener('click', e => { const b = e.target.closest('[data-tiles]'); if(!b) return; layout.tiles = +b.dataset.tiles; fillQuick(); store.set(QUICK_KEY, quick); commit(true); renderNext(); applyLang(lang); });
+    // Canvas app (per device, not synced): rewrite Canvas links to the app's URL scheme on phones and tablets
+    const APP_KEY = 'sgunihub-canvasapp-v1';
+    const mobileOS = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    const canvasApp = () => mobileOS && store.get(APP_KEY, false) === true;
+    function renderAppRow(){ $('d2PAppRow').hidden = !mobileOS; const on = canvasApp(), b = $('d2PCanvasApp'); b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }
+    $('d2PCanvasApp').addEventListener('click', () => { const on = !canvasApp(); store.set(APP_KEY, on); trackEvent(on ? 'canvas-app-on' : 'canvas-app-off'); renderAppRow(); });
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href^="https://learning.unisg.ch"]');
+      if(!a || !canvasApp() || e.defaultPrevented) return;
+      e.preventDefault();
+      const u = new URL(a.href); location.href = 'canvas-courses://' + u.host + u.pathname + u.search;
+    });
     function renderThemeSeg(){ const p = window.sguTheme ? window.sguTheme.get() : 'auto'; $('d2PTheme').querySelectorAll('[data-th]').forEach(b => { b.classList.toggle('on', b.dataset.th === p); b.setAttribute('aria-pressed', b.dataset.th === p); }); }
     $('d2PTheme').addEventListener('click', e => { const b = e.target.closest('[data-th]'); if(!b || !window.sguTheme) return; window.sguTheme.set(b.dataset.th); trackEvent('theme-' + b.dataset.th); });
     document.addEventListener('sgu-theme', renderThemeSeg);
