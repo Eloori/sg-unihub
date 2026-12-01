@@ -1567,6 +1567,9 @@
   .d2-approw{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border-radius:14px; background:var(--bg); border:1px solid var(--line); }
   .d2-approw[hidden]{ display:none !important; }
   .d2-approw b{ display:block; font-size:.88rem; } .d2-approw small{ display:block; margin-top:2px; font-size:.78rem; color:var(--text-2); line-height:1.45; }
+  .d2-ev.feat{ background:var(--accent-soft); border-radius:10px; padding:8px 10px; margin:2px -10px; border-top-color:transparent; }
+  .d2-ev.feat + .d2-ev{ border-top-color:transparent; }
+  .d2-ev .d2-evtag{ font-family:var(--font-body); font-size:.62rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-contrast); background:var(--accent); border-radius:99px; padding:1px 8px; }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -5293,6 +5296,7 @@ SOFTWARE.`;
     const EVENTS = [
       { date:'2026-12-01', time:'18:00', title:'Cracking the Case Interview', org:'Consulting Club', url:'https://uniclubs.ch/hsg/clubs/consulting-club/events/cracking-the-case-interview' },
       { date:'2026-12-02', time:'21:00', title:'Closing Party Proarte Boiler', org:'Proarte', url:'https://uniclubs.ch/hsg/clubs/proarte/events/boiler' },
+      { date:'2026-12-02', time:'23:00', title:'Silverbacks Night im Trischli', org:'HSG Silverbacks', url:'https://www.instagram.com/p/DgYz8rKI5Yp/', featured:true },
       { date:'2026-12-03', time:'18:30', title:'Growing Herchenbach: Fireside Chat with Tobias Raeber', org:'ETA Club', url:'https://uniclubs.ch/hsg/clubs/entrepreneurship-through-acquisition-club/events/growing-herchenbach-how-to-double-revenue-and-ebitda-in-4-years-after-an-acquisition-w-tobias-raeber' },
       { date:'2026-12-08', time:'14:30', title:'Introduction to Valuation', org:'HIC', url:'https://uniclubs.ch/hsg/clubs/hic/events/introduction-to-valuation' }
     ];
@@ -5840,8 +5844,8 @@ SOFTWARE.`;
       const now = new Date(), wk = new Date(now.getTime() + 14 * DAY), en = L() === 'en';
       const list = EVENTS.filter(ev => { const d = new Date(new Date(ev.date + 'T' + (ev.time || '22:00')).getTime() + 2 * 3600000); return d >= now && new Date(ev.date + 'T00:00') <= wk; }).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 4);
       $('d2Events').innerHTML = list.length ? list.map(ev => { const d = new Date(ev.date + 'T00:00');
-        return `<a class="d2-ev" style="display:block;color:var(--text);text-decoration:none" href="${ev.url || 'https://uniclubs.ch/'}" target="_blank" rel="noopener" data-goatcounter-click="event-${slug(ev.title)}">
-          <small><span>${d.toLocaleDateString(en ? 'en-GB' : 'de-CH', { weekday:'short', day:'numeric', month:'short' })}${ev.time ? ' · ' + ev.time : ''}</span>${ev.featured ? '<span>Featured</span>' : ''}</small>
+        return `<a class="d2-ev${ev.featured ? ' feat' : ''}" style="display:block;color:var(--text);text-decoration:none" href="${ev.url || 'https://uniclubs.ch/'}" target="_blank" rel="noopener" data-goatcounter-click="event-${slug(ev.title)}">
+          <small><span>${d.toLocaleDateString(en ? 'en-GB' : 'de-CH', { weekday:'short', day:'numeric', month:'short' })}${ev.time ? ' · ' + ev.time : ''}</span>${ev.featured ? '<span class="d2-evtag">Featured</span>' : ''}</small>
           <b>${esc(ev.title)} <span>· ${esc(ev.org)}</span></b></a>`; }).join('')
         : `<p class="d2-empty" ${tx('Gerade sind hier keine Events eingetragen. Dein Club möchte hier erscheinen? Melde dich.', 'No upcoming events listed right now. Want your club to show up here? Get in touch.')}></p>`;
     }
