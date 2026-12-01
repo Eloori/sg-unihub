@@ -1570,6 +1570,8 @@
   .d2-ev.feat{ background:var(--accent-soft); border-radius:10px; padding:8px 10px; margin:2px -10px; border-top-color:transparent; }
   .d2-ev.feat + .d2-ev{ border-top-color:transparent; }
   .d2-ev .d2-evtag{ font-family:var(--font-body); font-size:.62rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-contrast); background:var(--accent); border-radius:99px; padding:1px 8px; }
+  .d2-witem.poll{ background:var(--accent-soft); border-color:var(--accent); }
+  .d2-witem.poll .d2-wi{ color:var(--accent); }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -6001,10 +6003,10 @@ SOFTWARE.`;
       applyLayout();
       if(!ok && !open.length) return;
       $('d2WeeklyKw').textContent = (L() === 'en' ? 'Week ' : 'KW ') + (ok ? WEEK.kw : isoWeek(now));
-      const icon = { frist:IC.clock, news:IC.news, tipp:IC.bulb };
-      const items = (ok ? WEEK.items.slice(0, 3) : []).map(it => {
+      const icon = { frist:IC.clock, news:IC.news, tipp:IC.bulb, umfrage:IC.pen };
+      const items = (ok ? WEEK.items.filter(it => !it.until || now <= new Date(it.until + 'T23:59')).slice(0, 3) : []).map(it => {
         const inner = `<span class="d2-wi">${icon[it.kind] || IC.news}</span><span><b ${tx(it.t, it.te)} data-de-title="${escDesc(it.t)}" data-en-title="${escDesc(it.te || it.t)}"></b><small ${tx(it.s || '', it.se || it.s || '')}></small></span>`;
-        const cls = `d2-witem${it.kind === 'frist' ? ' warn' : ''}`;
+        const cls = `d2-witem${it.kind === 'frist' ? ' warn' : it.kind === 'umfrage' ? ' poll' : ''}`;
         return it.u ? `<a class="${cls}" href="${esc(it.u)}"${/^https?:/.test(it.u) ? ' target="_blank" rel="noopener"' : ''} data-goatcounter-click="weekly-${slug(it.t)}">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
       });
       if(open.length){
