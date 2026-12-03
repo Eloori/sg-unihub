@@ -1,0 +1,33 @@
+{
+  "kw": 49,
+  "from": "2026-11-28",
+  "to": "2026-12-06",
+  "url": "",
+  "items": [
+    {
+      "kind": "frist",
+      "t": "Partneruni: Bewerbung bis 10.12.",
+      "te": "Partner uni: apply by 10 Dec",
+      "s": "Austausch HS27 oder FS28, bis 16 Uhr.",
+      "se": "Exchange autumn 27 or spring 28, by 4 pm.",
+      "u": "https://www.unisg.ch/de/studium/austauschprogramm/outgoing-hsg-studierende/"
+    },
+    {
+      "kind": "news",
+      "t": "Neues sg/unihub-Dashboard",
+      "te": "New sg/unihub dashboard",
+      "s": "Jetzt auch als Chrome-Erweiterung.",
+      "se": "Now also a Chrome extension.",
+      "u": "https://chromewebstore.google.com/detail/obfhjmonikoneiohobfocenglgnaeepl"
+    },
+    {
+      "kind": "umfrage",
+      "t": "Wie findest du sg/unihub?",
+      "te": "How do you like sg/unihub?",
+      "s": "3 Minuten, anonym. Bis 10. Dezember.",
+      "se": "3 minutes, anonymous. Until 10 Dec.",
+      "u": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WS4mp1YbWk-kEm8HGB9I7ryt-GP3o5FIp9hcG2ODYN9URVRJTFkyWEJNNVNSQks3UFFIQTBQSjdUSy4u",
+      "until": "2026-12-10"
+    }
+  ]
+}
