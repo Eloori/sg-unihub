@@ -1934,6 +1934,9 @@
   .lp-exarr{ display:flex; align-items:center; gap:10px; font-size:.86rem; font-weight:600; color:var(--text-2); background:var(--bg); border-radius:12px; padding:10px 12px; }
   .lp-exarr-i{ flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:color-mix(in srgb, var(--sc) 14%, var(--surface)); color:var(--sc); } .lp-exarr-i svg{ width:16px; height:16px; }
   @media (max-width:980px){ .lp-exc.wide{ grid-template-columns:minmax(0, 1fr); } }
+  .lp-exc.mini{ gap:10px; } .lp-exc.mini .lp-exts{ grid-template-columns:repeat(3, minmax(0, 1fr)); } .lp-exc.mini .lp-exts > :first-child{ grid-column:auto; }
+  .lp-exrow{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; } .lp-exrow .lp-excd{ margin-top:0; align-self:center; }
+  .lp-exc.mini .lp-exc-n{ font-size:1.45rem; }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -7214,7 +7217,11 @@ SOFTWARE.`;
       const head = `<div class="lp-exhead"><span class="lp-lab" ${tx(d === 0 ? 'Heute Prüfung' : 'Morgen Prüfung', d === 0 ? 'Exam today' : 'Exam tomorrow')}></span>
           <b class="lp-exc-n"><span class="lp-dot"></span>${esc(s.n)}</b>${cd ? `<span class="lp-excd" ${tx(cd[0], cd[1])}></span>` : ''}</div>`;
       const cheer = `<p class="lp-exc-g" ${tx(d === 0 ? 'Viel Erfolg! Du hast dich vorbereitet.' : 'Früh schlafen, morgen klappt das.', d === 0 ? 'Good luck! You have prepared for this.' : 'Get some sleep, tomorrow will go well.')}></p>`;
-      if(!wide) return `<div class="lp-exc" style="--sc:${scol(s)}">${head}${tiles}${pack}${cheer}</div>`;
+      if(!wide){ // dashboard: compact, details live on the study plan page
+        const look2 = `<a href="${esc(look)}" target="_blank" rel="noopener" ${tx('suchen ↗', 'find ↗')}></a>`;
+        return `<div class="lp-exc mini" style="--sc:${scol(s)}"><div class="lp-exhead"><span class="lp-lab" ${tx(d === 0 ? 'Heute Prüfung' : 'Morgen Prüfung', d === 0 ? 'Exam today' : 'Exam tomorrow')}></span>
+          <span class="lp-exrow"><b class="lp-exc-n"><span class="lp-dot"></span>${esc(s.n)}</b>${cd ? `<span class="lp-excd" ${tx(cd[0], cd[1])}></span>` : ''}</span></div>
+          <div class="lp-exts">${tile('Zeit', 'Time', s.tm ? `<b>${esc(s.tm)}</b>` : `<b class="lp-of">?</b>`)}${tile('Raum', 'Room', s.rm ? `<b>${esc(s.rm)}</b>` : look2)}${tile('Platz', 'Seat', s.seat ? `<b>${esc(s.seat)}</b>` : look2)}</div></div>`; }
       // wide (study plan page): info, packing list, last preparation side by side
       const p = progress(s.id), todos = (s.todos || []).filter(x => !x.d), links = s.links || [];
       const prep = `<div class="lp-exprep"><span class="lp-lab" ${tx('Letzter Schliff', 'Final touches')}></span>
