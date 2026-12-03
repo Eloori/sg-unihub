@@ -1572,6 +1572,16 @@
   .d2-ev .d2-evtag{ font-family:var(--font-body); font-size:.62rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-contrast); background:var(--accent); border-radius:99px; padding:1px 8px; }
   .d2-witem.poll{ background:var(--accent-soft); border-color:var(--accent); }
   .d2-witem.poll .d2-wi{ color:var(--accent); }
+  /* deadline date field */
+  .d2-fl > label{ cursor:pointer; }
+  .d2-datewrap{ position:relative; display:flex; }
+  .d2-datewrap .d2-input{ flex:1; min-width:0; padding-right:42px; font-variant-numeric:tabular-nums; }
+  .d2-datebtn{ position:absolute; right:4px; top:50%; transform:translateY(-50%); width:34px; height:34px; display:grid; place-items:center; border:0; border-radius:8px; background:none; color:var(--text-2); cursor:pointer; }
+  .d2-datebtn:hover{ background:var(--accent-soft); color:var(--accent); }
+  .d2-datebtn svg{ width:18px; height:18px; }
+  .d2-datenative{ position:absolute; right:0; bottom:0; width:1px; height:1px; opacity:0; pointer-events:none; border:0; padding:0; }
+  .d2-datehint{ min-height:1.1em; font-size:.74rem; font-weight:500; color:var(--text-2); }
+  .d2-datehint.bad{ color:#B42318; }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -1817,7 +1827,11 @@
           <label class="d2-fl"><span data-de="Was steht an?" data-en="What's due?"></span>
             <input class="d2-input" id="d2DlName" maxlength="60" autocomplete="off" data-de-ph="z. B. Abgabe Seminararbeit" data-en-ph="e.g. Seminar paper due"></label>
           <div class="d2-fl2">
-            <label class="d2-fl"><span data-de="Datum" data-en="Date"></span><input class="d2-input" id="d2DlDate" type="date"></label>
+            <div class="d2-fl"><label for="d2DlDate" data-de="Datum" data-en="Date"></label>
+              <div class="d2-datewrap"><input class="d2-input" id="d2DlDate" inputmode="numeric" autocomplete="off" maxlength="10" data-de-ph="TT.MM.JJJJ" data-en-ph="DD.MM.YYYY">
+                <button type="button" class="d2-datebtn" id="d2DlPick" data-de-title="Kalender öffnen" data-en-title="Open calendar" aria-label="Kalender"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"/></svg></button>
+                <input type="date" id="d2DlNative" class="d2-datenative" tabindex="-1" aria-hidden="true"></div>
+              <small class="d2-datehint" id="d2DlHint"></small></div>
             <label class="d2-fl"><span data-de="Uhrzeit (optional)" data-en="Time (optional)"></span><input class="d2-input" id="d2DlTime" type="time"></label>
           </div>
           <div class="d2-fl"><span data-de="Art" data-en="Type"></span>
@@ -2292,7 +2306,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.4.0): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.4.1): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -2712,7 +2726,7 @@
         <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.4.0</p>
+      <p class="credit">Eloori Interactive · v1.4.1</p>
     </div>
   </footer>
 
@@ -5786,15 +5800,63 @@ SOFTWARE.`;
     }
     let dlKind = 'due';
     function openDl(){
-      $('d2DlName').value = ''; $('d2DlDate').value = ''; $('d2DlTime').value = ''; dlKind = 'due'; $('d2DlErr').hidden = true;
+      $('d2DlName').value = ''; $('d2DlDate').value = ''; $('d2DlTime').value = ''; dlHint(); dlKind = 'due'; $('d2DlErr').hidden = true;
       $('d2DlKind').querySelectorAll('[data-kind]').forEach(b => b.classList.toggle('on', b.dataset.kind === dlKind));
       const sub = calSub(); $('d2DlForm').querySelector('.d2-safe').classList.toggle('subbed', !!sub);
       $('d2DlModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang); $('d2DlName').focus();
     }
+    // ---------- date field: type 06122026, 6.12.26 or 6.12. (year is filled in); no past dates ----------
+    const isoOf = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+    const fmtDl = iso => iso.slice(8, 10) + '.' + iso.slice(5, 7) + '.' + iso.slice(0, 4);
+    function parseDl(v){
+      v = (v || '').trim(); if(!v) return { err:'empty' };
+      let p = v.split(/[.\/\-\s]+/).filter(Boolean);
+      if(p.length === 1){ const s = p[0].replace(/\D/g, ''); if(s.length === 8 || s.length === 6) p = [s.slice(0, 2), s.slice(2, 4), s.slice(4)]; else if(s.length === 4) p = [s.slice(0, 2), s.slice(2)]; else return { err:'bad' }; }
+      if(p.length < 2 || p.length > 3 || p.some(x => !/^\d+$/.test(x))) return { err:'bad' };
+      const day = +p[0], mon = +p[1], today = new Date(); today.setHours(0, 0, 0, 0);
+      let yr = p[2] == null ? today.getFullYear() : +p[2];
+      if(p[2] != null && p[2].length <= 2) yr += 2000;
+      if(p[2] != null && p[2].length === 3) return { err:'bad' };
+      let x = new Date(yr, mon - 1, day);
+      if(x.getMonth() !== mon - 1 || x.getDate() !== day) return { err:'bad' };
+      if(p[2] == null && x < today){ x = new Date(yr + 1, mon - 1, day); }
+      if(x < today) return { err:'past', iso:null };
+      return { iso:isoOf(x) };
+    }
+    function dlHint(){
+      const v = $('d2DlDate').value, h = $('d2DlHint'), pd = parseDl(v), full = v.replace(/\D/g, '').length >= 4;
+      h.classList.remove('bad');
+      if(pd.iso){ const x = new Date(pd.iso + 'T12:00'); h.dataset.de = x.toLocaleDateString('de-CH', { weekday:'long', day:'numeric', month:'long', year:'numeric' }); h.dataset.en = x.toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' }); }
+      else if(full && pd.err === 'past'){ h.dataset.de = 'Liegt in der Vergangenheit'; h.dataset.en = 'This date is in the past'; h.classList.add('bad'); }
+      else if(full && pd.err === 'bad' && v.replace(/\D/g, '').length >= 6){ h.dataset.de = 'Ungültiges Datum'; h.dataset.en = 'Invalid date'; h.classList.add('bad'); }
+      else { h.dataset.de = ''; h.dataset.en = ''; }
+      h.textContent = L() === 'en' ? h.dataset.en : h.dataset.de;
+    }
+    $('d2DlDate').addEventListener('input', e => {
+      const el = e.target;
+      // typing digits: add the dots automatically (06 -> 06. -> 06.12. -> 06.12.2026)
+      if(e.inputType === 'insertText' && /\d/.test(e.data || '') && el.selectionStart === el.value.length){
+        const parts = el.value.split('.'), last = parts[parts.length - 1];
+        if(parts.length < 3 && /^\d{2}$/.test(last)) el.value += '.';
+        else if(parts.length < 3 && /^\d{3}$/.test(last)){ el.value = el.value.slice(0, -1) + '.' + el.value.slice(-1); }
+      }
+      if(e.inputType === 'insertText' && /[.,\/\-\s]/.test(e.data || '')){ el.value = el.value.replace(/[,\/\-\s]/g, '.').replace(/\.{2,}/g, '.').replace(/^\./, ''); }
+      if(e.inputType === 'insertFromPaste'){ const pd = parseDl(el.value); if(pd.iso) el.value = fmtDl(pd.iso); }
+      dlHint();
+    });
+    $('d2DlDate').addEventListener('blur', () => { const pd = parseDl($('d2DlDate').value); if(pd.iso) $('d2DlDate').value = fmtDl(pd.iso); dlHint(); });
+    $('d2DlPick').addEventListener('click', () => {
+      const n = $('d2DlNative'), pd = parseDl($('d2DlDate').value), t = new Date(); t.setHours(0, 0, 0, 0);
+      n.min = isoOf(t); n.value = pd.iso || '';
+      try{ if(n.showPicker) n.showPicker(); else { n.focus(); n.click(); } }catch(e){ n.focus(); n.click(); }
+    });
+    $('d2DlNative').addEventListener('change', () => { const v = $('d2DlNative').value; if(/^\d{4}-\d{2}-\d{2}$/.test(v)){ $('d2DlDate').value = fmtDl(v); $('d2DlErr').hidden = true; dlHint(); } });
     function closeDl(){ $('d2DlModal').hidden = true; document.body.style.overflow = ''; }
     function readDl(){
-      const t = $('d2DlName').value.trim(), d = $('d2DlDate').value, tm = $('d2DlTime').value;
-      const err = !t ? ['Bitte gib an, was ansteht.', 'Please say what is due.'] : !/^\d{4}-\d{2}-\d{2}$/.test(d) ? ['Bitte wähle ein Datum.', 'Please pick a date.'] : null;
+      const t = $('d2DlName').value.trim(), pd = parseDl($('d2DlDate').value), tm = $('d2DlTime').value, d = pd.iso;
+      if(d) $('d2DlDate').value = fmtDl(d);
+      const err = !t ? ['Bitte gib an, was ansteht.', 'Please say what is due.'] : pd.err === 'empty' ? ['Bitte gib ein Datum ein, z. B. 06.12.2026.', 'Please enter a date, e.g. 06.12.2026.']
+        : pd.err === 'bad' ? ['Dieses Datum gibt es nicht. Format: TT.MM.JJJJ', "That date doesn't exist. Format: DD.MM.YYYY"] : pd.err === 'past' ? ['Das Datum liegt in der Vergangenheit.', 'That date is in the past.'] : null;
       if(err){ const el = $('d2DlErr'); el.dataset.de = err[0]; el.dataset.en = err[1]; el.hidden = false; applyLang(lang); return null; }
       return { id:'dl' + Date.now().toString(36), t:t.slice(0, 60), d, tm:/^\d{2}:\d{2}$/.test(tm) ? tm : '', k:dlKind };
     }
