@@ -1583,6 +1583,143 @@
   .d2-datehint{ min-height:1.1em; font-size:.74rem; font-weight:500; color:var(--text-2); }
   .d2-datehint.bad{ color:#B42318; }
   .d2-cmpopen{ align-self:flex-start; text-decoration:none; margin:2px 0 4px; } .d2-cmpopen svg:last-child{ width:14px; height:14px; }
+  .d2-blk-s{ display:block; font-size:.74rem; color:var(--text-2); margin-top:2px; }
+  /* ===== Lernplan ===== */
+  .lp-chip, .lp-slot span, .lp-ex, .lp-pick, .lp-dot, .lp-tl-m, .lp-subj{ --sct:var(--sc); --scb:color-mix(in srgb, var(--sc) 14%, var(--surface)); }
+  :root[data-theme="dark"] .lp-chip, :root[data-theme="dark"] .lp-slot span, :root[data-theme="dark"] .lp-ex, :root[data-theme="dark"] .lp-pick, :root[data-theme="dark"] .lp-tl-m, :root[data-theme="dark"] .lp-subj{ --sct:color-mix(in srgb, var(--sc) 55%, #fff); --scb:color-mix(in srgb, var(--sc) 30%, var(--surface)); }
+  .lp-dot{ width:10px; height:10px; border-radius:50%; background:var(--sc); flex:none; display:inline-block; }
+  .lp-chip{ display:inline-flex; align-items:center; font-weight:700; font-size:.88rem; color:var(--sct); background:var(--scb); border-radius:8px; padding:3px 9px; }
+  .lp-muted{ color:var(--text-2); font-size:.84rem; line-height:1.5; margin:0; }
+  .lp-lab{ font-size:.72rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--text-2); display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .lp-lab small{ text-transform:none; letter-spacing:0; font-weight:600; font-size:.76rem; }
+  .lp-link{ font-size:.78rem; font-weight:700; color:var(--accent); background:var(--accent-soft); border-radius:99px; padding:5px 11px; text-decoration:none; white-space:nowrap; }
+  .lp-link:hover{ text-decoration:underline; text-underline-offset:3px; }
+  /* dashboard card */
+  #d2Study{ padding:22px 24px; }
+  .lp-teaser{ display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .lp-teaser p{ margin:6px 0 0; color:var(--text-2); font-size:.9rem; max-width:640px; line-height:1.5; }
+  .lp-card{ display:grid; grid-template-columns:1.35fr .75fr 1fr; gap:24px; }
+  .lp-col{ display:flex; flex-direction:column; gap:10px; min-width:0; }
+  .lp-sep{ border-left:1px solid var(--line); padding-left:24px; }
+  .lp-hrow{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .lp-more{ font-size:.82rem; font-weight:700; color:var(--accent); text-decoration:none; white-space:nowrap; }
+  .lp-today{ display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:12px; padding:8px 10px; min-height:44px; box-sizing:border-box; }
+  .lp-today.done{ background:var(--bg); }
+  .lp-half{ font-size:.68rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--text-2); width:82px; flex:none; }
+  .lp-today-s{ flex:1; display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0; }
+  .lp-then{ color:var(--text-2); font-size:.8rem; }
+  .lp-free{ color:var(--text-2); font-size:.84rem; }
+  .lp-check, .lp-mini{ min-height:32px; border-radius:8px; border:1px solid var(--line); background:var(--surface); font:inherit; font-size:.76rem; font-weight:700; color:var(--text); padding:0 10px; cursor:pointer; flex:none; }
+  .lp-check.on{ background:#DDF1E6; border-color:#B7E1C8; color:#047857; }
+  :root[data-theme="dark"] .lp-check.on{ background:#173A2A; border-color:#24573E; color:#7EE2B0; }
+  .lp-mini{ color:var(--accent); }
+  .lp-links{ display:flex; gap:6px; flex-wrap:wrap; }
+  .lp-count{ display:flex; align-items:baseline; gap:8px; } .lp-count b{ font-family:var(--font-display); font-size:2.6rem; line-height:1; }
+  .lp-count span{ color:var(--text-2); font-size:.9rem; }
+  .lp-ne{ display:flex; align-items:center; gap:8px; font-size:.95rem; } .lp-col > small{ color:var(--text-2); font-size:.82rem; margin-top:-6px; }
+  .lp-todo{ display:flex; gap:9px; align-items:flex-start; font-size:.86rem; line-height:1.4; cursor:pointer; }
+  .lp-todo input{ margin-top:2px; accent-color:var(--accent); }
+  .lp-todo span{ border-left:3px solid var(--sc); padding-left:8px; }
+  @media (max-width:900px){ .lp-card{ grid-template-columns:1fr; gap:16px; } .lp-sep{ border-left:0; padding-left:0; border-top:1px solid var(--line); padding-top:14px; } }
+  /* page */
+  .lp-page{ display:flex; flex-direction:column; gap:20px; }
+  .lp-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+  .lp-head .page-sub{ margin:0; }
+  .lp-actions{ display:flex; gap:10px; flex-wrap:wrap; } .lp-actions .d2-btn{ gap:6px; }
+  .lp-empty{ gap:12px; max-width:760px; } .lp-empty .d2-btn{ align-self:flex-start; }
+  .lp-steps{ margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:.92rem; line-height:1.5; }
+  .lp-tlcard{ padding:16px 22px 14px; }
+  .lp-tl-h{ display:flex; justify-content:space-between; font-size:.72rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--text-2); gap:10px; }
+  .lp-tl{ position:relative; height:46px; margin:8px 40px 0 6px; }
+  .lp-tl::before{ content:""; position:absolute; left:0; right:0; top:30px; height:4px; border-radius:99px; background:var(--line); }
+  .lp-tl-now{ position:absolute; left:-6px; top:24px; width:16px; height:16px; border-radius:50%; background:var(--accent); border:3px solid var(--surface); box-shadow:0 0 0 1px var(--accent); box-sizing:border-box; }
+  .lp-tl-m{ position:absolute; top:0; transform:translateX(-50%); border:0; background:none; padding:0; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:5px; font:inherit; font-size:.7rem; font-weight:800; color:var(--sct); white-space:nowrap; }
+  .lp-tl-m i{ width:12px; height:12px; border-radius:3px; background:var(--sc); transform:rotate(45deg); }
+  .lp-grid{ display:flex; flex-wrap:wrap; gap:20px; align-items:flex-start; }
+  .lp-aside{ flex:1 1 280px; max-width:330px; display:flex; flex-direction:column; gap:10px; }
+  .lp-subjects{ display:flex; flex-direction:column; gap:10px; }
+  .lp-subj{ display:flex; flex-direction:column; gap:9px; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px; font:inherit; color:var(--text); cursor:pointer; transition:border-color .2s; }
+  .lp-subj:hover{ border-color:var(--sc); }
+  .lp-subj-h{ display:flex; align-items:center; gap:9px; } .lp-subj-h .lp-dot{ background:var(--sc); } .lp-subj-h b{ flex:1; font-size:.95rem; } .lp-subj-h small{ font-size:.76rem; font-weight:700; color:var(--text-2); }
+  .lp-subj-l{ display:flex; gap:5px; flex-wrap:wrap; } .lp-subj-l span{ font-size:.72rem; font-weight:700; color:var(--accent); background:var(--accent-soft); border-radius:99px; padding:3px 9px; }
+  .lp-subj-f{ display:flex; justify-content:space-between; gap:8px; font-size:.76rem; color:var(--text-2); }
+  .lp-bar{ height:5px; border-radius:99px; background:var(--line); overflow:hidden; } .lp-bar i{ display:block; height:100%; background:var(--sc); border-radius:99px; }
+  .lp-addsubj{ min-height:46px; border-radius:14px; border:1px dashed var(--line); background:transparent; font:inherit; font-size:.86rem; font-weight:700; color:var(--accent); cursor:pointer; }
+  .lp-calcard{ flex:999 1 560px; min-width:0; gap:12px; }
+  .lp-calhead{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  .lp-cal{ display:flex; flex-direction:column; gap:6px; overflow-x:auto; }
+  .lp-wk{ display:grid; grid-template-columns:24px repeat(7, minmax(78px, 1fr)); gap:6px; }
+  .lp-wkh{ font-size:.74rem; font-weight:700; color:var(--text-2); }
+  .lp-hl{ display:flex; flex-direction:column; justify-content:flex-end; gap:4px; padding-bottom:7px; } .lp-hl i{ font-style:normal; font-size:.6rem; font-weight:800; color:var(--text-2); height:26px; line-height:26px; }
+  .lp-day{ border:1px solid var(--line); border-radius:10px; padding:5px 6px 7px; display:flex; flex-direction:column; gap:4px; min-width:0; background:var(--surface); }
+  .lp-day.past{ background:var(--bg); } .lp-day.past .lp-dn{ color:var(--text-2); } .lp-day.other{ opacity:.55; }
+  .lp-day.today{ border:2px solid var(--accent); padding:4px 5px 6px; }
+  .lp-dn{ display:flex; justify-content:space-between; font-size:.74rem; font-weight:700; } .lp-dn em{ font-style:normal; font-size:.58rem; font-weight:800; text-transform:uppercase; color:var(--accent); }
+  .lp-ex{ font-size:.62rem; font-weight:800; color:var(--sct); border:1.5px solid var(--sc); border-radius:6px; padding:1px 5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lp-slot{ height:26px; border-radius:6px; border:0; background:none; padding:0; display:flex; gap:2px; cursor:pointer; font:inherit; min-width:0; overflow:hidden; }
+  .lp-slot.empty{ border:1px dashed var(--line); } .lp-slot.empty:hover{ border-color:var(--accent); }
+  .lp-slot span{ flex:1 1 0; min-width:0; background:var(--scb); color:var(--sct); font-size:.66rem; font-weight:700; border-radius:6px; padding:0 5px; display:flex; align-items:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lp-slot.done span{ opacity:.65; }
+  .lp-slot:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
+  .lp-legend{ font-size:.8rem; }
+  /* dialogs */
+  .lp-dh{ display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .lp-slotdlg{ max-width:460px; }
+  .lp-subjdlg{ max-width:640px; overflow:auto; max-height:86vh; gap:16px; }
+  .lp-picks{ display:flex; flex-wrap:wrap; gap:8px; }
+  .lp-pick{ display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 14px; border-radius:10px; border:1px solid var(--line); background:var(--surface); font:inherit; font-size:.86rem; font-weight:700; color:var(--text); cursor:pointer; }
+  .lp-pick .lp-dot{ background:var(--sc); }
+  .lp-pick.on{ background:var(--scb); border-color:var(--sc); color:var(--sct); }
+  .lp-pick small{ font-size:.66rem; background:var(--sc); color:#fff; border-radius:99px; width:16px; height:16px; display:grid; place-items:center; }
+  .lp-donerow{ display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:.9rem; padding-top:4px; }
+  .lp-foot{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; } .lp-foot-r{ display:flex; gap:8px; }
+  .lp-del{ color:#B42318 !important; }
+  .lp-stat{ display:flex; gap:10px; } .lp-stat[hidden]{ display:none; } .lp-stat > div{ flex:1; background:var(--bg); border-radius:12px; padding:10px 14px; }
+  .lp-stat small{ display:block; font-size:.74rem; color:var(--text-2); } .lp-stat b{ font-size:1.15rem; } .lp-stat b span{ font-size:.8rem; color:var(--text-2); font-weight:600; }
+  .lp-fgrid{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; } .lp-span2{ grid-column:span 3; }
+  @media (max-width:600px){ .lp-fgrid{ grid-template-columns:repeat(2, minmax(0, 1fr)); } .lp-span2{ grid-column:span 2; } }
+  .lp-cols{ display:flex; gap:8px; flex-wrap:wrap; }
+  .lp-cols button{ width:30px; height:30px; border-radius:50%; border:3px solid var(--surface); background:var(--sw); box-shadow:0 0 0 1px var(--line); cursor:pointer; padding:0; }
+  .lp-cols button[aria-checked="true"]{ box-shadow:0 0 0 2px var(--sw); }
+  .lp-sec{ display:flex; flex-direction:column; gap:8px; border-top:1px solid var(--line); padding-top:14px; } .lp-sec > b{ font-size:.92rem; }
+  .lp-lgrid{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; } .lp-lgrid:empty{ display:none; }
+  .lp-lrow{ display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:10px; padding:6px 6px 6px 10px; min-width:0; }
+  .lp-lrow a{ flex:1; min-width:0; display:flex; flex-direction:column; text-decoration:none; color:var(--text); } .lp-lrow b{ font-size:.84rem; } .lp-lrow small{ font-size:.72rem; color:var(--text-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .lp-lrow button, .lp-tag button, .lp-trow button{ border:0; background:none; color:var(--text-2); font-size:1.1rem; cursor:pointer; width:28px; height:28px; border-radius:6px; flex:none; }
+  .lp-lrow button:hover, .lp-tag button:hover, .lp-trow button:hover{ background:var(--bg); color:#B42318; }
+  .lp-addrow{ display:flex; gap:8px; } .lp-addrow .d2-input{ min-height:40px; font-size:.86rem; } .lp-addrow .d2-btn{ min-height:40px; flex:none; } .lp-addrow .d2-btn svg{ width:18px; height:18px; }
+  #lpSLinkT{ flex:0 1 150px; }
+  .lp-sugg{ display:flex; gap:6px; flex-wrap:wrap; } .lp-sugg button{ border:1px dashed var(--line); background:none; border-radius:99px; padding:4px 10px; font:inherit; font-size:.76rem; font-weight:700; color:var(--accent); cursor:pointer; }
+  .lp-tags{ display:flex; gap:6px; flex-wrap:wrap; } .lp-tags:empty{ display:none; }
+  .lp-tag{ display:inline-flex; align-items:center; gap:2px; background:var(--bg); border-radius:99px; padding:2px 2px 2px 12px; font-size:.82rem; font-weight:600; }
+  .lp-tag button{ width:24px; height:24px; font-size:.95rem; border-radius:99px; }
+  .lp-todos{ display:flex; flex-direction:column; } .lp-todos:empty{ display:none; }
+  .lp-trow{ display:flex; align-items:center; gap:6px; border-bottom:1px solid var(--line); padding:6px 0; }
+  .lp-trow label{ flex:1; display:flex; gap:10px; align-items:flex-start; font-size:.88rem; line-height:1.4; cursor:pointer; } .lp-trow input{ margin-top:3px; accent-color:var(--accent); }
+  .lp-trow.done span{ color:var(--text-2); text-decoration:line-through; }
+  .lp-notes{ min-height:84px; padding:10px 12px; resize:vertical; line-height:1.45; font-size:.88rem; }
+  #view-lernplan .lp-months button{ min-height:34px; }
+  .lp-empty[hidden], #lpMain[hidden], #lpTimeline[hidden], #d2Study[hidden]{ display:none !important; }
+  .lp-tl{ margin-bottom:26px; } .lp-tl-m.lo{ top:24px; flex-direction:column-reverse; } .lp-tl-m.lo span{ margin-top:2px; }
+  .lp-wd{ display:none; }
+  .lp-fgrid > .d2-fl:last-child{ grid-column:1 / -1; }
+  @media (max-width:700px){
+    .lp-wk.lp-wkh, .lp-hl{ display:none; }
+    .lp-tl-m span{ display:none; } .lp-tl{ margin-bottom:4px; } .lp-tl-m, .lp-tl-m.lo{ top:26px; }
+    .lp-wk{ display:flex; flex-direction:column; gap:6px; }
+    .lp-day{ flex-direction:row; flex-wrap:wrap; align-items:center; gap:6px; padding:6px 8px; }
+    .lp-day.today{ padding:5px 7px; }
+    .lp-day.other, .lp-day.past:not(.today){ display:none; }
+    .lp-dn{ width:46px; flex-direction:column; justify-content:center; font-size:.9rem; line-height:1.1; }
+    .lp-wd{ display:block; font-size:.66rem; font-weight:800; text-transform:uppercase; color:var(--text-2); }
+    .lp-dn em{ display:none; }
+    .lp-slot{ flex:1 1 0; height:36px; }
+    .lp-slot span{ font-size:.74rem; }
+    .lp-slot.empty::before{ content:attr(data-hl); font-size:.66rem; font-weight:800; color:var(--text-2); margin:auto; }
+    .lp-ex{ flex-basis:100%; order:3; }
+  }
+  .lp-chip{ max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  @media (max-width:560px){ .lp-today{ flex-wrap:wrap; row-gap:6px; } .lp-half{ width:100%; } .lp-today-s{ flex:1 1 140px; } }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -1610,6 +1747,7 @@
       </button>
       <nav class="menu-panel" id="menuPanel">
         <a href="#dashboard" data-view-link="dashboard" data-de="Dashboard" data-en="Dashboard"></a>
+        <a href="#lernplan" data-view-link="lernplan" data-de="Lernplan" data-en="Study plan"></a>
         <a href="#guide" data-view-link="guide" data-de="Neu an der HSG" data-en="New to HSG"></a>
         <a href="arriving.html" data-goatcounter-click="menu-arriving" data-de="Ankommen &amp; Wohnen" data-en="Arriving &amp; Housing"></a>
         <a href="#bachelorarbeit" data-view-link="bachelorarbeit" data-de="Bachelorarbeit" data-en="Bachelor's Thesis"></a>
@@ -1633,6 +1771,7 @@
     </div>
     <nav class="d2-nav" aria-label="Hauptmenü">
       <a href="#dashboard" data-view-link="dashboard" data-de="Dashboard" data-en="Dashboard"></a>
+      <a href="#lernplan" data-view-link="lernplan" data-de="Lernplan" data-en="Study plan"></a>
       <a href="#guide" data-view-link="guide" data-de="Neu an der HSG" data-en="New to HSG"></a>
       <a href="#journey" data-view-link="journey" data-de="Deine Studienreise" data-en="Your Study Journey"></a>
       <a href="#bachelorarbeit" data-view-link="bachelorarbeit" data-de="Bachelorarbeit" data-en="Bachelor's Thesis"></a>
@@ -1670,6 +1809,7 @@
           </div>
           <div class="d2-weekly-items" id="d2WeeklyItems"></div>
         </section>
+        <section class="d2-card" id="d2Study" data-block="study" hidden></section>
 
         <div class="d2-top" data-block="top">
           <section class="d2-card" id="d2QuickCard">
@@ -2081,6 +2221,49 @@
       </noscript>
     </section>
 
+    <section class="view" id="view-lernplan" data-view="lernplan" hidden>
+      <div class="lp-page" id="lpPage">
+        <header class="lp-head">
+          <div>
+            <span class="eyebrow" data-de="Prüfungsphase" data-en="Exam phase"></span>
+            <h2 class="page-title" data-de="Lernplan" data-en="Study plan"></h2>
+            <p class="page-sub" id="lpSub"></p>
+          </div>
+          <div class="lp-actions">
+            <a class="d2-btn ghost" id="lpExamLink" href="https://compass.unisg.ch" target="_blank" rel="noopener" data-goatcounter-click="study-exam-overview"><span data-de="Prüfungsübersicht HSG" data-en="HSG exam overview"></span> ↗</a>
+            <button type="button" class="d2-btn" data-lp-add data-de="+ Fach" data-en="+ Subject"></button>
+          </div>
+        </header>
+
+        <div class="d2-card lp-empty" id="lpEmpty">
+          <h3 class="d2-h" data-de="So funktioniert der Lernplan" data-en="How the study plan works"></h3>
+          <ol class="lp-steps">
+            <li data-de="Füge deine Fächer hinzu, mit Prüfungsdatum, Raum, Sitzplatz und deinen eigenen Lern-Links (Ecoreps, Canvas, Notion und so weiter)." data-en="Add your subjects with exam date, room, seat and your own study links (Ecoreps, Canvas, Notion and so on)."></li>
+            <li data-de="Plane im Kalender pro Vormittag und Nachmittag ein oder zwei Fächer. Ohne Uhrzeiten, jederzeit änderbar." data-en="Plan one or two subjects per morning and afternoon in the calendar. No clock times, change it any time."></li>
+            <li data-de="Hake erledigte Halbtage ab. Auf dem Dashboard siehst du, was heute dran ist, mit den passenden ToDos." data-en="Tick off finished half days. The dashboard shows what is on today, with the matching to-dos."></li>
+          </ol>
+          <p class="lp-muted" data-de="Die Prüfungsdaten stehen nicht im Compass-Kalender. Du findest sie in der Prüfungsübersicht der HSG und trägst sie hier einmal ein. Alles bleibt in deinem Browser." data-en="Exam dates are not in the Compass calendar. You find them in the HSG exam overview and enter them here once. Everything stays in your browser."></p>
+          <button type="button" class="d2-btn" data-lp-add data-de="Erstes Fach hinzufügen" data-en="Add your first subject"></button>
+        </div>
+
+        <div id="lpMain" hidden>
+          <div class="d2-card lp-tlcard" id="lpTimeline" hidden></div>
+          <div class="lp-grid">
+            <aside class="lp-aside">
+              <div class="lp-lab"><span data-de="Fächer" data-en="Subjects"></span><small data-de="Antippen für Details" data-en="Tap for details"></small></div>
+              <div id="lpSubjects" class="lp-subjects"></div>
+              <button type="button" class="lp-addsubj" data-lp-add data-de="+ Fach mit Prüfungsdatum" data-en="+ Subject with exam date"></button>
+            </aside>
+            <section class="d2-card lp-calcard">
+              <div class="lp-calhead"><h3 class="d2-h" id="lpMonthT"></h3><div class="d2-seg lp-months" id="lpMonths"></div></div>
+              <div class="lp-cal" id="lpCal"></div>
+              <p class="lp-muted lp-legend" data-de="Halbtag antippen: ein oder zwei Fächer wählen und erledigt abhaken. Pläne ändern sich, du kannst jederzeit umstellen." data-en="Tap a half day: pick one or two subjects and tick it off when done. Plans change, you can switch any time."></p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="view" id="view-guide" data-view="guide" hidden>
       <header class="page-head">
         <span class="eyebrow" data-de="Orientierung" data-en="Orientation"></span>
@@ -2308,7 +2491,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.4.2): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.0): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -2713,6 +2896,53 @@
       </div>
     </section>
 
+  <div class="d2-modal" id="lpSlotModal" hidden>
+    <div class="d2-dialog lp-slotdlg" role="dialog" aria-modal="true" aria-labelledby="lpSlotT">
+      <div class="lp-dh"><h3 class="d2-h sm" id="lpSlotT"></h3><button type="button" class="ctrl-btn" id="lpSlotClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div>
+      <p class="lp-muted" data-de="Ein Fach oder zwei nacheinander, zum Beispiel zuerst Makro, dann Statistik." data-en="One subject or two in a row, for example macro first, then statistics."></p>
+      <div class="lp-picks" id="lpSlotSubs"></div>
+      <div class="lp-donerow"><span data-de="Erledigt" data-en="Done"></span><button type="button" class="d2-switch" role="switch" aria-checked="false" id="lpSlotDone" aria-label="Erledigt"></button></div>
+      <div class="lp-foot"><button type="button" class="d2-qskip" id="lpSlotClear" data-de="Halbtag leeren" data-en="Clear half day"></button><button type="button" class="d2-btn" id="lpSlotSave" data-de="Speichern" data-en="Save"></button></div>
+    </div>
+  </div>
+  <div class="d2-modal" id="lpSubjModal" hidden>
+    <div class="d2-dialog lp-subjdlg" role="dialog" aria-modal="true" aria-labelledby="lpSTitle">
+      <div class="lp-dh"><h3 class="d2-h sm" id="lpSTitle"></h3><button type="button" class="ctrl-btn" id="lpSClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div>
+      <div class="lp-stat" id="lpSStat"></div>
+      <div class="lp-fgrid">
+        <label class="d2-fl lp-span2"><span data-de="Fach" data-en="Subject"></span><input class="d2-input" id="lpSN" maxlength="40" autocomplete="off" data-de-ph="z. B. Makroökonomie" data-en-ph="e.g. Macroeconomics"></label>
+        <div class="d2-fl lp-span2"><span data-de="Farbe" data-en="Colour"></span><div class="lp-cols" id="lpSCol" role="radiogroup"></div></div>
+        <label class="d2-fl"><span data-de="Prüfungsdatum" data-en="Exam date"></span><input class="d2-input" id="lpSEx" inputmode="numeric" autocomplete="off" maxlength="10" data-de-ph="TT.MM.JJJJ" data-en-ph="DD.MM.YYYY"></label>
+        <label class="d2-fl"><span data-de="Uhrzeit (optional)" data-en="Time (optional)"></span><input class="d2-input" id="lpSTm" type="time"></label>
+        <label class="d2-fl"><span data-de="Dauer in Minuten (optional)" data-en="Duration in minutes (optional)"></span><input class="d2-input" id="lpSDu" type="number" min="10" max="600" inputmode="numeric" data-de-ph="z. B. 120" data-en-ph="e.g. 120"></label>
+        <label class="d2-fl"><span data-de="Raum (optional)" data-en="Room (optional)"></span><input class="d2-input" id="lpSRm" maxlength="40" autocomplete="off" data-de-ph="z. B. 01-012" data-en-ph="e.g. 01-012"></label>
+        <label class="d2-fl"><span data-de="Sitzplatz (optional)" data-en="Seat (optional)"></span><input class="d2-input" id="lpSSeat" maxlength="20" autocomplete="off" data-de-ph="z. B. 37" data-en-ph="e.g. 37"></label>
+        <div class="d2-fl"><span data-de="Gewichtung" data-en="Weight"></span><div class="d2-seg" id="lpSW"><button type="button" data-w="0" data-de="Weniger" data-en="Less"></button><button type="button" data-w="1" data-de="Normal" data-en="Normal"></button><button type="button" data-w="2" data-de="Mehr" data-en="More"></button></div></div>
+      </div>
+
+      <div class="lp-sec"><b data-de="Meine Lern-Links" data-en="My study links"></b>
+        <div class="lp-lgrid" id="lpSLinks"></div>
+        <div class="lp-addrow"><input class="d2-input" id="lpSLinkT" maxlength="30" autocomplete="off" data-de-ph="Name, z. B. Notion" data-en-ph="Name, e.g. Notion"><input class="d2-input" id="lpSLinkU" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://..."><button type="button" class="d2-btn ghost" id="lpSLinkAdd" data-de="Hinzufügen" data-en="Add"></button></div>
+        <div class="lp-sugg" id="lpSSugg"></div>
+      </div>
+
+      <div class="lp-sec"><b data-de="Noch zu lernen" data-en="Still to study"></b><small class="lp-muted" data-de="Offene ToDos erscheinen auf dem Dashboard an Tagen mit diesem Fach." data-en="Open to-dos show on the dashboard on days with this subject."></small>
+        <div id="lpSTodos" class="lp-todos"></div>
+        <div class="lp-addrow"><input class="d2-input" id="lpSTodoIn" maxlength="120" autocomplete="off" data-de-ph="Was willst du dir noch anschauen?" data-en-ph="What do you still want to look at?"><button type="button" class="d2-btn" id="lpSTodoAdd" aria-label="ToDo hinzufügen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></button></div>
+      </div>
+
+      <div class="lp-sec"><b data-de="Checkliste für den Prüfungstag" data-en="Checklist for exam day"></b>
+        <div class="lp-tags" id="lpSChk"></div>
+        <div class="lp-addrow"><input class="d2-input" id="lpSChkIn" maxlength="30" autocomplete="off" data-de-ph="z. B. Formelblatt" data-en-ph="e.g. formula sheet"><button type="button" class="d2-btn ghost" id="lpSChkAdd" data-de="Hinzufügen" data-en="Add"></button></div>
+      </div>
+
+      <label class="d2-fl lp-sec"><span data-de="Notizen" data-en="Notes"></span><textarea class="d2-input lp-notes" id="lpSNotes" maxlength="2000" data-de-ph="z. B. Kapitel 5 kommt sicher, Formelblatt erlaubt" data-en-ph="e.g. chapter 5 is certain, formula sheet allowed"></textarea></label>
+
+      <p class="d2-adderr" id="lpSErr" hidden></p>
+      <div class="lp-foot"><button type="button" class="d2-qskip lp-del" id="lpSDel" data-de="Fach löschen" data-en="Delete subject"></button>
+        <span class="lp-foot-r"><button type="button" class="d2-btn ghost" id="lpSCancel" data-de="Abbrechen" data-en="Cancel"></button><button type="button" class="d2-btn" id="lpSSave" data-de="Speichern" data-en="Save"></button></span></div>
+    </div>
+  </div>
   </main>
 
   <footer>
@@ -2728,7 +2958,7 @@
         <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.4.2</p>
+      <p class="credit">Eloori Interactive · v1.5.0</p>
     </div>
   </footer>
 
@@ -5021,7 +5251,7 @@ SOFTWARE.`;
   });
 
   // ---------- View routing (Dashboard / Neu an der HSG / Kontakt) ----------
-  const VIEWS = ['dashboard','guide','journey','bachelorarbeit','masters','business','contact','impressum','datenschutz'];
+  const VIEWS = ['dashboard','lernplan','guide','journey','bachelorarbeit','masters','business','contact','impressum','datenschutz'];
   function showView(name){
     if(!VIEWS.includes(name)) name = 'dashboard';
     document.querySelectorAll('.view').forEach(v => { v.hidden = v.dataset.view !== name; });
@@ -5328,10 +5558,10 @@ SOFTWARE.`;
                     set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
     // v1.4 personalisation: layout, name, accent, tile count, density. Browser only.
     const LAYOUT_KEY = 'sgunihub-layout-v1', DL_KEY = 'sgunihub-deadlines-v1';
-    const BLOCKS = ['weekly','top','three','tools','deals','always','more'];
+    const BLOCKS = ['weekly','study','top','three','tools','deals','always','more'];
     const LAYOUT_DEFAULT = { name:'', order:BLOCKS.slice(), hidden:{}, accent:'', tiles:8, compact:false };
     let layout = Object.assign({}, LAYOUT_DEFAULT, store.get(LAYOUT_KEY, {}));
-    layout.order = (layout.order || []).filter(b => BLOCKS.includes(b)); BLOCKS.forEach(b => { if(!layout.order.includes(b)) layout.order.push(b); });
+    layout.order = (layout.order || []).filter(b => BLOCKS.includes(b)); if(layout.order.length && !layout.order.includes('study')) layout.order.splice(layout.order.indexOf('weekly') + 1, 0, 'study'); BLOCKS.forEach(b => { if(!layout.order.includes(b)) layout.order.push(b); });
     layout.hidden = layout.hidden || {}; layout.name = String(layout.name || '').slice(0, 12); layout.tiles = layout.tiles === 12 ? 12 : 8;
     const saveLayout = () => store.set(LAYOUT_KEY, layout);
 
@@ -6097,16 +6327,18 @@ SOFTWARE.`;
       const a = ACCENTS[layout.accent];
       accentStyle.textContent = a && a.light ? `:root{--accent:${a.light[0]};--accent-soft:${a.light[1]};--accent-contrast:${a.light[2]}}:root[data-theme="dark"]{--accent:${a.dark[0]};--accent-soft:${a.dark[1]};--accent-contrast:${a.dark[2]}}` : '';
     }
+    // Study card: automatic in the exam phase unless switched on or off in the panel.
+    function studyShown(){ if(layout.hidden.study === true) return false; if(layout.hidden.study === false) return true; try{ return studyActive(); }catch(e){ return false; } }
     function applyLayout(){
       const root = document.querySelector('.d2'), greet = root.querySelector('.d2-greet');
       let after = greet;
       // On phones the default order puts "All tools" right after quick access and coming up.
       const isDefault = layout.order.join() === BLOCKS.join();
-      const order = isDefault && !window.matchMedia('(min-width: 901px)').matches ? ['weekly','top','tools','three','deals','always','more'] : layout.order;
+      const order = isDefault && !window.matchMedia('(min-width: 901px)').matches ? ['weekly','study','top','tools','three','deals','always','more'] : layout.order;
       order.forEach(b => { const el = root.querySelector(`[data-block="${b}"]`); if(el){ after.after(el); after = el; } });
       root.querySelectorAll('[data-block]').forEach(el => {
         const b = el.dataset.block;
-        el.hidden = !!layout.hidden[b] || (b === 'weekly' && el.dataset.empty !== '');
+        el.hidden = b === 'study' ? !studyShown() : (!!layout.hidden[b] || (b === 'weekly' && el.dataset.empty !== ''));
       });
       const row = $('d2Row3'); let n = 0;
       row.querySelectorAll('[data-card]').forEach(c => { const off = !!layout.hidden['card-' + c.dataset.card]; c.hidden = off; if(!off) n++; });
@@ -6374,15 +6606,15 @@ SOFTWARE.`;
     $('d2ShareGo').addEventListener('click', () => { if(!shareBlob) return; navigator.share({ files:[new File([shareBlob], 'sgunihub-story.png', { type:'image/png' })], text:'sgunihub.ch' }).catch(() => {}); });
 
     // ---------- Customize panel ----------
-    const BLOCK_NAMES = { weekly:['Diese Woche','This week'], top:['Schnellzugriff und Als Nächstes','Quick access and Coming up'], three:['ToDos, Events, Stellen','To-dos, events, jobs'],
+    const BLOCK_NAMES = { weekly:['Diese Woche','This week'], study:['Lernplan','Study plan'], top:['Schnellzugriff und Als Nächstes','Quick access and Coming up'], three:['ToDos, Events, Stellen','To-dos, events, jobs'],
       tools:['Alle Tools','All tools'], deals:['Studi-Deals','Student deals'], always:['Immer dabei','Always with you'], more:['Mehr auf sg/unihub','More on sg/unihub'] };
     const CARD_NAMES = { todos:['ToDos','To-dos'], events:['Events','Events'], jobs:['Stellen','Jobs'] };
     let lastFocus = null;
     function renderPanel(){
       $('d2PName').value = layout.name || '';
       $('d2PBlocks').innerHTML = layout.order.map(b => {
-        const fixed = b === 'top', on = !layout.hidden[b];
-        const sub = b === 'three' ? `<div class="d2-subcards">${Object.keys(CARD_NAMES).map(c => `<button type="button" class="d2-subc${layout.hidden['card-' + c] ? '' : ' on'}" data-card-t="${c}" aria-pressed="${!layout.hidden['card-' + c]}" ${tx(CARD_NAMES[c][0], CARD_NAMES[c][1])}></button>`).join('')}</div>` : '';
+        const fixed = b === 'top', on = b === 'study' ? studyShown() : !layout.hidden[b];
+        const sub = b === 'study' ? `<small class="d2-blk-s" ${layout.hidden.study === undefined ? tx('Automatisch in der Prüfungsphase', 'Automatic in the exam phase') : tx('Von dir eingestellt', 'Set by you')}></small>` : b === 'three' ? `<div class="d2-subcards">${Object.keys(CARD_NAMES).map(c => `<button type="button" class="d2-subc${layout.hidden['card-' + c] ? '' : ' on'}" data-card-t="${c}" aria-pressed="${!layout.hidden['card-' + c]}" ${tx(CARD_NAMES[c][0], CARD_NAMES[c][1])}></button>`).join('')}</div>` : '';
         return `<div class="d2-blk${on ? '' : ' off'}" data-blk="${b}"><span class="d2-grip" data-grip aria-hidden="true">${IC.grip}</span>
           <div class="d2-blk-t"><b ${tx(BLOCK_NAMES[b][0], BLOCK_NAMES[b][1])}></b>${sub}</div>
           <span class="d2-blk-mv"><button type="button" data-mv="-1" aria-label="Nach oben">&#8593;</button><button type="button" data-mv="1" aria-label="Nach unten">&#8595;</button></span>
@@ -6405,7 +6637,7 @@ SOFTWARE.`;
     $('d2PName').addEventListener('input', () => { layout.name = $('d2PName').value.trim().slice(0, 12); saveLayout(); renderGreeting(); });
     $('d2PBlocks').addEventListener('click', e => {
       const t = e.target.closest('[data-tog]'), c = e.target.closest('[data-card-t]'), mv = e.target.closest('[data-mv]');
-      if(t){ const b = t.dataset.tog; layout.hidden[b] = !layout.hidden[b]; trackEvent('layout-toggle-' + b); commit(); }
+      if(t){ const b = t.dataset.tog; if(b === 'study') layout.hidden.study = studyShown(); else layout.hidden[b] = !layout.hidden[b]; trackEvent('layout-toggle-' + b); commit(); }
       else if(c){ const k = 'card-' + c.dataset.cardT; layout.hidden[k] = !layout.hidden[k]; if(['todos','events','jobs'].every(x => layout.hidden['card-' + x])) layout.hidden[k] = false; commit(); }
       else if(mv){ const b = mv.closest('[data-blk]').dataset.blk, i = layout.order.indexOf(b), j = i + +mv.dataset.mv;
         if(j < 0 || j >= layout.order.length) return; layout.order.splice(i, 1); layout.order.splice(j, 0, b); commit();
@@ -6460,11 +6692,259 @@ SOFTWARE.`;
         location.reload();
       }).catch(fail).finally(() => { $('d2PFile').value = ''; });
     });
+    // =====================================================================
+    // Lernplan (study planner): subjects, half-day calendar, dashboard card
+    // Data stays in this browser (and in the encrypted sync, if turned on).
+    // =====================================================================
+    const ST_KEY = 'sgunihub-study-v1';
+    const study = Object.assign({ subjects:[], plan:{} }, store.get(ST_KEY, {}) || {});
+    if(!Array.isArray(study.subjects)) study.subjects = [];
+    if(!study.plan || typeof study.plan !== 'object') study.plan = {};
+    const saveStudy = () => store.set(ST_KEY, study);
+    const SC = ['#1D4ED8','#B45309','#047857','#6D28D9','#BE123C','#0E7490','#4D7C0F','#9D174D'];
+    const HSG_EXAMS = { from:'2027-01-18', to:'2027-02-20' };   // central exam period HS 2026
+    const dISO = x => isoOf(x);
+    const todayISO = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return isoOf(t); };
+    const addDays = (iso, n) => { const x = new Date(iso + 'T12:00'); x.setDate(x.getDate() + n); return isoOf(x); };
+    const daysTo = iso => Math.round((new Date(iso + 'T12:00') - new Date(todayISO() + 'T12:00')) / 864e5);
+    const fmtDay = (iso, o) => new Date(iso + 'T12:00').toLocaleDateString(L() === 'en' ? 'en-GB' : 'de-CH', o || { weekday:'short', day:'numeric', month:'short' });
+    const subj = id => study.subjects.find(s => s.id === id);
+    const scol = s => SC[(s && s.c) || 0] || SC[0];
+    const slot = (iso, h) => { const d = study.plan[iso] || {}; return (h === 'a' ? d.a : d.p) || []; };
+    const slotDone = (iso, h) => !!(study.plan[iso] || {})[h + 'd'];
+    function setSlot(iso, h, ids, done){
+      const d = study.plan[iso] = study.plan[iso] || {};
+      d[h] = ids.filter(id => subj(id)).slice(0, 2); d[h + 'd'] = !!done && d[h].length > 0;
+      if(!(d.a || []).length && !(d.p || []).length) delete study.plan[iso];
+      saveStudy();
+    }
+    function progress(id){
+      let plan = 0, done = 0;
+      Object.keys(study.plan).forEach(iso => ['a','p'].forEach(h => { if(slot(iso, h).includes(id)){ plan++; if(slotDone(iso, h)) done++; } }));
+      return { plan, done };
+    }
+    const exams = () => study.subjects.filter(s => s.ex).map(s => ({ s, ex:s.ex })).sort((a, b) => a.ex < b.ex ? -1 : 1);
+    const nextExam = () => exams().find(e => e.ex >= todayISO());
+    // The dashboard card shows itself in the exam phase: 6 weeks before the first exam until the last one.
+    function studyActive(){
+      const t = todayISO(), ex = exams();
+      const from = ex.length ? ex[0].ex : HSG_EXAMS.from, to = ex.length ? ex[ex.length - 1].ex : HSG_EXAMS.to;
+      return t >= addDays(from, -42) && t <= to;
+    }
+    const linkChip = l => `<a class="lp-link" href="${esc(l.u)}" target="_blank" rel="noopener" data-goatcounter-click="study-link">${esc(l.t)} <span aria-hidden="true">↗</span></a>`;
+    const chipHtml = id => { const s = subj(id); return s ? `<span class="lp-chip" style="--sc:${scol(s)}">${esc(s.n)}</span>` : ''; };
+
+    // ---------- dashboard card ----------
+    function renderStudyCard(){
+      const el = $('d2Study'); if(!el) return;
+      if(!study.subjects.length){
+        el.innerHTML = `<div class="lp-teaser"><div><h2 class="d2-h" ${tx('Lernplan', 'Study plan')}></h2>
+          <p ${tx(`Die Prüfungen beginnen am ${fmtDay(HSG_EXAMS.from, { day:'numeric', month:'long' })}. Plane deine Lernphase in Halbtagen, mit deinen eigenen Lern-Links und ToDos pro Fach.`, `Exams start on ${fmtDay(HSG_EXAMS.from, { day:'numeric', month:'long' })}. Plan your study phase in half days, with your own study links and to-dos per subject.`)}></p></div>
+          <a class="d2-btn" href="#lernplan" data-view-link="lernplan" data-goatcounter-click="study-setup" ${tx('Lernplan einrichten', 'Set up study plan')}></a></div>`;
+        return;
+      }
+      const t = todayISO(), ne = nextExam();
+      const row = (h, lab) => { const ids = slot(t, h), done = slotDone(t, h);
+        return `<div class="lp-today${done ? ' done' : ''}"><span class="lp-half" ${tx(lab[0], lab[1])}></span>
+          <span class="lp-today-s">${ids.length ? ids.map(chipHtml).join('<span class="lp-then" aria-hidden="true">→</span>') : `<span class="lp-free" ${tx('nichts geplant', 'nothing planned')}></span>`}</span>
+          ${ids.length ? `<button type="button" class="lp-check${done ? ' on' : ''}" data-lp-done="${t}|${h}" aria-pressed="${done}" ${tx(done ? 'Erledigt' : 'Abhaken', done ? 'Done' : 'Mark done')}></button>` : ''}
+          <button type="button" class="lp-mini" data-lp-slot="${t}|${h}" ${tx(ids.length ? 'Tauschen' : 'Planen', ids.length ? 'Swap' : 'Plan')}></button></div>`; };
+      const ids = [...new Set([...slot(t, 'a'), ...slot(t, 'p')])];
+      const links = ids.flatMap(id => (subj(id).links || []).slice(0, 3)).slice(0, 5);
+      const todos = ids.flatMap(id => (subj(id).todos || []).filter(x => !x.d).map(x => ({ x, s:subj(id) })));
+      el.innerHTML = `<div class="lp-card">
+        <div class="lp-col"><div class="lp-hrow"><h2 class="d2-h" ${tx('Lernplan heute', 'Study plan today')}></h2><a href="#lernplan" data-view-link="lernplan" class="lp-more" ${tx('Ganzer Plan →', 'Full plan →')}></a></div>
+          ${row('a', ['Vormittag', 'Morning'])}${row('p', ['Nachmittag', 'Afternoon'])}
+          ${links.length ? `<div class="lp-links">${links.map(linkChip).join('')}</div>` : ''}</div>
+        <div class="lp-col lp-sep">${ne ? `<span class="lp-lab" ${tx('Nächste Prüfung', 'Next exam')}></span>
+          <div class="lp-count"><b>${daysTo(ne.ex)}</b><span ${tx(daysTo(ne.ex) === 1 ? 'Tag' : 'Tage', daysTo(ne.ex) === 1 ? 'day' : 'days')}></span></div>
+          <div class="lp-ne"><span class="lp-dot" style="--sc:${scol(ne.s)}"></span><b>${esc(ne.s.n)}</b></div><small>${esc(fmtDay(ne.ex, { weekday:'long', day:'numeric', month:'long' }))}${ne.s.tm ? ', ' + esc(ne.s.tm) : ''}</small>`
+          : `<span class="lp-lab" ${tx('Nächste Prüfung', 'Next exam')}></span><p class="lp-muted" ${tx('Trag bei deinen Fächern das Prüfungsdatum ein.', 'Add the exam date to your subjects.')}></p>`}</div>
+        <div class="lp-col lp-sep"><span class="lp-lab" ${tx('ToDos für heute', 'To-dos for today')}></span>
+          ${todos.length ? todos.slice(0, 4).map(({ x, s }) => `<label class="lp-todo"><input type="checkbox" data-lp-todo="${s.id}|${x.id}"><span style="--sc:${scol(s)}">${esc(x.t)}</span></label>`).join('') + (todos.length > 4 ? `<small class="lp-muted" ${tx(`und ${todos.length - 4} weitere`, `and ${todos.length - 4} more`)}></small>` : '')
+            : `<p class="lp-muted" ${tx(ids.length ? 'Keine offenen ToDos für die Fächer von heute.' : 'Heute ist nichts geplant.', ids.length ? "No open to-dos for today's subjects." : 'Nothing planned today.')}></p>`}</div></div>`;
+    }
+
+    // ---------- Lernplan page ----------
+    let lpMonth = null;
+    function monthsRange(){
+      const t = todayISO(), ex = exams(), last = ex.length ? ex[ex.length - 1].ex : HSG_EXAMS.to;
+      const out = []; let y = +t.slice(0, 4), m = +t.slice(5, 7);
+      const ly = +last.slice(0, 4), lm = +last.slice(5, 7);
+      while(y < ly || (y === ly && m <= lm)){ out.push(`${y}-${String(m).padStart(2, '0')}`); m++; if(m > 12){ m = 1; y++; } if(out.length > 12) break; }
+      return out.length ? out : [t.slice(0, 7)];
+    }
+    function renderTimeline(){
+      const ex = exams(), el = $('lpTimeline'); if(!el) return;
+      if(!ex.length){ el.hidden = true; return; } el.hidden = false;
+      const t = todayISO(), end = ex[ex.length - 1].ex, span = Math.max(1, daysTo(end));
+      el.innerHTML = `<div class="lp-tl-h"><span>${esc(L() === 'en' ? 'Today, ' : 'Heute, ')}${esc(fmtDay(t, { day:'numeric', month:'short' }))}</span><span ${tx(`Prüfungen ${fmtDay(ex[0].ex, { day:'numeric', month:'short' })} bis ${fmtDay(end, { day:'numeric', month:'short' })}`, `Exams ${fmtDay(ex[0].ex, { day:'numeric', month:'short' })} to ${fmtDay(end, { day:'numeric', month:'short' })}`)}></span></div>
+        <div class="lp-tl"><span class="lp-tl-now"></span>${(() => { let lastP = -99, low = false; return ex.filter(e => e.ex >= t).map(e => { const p = Math.min(100, Math.max(0, daysTo(e.ex) / span * 100));
+          low = p - lastP < 16 ? !low : false; lastP = p;
+          return `<button type="button" class="lp-tl-m${low ? ' lo' : ''}" style="left:${p}%;--sc:${scol(e.s)}" data-lp-subj="${e.s.id}" title="${esc(e.s.n)}, ${esc(fmtDay(e.ex))}"><span>${esc(e.s.n.length > 14 ? e.s.n.slice(0, 13) + '…' : e.s.n)}</span><i></i></button>`; }).join(''); })()}</div>`;
+    }
+    function renderSubjects(){
+      const el = $('lpSubjects'); if(!el) return;
+      el.innerHTML = study.subjects.map(s => { const p = progress(s.id), open = (s.todos || []).filter(x => !x.d).length;
+        return `<button type="button" class="lp-subj" data-lp-subj="${s.id}" style="--sc:${scol(s)}">
+          <span class="lp-subj-h"><span class="lp-dot"></span><b>${esc(s.n)}</b><small>${s.ex ? esc(fmtDay(s.ex)) : ''}</small></span>
+          ${(s.links || []).length ? `<span class="lp-subj-l">${s.links.slice(0, 4).map(l => `<span>${esc(l.t)}</span>`).join('')}</span>` : ''}
+          <span class="lp-subj-f"><span ${tx(open ? `${open} ToDo${open > 1 ? 's' : ''} offen` : 'Keine offenen ToDos', open ? `${open} open to-do${open > 1 ? 's' : ''}` : 'No open to-dos')}></span><span ${tx(`${p.done} von ${p.plan} Halbtagen`, `${p.done} of ${p.plan} half days`)}></span></span>
+          <span class="lp-bar"><i style="width:${p.plan ? Math.round(p.done / p.plan * 100) : 0}%"></i></span></button>`; }).join('');
+    }
+    function renderCalendar(){
+      const el = $('lpCal'); if(!el) return;
+      const months = monthsRange(); if(!lpMonth || !months.includes(lpMonth)) lpMonth = months[0];
+      $('lpMonths').innerHTML = months.map(m => `<button type="button" class="${m === lpMonth ? 'on' : ''}" data-lp-month="${m}">${esc(new Date(m + '-15T12:00').toLocaleDateString(L() === 'en' ? 'en-GB' : 'de-CH', { month:'short' }))}</button>`).join('');
+      $('lpMonthT').textContent = new Date(lpMonth + '-15T12:00').toLocaleDateString(L() === 'en' ? 'en-GB' : 'de-CH', { month:'long', year:'numeric' });
+      const first = new Date(lpMonth + '-01T12:00'), start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
+      const t = todayISO(), exBy = {}; exams().forEach(e => { (exBy[e.ex] = exBy[e.ex] || []).push(e.s); });
+      let html = `<div class="lp-wk lp-wkh"><span></span>${(L() === 'en' ? ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] : ['Mo','Di','Mi','Do','Fr','Sa','So']).map(d => `<span>${d}</span>`).join('')}</div>`;
+      for(let w = 0; w < 6; w++){
+        const ws = new Date(start); ws.setDate(start.getDate() + w * 7);
+        if(w > 3 && ws.getMonth() !== first.getMonth()) break;
+        html += `<div class="lp-wk"><span class="lp-hl"><i ${tx('VM', 'AM')}></i><i ${tx('NM', 'PM')}></i></span>`;
+        for(let d = 0; d < 7; d++){
+          const x = new Date(ws); x.setDate(ws.getDate() + d); const iso = dISO(x), other = x.getMonth() !== first.getMonth();
+          const cls = ['lp-day', iso < t ? 'past' : '', iso === t ? 'today' : '', other ? 'other' : ''].filter(Boolean).join(' ');
+          const ex = (exBy[iso] || []).map(s => `<span class="lp-ex" style="--sc:${scol(s)}">${esc(L() === 'en' ? 'Exam ' : 'Prüfung ')}${esc(s.n)}</span>`).join('');
+          const half = h => { const ids = slot(iso, h), done = slotDone(iso, h);
+            return `<button type="button" class="lp-slot${ids.length ? '' : ' empty'}${done ? ' done' : ''}" data-hl="${h === 'a' ? (L() === 'en' ? 'AM' : 'VM') : (L() === 'en' ? 'PM' : 'NM')}" data-lp-slot="${iso}|${h}" aria-label="${esc(fmtDay(iso))} ${h === 'a' ? (L() === 'en' ? 'morning' : 'Vormittag') : (L() === 'en' ? 'afternoon' : 'Nachmittag')}">${ids.map(id => { const s = subj(id); return s ? `<span style="--sc:${scol(s)}">${done ? '✓ ' : ''}${esc(s.n)}</span>` : ''; }).join('')}</button>`; };
+          html += `<div class="${cls}"><span class="lp-dn"><span class="lp-wd">${esc(x.toLocaleDateString(L() === 'en' ? 'en-GB' : 'de-CH', { weekday:'short' }))}</span>${x.getDate()}${iso === t ? `<em ${tx('heute', 'today')}></em>` : ''}</span>${ex}${half('a')}${half('p')}</div>`;
+        }
+        html += '</div>';
+      }
+      el.innerHTML = html;
+    }
+    function renderStudyPage(){
+      if(!$('lpPage')) return;
+      const ex = exams(), ne = nextExam(), n = study.subjects.length;
+      $('lpEmpty').hidden = !!n; $('lpMain').hidden = !n;
+      $('lpSub').dataset.de = n ? `${n} ${n === 1 ? 'Fach' : 'Fächer'}${ne ? ` · noch ${daysTo(ne.ex)} Tage bis zur nächsten Prüfung` : ''}` : 'Plane deine Lernphase in Halbtagen: Vormittag und Nachmittag, ohne Uhrzeiten.';
+      $('lpSub').dataset.en = n ? `${n} subject${n === 1 ? '' : 's'}${ne ? ` · ${daysTo(ne.ex)} days to the next exam` : ''}` : 'Plan your study phase in half days: morning and afternoon, no clock times.';
+      renderTimeline(); renderSubjects(); renderCalendar(); applyLang(lang);
+    }
+    function renderStudy(){ renderStudyCard(); renderStudyPage(); applyLayout(); applyLang(lang); }
+
+    // ---------- half-day picker ----------
+    let lpPick = null;
+    function openSlot(iso, h){
+      if(!study.subjects.length){ openSubject(null); return; }
+      lpPick = { iso, h, ids:slot(iso, h).slice(), done:slotDone(iso, h) };
+      $('lpSlotT').dataset.de = `${fmtDay(iso, { weekday:'long', day:'numeric', month:'long' })} · ${h === 'a' ? 'Vormittag' : 'Nachmittag'}`;
+      $('lpSlotT').dataset.en = `${new Date(iso + 'T12:00').toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long' })} · ${h === 'a' ? 'Morning' : 'Afternoon'}`;
+      renderSlot(); $('lpSlotModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang);
+    }
+    function renderSlot(){
+      $('lpSlotSubs').innerHTML = study.subjects.map(s => { const i = lpPick.ids.indexOf(s.id);
+        return `<button type="button" class="lp-pick${i >= 0 ? ' on' : ''}" data-lp-pick="${s.id}" style="--sc:${scol(s)}" aria-pressed="${i >= 0}"><span class="lp-dot"></span>${esc(s.n)}${i >= 0 && lpPick.ids.length > 1 ? `<small>${i + 1}</small>` : ''}</button>`; }).join('');
+      const d = $('lpSlotDone'); d.classList.toggle('on', lpPick.done); d.setAttribute('aria-checked', lpPick.done); d.disabled = !lpPick.ids.length;
+    }
+    function closeSlot(){ $('lpSlotModal').hidden = true; document.body.style.overflow = ''; lpPick = null; }
+    $('lpSlotSubs').addEventListener('click', e => { const b = e.target.closest('[data-lp-pick]'); if(!b) return; const id = b.dataset.lpPick, i = lpPick.ids.indexOf(id);
+      if(i >= 0) lpPick.ids.splice(i, 1); else { if(lpPick.ids.length >= 2) lpPick.ids.shift(); lpPick.ids.push(id); } if(!lpPick.ids.length) lpPick.done = false; renderSlot(); });
+    $('lpSlotDone').addEventListener('click', () => { lpPick.done = !lpPick.done; renderSlot(); });
+    $('lpSlotClear').addEventListener('click', () => { setSlot(lpPick.iso, lpPick.h, [], false); closeSlot(); renderStudy(); });
+    $('lpSlotSave').addEventListener('click', () => { setSlot(lpPick.iso, lpPick.h, lpPick.ids, lpPick.done); trackEvent('study-slot'); closeSlot(); renderStudy(); });
+    $('lpSlotClose').addEventListener('click', closeSlot);
+    $('lpSlotModal').addEventListener('click', e => { if(e.target === $('lpSlotModal')) closeSlot(); });
+
+    // ---------- subject: create, configure, to-dos, notes ----------
+    let lpS = null;   // working copy
+    const LINK_SUGG = [['Ecoreps','https://ecoreps.de/mycourses'],['Canvas','https://learning.unisg.ch/'],['ready','https://www.ready.ch/de/courses/?university=2'],['Retrievo','https://retrievo.ch'],['Brian Midterms','https://brian-capstone.vercel.app/midterms'],['Notion','https://www.notion.so'],['NotebookLM','https://notebooklm.google.com'],['StudyGroups','https://studygroups.ch']];
+    function openSubject(id){
+      const s = id ? subj(id) : null;
+      lpS = s ? JSON.parse(JSON.stringify(s)) : { id:'s' + Date.now().toString(36), n:'', c:study.subjects.length % SC.length, ex:'', tm:'', du:'', rm:'', seat:'', chk:['Legi','Taschenrechner'], links:[], w:1, todos:[], notes:'' };
+      lpS.isNew = !s;
+      $('lpSN').value = lpS.n; $('lpSEx').value = lpS.ex ? fmtDl(lpS.ex) : ''; $('lpSTm').value = lpS.tm || ''; $('lpSDu').value = lpS.du || '';
+      $('lpSRm').value = lpS.rm || ''; $('lpSSeat').value = lpS.seat || ''; $('lpSNotes').value = lpS.notes || '';
+      $('lpSErr').hidden = true; $('lpSDel').hidden = lpS.isNew;
+      $('lpSTitle').dataset.de = lpS.isNew ? 'Fach hinzufügen' : lpS.n; $('lpSTitle').dataset.en = lpS.isNew ? 'Add subject' : lpS.n;
+      const p = progress(lpS.id); $('lpSStat').hidden = lpS.isNew;
+      $('lpSStat').innerHTML = `<div><small ${tx('Halbtage gelernt', 'Half days studied')}></small><b>${p.done} <span ${tx(`von ${p.plan} geplant`, `of ${p.plan} planned`)}></span></b></div>${lpS.ex ? `<div><small ${tx('Prüfung', 'Exam')}></small><b>${daysTo(lpS.ex) >= 0 ? `${daysTo(lpS.ex)} <span ${tx('Tage', 'days')}></span>` : `<span ${tx('vorbei', 'over')}></span>`}</b></div>` : ''}`;
+      renderSubjForm(); $('lpSubjModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang);
+      setTimeout(() => (lpS.isNew ? $('lpSN') : $('lpSTodoIn')).focus(), 30);
+    }
+    function renderSubjForm(){
+      $('lpSCol').innerHTML = SC.map((c, i) => `<button type="button" role="radio" aria-checked="${lpS.c === i}" data-lp-col="${i}" style="--sw:${c}" aria-label="${i + 1}"></button>`).join('');
+      $('lpSW').querySelectorAll('[data-w]').forEach(b => b.classList.toggle('on', +b.dataset.w === lpS.w));
+      $('lpSChk').innerHTML = lpS.chk.map((c, i) => `<span class="lp-tag">${esc(c)}<button type="button" data-lp-chkdel="${i}" aria-label="Entfernen">×</button></span>`).join('');
+      $('lpSLinks').innerHTML = lpS.links.map((l, i) => `<div class="lp-lrow"><a href="${esc(l.u)}" target="_blank" rel="noopener"><b>${esc(l.t)}</b><small>${esc(l.u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 34))}</small></a><button type="button" data-lp-ldel="${i}" aria-label="Entfernen">×</button></div>`).join('');
+      $('lpSSugg').innerHTML = LINK_SUGG.filter(([t]) => !lpS.links.some(l => l.t === t)).map(([t, u]) => `<button type="button" data-lp-sugg="${esc(t)}|${esc(u)}">+ ${esc(t)}</button>`).join('');
+      const open = lpS.todos.filter(x => !x.d), done = lpS.todos.filter(x => x.d);
+      $('lpSTodos').innerHTML = [...open, ...done].map(x => `<div class="lp-trow${x.d ? ' done' : ''}"><label><input type="checkbox" data-lp-tchk="${x.id}"${x.d ? ' checked' : ''}><span>${esc(x.t)}</span></label><button type="button" data-lp-tdel="${x.id}" aria-label="Löschen">×</button></div>`).join('');
+      $('lpSCol').style.setProperty('--sc', SC[lpS.c]);
+    }
+    function closeSubject(){ $('lpSubjModal').hidden = true; document.body.style.overflow = ''; lpS = null; }
+    function readSubjForm(){
+      lpS.n = $('lpSN').value.trim().slice(0, 40); lpS.tm = /^\d{2}:\d{2}$/.test($('lpSTm').value) ? $('lpSTm').value : '';
+      const du = parseInt($('lpSDu').value, 10); lpS.du = du > 0 && du < 600 ? du : '';
+      lpS.rm = $('lpSRm').value.trim().slice(0, 40); lpS.seat = $('lpSSeat').value.trim().slice(0, 20); lpS.notes = $('lpSNotes').value.slice(0, 2000);
+      const v = $('lpSEx').value.trim(); if(!v) lpS.ex = ''; else { const pd = parseDl(v); if(pd.iso) lpS.ex = pd.iso; else return pd.err; }
+      return null;
+    }
+    function lpErr(de, en){ const e = $('lpSErr'); e.dataset.de = de; e.dataset.en = en; e.hidden = false; applyLang(lang); }
+    $('lpSubjModal').addEventListener('click', e => {
+      if(e.target === $('lpSubjModal')){ closeSubject(); return; }
+      const c = e.target.closest('[data-lp-col]'); if(c){ lpS.c = +c.dataset.lpCol; renderSubjForm(); return; }
+      const w = e.target.closest('[data-w]'); if(w && w.closest('#lpSW')){ lpS.w = +w.dataset.w; renderSubjForm(); return; }
+      const cd = e.target.closest('[data-lp-chkdel]'); if(cd){ lpS.chk.splice(+cd.dataset.lpChkdel, 1); renderSubjForm(); return; }
+      const ld = e.target.closest('[data-lp-ldel]'); if(ld){ lpS.links.splice(+ld.dataset.lpLdel, 1); renderSubjForm(); return; }
+      const sg = e.target.closest('[data-lp-sugg]'); if(sg){ const [t, u] = sg.dataset.lpSugg.split('|'); lpS.links.push({ t, u }); renderSubjForm(); return; }
+      const td = e.target.closest('[data-lp-tdel]'); if(td){ lpS.todos = lpS.todos.filter(x => x.id !== td.dataset.lpTdel); renderSubjForm(); return; }
+    });
+    $('lpSTodos').addEventListener('change', e => { const c = e.target.closest('[data-lp-tchk]'); if(!c) return; const x = lpS.todos.find(t => t.id === c.dataset.lpTchk); if(x){ x.d = c.checked; renderSubjForm(); } });
+    function addFrom(inId, fn){ const v = $(inId).value.trim(); if(!v) return; fn(v); $(inId).value = ''; renderSubjForm(); $(inId).focus(); }
+    $('lpSChkAdd').addEventListener('click', () => addFrom('lpSChkIn', v => { if(lpS.chk.length < 12) lpS.chk.push(v.slice(0, 30)); }));
+    $('lpSChkIn').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('lpSChkAdd').click(); } });
+    $('lpSTodoAdd').addEventListener('click', () => addFrom('lpSTodoIn', v => { if(lpS.todos.length < 60) lpS.todos.push({ id:'t' + Date.now().toString(36), t:v.slice(0, 120), d:false }); }));
+    $('lpSTodoIn').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('lpSTodoAdd').click(); } });
+    $('lpSLinkAdd').addEventListener('click', () => {
+      let u = $('lpSLinkU').value.trim(), t = $('lpSLinkT').value.trim();
+      if(!u) return; if(!/^https?:\/\//i.test(u)) u = 'https://' + u;
+      try{ const x = new URL(u); if(!t) t = x.hostname.replace(/^www\./, ''); }catch(er){ lpErr('Das ist kein gültiger Link.', "That isn't a valid link."); return; }
+      if(lpS.links.length < 12) lpS.links.push({ t:t.slice(0, 30), u }); $('lpSLinkU').value = ''; $('lpSLinkT').value = ''; $('lpSErr').hidden = true; renderSubjForm();
+    });
+    $('lpSLinkU').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('lpSLinkAdd').click(); } });
+    $('lpSEx').addEventListener('blur', () => { const pd = parseDl($('lpSEx').value); if(pd.iso) $('lpSEx').value = fmtDl(pd.iso); });
+    $('lpSSave').addEventListener('click', () => {
+      const err = readSubjForm();
+      if(!lpS.n){ lpErr('Bitte gib dem Fach einen Namen.', 'Please name the subject.'); $('lpSN').focus(); return; }
+      if(err){ lpErr(err === 'past' ? 'Das Prüfungsdatum liegt in der Vergangenheit.' : 'Prüfungsdatum ungültig. Format: TT.MM.JJJJ', err === 'past' ? 'The exam date is in the past.' : 'Invalid exam date. Format: DD.MM.YYYY'); $('lpSEx').focus(); return; }
+      const isNew = lpS.isNew; delete lpS.isNew;
+      const i = study.subjects.findIndex(s => s.id === lpS.id); if(i >= 0) study.subjects[i] = lpS; else study.subjects.push(lpS);
+      saveStudy(); trackEvent(isNew ? 'study-subject-add' : 'study-subject-edit'); closeSubject(); renderStudy();
+    });
+    $('lpSDel').addEventListener('click', () => {
+      if(!window.confirm(L() === 'en' ? `Delete ${lpS.n}? It is also removed from the calendar.` : `${lpS.n} löschen? Das Fach wird auch aus dem Kalender entfernt.`)) return;
+      const id = lpS.id; study.subjects = study.subjects.filter(s => s.id !== id);
+      Object.keys(study.plan).forEach(iso => { const d = study.plan[iso]; d.a = (d.a || []).filter(x => x !== id); d.p = (d.p || []).filter(x => x !== id); if(!d.a.length) d.ad = false; if(!d.p.length) d.pd = false; if(!d.a.length && !d.p.length) delete study.plan[iso]; });
+      saveStudy(); closeSubject(); renderStudy();
+    });
+    $('lpSClose').addEventListener('click', closeSubject); $('lpSCancel').addEventListener('click', closeSubject);
+    document.addEventListener('keydown', e => { if(e.key !== 'Escape') return; if(!$('lpSlotModal').hidden) closeSlot(); else if(!$('lpSubjModal').hidden) closeSubject(); });
+
+    // ---------- clicks on the page and on the dashboard card ----------
+    document.addEventListener('click', e => {
+      const sl = e.target.closest('[data-lp-slot]'); if(sl){ const [iso, h] = sl.dataset.lpSlot.split('|'); openSlot(iso, h); return; }
+      const dn = e.target.closest('[data-lp-done]'); if(dn){ const [iso, h] = dn.dataset.lpDone.split('|'); setSlot(iso, h, slot(iso, h), !slotDone(iso, h)); trackEvent('study-done'); renderStudy(); return; }
+      const sb = e.target.closest('[data-lp-subj]'); if(sb){ openSubject(sb.dataset.lpSubj); return; }
+      const mo = e.target.closest('[data-lp-month]'); if(mo){ lpMonth = mo.dataset.lpMonth; renderCalendar(); applyLang(lang); return; }
+      if(e.target.closest('[data-lp-add]')){ openSubject(null); return; }
+    });
+    document.addEventListener('change', e => {
+      const c = e.target.closest('[data-lp-todo]'); if(!c) return;
+      const [sid, tid] = c.dataset.lpTodo.split('|'), s = subj(sid), x = s && (s.todos || []).find(t => t.id === tid);
+      if(x){ x.d = c.checked; saveStudy(); setTimeout(renderStudy, 350); }
+    });
+    window.addEventListener('hashchange', () => { if(location.hash === '#lernplan') renderStudyPage(); });
+    if($('lpExamLink') && TOOLS.has('Prüfungen')) $('lpExamLink').href = url(TOOLS.get('Prüfungen'));
+
     // ---------- Sync between devices (end-to-end encrypted) ----------
     // The QR code / link carries a random secret. From it the browser derives an id
     // (the only thing the server sees) and an AES key. The server stores ciphertext only.
     const SYNC_KEY = 'sgunihub-sync-v1';
-    const SYNC_KEYS = [QUICK_KEY, TODO_KEY, CUSTOM_KEY, LAYOUT_KEY, DL_KEY, 'sgunihub-calsub-v1', 'sgunihub-compass-v1', 'sgunihub-todos-showdone', 'sgunihub-theme'];
+    const SYNC_KEYS = ['sgunihub-study-v1', QUICK_KEY, TODO_KEY, CUSTOM_KEY, LAYOUT_KEY, DL_KEY, 'sgunihub-calsub-v1', 'sgunihub-compass-v1', 'sgunihub-todos-showdone', 'sgunihub-theme'];
     const QRGEN = function(){var t=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();return t.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},t}();
     const sy = { st: store.get(SYNC_KEY, null), cred: null, dirty: new Set(), timer: null, applying: false, busy: false, lastPull: 0, err: false };
     const enc = new TextEncoder(), dec = new TextDecoder();
@@ -6653,6 +7133,7 @@ SOFTWARE.`;
     if(sy.st && !okSecret(sy.st.s)){ sy.st = null; try{ localStorage.removeItem(SYNC_KEY); }catch(e){} }
     if(sy.st) setTimeout(pull, 400);
     renderSync();
+    renderStudy();
     applyAccent(); applyLayout();
     window.matchMedia('(min-width: 901px)').addEventListener('change', applyLayout);
     if(!layout.quizDone && isDesktop() && !layout.hidden.top) quiz = { step:1, phase:'', needs:[] };
