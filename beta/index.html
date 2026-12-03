@@ -1877,6 +1877,63 @@
   .lp-frface[data-fra=""]{ font-size:1rem; }
   .lp-frdlg{ max-height:calc(100dvh - 32px); overflow-y:auto; overscroll-behavior:contain; }
   .lp-roomdlg, .lp-frdlg{ overflow-y:auto; overscroll-behavior:contain; }
+  /* exam card v2 */
+  .lp-exc{ display:flex; flex-direction:column; gap:14px; }
+  .lp-exc.wide{ display:grid; grid-template-columns:minmax(220px, 1fr) minmax(0, 1.5fr) minmax(220px, 1fr); gap:28px; align-items:start; flex-direction:unset; }
+  .lp-exc.wide > div + div{ border-left:1px solid var(--line); padding-left:28px; }
+  @media (max-width:980px){ .lp-exc.wide{ grid-template-columns:1fr; gap:18px; } .lp-exc.wide > div + div{ border-left:0; padding-left:0; border-top:1px solid var(--line); padding-top:16px; } }
+  .lp-exinfo{ display:flex; flex-direction:column; gap:14px; }
+  .lp-exhead{ display:flex; flex-direction:column; gap:4px; } .lp-exhead .lp-exc-n{ font-size:1.6rem; line-height:1.15; }
+  .lp-excd{ align-self:flex-start; margin-top:4px; font-size:.78rem; font-weight:800; color:var(--sc); background:color-mix(in srgb, var(--sc) 12%, var(--surface)); border-radius:999px; padding:3px 10px; }
+  .lp-exts{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; }
+  .lp-ext{ background:var(--bg); border-radius:10px; padding:7px 10px; display:flex; flex-direction:column; gap:1px; min-width:0; }
+  .lp-ext small{ font-size:.64rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--text-2); }
+  .lp-ext b{ font-size:.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .lp-ext b .lp-of{ font-weight:600; color:var(--text-2); font-size:.8rem; }
+  .lp-ext a{ font-size:.8rem; font-weight:700; color:var(--accent); text-decoration:none; white-space:nowrap; }
+  .lp-expack{ display:flex; flex-direction:column; gap:10px; min-width:0; }
+  .lp-exsub{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; } .lp-exsub small{ font-size:.78rem; font-weight:700; color:var(--text-2); } .lp-exsub small.ok{ color:#047857; }
+  :root[data-theme="dark"] .lp-exsub small.ok{ color:#6EE7B7; }
+  .lp-chks{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; }
+  .wide .lp-chks{ grid-template-columns:repeat(auto-fill, minmax(max(140px, calc((100% - 18px) / 4)), 1fr)); }
+  .lp-chk{ position:relative; display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:var(--surface); cursor:pointer; font-size:.86rem; font-weight:600; min-width:0; transition:background .15s, border-color .15s; }
+  .lp-chk:hover{ border-color:color-mix(in srgb, var(--sc) 45%, var(--line)); }
+  .lp-chk input{ position:absolute; opacity:0; pointer-events:none; }
+  .lp-chk-b{ flex:none; width:18px; height:18px; border-radius:50%; border:1.5px solid color-mix(in srgb, var(--text-2) 60%, transparent); display:grid; place-items:center; transition:all .15s; }
+  .lp-chk-t{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .lp-chk.on{ background:color-mix(in srgb, #10B981 11%, var(--surface)); border-color:color-mix(in srgb, #10B981 40%, var(--line)); }
+  .lp-chk.on .lp-chk-b{ background:#10B981; border-color:#10B981; } .lp-chk.on .lp-chk-b::after{ content:''; width:5px; height:9px; border:solid #fff; border-width:0 2px 2px 0; transform:translateY(-1px) rotate(45deg); }
+  .lp-chk.on .lp-chk-t{ color:var(--text-2); }
+  .lp-chk:has(input:focus-visible){ outline:2px solid var(--accent); outline-offset:2px; }
+  .lp-exc-g{ margin:0; font-size:.88rem; font-weight:700; color:var(--sc); }
+  :root[data-theme="dark"] .lp-exc-g, :root[data-theme="dark"] .lp-excd{ color:color-mix(in srgb, var(--sc) 55%, #fff); }
+  .lp-exprep{ display:flex; flex-direction:column; gap:10px; min-width:0; }
+  .lp-exprog{ display:flex; flex-direction:column; gap:6px; font-size:.84rem; font-weight:600; color:var(--text-2); } .lp-exprog .lp-bar i{ background:var(--sc); }
+  .lp-extodo{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:5px; font-size:.86rem; }
+  .lp-extodo li{ position:relative; padding-left:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .lp-extodo li::before{ content:''; position:absolute; left:2px; top:.5em; width:5px; height:5px; border-radius:50%; background:var(--sc); }
+  .lp-extodo li.lp-muted::before{ display:none; }
+  .lp-exnone{ margin:0; font-size:.84rem; }
+  .lp-exlinks{ display:flex; flex-wrap:wrap; gap:6px; }
+  .lp-chip-l{ display:inline-flex; align-items:center; min-height:30px; padding:0 11px; border-radius:999px; font:inherit; font-size:.78rem; font-weight:700; color:var(--accent); background:color-mix(in srgb, var(--accent) 10%, var(--surface)); border:0; text-decoration:none; cursor:pointer; }
+  .lp-chip-l.ghost{ background:transparent; box-shadow:inset 0 0 0 1px var(--line); color:var(--text-2); }
+  .lp-examday{ padding:20px 24px; }
+  /* subjects scroll inside the left column */
+  .lp-aside.fit .lp-subjects{ overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; padding:2px; margin:-2px; scroll-behavior:smooth; }
+  .lp-aside.fit .lp-subjects::-webkit-scrollbar{ display:none; }
+  .lp-subjects.fb{ -webkit-mask-image:linear-gradient(to bottom, #000 calc(100% - 56px), transparent); mask-image:linear-gradient(to bottom, #000 calc(100% - 56px), transparent); }
+  .lp-subjects.ft{ -webkit-mask-image:linear-gradient(to bottom, transparent, #000 40px); mask-image:linear-gradient(to bottom, transparent, #000 40px); }
+  .lp-subjects.ft.fb{ -webkit-mask-image:linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 56px), transparent); mask-image:linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 56px), transparent); }
+  .lp-aside .lp-subj{ flex:none; }
+  .lp-chk-t{ white-space:normal; overflow:visible; line-height:1.25; overflow-wrap:anywhere; }
+  .lp-exts{ grid-template-columns:minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .lp-exc.wide{ grid-template-columns:minmax(240px, 1fr) minmax(0, 1.6fr) minmax(220px, .95fr); }
+  .lp-chks, .wide .lp-chks{ display:flex; flex-wrap:wrap; gap:6px; }
+  .lp-chk{ flex:0 1 auto; max-width:100%; padding:7px 12px 7px 9px; border-radius:999px; }
+  .lp-chk-t{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; overflow-wrap:normal; }
+  .lp-exc:not(.wide) .lp-exts{ grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); } .lp-exc:not(.wide) .lp-exts > :first-child{ grid-column:1 / -1; }
+  .lp-exmid{ display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .lp-exarr{ display:flex; align-items:center; gap:10px; font-size:.86rem; font-weight:600; color:var(--text-2); background:var(--bg); border-radius:12px; padding:10px 12px; }
+  .lp-exarr-i{ flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:color-mix(in srgb, var(--sc) 14%, var(--surface)); color:var(--sc); } .lp-exarr-i svg{ width:16px; height:16px; }
+  @media (max-width:980px){ .lp-exc.wide{ grid-template-columns:minmax(0, 1fr); } }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -7141,17 +7198,37 @@ SOFTWARE.`;
     // ---------- exam day card (the day before and on the day) ----------
     function examSoon(){ const t = todayISO(); return exams().filter(e => e.ex >= t && daysTo(e.ex) <= 1); }
     function examCard(s, wide){
-      const d = daysTo(s.ex), done = s.chkDone || [];
-      const time = s.tm ? esc(s.tm) + (s.te ? (L() === 'en' ? ' to ' : ' bis ') + esc(s.te) : '') : '';
-      const where = [s.rm ? (L() === 'en' ? 'Room ' : 'Raum ') + esc(s.rm) : '', s.seat ? (L() === 'en' ? 'Seat ' : 'Platz ') + esc(s.seat) : ''].filter(Boolean).join(' · ');
-      return `<div class="lp-exc${wide ? ' wide' : ''}" style="--sc:${scol(s)}">
-        <div class="lp-exc-h"><span class="lp-lab" ${tx(d === 0 ? 'Heute Prüfung' : 'Morgen Prüfung', d === 0 ? 'Exam today' : 'Exam tomorrow')}></span><b class="lp-exc-n"><span class="lp-dot"></span>${esc(s.n)}</b>
-          <span class="lp-exc-m">${time ? `<span>${time}</span>` : ''}${where ? `<span>${where}</span>` : ''}${!s.rm || !s.seat ? `<a href="${esc($('lpExamLink').href)}" target="_blank" rel="noopener" ${tx(s.rm ? 'Sitzplatz nachschauen ↗' : 'Raum und Sitzplatz nachschauen ↗', s.rm ? 'Look up your seat ↗' : 'Look up room and seat ↗')}></a>` : ''}</span></div>
-        ${(s.chk || []).length ? `<div class="lp-exc-c"><span class="lp-lab" ${tx('Dabei?', 'Got it?')}></span>${s.chk.map((c, i) => `<label class="lp-exc-i"><input type="checkbox" data-exchk="${s.id}|${i}"${done.includes(i) ? ' checked' : ''}><span>${esc(c)}</span></label>`).join('')}</div>` : ''}
-        <p class="lp-exc-g" ${tx(d === 0 ? 'Viel Erfolg! Du hast dich vorbereitet.' : 'Früh schlafen, morgen klappt das.', d === 0 ? 'Good luck! You have prepared for this.' : 'Get some sleep, tomorrow will go well.')}></p></div>`;
+      const en = L() === 'en', d = daysTo(s.ex), done = s.chkDone || [], chk = s.chk || [], got = chk.filter((_, i) => done.includes(i)).length;
+      // countdown to the start, if the time is known
+      let cd = null;
+      if(s.tm){ const ms = new Date(s.ex + 'T' + s.tm).getTime() - Date.now(), h = Math.floor(ms / 3600e3), m = Math.max(0, Math.round(ms % 3600e3 / 60000));
+        cd = ms <= 0 ? ['läuft', 'started'] : h >= 1 ? [`in ${h} Std.${h < 10 && m ? ` ${m} Min.` : ''}`, `in ${h} h${h < 10 && m ? ` ${m} min` : ''}`] : [`in ${m} Min.`, `in ${m} min`]; }
+      const look = $('lpExamLink').href;
+      const tile = (lde, len, v, cls) => `<div class="lp-ext${cls ? ' ' + cls : ''}"><small ${tx(lde, len)}></small>${v}</div>`;
+      const tiles = `<div class="lp-exts">
+          ${tile('Zeit', 'Time', s.tm ? `<b>${esc(s.tm)}${s.te ? `<span class="lp-of">–${esc(s.te)}</span>` : ''}</b>` : `<b class="lp-of">?</b>`)}
+          ${tile('Raum', 'Room', s.rm ? `<b>${esc(s.rm)}</b>` : `<a href="${esc(look)}" target="_blank" rel="noopener" ${tx('suchen ↗', 'find ↗')}></a>`)}
+          ${tile('Platz', 'Seat', s.seat ? `<b>${esc(s.seat)}</b>` : `<a href="${esc(look)}" target="_blank" rel="noopener" ${tx('suchen ↗', 'find ↗')}></a>`)}</div>`;
+      const pack = chk.length ? `<div class="lp-expack"><div class="lp-exsub"><span class="lp-lab" ${tx('Mitnehmen', 'Bring along')}></span><small class="${got === chk.length ? 'ok' : ''}" ${tx(got === chk.length ? 'Alles dabei ✓' : `${got} von ${chk.length} dabei`, got === chk.length ? 'All packed ✓' : `${got} of ${chk.length} packed`)}></small></div>
+          <div class="lp-chks">${chk.map((c, i) => `<label class="lp-chk${done.includes(i) ? ' on' : ''}"><input type="checkbox" data-exchk="${s.id}|${i}"${done.includes(i) ? ' checked' : ''}><span class="lp-chk-b" aria-hidden="true"></span><span class="lp-chk-t">${esc(c)}</span></label>`).join('')}</div></div>` : '';
+      const head = `<div class="lp-exhead"><span class="lp-lab" ${tx(d === 0 ? 'Heute Prüfung' : 'Morgen Prüfung', d === 0 ? 'Exam today' : 'Exam tomorrow')}></span>
+          <b class="lp-exc-n"><span class="lp-dot"></span>${esc(s.n)}</b>${cd ? `<span class="lp-excd" ${tx(cd[0], cd[1])}></span>` : ''}</div>`;
+      const cheer = `<p class="lp-exc-g" ${tx(d === 0 ? 'Viel Erfolg! Du hast dich vorbereitet.' : 'Früh schlafen, morgen klappt das.', d === 0 ? 'Good luck! You have prepared for this.' : 'Get some sleep, tomorrow will go well.')}></p>`;
+      if(!wide) return `<div class="lp-exc" style="--sc:${scol(s)}">${head}${tiles}${pack}${cheer}</div>`;
+      // wide (study plan page): info, packing list, last preparation side by side
+      const p = progress(s.id), todos = (s.todos || []).filter(x => !x.d), links = s.links || [];
+      const prep = `<div class="lp-exprep"><span class="lp-lab" ${tx('Letzter Schliff', 'Final touches')}></span>
+          <div class="lp-exprog"><span ${tx(`${p.done} von ${p.plan} Halbtagen gelernt`, `${p.done} of ${p.plan} half days studied`)}></span><span class="lp-bar"><i style="width:${p.plan ? Math.round(p.done / p.plan * 100) : 0}%"></i></span></div>
+          ${todos.length ? `<ul class="lp-extodo">${todos.slice(0, 3).map(t => `<li>${esc(t.t)}</li>`).join('')}${todos.length > 3 ? `<li class="lp-muted" ${tx(`+ ${todos.length - 3} weitere`, `+ ${todos.length - 3} more`)}></li>` : ''}</ul>` : `<p class="lp-muted lp-exnone" ${tx('Keine offenen ToDos. Stark.', 'No open to-dos. Nice.')}></p>`}
+          <div class="lp-exlinks">${links.slice(0, 4).map(l => `<a class="lp-chip-l" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join('')}<button type="button" class="lp-chip-l ghost" data-lp-fact="${s.id}" ${tx('Fach öffnen', 'Open subject')}></button></div></div>`;
+      let arrive = '';
+      if(s.tm){ const t0 = new Date(s.ex + 'T' + s.tm); t0.setMinutes(t0.getMinutes() - 20); const hm = String(t0.getHours()).padStart(2, '0') + ':' + String(t0.getMinutes()).padStart(2, '0');
+        arrive = `<div class="lp-exarr"><span class="lp-exarr-i" aria-hidden="true">${IC.clock || ''}</span><span ${tx(`Spätestens um ${hm} vor dem Raum sein, 20 Minuten vor Beginn.`, `Be at the room by ${hm}, 20 minutes before the start.`)}></span></div>`; }
+      return `<div class="lp-exc wide" style="--sc:${scol(s)}"><div class="lp-exinfo">${head}${tiles}${cheer}</div><div class="lp-exmid">${pack}${arrive}</div>${prep}</div>`;
     }
     document.addEventListener('change', e => { const c = e.target.closest('[data-exchk]'); if(!c) return; const [sid, i] = c.dataset.exchk.split('|'), s = subj(sid); if(!s) return;
-      s.chkDone = (s.chkDone || []).filter(x => x !== +i); if(c.checked) s.chkDone.push(+i); saveStudy(); document.querySelectorAll(`[data-exchk="${sid}|${i}"]`).forEach(x => { x.checked = c.checked; }); });
+      s.chkDone = (s.chkDone || []).filter(x => x !== +i); if(c.checked) s.chkDone.push(+i); saveStudy(); renderStudy(); });
+    document.addEventListener('click', e => { const b = e.target.closest('[data-lp-fact]'); if(b) openFact(b.dataset.lpFact); });
     function renderTodayBar(){
       const el = $('lpToday'); if(!el) return; const soon = examSoon();
       el.hidden = !soon.length; el.innerHTML = soon.map(e => examCard(e.s, true)).join('');
@@ -7392,8 +7469,24 @@ SOFTWARE.`;
       $('lpSub').dataset.en = n ? `${n} subject${n === 1 ? '' : 's'}${ne ? (daysTo(ne.ex) === 0 ? ' · exam today' : ` · ${daysTo(ne.ex)} day${daysTo(ne.ex) === 1 ? '' : 's'} to the next exam`) : ''}` : 'Plan your study phase in half days: morning and afternoon, no clock times.';
       $('lpPlanBtn').hidden = !exams().some(e => e.ex > todayISO());
       const fc = $('lpFriends'); if(fc){ const dest = n ? document.querySelector('#lpMain .lp-aside') : $('lpEmpty'); if(n){ if(fc.parentNode !== dest) dest.appendChild(fc); } else if(fc.previousElementSibling !== dest) dest.after(fc); }
-      renderTodayBar(); renderMiss(); renderTimeline(); renderSubjects(); renderCalendar(); renderReview(); renderRoomBtns(); if(typeof renderFriends === 'function') try{ renderFriends(); }catch(e){} applyLang(lang);
+      renderTodayBar(); renderMiss(); renderTimeline(); renderSubjects(); renderCalendar(); renderReview(); renderRoomBtns(); if(typeof renderFriends === 'function') try{ renderFriends(); }catch(e){} applyLang(lang); requestAnimationFrame(fitAside);
     }
+    // on wide screens the left column is exactly as tall as the calendar; the subject list scrolls inside it
+    function fitAside(){
+      const a = document.querySelector('#lpMain .lp-aside'), c = document.querySelector('#lpMain .lp-calcard'), l = $('lpSubjects'); if(!a || !c || !l) return;
+      const side = !$('lpMain').hidden && Math.abs(a.getBoundingClientRect().top - c.getBoundingClientRect().top) < 4 && innerWidth > 760;
+      a.classList.toggle('fit', side);
+      if(!side){ a.style.height = ''; l.style.maxHeight = ''; fadeSubj(); return; }
+      const others = [...a.children].filter(x => x !== l).reduce((h, x) => h + x.getBoundingClientRect().height, 0) + 10 * (a.children.length - 1);
+      const one = (l.firstElementChild ? l.firstElementChild.getBoundingClientRect().height : 120) + 4;
+      const avail = Math.max(one, c.getBoundingClientRect().height - others);
+      l.style.maxHeight = avail + 'px'; a.style.height = ''; fadeSubj();
+    }
+    function fadeSubj(){ const l = $('lpSubjects'); if(!l) return; const over = l.scrollHeight - l.clientHeight > 2;
+      l.classList.toggle('ft', over && l.scrollTop > 2); l.classList.toggle('fb', over && l.scrollTop < l.scrollHeight - l.clientHeight - 2); }
+    $('lpSubjects').addEventListener('scroll', fadeSubj, { passive:true });
+    addEventListener('resize', () => fitAside());
+    if(window.ResizeObserver){ const ro = new ResizeObserver(() => fitAside()); const cc = document.querySelector('#lpMain .lp-calcard'); if(cc) ro.observe(cc); const fc = $('lpFriends'); if(fc) ro.observe(fc); }
     function renderStudy(){ renderStudyCard(); renderStudyPage(); applyLayout(); if(typeof renderLive === 'function') try{ renderLive(); }catch(e){} applyLang(lang); }
 
     // ---------- half-day picker ----------
@@ -8156,7 +8249,7 @@ SOFTWARE.`;
         }
         if(added.length) toast(added.length === 1 ? `${added[0]} ist jetzt in deiner Freundesliste.` : `${added.length} neue Lernfreunde.`, added.length === 1 ? `${added[0]} is now in your friends list.` : `${added.length} new study friends.`);
       }catch(e){}
-      frBusy = false; renderFriends();
+      frBusy = false; renderFriends(); if(typeof fitAside === 'function') requestAnimationFrame(fitAside);
     }
     setInterval(() => { if(fr && fr.me && location.hash === '#lernplan' && !document.hidden) frPull(); }, 2 * 60000);
     window.addEventListener('hashchange', () => { if(location.hash === '#lernplan') frPull(); });
