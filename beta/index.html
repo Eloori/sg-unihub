@@ -1720,6 +1720,16 @@
   }
   .lp-chip{ max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   @media (max-width:560px){ .lp-today{ flex-wrap:wrap; row-gap:6px; } .lp-half{ width:100%; } .lp-today-s{ flex:1 1 140px; } }
+  #lpMain{ display:flex; flex-direction:column; gap:20px; } #lpMain[hidden]{ display:none !important; }
+  .lp-planbtn{ gap:8px; } .lp-planbtn svg{ width:18px; height:18px; } .lp-planbtn[hidden]{ display:none; }
+  .lp-calr{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .lp-note{ margin:0; font-size:.84rem; font-weight:600; color:var(--accent); background:var(--accent-soft); border-radius:10px; padding:8px 12px; } .lp-note[hidden]{ display:none; }
+  .lp-avail{ display:grid; grid-template-columns:30px repeat(7, minmax(0, 1fr)); gap:6px; max-width:460px; }
+  .lp-avh{ font-size:.72rem; font-weight:800; color:var(--text-2); text-align:center; align-self:center; } .lp-avail > .lp-avh:nth-child(9n+1){ text-align:left; }
+  .lp-avail button{ height:32px; border-radius:8px; border:1px dashed var(--line); background:transparent; cursor:pointer; }
+  .lp-avail button.on{ background:var(--accent); border:1px solid var(--accent); }
+  .lp-wlist{ display:flex; flex-direction:column; gap:8px; } .lp-wrow{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font-size:.9rem; font-weight:600; } .lp-wrow > span{ display:flex; align-items:center; gap:8px; }
+  .lp-wrow .d2-seg button{ min-height:32px; padding:0 10px; font-size:.78rem; }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -1973,7 +1983,7 @@
                 <button type="button" class="d2-datebtn" id="d2DlPick" data-de-title="Kalender öffnen" data-en-title="Open calendar" aria-label="Kalender"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"/></svg></button>
                 <input type="date" id="d2DlNative" class="d2-datenative" tabindex="-1" aria-hidden="true"></div>
               <small class="d2-datehint" id="d2DlHint"></small></div>
-            <label class="d2-fl"><span data-de="Uhrzeit (optional)" data-en="Time (optional)"></span><input class="d2-input" id="d2DlTime" type="time"></label>
+            <label class="d2-fl"><span data-de="Uhrzeit (optional)" data-en="Time (optional)"></span><input class="d2-input lp-time" id="d2DlTime" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="09:15"></label>
           </div>
           <div class="d2-fl"><span data-de="Art" data-en="Type"></span>
             <div class="d2-seg" id="d2DlKind">
@@ -2231,7 +2241,8 @@
           </div>
           <div class="lp-actions">
             <a class="d2-btn ghost" id="lpExamLink" href="https://compass.unisg.ch" target="_blank" rel="noopener" data-goatcounter-click="study-exam-overview"><span data-de="Prüfungsübersicht HSG" data-en="HSG exam overview"></span> ↗</a>
-            <button type="button" class="d2-btn" data-lp-add data-de="+ Fach" data-en="+ Subject"></button>
+            <button type="button" class="d2-btn ghost" data-lp-add data-de="+ Fach" data-en="+ Subject"></button>
+            <button type="button" class="d2-btn lp-planbtn" id="lpPlanBtn" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></svg><span data-de="Plan vorschlagen" data-en="Suggest a plan"></span></button>
           </div>
         </header>
 
@@ -2255,7 +2266,8 @@
               <button type="button" class="lp-addsubj" data-lp-add data-de="+ Fach mit Prüfungsdatum" data-en="+ Subject with exam date"></button>
             </aside>
             <section class="d2-card lp-calcard">
-              <div class="lp-calhead"><h3 class="d2-h" id="lpMonthT"></h3><div class="d2-seg lp-months" id="lpMonths"></div></div>
+              <div class="lp-calhead"><h3 class="d2-h" id="lpMonthT"></h3><div class="lp-calr"><button type="button" class="d2-qskip" id="lpUndo" hidden data-de="Vorschlag rückgängig" data-en="Undo suggestion"></button><div class="d2-seg lp-months" id="lpMonths"></div></div></div>
+              <p class="lp-note" id="lpNote" hidden></p>
               <div class="lp-cal" id="lpCal"></div>
               <p class="lp-muted lp-legend" data-de="Halbtag antippen: ein oder zwei Fächer wählen und erledigt abhaken. Pläne ändern sich, du kannst jederzeit umstellen." data-en="Tap a half day: pick one or two subjects and tick it off when done. Plans change, you can switch any time."></p>
             </section>
@@ -2913,8 +2925,8 @@
         <label class="d2-fl lp-span2"><span data-de="Fach" data-en="Subject"></span><input class="d2-input" id="lpSN" maxlength="40" autocomplete="off" data-de-ph="z. B. Makroökonomie" data-en-ph="e.g. Macroeconomics"></label>
         <div class="d2-fl lp-span2"><span data-de="Farbe" data-en="Colour"></span><div class="lp-cols" id="lpSCol" role="radiogroup"></div></div>
         <label class="d2-fl"><span data-de="Prüfungsdatum" data-en="Exam date"></span><input class="d2-input" id="lpSEx" inputmode="numeric" autocomplete="off" maxlength="10" data-de-ph="TT.MM.JJJJ" data-en-ph="DD.MM.YYYY"></label>
-        <label class="d2-fl"><span data-de="Uhrzeit (optional)" data-en="Time (optional)"></span><input class="d2-input" id="lpSTm" type="time"></label>
-        <label class="d2-fl"><span data-de="Dauer in Minuten (optional)" data-en="Duration in minutes (optional)"></span><input class="d2-input" id="lpSDu" type="number" min="10" max="600" inputmode="numeric" data-de-ph="z. B. 120" data-en-ph="e.g. 120"></label>
+        <label class="d2-fl"><span data-de="Beginn (optional)" data-en="Start (optional)"></span><input class="d2-input lp-time" id="lpSTm" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="09:15"></label>
+        <div class="d2-fl"><label for="lpSEnd" data-de="Ende (optional)" data-en="End (optional)"></label><input class="d2-input lp-time" id="lpSEnd" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="11:15"><small class="d2-datehint" id="lpSDur"></small></div>
         <label class="d2-fl"><span data-de="Raum (optional)" data-en="Room (optional)"></span><input class="d2-input" id="lpSRm" maxlength="40" autocomplete="off" data-de-ph="z. B. 01-012" data-en-ph="e.g. 01-012"></label>
         <label class="d2-fl"><span data-de="Sitzplatz (optional)" data-en="Seat (optional)"></span><input class="d2-input" id="lpSSeat" maxlength="20" autocomplete="off" data-de-ph="z. B. 37" data-en-ph="e.g. 37"></label>
         <div class="d2-fl"><span data-de="Gewichtung" data-en="Weight"></span><div class="d2-seg" id="lpSW"><button type="button" data-w="0" data-de="Weniger" data-en="Less"></button><button type="button" data-w="1" data-de="Normal" data-en="Normal"></button><button type="button" data-w="2" data-de="Mehr" data-en="More"></button></div></div>
@@ -2941,6 +2953,23 @@
       <p class="d2-adderr" id="lpSErr" hidden></p>
       <div class="lp-foot"><button type="button" class="d2-qskip lp-del" id="lpSDel" data-de="Fach löschen" data-en="Delete subject"></button>
         <span class="lp-foot-r"><button type="button" class="d2-btn ghost" id="lpSCancel" data-de="Abbrechen" data-en="Cancel"></button><button type="button" class="d2-btn" id="lpSSave" data-de="Speichern" data-en="Save"></button></span></div>
+    </div>
+  </div>
+  <div class="d2-modal" id="lpPlanModal" hidden>
+    <div class="d2-dialog lp-subjdlg" role="dialog" aria-modal="true" aria-labelledby="lpPlanT">
+      <div class="lp-dh"><h3 class="d2-h sm" id="lpPlanT" data-de="Plan vorschlagen" data-en="Suggest a plan"></h3><button type="button" class="ctrl-btn" id="lpPlanClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div>
+      <p class="lp-muted" data-de="Alles optional. sg/unihub füllt nur leere Halbtage bis zu jeder Prüfung, mehr kurz davor. Bestehende Einträge bleiben." data-en="All optional. sg/unihub only fills empty half days up to each exam, more shortly before. Existing entries stay."></p>
+      <div class="lp-sec"><b data-de="Rhythmus" data-en="Rhythm"></b>
+        <div class="d2-seg" id="lpPRhythm"><button type="button" data-r="half" data-de="Halbtage abwechseln" data-en="Alternate half days"></button><button type="button" data-r="day" data-de="Ganze Tage" data-en="Whole days"></button><button type="button" data-r="mixed" data-de="Gemischt" data-en="Mixed"></button></div></div>
+      <div class="lp-sec"><b data-de="Wann lernst du normalerweise?" data-en="When do you usually study?"></b>
+        <div class="lp-avail" id="lpPAvail"></div>
+        <small class="lp-muted" data-de="Antippen zum Ein- und Ausschalten, zum Beispiel Sonntagnachmittag frei." data-en="Tap to switch on or off, for example Sunday afternoon off."></small></div>
+      <div class="lp-sec"><b data-de="Freie Tage" data-en="Days off"></b>
+        <div class="lp-tags" id="lpPFree"></div>
+        <div class="lp-addrow"><input class="d2-input" id="lpPFreeIn" inputmode="numeric" autocomplete="off" maxlength="10" data-de-ph="TT.MM.JJJJ" data-en-ph="DD.MM.YYYY"><button type="button" class="d2-btn ghost" id="lpPFreeAdd" data-de="Hinzufügen" data-en="Add"></button></div></div>
+      <div class="lp-sec"><b data-de="Wie viel Zeit pro Fach?" data-en="How much time per subject?"></b><div class="lp-wlist" id="lpPW"></div></div>
+      <p class="d2-adderr" id="lpPErr" hidden></p>
+      <div class="lp-foot"><span></span><span class="lp-foot-r"><button type="button" class="d2-btn ghost" id="lpPCancel" data-de="Abbrechen" data-en="Cancel"></button><button type="button" class="d2-btn" id="lpPGo" data-de="Vorschlag erstellen" data-en="Create suggestion"></button></span></div>
     </div>
   </div>
   </main>
@@ -6085,7 +6114,7 @@ SOFTWARE.`;
     $('d2DlNative').addEventListener('change', () => { const v = $('d2DlNative').value; if(/^\d{4}-\d{2}-\d{2}$/.test(v)){ $('d2DlDate').value = fmtDl(v); $('d2DlErr').hidden = true; dlHint(); } });
     function closeDl(){ $('d2DlModal').hidden = true; document.body.style.overflow = ''; }
     function readDl(){
-      const t = $('d2DlName').value.trim(), pd = parseDl($('d2DlDate').value), tm = $('d2DlTime').value, d = pd.iso;
+      const t = $('d2DlName').value.trim(), pd = parseDl($('d2DlDate').value), tm = parseTm($('d2DlTime').value) || '', d = pd.iso;
       if(d) $('d2DlDate').value = fmtDl(d);
       const err = !t ? ['Bitte gib an, was ansteht.', 'Please say what is due.'] : pd.err === 'empty' ? ['Bitte gib ein Datum ein, z. B. 06.12.2026.', 'Please enter a date, e.g. 06.12.2026.']
         : pd.err === 'bad' ? ['Dieses Datum gibt es nicht. Format: TT.MM.JJJJ', "That date doesn't exist. Format: DD.MM.YYYY"] : pd.err === 'past' ? ['Das Datum liegt in der Vergangenheit.', 'That date is in the past.'] : null;
@@ -6751,18 +6780,19 @@ SOFTWARE.`;
           <button type="button" class="lp-mini" data-lp-slot="${t}|${h}" ${tx(ids.length ? 'Tauschen' : 'Planen', ids.length ? 'Swap' : 'Plan')}></button></div>`; };
       const ids = [...new Set([...slot(t, 'a'), ...slot(t, 'p')])];
       const links = ids.flatMap(id => (subj(id).links || []).slice(0, 3)).slice(0, 5);
-      const todos = ids.flatMap(id => (subj(id).todos || []).filter(x => !x.d).map(x => ({ x, s:subj(id) })));
+      const tIds = ids.length ? ids : exams().filter(e => e.ex >= t).map(e => e.s.id).concat(study.subjects.filter(s => !s.ex).map(s => s.id));
+      const todos = tIds.flatMap(id => (subj(id).todos || []).filter(x => !x.d).map(x => ({ x, s:subj(id) })));
       el.innerHTML = `<div class="lp-card">
         <div class="lp-col"><div class="lp-hrow"><h2 class="d2-h" ${tx('Lernplan heute', 'Study plan today')}></h2><a href="#lernplan" data-view-link="lernplan" class="lp-more" ${tx('Ganzer Plan →', 'Full plan →')}></a></div>
           ${row('a', ['Vormittag', 'Morning'])}${row('p', ['Nachmittag', 'Afternoon'])}
           ${links.length ? `<div class="lp-links">${links.map(linkChip).join('')}</div>` : ''}</div>
         <div class="lp-col lp-sep">${ne ? `<span class="lp-lab" ${tx('Nächste Prüfung', 'Next exam')}></span>
           <div class="lp-count"><b>${daysTo(ne.ex)}</b><span ${tx(daysTo(ne.ex) === 1 ? 'Tag' : 'Tage', daysTo(ne.ex) === 1 ? 'day' : 'days')}></span></div>
-          <div class="lp-ne"><span class="lp-dot" style="--sc:${scol(ne.s)}"></span><b>${esc(ne.s.n)}</b></div><small>${esc(fmtDay(ne.ex, { weekday:'long', day:'numeric', month:'long' }))}${ne.s.tm ? ', ' + esc(ne.s.tm) : ''}</small>`
+          <div class="lp-ne"><span class="lp-dot" style="--sc:${scol(ne.s)}"></span><b>${esc(ne.s.n)}</b></div><small>${esc(fmtDay(ne.ex, { weekday:'long', day:'numeric', month:'long' }))}${ne.s.tm ? ', ' + esc(ne.s.tm) + (ne.s.te ? (L() === 'en' ? ' to ' : ' bis ') + esc(ne.s.te) : '') : ''}${ne.s.rm ? ' · ' + esc(ne.s.rm) : ''}</small>`
           : `<span class="lp-lab" ${tx('Nächste Prüfung', 'Next exam')}></span><p class="lp-muted" ${tx('Trag bei deinen Fächern das Prüfungsdatum ein.', 'Add the exam date to your subjects.')}></p>`}</div>
-        <div class="lp-col lp-sep"><span class="lp-lab" ${tx('ToDos für heute', 'To-dos for today')}></span>
+        <div class="lp-col lp-sep"><span class="lp-lab" ${ids.length ? tx('ToDos für heute', 'To-dos for today') : tx('Offene ToDos', 'Open to-dos')}></span>
           ${todos.length ? todos.slice(0, 4).map(({ x, s }) => `<label class="lp-todo"><input type="checkbox" data-lp-todo="${s.id}|${x.id}"><span style="--sc:${scol(s)}">${esc(x.t)}</span></label>`).join('') + (todos.length > 4 ? `<small class="lp-muted" ${tx(`und ${todos.length - 4} weitere`, `and ${todos.length - 4} more`)}></small>` : '')
-            : `<p class="lp-muted" ${tx(ids.length ? 'Keine offenen ToDos für die Fächer von heute.' : 'Heute ist nichts geplant.', ids.length ? "No open to-dos for today's subjects." : 'Nothing planned today.')}></p>`}</div></div>`;
+            : `<p class="lp-muted" ${tx(ids.length ? 'Keine offenen ToDos für die Fächer von heute.' : 'Keine offenen ToDos.', ids.length ? "No open to-dos for today's subjects." : 'No open to-dos.')}></p>`}</div></div>`;
     }
 
     // ---------- Lernplan page ----------
@@ -6822,6 +6852,7 @@ SOFTWARE.`;
       $('lpEmpty').hidden = !!n; $('lpMain').hidden = !n;
       $('lpSub').dataset.de = n ? `${n} ${n === 1 ? 'Fach' : 'Fächer'}${ne ? ` · noch ${daysTo(ne.ex)} Tage bis zur nächsten Prüfung` : ''}` : 'Plane deine Lernphase in Halbtagen: Vormittag und Nachmittag, ohne Uhrzeiten.';
       $('lpSub').dataset.en = n ? `${n} subject${n === 1 ? '' : 's'}${ne ? ` · ${daysTo(ne.ex)} days to the next exam` : ''}` : 'Plan your study phase in half days: morning and afternoon, no clock times.';
+      $('lpPlanBtn').hidden = !exams().some(e => e.ex > todayISO());
       renderTimeline(); renderSubjects(); renderCalendar(); applyLang(lang);
     }
     function renderStudy(){ renderStudyCard(); renderStudyPage(); applyLayout(); applyLang(lang); }
@@ -6856,7 +6887,7 @@ SOFTWARE.`;
       const s = id ? subj(id) : null;
       lpS = s ? JSON.parse(JSON.stringify(s)) : { id:'s' + Date.now().toString(36), n:'', c:study.subjects.length % SC.length, ex:'', tm:'', du:'', rm:'', seat:'', chk:['Legi','Taschenrechner'], links:[], w:1, todos:[], notes:'' };
       lpS.isNew = !s;
-      $('lpSN').value = lpS.n; $('lpSEx').value = lpS.ex ? fmtDl(lpS.ex) : ''; $('lpSTm').value = lpS.tm || ''; $('lpSDu').value = lpS.du || '';
+      $('lpSN').value = lpS.n; $('lpSEx').value = lpS.ex ? fmtDl(lpS.ex) : ''; $('lpSTm').value = lpS.tm || ''; $('lpSEnd').value = lpS.te || ''; lpDur();
       $('lpSRm').value = lpS.rm || ''; $('lpSSeat').value = lpS.seat || ''; $('lpSNotes').value = lpS.notes || '';
       $('lpSErr').hidden = true; $('lpSDel').hidden = lpS.isNew;
       $('lpSTitle').dataset.de = lpS.isNew ? 'Fach hinzufügen' : lpS.n; $('lpSTitle').dataset.en = lpS.isNew ? 'Add subject' : lpS.n;
@@ -6875,10 +6906,25 @@ SOFTWARE.`;
       $('lpSTodos').innerHTML = [...open, ...done].map(x => `<div class="lp-trow${x.d ? ' done' : ''}"><label><input type="checkbox" data-lp-tchk="${x.id}"${x.d ? ' checked' : ''}><span>${esc(x.t)}</span></label><button type="button" data-lp-tdel="${x.id}" aria-label="Löschen">×</button></div>`).join('');
       $('lpSCol').style.setProperty('--sc', SC[lpS.c]);
     }
+    // time fields: type 0915 or 9.15 and get 09:15
+    function parseTm(v){ v = (v || '').trim(); if(!v) return null;
+      const d = v.replace(/\D/g, ''); let h, mi;
+      if(/^\d{1,2}$/.test(d) && !/[:.]/.test(v)){ h = +d; mi = 0; } else if(d.length === 3){ h = +d[0]; mi = +d.slice(1); } else if(d.length === 4){ h = +d.slice(0, 2); mi = +d.slice(2); } else return null;
+      if(h > 23 || mi > 59) return null; return String(h).padStart(2, '0') + ':' + String(mi).padStart(2, '0'); }
+    const durOf = (a, b) => { if(!a || !b) return 0; const m = (+b.slice(0, 2) * 60 + +b.slice(3)) - (+a.slice(0, 2) * 60 + +a.slice(3)); return m > 0 ? m : 0; };
+    function lpDur(){ const a = parseTm($('lpSTm').value), b = parseTm($('lpSEnd').value), d = durOf(a, b), h = $('lpSDur');
+      h.dataset.de = d ? `Dauer: ${d} Minuten` : (a && b ? 'Ende liegt vor dem Beginn' : ''); h.dataset.en = d ? `Duration: ${d} minutes` : (a && b ? 'End is before start' : ''); h.classList.toggle('bad', !!(a && b && !d)); h.textContent = L() === 'en' ? h.dataset.en : h.dataset.de; }
+    document.addEventListener('input', e => {
+      const el = e.target; if(!el.classList || !el.classList.contains('lp-time')) return;
+      if(e.inputType === 'insertText' && /\d/.test(e.data || '') && el.selectionStart === el.value.length && /^\d{2}$/.test(el.value)) el.value += ':';
+      if(e.inputType === 'insertText' && /[.,\s]/.test(e.data || '')) el.value = el.value.replace(/[.,\s]/g, ':').replace(/:{2,}/g, ':');
+      if(el.id === 'lpSTm' || el.id === 'lpSEnd') lpDur();
+    });
+    document.addEventListener('focusout', e => { const el = e.target; if(!el.classList || !el.classList.contains('lp-time')) return; const t = parseTm(el.value); if(t) el.value = t; if(el.id === 'lpSTm' || el.id === 'lpSEnd') lpDur(); });
     function closeSubject(){ $('lpSubjModal').hidden = true; document.body.style.overflow = ''; lpS = null; }
     function readSubjForm(){
-      lpS.n = $('lpSN').value.trim().slice(0, 40); lpS.tm = /^\d{2}:\d{2}$/.test($('lpSTm').value) ? $('lpSTm').value : '';
-      const du = parseInt($('lpSDu').value, 10); lpS.du = du > 0 && du < 600 ? du : '';
+      lpS.n = $('lpSN').value.trim().slice(0, 40); lpS.tm = parseTm($('lpSTm').value) || ''; lpS.te = parseTm($('lpSEnd').value) || '';
+      lpS.du = durOf(lpS.tm, lpS.te) || '';
       lpS.rm = $('lpSRm').value.trim().slice(0, 40); lpS.seat = $('lpSSeat').value.trim().slice(0, 20); lpS.notes = $('lpSNotes').value.slice(0, 2000);
       const v = $('lpSEx').value.trim(); if(!v) lpS.ex = ''; else { const pd = parseDl(v); if(pd.iso) lpS.ex = pd.iso; else return pd.err; }
       return null;
@@ -6922,7 +6968,77 @@ SOFTWARE.`;
       saveStudy(); closeSubject(); renderStudy();
     });
     $('lpSClose').addEventListener('click', closeSubject); $('lpSCancel').addEventListener('click', closeSubject);
-    document.addEventListener('keydown', e => { if(e.key !== 'Escape') return; if(!$('lpSlotModal').hidden) closeSlot(); else if(!$('lpSubjModal').hidden) closeSubject(); });
+    document.addEventListener('keydown', e => { if(e.key !== 'Escape') return; if(!$('lpSlotModal').hidden) closeSlot(); else if(!$('lpSubjModal').hidden) closeSubject(); else if(!$('lpPlanModal').hidden) closePlan(); });
+
+    // ---------- plan suggestion: fills empty half days only ----------
+    const PREF_DEF = { r:'half', av:[[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,0]], free:[] };   // av index: Mon..Sun, [am, pm]
+    let lpP = null, lpLastGen = null;
+    function openPlan(){
+      lpP = JSON.parse(JSON.stringify(Object.assign({}, PREF_DEF, study.prefs || {})));
+      lpP.w = {}; study.subjects.forEach(s => { lpP.w[s.id] = s.w == null ? 1 : s.w; });
+      $('lpPErr').hidden = true; renderPlanForm(); $('lpPlanModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang);
+    }
+    function renderPlanForm(){
+      $('lpPRhythm').querySelectorAll('[data-r]').forEach(b => b.classList.toggle('on', b.dataset.r === lpP.r));
+      const dn = L() === 'en' ? ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] : ['Mo','Di','Mi','Do','Fr','Sa','So'];
+      $('lpPAvail').innerHTML = `<span></span>${dn.map(d => `<span class="lp-avh">${d}</span>`).join('')}` + [0, 1].map(h => `<span class="lp-avh">${h ? (L() === 'en' ? 'PM' : 'NM') : (L() === 'en' ? 'AM' : 'VM')}</span>` + lpP.av.map((a, i) => `<button type="button" class="${a[h] ? 'on' : ''}" data-av="${i}|${h}" aria-pressed="${!!a[h]}" aria-label="${dn[i]} ${h ? 'NM' : 'VM'}"></button>`).join('')).join('');
+      $('lpPFree').innerHTML = lpP.free.slice().sort().map((d, i) => `<span class="lp-tag">${esc(fmtDay(d))}<button type="button" data-free-del="${d}" aria-label="Entfernen">×</button></span>`).join('');
+      $('lpPW').innerHTML = study.subjects.filter(s => s.ex && s.ex > todayISO()).map(s => `<div class="lp-wrow"><span><span class="lp-dot" style="--sc:${scol(s)}"></span>${esc(s.n)}</span><div class="d2-seg">${[['Weniger','Less'],['Normal','Normal'],['Mehr','More']].map((t, k) => `<button type="button" class="${lpP.w[s.id] === k ? 'on' : ''}" data-pw="${s.id}|${k}" ${tx(t[0], t[1])}></button>`).join('')}</div></div>`).join('');
+      applyLang(lang);
+    }
+    function closePlan(){ $('lpPlanModal').hidden = true; document.body.style.overflow = ''; lpP = null; }
+    $('lpPlanModal').addEventListener('click', e => {
+      if(e.target === $('lpPlanModal')){ closePlan(); return; }
+      const r = e.target.closest('[data-r]'); if(r){ lpP.r = r.dataset.r; renderPlanForm(); return; }
+      const a = e.target.closest('[data-av]'); if(a){ const [i, h] = a.dataset.av.split('|'); lpP.av[+i][+h] = lpP.av[+i][+h] ? 0 : 1; renderPlanForm(); return; }
+      const f = e.target.closest('[data-free-del]'); if(f){ lpP.free = lpP.free.filter(d => d !== f.dataset.freeDel); renderPlanForm(); return; }
+      const w = e.target.closest('[data-pw]'); if(w){ const [id, k] = w.dataset.pw.split('|'); lpP.w[id] = +k; renderPlanForm(); return; }
+    });
+    $('lpPFreeAdd').addEventListener('click', () => { const v = $('lpPFreeIn').value.trim(); if(!v) return; const pd = parseDl(v);
+      if(!pd.iso){ const e = $('lpPErr'); e.dataset.de = 'Ungültiges Datum. Format: TT.MM.JJJJ'; e.dataset.en = 'Invalid date. Format: DD.MM.YYYY'; e.hidden = false; applyLang(lang); return; }
+      if(!lpP.free.includes(pd.iso)) lpP.free.push(pd.iso); $('lpPFreeIn').value = ''; $('lpPErr').hidden = true; renderPlanForm(); });
+    $('lpPFreeIn').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('lpPFreeAdd').click(); } });
+    $('lpPlanClose').addEventListener('click', closePlan); $('lpPCancel').addEventListener('click', closePlan);
+    $('lpPlanBtn').addEventListener('click', openPlan);
+    function suggestPlan(pr){
+      const t = todayISO(), WF = [0.6, 1, 1.6], ex = exams().filter(e => e.ex > t);
+      if(!ex.length) return [];
+      const last = ex[ex.length - 1].ex, made = [], need = {}, got = {};
+      ex.forEach(e => { need[e.s.id] = 0; got[e.s.id] = 0; });
+      // count already planned half days per subject (from today on) so the suggestion balances around them
+      Object.keys(study.plan).forEach(iso => { if(iso < t) return; ['a','p'].forEach(h => slot(iso, h).forEach(id => { if(id in got) got[id] += 1 / slot(iso, h).length; })); });
+      for(let iso = t; iso < last; iso = addDays(iso, 1)){
+        const wd = (new Date(iso + 'T12:00').getDay() + 6) % 7;
+        if(pr.free.includes(iso) || ex.some(e => e.ex === iso)) continue;
+        const elig = ex.filter(e => e.ex > iso);
+        if(!elig.length) continue;
+        // demand grows towards each exam: weight x (1 + up to 2 in the last 3 weeks)
+        elig.forEach(e => { const dl = daysTo(e.ex) - daysTo(iso); need[e.s.id] += WF[pr.w[e.s.id] == null ? 1 : pr.w[e.s.id]] * (1 + 2 * Math.max(0, (28 - dl) / 28)); });
+        const pick = excl => { let best = null, bv = -1e9;
+          elig.forEach(e => { const id = e.s.id; if(excl && excl === id && elig.length > 1) return; const dl = daysTo(e.ex) - daysTo(iso);
+            const v = (need[id] / Math.max(1, Object.values(need).reduce((a, b) => a + b, 0))) - (got[id] / Math.max(1, Object.values(got).reduce((a, b) => a + b, 0) + 1)) + (dl <= 6 ? (7 - dl) * 0.12 : 0) + (dl === 1 ? 10 : 0);
+            if(v > bv){ bv = v; best = id; } }); return best; };
+        let am = null;
+        ['a','p'].forEach((h, hi) => {
+          if(!pr.av[wd][hi] || (iso === t && h === 'a')) return;
+          if(slot(iso, h).length){ if(hi === 0) am = slot(iso, h)[0]; return; }
+          const id = hi === 1 && am && (pr.r === 'day' || elig.find(e => e.s.id === am && daysTo(e.ex) - daysTo(iso) === 1)) ? am : pick(hi === 1 && pr.r === 'half' ? am : null);
+          if(!id) return; if(hi === 0) am = id;
+          const d = study.plan[iso] = study.plan[iso] || {}; d[h] = [id]; d[h + 'd'] = false; got[id] += 1; made.push(iso + '|' + h);
+        });
+      }
+      return made;
+    }
+    $('lpPGo').addEventListener('click', () => {
+      const pr = { r:lpP.r, av:lpP.av, free:lpP.free };
+      study.prefs = pr; study.subjects.forEach(s => { if(lpP.w[s.id] != null) s.w = lpP.w[s.id]; });
+      lpLastGen = suggestPlan(Object.assign({ w:lpP.w }, pr)); saveStudy(); trackEvent('study-suggest');
+      closePlan(); renderStudy();
+      const n = $('lpNote'); n.dataset.de = lpLastGen.length ? `${lpLastGen.length} Halbtage geplant. Tippe einen Halbtag an, um ihn zu ändern.` : 'Es gab keine leeren Halbtage zu füllen.'; n.dataset.en = lpLastGen.length ? `${lpLastGen.length} half days planned. Tap a half day to change it.` : 'There were no empty half days to fill.'; n.hidden = false;
+      $('lpUndo').hidden = !lpLastGen.length; applyLang(lang);
+    });
+    $('lpUndo').addEventListener('click', () => { (lpLastGen || []).forEach(k => { const [iso, h] = k.split('|'); const d = study.plan[iso]; if(d && !d[h + 'd']) setSlot(iso, h, [], false); });
+      lpLastGen = null; saveStudy(); $('lpUndo').hidden = true; $('lpNote').hidden = true; renderStudy(); });
 
     // ---------- clicks on the page and on the dashboard card ----------
     document.addEventListener('click', e => {
