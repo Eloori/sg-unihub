@@ -8189,7 +8189,8 @@ SOFTWARE.`;
     async function sealK(k, obj){ const iv = crypto.getRandomValues(new Uint8Array(12)); return b64u(iv) + '.' + b64u(await crypto.subtle.encrypt({ name:'AES-GCM', iv }, await aesK(k), enc.encode(JSON.stringify(obj)))); }
     async function openK(k, s){ const [iv, ct] = String(s).split('.'); return JSON.parse(dec.decode(await crypto.subtle.decrypt({ name:'AES-GCM', iv:unb64u(iv) }, await aesK(k), unb64u(ct)))); }
     async function frApi(body){ const r = await fetch(FN + 'friends', { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify(body) }); if(!r.ok) throw new Error(r.status); return r.json(); }
-    const frLink = () => fr && fr.me ? location.origin + location.pathname + '#f=' + fr.me.id + '.' + fr.me.key : '';
+    // invites go through /lernen/, a tiny page with its own link preview that passes the # straight to the app
+    const frLink = () => fr && fr.me ? location.origin + location.pathname.replace(/[^/]*$/, '') + 'lernen/#f=' + fr.me.id + '.' + fr.me.key : '';
     const avc = c => AVC[Math.abs(+c || 0) % AVC.length];
     const ini = n => (String(n || '?').trim()[0] || '?').toUpperCase();
     // profile pictures: a fixed set of symbols (no uploads), drawn on the chosen colour; '' means the initial
