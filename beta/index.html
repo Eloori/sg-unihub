@@ -3111,8 +3111,8 @@
       <div class="lp-sec" id="lpPushMOpts"><b data-de="Wie früh?" data-en="How early?"></b>
         <div class="d2-seg" id="lpPushLead"><button type="button" data-lead="30" data-de="30 Min." data-en="30 min"></button><button type="button" data-lead="60" data-de="1 Std." data-en="1 h"></button><button type="button" data-lead="90" data-de="1,5 Std." data-en="1.5 h"></button></div>
         <div class="lp-pushst">
-          <label class="d2-fl"><span data-de="Vormittag ab" data-en="Morning from"></span><input class="d2-input lp-time" id="lpPushA" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="09:00"></label>
-          <label class="d2-fl"><span data-de="Nachmittag ab" data-en="Afternoon from"></span><input class="d2-input lp-time" id="lpPushP" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="14:00"></label>
+          <label class="d2-fl"><span data-de="Vormittag ab" data-en="Morning from"></span><input class="d2-input lp-time" id="lpPushA" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="08:00"></label>
+          <label class="d2-fl"><span data-de="Nachmittag ab" data-en="Afternoon from"></span><input class="d2-input lp-time" id="lpPushP" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="13:00"></label>
           <label class="d2-fl" id="lpPushEW"><span data-de="Abend ab" data-en="Evening from"></span><input class="d2-input lp-time" id="lpPushE" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="19:00"></label>
         </div></div>
       <div class="lp-donerow"><span><span data-de="Sonntags-Rückblick" data-en="Sunday review"></span><small class="lp-muted lp-block" data-de="Deine Woche auf einen Blick, nur in Wochen mit Lernplan." data-en="Your week at a glance, only in weeks with a plan."></small></span><button type="button" class="d2-switch" role="switch" aria-checked="false" id="lpPushS" aria-label="Sonntags-Rückblick"></button></div>
@@ -7172,7 +7172,8 @@ SOFTWARE.`;
 
     // ---------- reminders (web rem): only the browser's rem channel and the times leave the device ----------
     const PUSH_KEY = 'sgunihub-push-v1', VAPID = 'BATt3IX-erwfeUvcntH_H6I_4jotUvYmKZ5GMCu4_VwWaqE5iA_IcIYRgh_7QklPPmlH7s2D1K0rEQYTzmbsngI';
-    let rem = Object.assign({ on:false, m:true, s:true, lead:60, st:{ a:'09:00', p:'14:00', e:'19:00' }, sh:'19:00' }, store.get(PUSH_KEY, {}));
+    let rem = Object.assign({ on:false, m:true, s:true, lead:60, st:{ a:'08:00', p:'13:00', e:'19:00' }, sh:'19:00' }, store.get(PUSH_KEY, {}));
+    if(rem.st && rem.st.a === '09:00' && rem.st.p === '14:00') rem.st = Object.assign({}, rem.st, { a:'08:00', p:'13:00' });
     const savePush = () => store.set(PUSH_KEY, rem);
     const pushOK = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
     const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
@@ -7182,7 +7183,7 @@ SOFTWARE.`;
       const out = [], now = Date.now(), t = todayISO();
       const at = (iso, hm) => { const [H, M] = hm.split(':').map(Number), d = new Date(iso + 'T12:00'); d.setHours(H, M, 0, 0); return d.getTime(); };
       if(rem.m) for(let i = 0; i < 21; i++){ const iso = addDays(t, i), h = HALVES.find(h => slot(iso, h).length && !slotDone(iso, h)); if(!h) continue;
-        const ms = at(iso, rem.st[h] || '09:00') - rem.lead * 60000; if(ms > now + 60000) out.push({ t:Math.floor(ms / 1000), k:'m' }); }
+        const ms = at(iso, rem.st[h] || '08:00') - rem.lead * 60000; if(ms > now + 60000) out.push({ t:Math.floor(ms / 1000), k:'m' }); }
       if(rem.s) for(let i = 0; i < 63; i++){ const iso = addDays(t, i); if(new Date(iso + 'T12:00').getDay() !== 0) continue;
         const mon = addDays(iso, -6); if(![...Array(7)].some((_, k) => HALVES.some(h => slot(addDays(mon, k), h).length))) continue;
         const ms = at(iso, rem.sh); if(ms > now + 60000) out.push({ t:Math.floor(ms / 1000), k:'s' }); }
@@ -7550,8 +7551,17 @@ SOFTWARE.`;
       const t = todayISO(); study.log = study.log || {}; const d = study.log[t] = study.log[t] || {};
       d[tm.sid] = (d[tm.sid] || 0) + min; saveStudy(); return min;
     }
-    function beep(){ try{ const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 660; g.gain.setValueAtTime(.18, c.currentTime); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + .6); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + .6); }catch(e){} }
-    function notify(de, en){ beep(); try{ if(tm && tm.notify && 'Notification' in window && Notification.permission === 'granted') new Notification('sg/unihub', { body:L() === 'en' ? en : de, icon:'apple-touch-icon-180.png', tag:'sgunihub-timer' }); }catch(e){} }
+    // one audio context, created on the click that starts the timer, so the beep also plays while the tab is in the background
+    let actx = null;
+    function audioInit(){ try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if(actx.state === 'suspended') actx.resume(); }catch(e){} }
+    function beep(){ try{ audioInit(); const c = actx, o = c.createOscillator(), g = c.createGain(); o.frequency.value = 660; g.gain.setValueAtTime(.18, c.currentTime); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + .6); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + .6); }catch(e){} }
+    async function notify(de, en){
+      beep();
+      if(!(tm && tm.notify && 'Notification' in window && Notification.permission === 'granted')) return;
+      const o = { body:L() === 'en' ? en : de, icon:'apple-touch-icon-180.png', tag:'sgunihub-timer', renotify:true };
+      try{ const reg = 'serviceWorker' in navigator && await navigator.serviceWorker.getRegistration(); if(reg){ await reg.showNotification('sg/unihub', o); return; } }catch(e){}
+      try{ new Notification('sg/unihub', o); }catch(e){}
+    }
     function toast(de, en, act){
       const el = $('lpToast'); el.innerHTML = `<span ${tx(de, en)}></span>${act ? `<button type="button" class="d2-btn" data-toast-act ${tx(act.de, act.en)}></button>` : ''}<button type="button" class="lp-toastx" data-toast-x aria-label="Schliessen">×</button>`;
       el.hidden = false; el._act = act && act.fn; applyLang(lang); clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, act ? 15000 : 6000);
@@ -7583,7 +7593,7 @@ SOFTWARE.`;
       if(tm){ $('lpTimer').classList.add('flash'); setTimeout(() => $('lpTimer').classList.remove('flash'), 900); return; }
       if(!study.subjects.length){ location.hash = '#lernplan'; openSubject(null); return; }
       const t = todayISO(), h = new Date().getHours() < 13 ? 'a' : 'p', today = slot(t, h).concat(slot(t, h === 'a' ? 'p' : 'a'));
-      rmSel = { sid:sid || today[0] || (nextExam() || {}).s && nextExam().s.id || study.subjects[0].id, mode:(study.prefs && study.prefs.tm) || 'p50', notify:!!(study.prefs && study.prefs.tn) };
+      rmSel = { sid:sid || today[0] || (nextExam() || {}).s && nextExam().s.id || study.subjects[0].id, mode:(study.prefs && study.prefs.tm) || 'p50', notify:!(study.prefs && study.prefs.tn === false) };
       renderRoom(); $('lpRoomModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang); room();
     }
     function renderRoom(){
@@ -7614,22 +7624,32 @@ SOFTWARE.`;
     });
     $('lpRoomClose').addEventListener('click', closeRoom);
     $('lpRoomGo').addEventListener('click', () => {
+      audioInit();
+      if(rmSel.notify && 'Notification' in window && Notification.permission === 'default'){ try{ Notification.requestPermission(); }catch(e){} }
       study.prefs = Object.assign({}, study.prefs || {}, { tm:rmSel.mode === 'exam' ? (study.prefs && study.prefs.tm) || 'p50' : rmSel.mode, tn:rmSel.notify }); saveStudy();
       tm = { sid:rmSel.sid, mode:rmSel.mode, phase:'work', start:now(), paused:false, pauseAt:0, pausedMs:0, hide:false, notify:rmSel.notify, rid:Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 8) };
       saveTm(); closeRoom(); trackEvent('room-start-' + tm.mode); startTick(); room('beat');
     });
 
     // ---------- running timer ----------
-    function startTick(){ clearInterval(tmTick); renderTimer(); tmTick = setInterval(onTick, 1000); }
+    // Background tabs throttle page timers (up to once a minute, Safari even more), so the end of each phase
+    // is also scheduled in a small worker, whose timers keep running on time while you study in another tab.
+    let tmW = null, tmEnd = 0;
+    function armEnd(){
+      clearTimeout(tmEnd); const ms = tm && !tm.paused && phaseLen() ? Math.max(0, phaseLen() - elapsed()) + 80 : -1;
+      try{ if(!tmW){ tmW = new Worker(URL.createObjectURL(new Blob(["let t;onmessage=e=>{clearTimeout(t);if(e.data>=0)t=setTimeout(()=>postMessage(1),e.data)}"], { type:'text/javascript' }))); tmW.onmessage = () => onTick(); } tmW.postMessage(ms); }catch(e){ tmW = null; }
+      if(ms >= 0) tmEnd = setTimeout(onTick, ms);
+    }
+    function startTick(){ clearInterval(tmTick); renderTimer(); tmTick = setInterval(onTick, 1000); armEnd(); }
     let beatAt = 0;
     function onTick(){
       if(!tm){ clearInterval(tmTick); return; }
       const len = phaseLen();
       if(!tm.paused && len && elapsed() >= len){
-        if(tm.mode === 'exam'){ const min = logWork(len); finishExam(min); return; }
+        if(tm.mode === 'exam'){ notify('Die Zeit für die Altklausur ist um.', 'Time is up for the past exam.'); const min = logWork(len); finishExam(min); return; }
         if(tm.phase === 'work'){ logWork(len); tm.phase = 'break'; notify(`Pause: ${MODES[tm.mode][1]} Minuten. Steh kurz auf.`, `Break: ${MODES[tm.mode][1]} minutes. Stand up for a moment.`); }
         else { tm.phase = 'work'; notify('Pause vorbei. Weiter geht es.', 'Break is over. Back to it.'); }
-        tm.start = now(); tm.pausedMs = 0; saveTm();
+        tm.start = now(); tm.pausedMs = 0; saveTm(); armEnd();
       }
       if(now() - beatAt > 60000 && !document.hidden){ beatAt = now(); room('beat'); }
       renderTimer();
@@ -7664,13 +7684,13 @@ SOFTWARE.`;
       document.title = (tm.hide ? '' : `(${t}) `) + s.n + ' · sg/unihub';
       if(pip) renderPip();
     }
-    function togglePause(){ if(!tm) return; if(tm.paused){ tm.pausedMs += now() - tm.pauseAt; tm.paused = false; } else { tm.paused = true; tm.pauseAt = now(); } saveTm(); renderTimer(); }
+    function togglePause(){ if(!tm) return; if(tm.paused){ tm.pausedMs += now() - tm.pauseAt; tm.paused = false; } else { tm.paused = true; tm.pauseAt = now(); } saveTm(); renderTimer(); armEnd(); }
     function toggleHide(){ if(!tm) return; tm.hide = !tm.hide; saveTm(); renderTimer(); }
     function stopTimer(){
       if(!tm) return;
       if(tm.mode === 'exam'){ const min = logWork(elapsed()); finishExam(min); return; }
       const min = tm.phase === 'work' ? logWork(elapsed()) : 0, sid = tm.sid;
-      room('leave'); tm = null; saveTm(); clearInterval(tmTick); renderTimer(); renderStudy();
+      room('leave'); tm = null; saveTm(); clearInterval(tmTick); armEnd(); renderTimer(); renderStudy();
       const t = todayISO(), h = ['a','p'].find(x => slot(t, x).includes(sid) && !slotDone(t, x)), s = subj(sid);
       const total = ((study.log || {})[t] || {})[sid] || 0;
       if(h && total >= 30) toast(`${min ? min + ' Min. ' : ''}${s ? s.n : ''} gelernt, heute total ${total} Min. Halbtag abhaken?`, `${min ? min + ' min of ' : ''}${s ? s.n : ''} done, ${total} min today. Tick off the half day?`, { de:'Abhaken', en:'Tick off', fn:() => { setSlot(t, h, slot(t, h), true); renderStudy(); } });
