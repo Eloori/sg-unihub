@@ -1761,6 +1761,20 @@
   .lp-toastx{ border:0; background:none; font-size:1.2rem; color:var(--text-2); cursor:pointer; width:30px; height:30px; flex:none; }
   @media (max-width:560px){ .lp-timer{ right:10px; left:10px; bottom:10px; } .lp-tm-t b{ max-width:90px; } .lp-tm-time{ font-size:1.15rem; min-width:60px; } }
   .lp-stat{ flex-wrap:wrap; } .lp-stat > div{ min-width:120px; }
+  /* factsheet */
+  .lp-factdlg{ max-width:680px; }
+  .lp-ft{ display:flex; align-items:center; gap:10px; font-size:1.5rem; margin:0; } .lp-ft .lp-dot{ width:14px; height:14px; background:var(--sc); }
+  .lp-editbtn{ min-height:38px; gap:6px; font-size:.84rem; } .lp-editbtn svg{ width:15px; height:15px; }
+  .lp-facts{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
+  @media (max-width:560px){ .lp-facts{ grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  .lp-fact{ background:var(--bg); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .lp-fact > small:first-child{ font-size:.7rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--text-2); }
+  .lp-fact b{ font-size:1rem; } .lp-fact small{ font-size:.78rem; color:var(--text-2); } .lp-fact small a{ color:var(--accent); font-weight:700; text-decoration:none; }
+  .lp-fact .lp-bar{ margin-top:4px; } .lp-of{ font-size:.8rem; color:var(--text-2); font-weight:600; } .lp-na{ color:var(--text-2); font-weight:600; }
+  .lp-fnext{ display:flex; gap:6px; flex-wrap:wrap; } .lp-fnext .lp-chip{ font-size:.8rem; }
+  .lp-tag-ro{ padding:4px 12px; }
+  .lp-fnotes{ margin:0; white-space:pre-wrap; font-size:.9rem; line-height:1.5; }
+  #lpFactModal .lp-sec[hidden]{ display:none; }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -3044,6 +3058,21 @@
     <button type="button" class="lp-tmb" id="lpTmStop" data-de-title="Beenden" data-en-title="Stop" aria-label="Beenden">&#9632;</button>
   </div>
   <div class="lp-toast" id="lpToast" hidden role="status"></div>
+  <div class="d2-modal" id="lpFactModal" hidden>
+    <div class="d2-dialog lp-subjdlg lp-factdlg" role="dialog" aria-modal="true" aria-labelledby="lpFT">
+      <div class="lp-dh"><h3 class="d2-h lp-ft" id="lpFT"></h3><span class="lp-foot-r"><button type="button" class="d2-btn ghost lp-editbtn" id="lpFEdit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M248,92.68a15.86,15.86,0,0,0-4.69-11.31L174.63,12.68a16,16,0,0,0-22.63,0L123.57,41.11l-58,21.77A16.06,16.06,0,0,0,55.35,75.23L32.11,214.68A8,8,0,0,0,40,224a8.4,8.4,0,0,0,1.32-.11l139.44-23.24a16,16,0,0,0,12.35-10.17l21.77-58L243.31,104A15.87,15.87,0,0,0,248,92.68Zm-69.87,92.19L63.32,204l47.37-47.37a28,28,0,1,0-11.32-11.32L52,192.7,71.13,77.86,126,57.29,198.7,130ZM112,132a12,12,0,1,1,12,12A12,12,0,0,1,112,132Zm96-15.32L139.31,48l24-24L232,92.68Z"/></svg><span data-de="Bearbeiten" data-en="Edit"></span></button><button type="button" class="ctrl-btn" id="lpFClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></span></div>
+      <div class="lp-facts" id="lpFFacts"></div>
+      <div class="lp-sec" id="lpFNextSec"><b data-de="Als Nächstes geplant" data-en="Planned next"></b><div class="lp-fnext" id="lpFNext"></div></div>
+      <div class="lp-sec" id="lpFLinkSec"><b data-de="Lern-Links" data-en="Study links"></b><div class="lp-links" id="lpFLinks"></div></div>
+      <div class="lp-sec"><b data-de="Noch zu lernen" data-en="Still to study"></b>
+        <div id="lpFTodos" class="lp-todos"></div>
+        <div class="lp-addrow"><input class="d2-input" id="lpFTodoIn" maxlength="120" autocomplete="off" data-de-ph="Was willst du dir noch anschauen?" data-en-ph="What do you still want to look at?"><button type="button" class="d2-btn" id="lpFTodoAdd" aria-label="ToDo hinzufügen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></button></div>
+      </div>
+      <div class="lp-sec" id="lpFChkSec"><b data-de="Checkliste für den Prüfungstag" data-en="Checklist for exam day"></b><div class="lp-tags" id="lpFChk"></div></div>
+      <div class="lp-sec" id="lpFNotesSec"><b data-de="Notizen" data-en="Notes"></b><p class="lp-fnotes" id="lpFNotes"></p></div>
+      <div class="lp-foot"><span></span><button type="button" class="d2-btn lp-roombtn" id="lpFRoom"><span class="lp-pulse" aria-hidden="true"></span><span data-de="Lernraum mit diesem Fach" data-en="Study room with this subject"></span></button></div>
+    </div>
+  </div>
   </main>
 
   <footer>
@@ -7002,7 +7031,7 @@ SOFTWARE.`;
       if(el.id === 'lpSTm' || el.id === 'lpSEnd') lpDur();
     });
     document.addEventListener('focusout', e => { const el = e.target; if(!el.classList || !el.classList.contains('lp-time')) return; const t = parseTm(el.value); if(t) el.value = t; if(el.id === 'lpSTm' || el.id === 'lpSEnd') lpDur(); });
-    function closeSubject(){ $('lpSubjModal').hidden = true; document.body.style.overflow = ''; lpS = null; }
+    function closeSubject(){ $('lpSubjModal').hidden = true; document.body.style.overflow = ''; lpS = null; if(lpBackToFact){ const id = lpBackToFact; lpBackToFact = null; if(subj(id)) openFact(id); } }
     // closing with X, Escape or a click outside keeps the changes (to-dos, links ...) when they are valid
     function closeSubjectKeep(){ if(!lpS) return; const err = readSubjForm(); if(lpS.n && !err){ $('lpSSave').click(); return; } if(!lpS.isNew && (lpS.n || err)){ $('lpSSave').click(); return; } closeSubject(); }
     function readSubjForm(){
@@ -7046,12 +7075,58 @@ SOFTWARE.`;
     });
     $('lpSDel').addEventListener('click', () => {
       if(!window.confirm(L() === 'en' ? `Delete ${lpS.n}? It is also removed from the calendar.` : `${lpS.n} löschen? Das Fach wird auch aus dem Kalender entfernt.`)) return;
-      const id = lpS.id; study.subjects = study.subjects.filter(s => s.id !== id);
+      const id = lpS.id; lpBackToFact = null; study.subjects = study.subjects.filter(s => s.id !== id);
       Object.keys(study.plan).forEach(iso => { const d = study.plan[iso]; HALVES.forEach(x => { d[x] = (d[x] || []).filter(y => y !== id); if(!d[x].length) d[x + 'd'] = false; }); if(!HALVES.some(x => d[x].length)) delete study.plan[iso]; });
       saveStudy(); closeSubject(); renderStudy();
     });
     $('lpSClose').addEventListener('click', closeSubjectKeep); $('lpSCancel').addEventListener('click', closeSubject);
-    document.addEventListener('keydown', e => { if(e.key !== 'Escape') return; if(!$('lpSlotModal').hidden) closeSlot(); else if(!$('lpSubjModal').hidden) closeSubjectKeep(); else if(!$('lpPlanModal').hidden) closePlan(); });
+    document.addEventListener('keydown', e => { if(e.key !== 'Escape') return; if(!$('lpSlotModal').hidden) closeSlot(); else if(!$('lpSubjModal').hidden) closeSubjectKeep(); else if(!$('lpPlanModal').hidden) closePlan(); else if(!$('lpFactModal').hidden) closeFact(); });
+
+
+    // ---------- subject factsheet: everything at a glance, to-dos editable right here ----------
+    let lpF = null, lpBackToFact = null;
+    function openFact(id){
+      const s = subj(id); if(!s) return; lpF = id;
+      $('lpFT').innerHTML = `<span class="lp-dot" style="--sc:${scol(s)}"></span>${esc(s.n)}`;
+      renderFact(); $('lpFactModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang);
+    }
+    function renderFact(){
+      const s = subj(lpF); if(!s) return;
+      const p = progress(s.id), lmin = Object.values(study.log || {}).reduce((a, d) => a + (d[s.id] || 0), 0), px = s.px || [];
+      const RT = [['',''],['schlecht','bad'],['mässig','so-so'],['okay','okay'],['gut','good'],['sehr gut','great']];
+      const box = (de, en, val, sub) => `<div class="lp-fact"><small ${tx(de, en)}></small><b>${val}</b>${sub || ''}</div>`;
+      const dt = s.ex ? daysTo(s.ex) : null;
+      const time = s.tm ? esc(s.tm) + (s.te ? (L() === 'en' ? ' to ' : ' bis ') + esc(s.te) : '') : '';
+      $('lpFFacts').innerHTML =
+        box('Prüfung', 'Exam', s.ex ? esc(fmtDay(s.ex, { weekday:'short', day:'numeric', month:'long' })) : '<span class="lp-na">offen</span>', dt != null ? `<small ${tx(dt > 0 ? `in ${dt} Tagen` : dt === 0 ? 'heute' : 'vorbei', dt > 0 ? `in ${dt} days` : dt === 0 ? 'today' : 'over')}></small>` : '')
+        + box('Zeit', 'Time', time || '<span class="lp-na">offen</span>', s.du ? `<small ${tx(`${s.du} Minuten`, `${s.du} minutes`)}></small>` : '')
+        + box('Raum und Sitzplatz', 'Room and seat', (s.rm ? esc(s.rm) : '<span class="lp-na">offen</span>') + (s.seat ? ` · ${esc(s.seat)}` : ''), s.rm || s.seat ? '' : `<small><a href="${esc($('lpExamLink').href)}" target="_blank" rel="noopener" ${tx('In der Prüfungsübersicht ↗', 'In the exam overview ↗')}></a></small>`)
+        + box('Halbtage gelernt', 'Half days studied', `${p.done} <span class="lp-of" ${tx(`von ${p.plan}`, `of ${p.plan}`)}></span>`, `<span class="lp-bar" style="--sc:${scol(s)}"><i style="width:${p.plan ? Math.round(p.done / p.plan * 100) : 0}%"></i></span>`)
+        + box('Lernzeit mit Timer', 'Time with timer', lmin ? (lmin >= 60 ? Math.floor(lmin / 60) + ' h ' + (lmin % 60) + ' min' : lmin + ' min') : '<span class="lp-na">0 min</span>')
+        + box('Altklausuren', 'Past exams', String(px.length), px.length && px[px.length - 1].r ? `<small ${tx(`zuletzt ${RT[px[px.length - 1].r][0]}`, `last ${RT[px[px.length - 1].r][1]}`)}></small>` : '');
+      const t = todayISO(), nx = [];
+      Object.keys(study.plan).sort().forEach(iso => { if(iso < t || nx.length >= 4) return; HALVES.forEach(h => { if(nx.length < 4 && slot(iso, h).includes(s.id) && !slotDone(iso, h)) nx.push([iso, h]); }); });
+      $('lpFNextSec').hidden = !nx.length;
+      $('lpFNext').innerHTML = nx.map(([iso, h]) => `<span class="lp-chip" style="--sc:${scol(s)}">${esc(iso === t ? (L() === 'en' ? 'Today' : 'Heute') : fmtDay(iso))} · ${esc(L() === 'en' ? HN[h][1] : HN[h][0])}</span>`).join('');
+      $('lpFLinkSec').hidden = !(s.links || []).length; $('lpFLinks').innerHTML = (s.links || []).map(linkChip).join('');
+      const td = s.todos || [], open = td.filter(x => !x.d), done = td.filter(x => x.d);
+      $('lpFTodos').innerHTML = [...open, ...done].map(x => `<div class="lp-trow${x.d ? ' done' : ''}"><label><input type="checkbox" data-f-tchk="${x.id}"${x.d ? ' checked' : ''}><span>${esc(x.t)}</span></label><button type="button" data-f-tdel="${x.id}" aria-label="Löschen">×</button></div>`).join('');
+      $('lpFChkSec').hidden = !(s.chk || []).length; $('lpFChk').innerHTML = (s.chk || []).map(c => `<span class="lp-tag lp-tag-ro">${esc(c)}</span>`).join('');
+      $('lpFNotesSec').hidden = !s.notes; $('lpFNotes').textContent = s.notes || '';
+      applyLang(lang);
+    }
+    function closeFact(){ $('lpFactModal').hidden = true; document.body.style.overflow = ''; lpF = null; }
+    $('lpFClose').addEventListener('click', closeFact);
+    $('lpFactModal').addEventListener('click', e => {
+      if(e.target === $('lpFactModal')){ closeFact(); return; }
+      const d = e.target.closest('[data-f-tdel]'); if(d){ const s = subj(lpF); s.todos = (s.todos || []).filter(x => x.id !== d.dataset.fTdel); saveStudy(); renderFact(); renderStudyCard(); renderSubjects(); applyLang(lang); }
+    });
+    $('lpFTodos').addEventListener('change', e => { const c = e.target.closest('[data-f-tchk]'); if(!c) return; const s = subj(lpF), x = (s.todos || []).find(t => t.id === c.dataset.fTchk); if(x){ x.d = c.checked; saveStudy(); setTimeout(() => { if(lpF){ renderFact(); renderStudyCard(); renderSubjects(); applyLang(lang); } }, 250); } });
+    $('lpFTodoAdd').addEventListener('click', () => { const v = $('lpFTodoIn').value.trim(), s = subj(lpF); if(!v || !s) return; s.todos = s.todos || []; if(s.todos.length < 60) s.todos.push({ id:'t' + Date.now().toString(36), t:v.slice(0, 120), d:false });
+      $('lpFTodoIn').value = ''; saveStudy(); trackEvent('study-todo-add'); renderFact(); renderStudyCard(); renderSubjects(); applyLang(lang); $('lpFTodoIn').focus(); });
+    $('lpFTodoIn').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('lpFTodoAdd').click(); } });
+    $('lpFEdit').addEventListener('click', () => { const id = lpF; closeFact(); lpBackToFact = id; openSubject(id); });
+    $('lpFRoom').addEventListener('click', () => { const id = lpF; closeFact(); openRoom(id); });
 
     // ---------- plan suggestion: fills empty half days only ----------
     const PREF_DEF = { r:'half', av:[[1,1,0],[1,1,0],[1,1,0],[1,1,0],[1,1,0],[1,1,0],[1,0,0]], free:[] };   // av index: Mon..Sun, [am, pm, evening]
@@ -7325,7 +7400,7 @@ SOFTWARE.`;
     document.addEventListener('click', e => {
       const sl = e.target.closest('[data-lp-slot]'); if(sl){ const [iso, h] = sl.dataset.lpSlot.split('|'); openSlot(iso, h); return; }
       const dn = e.target.closest('[data-lp-done]'); if(dn){ const [iso, h] = dn.dataset.lpDone.split('|'); setSlot(iso, h, slot(iso, h), !slotDone(iso, h)); trackEvent('study-done'); renderStudy(); return; }
-      const sb = e.target.closest('[data-lp-subj]'); if(sb){ openSubject(sb.dataset.lpSubj); return; }
+      const sb = e.target.closest('[data-lp-subj]'); if(sb){ openFact(sb.dataset.lpSubj); return; }
       const mo = e.target.closest('[data-lp-month]'); if(mo){ lpMonth = mo.dataset.lpMonth; renderCalendar(); applyLang(lang); return; }
       if(e.target.closest('[data-lp-add]')){ openSubject(null); return; }
     });
