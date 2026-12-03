@@ -7999,10 +7999,13 @@ SOFTWARE.`;
       const ct = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, c.key, enc.encode(JSON.stringify(obj))); return { data:b64u(ct), iv:b64u(iv) }; }
     async function open_(r){ const c = await cred(); const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv:unb64u(r.iv) }, c.key, unb64u(r.data)); return JSON.parse(dec.decode(pt)); }
     // write remote values into this browser; returns true if anything visible changed
-    function applyRemote(keys, keepDirty){
+    // Only delete a key locally if the device that wrote the snapshot knows that key. Older versions (v1.4)
+    // don't know the study plan or friends, so their snapshot must never wipe them.
+    const OLD_SYNC_KEYS = [QUICK_KEY, TODO_KEY, CUSTOM_KEY, LAYOUT_KEY, DL_KEY, 'sgunihub-calsub-v1', 'sgunihub-compass-v1', 'sgunihub-todos-showdone', 'sgunihub-theme'];
+    function applyRemote(keys, keepDirty, known){
       let changed = false; sy.applying = true;
       try{ SYNC_KEYS.forEach(k => { if(keepDirty && sy.dirty.has(k)) return; const v = keys[k], cur = localStorage.getItem(k);
-        if(v == null){ if(cur != null){ localStorage.removeItem(k); changed = true; } } else if(v !== cur){ localStorage.setItem(k, v); changed = true; } }); }
+        if(v == null){ if(cur != null && (Array.isArray(known) ? known : OLD_SYNC_KEYS).includes(k)){ localStorage.removeItem(k); changed = true; } } else if(v !== cur){ localStorage.setItem(k, v); changed = true; } }); }
       finally{ sy.applying = false; }
       return changed;
     }
@@ -8014,11 +8017,11 @@ SOFTWARE.`;
       if(!sy.st || sy.busy) return; sy.busy = true; clearTimeout(sy.timer);
       try{
         for(let tries = 0; tries < 3; tries++){
-          const c = await cred(), box = await seal({ keys:snapshot(), at:Date.now() }), sent = new Set(sy.dirty);
+          const c = await cred(), box = await seal({ keys:snapshot(), known:SYNC_KEYS, at:Date.now() }), sent = new Set(sy.dirty);
           const r = await fetch(FN + 'sync', { method:'POST', keepalive:!!keepalive, headers:{ 'content-type':'application/json' }, body:JSON.stringify({ op:'put', id:c.id, base:sy.st.v || 0, ...box }) });
           const j = await r.json().catch(() => ({}));
           if(r.ok){ sy.st.v = j.v; sy.st.at = Date.now(); saveSt(); sent.forEach(k => sy.dirty.delete(k)); sy.err = false; break; }
-          if(r.status === 409 && j.data){ const rem = await open_(j); sy.st.v = j.v; saveSt(); if(applyRemote(rem.keys || {}, true)) sy.reload = true; continue; }
+          if(r.status === 409 && j.data){ const rem = await open_(j); sy.st.v = j.v; saveSt(); if(applyRemote(rem.keys || {}, true, rem.known)) sy.reload = true; continue; }
           throw new Error('sync ' + r.status);
         }
       }catch(e){ sy.err = true; }
@@ -8033,7 +8036,7 @@ SOFTWARE.`;
         const j = await r.json();
         if(j.v === sy.st.v){ sy.st.at = Date.now(); saveSt(); sy.err = false; return; }
         const rem = await open_(j); sy.st.v = j.v; sy.st.at = Date.now(); saveSt(); sy.err = false;
-        if(applyRemote(rem.keys || {}, true)) reloadSoon();
+        if(applyRemote(rem.keys || {}, true, rem.known)) reloadSoon();
         if(sy.dirty.size) push();
       }catch(e){ sy.err = true; }
       finally{ renderSync(); }
@@ -8149,7 +8152,7 @@ SOFTWARE.`;
         if(!r.ok) throw new Error(r.status);
         const j = await r.json(), rem = await open_(j);
         sy.st.v = j.v; sy.st.at = Date.now(); saveSt(); sy.dirty.clear();
-        applyRemote(rem.keys || {}, false); trackEvent('sync-join');
+        applyRemote(rem.keys || {}, false, rem.known); trackEvent('sync-join');
         location.reload();
       }catch(e){
         sy.st = null; sy.cred = null; try{ localStorage.removeItem(SYNC_KEY); }catch(x){}
