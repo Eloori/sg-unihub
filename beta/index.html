@@ -1784,6 +1784,36 @@
   .lp-tbrow{ flex:1; display:flex; flex-direction:column; gap:8px; min-width:0; }
   .lp-tb{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; } .lp-tb .lp-today-s{ flex:0 1 auto; }
   .lp-tb.done .lp-chip{ opacity:.6; } .lp-tbdone{ font-size:.76rem; font-weight:700; color:#047857; } :root[data-theme="dark"] .lp-tbdone{ color:#6EE7B7; }
+  /* exam day */
+  .lp-examday{ padding:18px 22px; gap:14px; } .lp-examday[hidden]{ display:none !important; }
+  .lp-exc{ display:flex; flex-direction:column; gap:12px; } .lp-exc.wide{ flex-direction:row; flex-wrap:wrap; align-items:flex-start; gap:18px 32px; }
+  .lp-exc + .lp-exc{ border-top:1px solid var(--line); padding-top:14px; }
+  .lp-exc-h{ display:flex; flex-direction:column; gap:4px; min-width:200px; }
+  .lp-exc-n{ display:flex; align-items:center; gap:9px; font-family:var(--font-display); font-size:1.5rem; } .lp-exc-n .lp-dot{ width:12px; height:12px; background:var(--sc); }
+  .lp-exc-m{ display:flex; flex-direction:column; gap:2px; font-size:.88rem; color:var(--text-2); } .lp-exc-m span{ font-weight:600; color:var(--text); } .lp-exc-m a{ color:var(--accent); font-weight:700; text-decoration:none; font-size:.82rem; }
+  .lp-exc-c{ display:flex; flex-direction:column; gap:6px; } .lp-exc-i{ display:flex; gap:9px; align-items:center; font-size:.9rem; cursor:pointer; } .lp-exc-i input{ accent-color:var(--accent); width:16px; height:16px; }
+  .lp-exc-i input:checked + span{ color:var(--text-2); text-decoration:line-through; }
+  .lp-exc-g{ margin:0; font-size:.86rem; font-weight:700; color:var(--sc); } .wide .lp-exc-g{ flex-basis:100%; }
+  /* catch-up */
+  .lp-miss{ border:1px solid var(--line); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:10px; background:var(--bg); } .lp-miss[hidden]{ display:none; }
+  .lp-miss-t{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:.86rem; font-weight:600; }
+  .lp-miss .d2-btn{ min-height:34px; font-size:.8rem; padding:0 14px; }
+  .lp-miss-o{ display:flex; flex-direction:column; gap:6px; } .lp-miss-r{ display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:.86rem; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:6px 6px 6px 12px; }
+  /* review */
+  .lp-review{ gap:14px; } .lp-review[hidden]{ display:none !important; }
+  .lp-sharebtn{ gap:7px; min-height:36px; font-size:.84rem; } .lp-sharebtn svg{ width:16px; height:16px; }
+  .lp-rev{ display:flex; flex-direction:column; gap:16px; }
+  .lp-rv-top{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
+  .lp-rv-grid{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.2fr); gap:28px; }
+  @media (max-width:760px){ .lp-rv-grid{ grid-template-columns:1fr; } .lp-rv-top{ grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  .lp-rv-subs, .lp-rv-heat{ display:flex; flex-direction:column; gap:10px; min-width:0; }
+  .lp-rv-r{ display:grid; grid-template-columns:minmax(80px, 140px) 1fr 34px; align-items:center; gap:10px; font-size:.86rem; font-weight:600; } .lp-rv-r b{ text-align:right; font-size:.86rem; } .lp-rv-r .lp-bar{ height:8px; } .lp-rv-r span:first-child{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .lp-heat{ display:flex; gap:4px; overflow-x:auto; padding-bottom:2px; } .lp-heat-w{ display:flex; flex-direction:column; gap:4px; }
+  .lp-heat i, .lp-heat-l i{ width:16px; height:16px; border-radius:4px; background:var(--line); display:block; flex:none; }
+  .lp-heat i.h1, .lp-heat-l i.h1{ background:color-mix(in srgb, #10B981 35%, var(--surface)); } .lp-heat i.h2, .lp-heat-l i.h2{ background:color-mix(in srgb, #10B981 65%, var(--surface)); } .lp-heat i.h3, .lp-heat-l i.h3{ background:#10B981; }
+  .lp-heat i.fut.h0{ background:var(--bg); border:1px dashed var(--line); box-sizing:border-box; }
+  .lp-heat i.ex, .lp-heat-l i.ex{ box-shadow:inset 0 0 0 2px var(--text); } .lp-heat i.now{ outline:2px solid var(--accent); outline-offset:1px; }
+  .lp-heat-l{ display:flex; align-items:center; gap:5px; font-size:.72rem; color:var(--text-2); } .lp-heat-l i{ width:12px; height:12px; } .lp-heat-l i.ex{ background:var(--bg); margin-left:8px; }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -2313,7 +2343,7 @@
         </div>
 
         <div id="lpMain" hidden>
-          <div class="d2-card lp-todaybar" id="lpToday" hidden></div>
+          <div class="d2-card lp-examday" id="lpToday" hidden></div>
           <div class="d2-card lp-tlcard" id="lpTimeline" hidden></div>
           <div class="lp-grid">
             <aside class="lp-aside">
@@ -2323,11 +2353,18 @@
             </aside>
             <section class="d2-card lp-calcard">
               <div class="lp-calhead"><h3 class="d2-h" id="lpMonthT"></h3><div class="lp-calr"><button type="button" class="d2-qskip" id="lpUndo" hidden></button><div class="d2-seg lp-months" id="lpMonths"></div></div></div>
+              <div class="lp-miss" id="lpMiss" hidden></div>
               <div class="lp-note" id="lpNote" hidden><span id="lpNoteT"></span><span class="lp-note-b"><button type="button" class="d2-qskip" id="lpUndo2" data-de="Rückgängig" data-en="Undo"></button><button type="button" class="d2-btn" id="lpAccept" data-de="Übernehmen" data-en="Keep"></button></span></div>
               <div class="lp-cal" id="lpCal"></div>
               <p class="lp-muted lp-legend" data-de="Halbtag antippen: ein oder zwei Fächer wählen und erledigt abhaken. Pläne ändern sich, du kannst jederzeit umstellen." data-en="Tap a half day: pick one or two subjects and tick it off when done. Plans change, you can switch any time."></p>
             </section>
           </div>
+          <section class="d2-card lp-review" id="lpReview" hidden>
+            <div class="lp-calhead"><h3 class="d2-h" data-de="Rückblick" data-en="Review"></h3>
+              <div class="lp-calr"><div class="d2-seg" id="lpRevWk"><button type="button" data-wk="0" data-de="Diese Woche" data-en="This week"></button><button type="button" data-wk="1" data-de="Letzte Woche" data-en="Last week"></button></div>
+              <button type="button" class="d2-btn ghost lp-sharebtn" id="lpRevShare" data-goatcounter-click="study-review-share"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"/></svg><span data-de="Als Story teilen" data-en="Share as story"></span></button></div></div>
+            <div class="lp-rev" id="lpRevBody"></div>
+          </section>
         </div>
       </div>
     </section>
@@ -6901,7 +6938,7 @@ SOFTWARE.`;
         <div class="lp-col"><div class="lp-hrow"><h2 class="d2-h" ${tx('Lernplan heute', 'Study plan today')}></h2><a href="#lernplan" data-view-link="lernplan" class="lp-more" ${tx('Ganzer Plan →', 'Full plan →')}></a></div>
           ${HALVES.filter(h => h !== 'e' || evOn()).map(h => row(h, HN[h])).join('')}
           ${links.length ? `<div class="lp-links">${links.map(linkChip).join('')}</div>` : ''}</div>
-        <div class="lp-col lp-sep">${ne ? `<span class="lp-lab" ${tx('Nächste Prüfung', 'Next exam')}></span>
+        <div class="lp-col lp-sep">${ne && daysTo(ne.ex) <= 1 ? examCard(ne.s, false) : ne ? `<span class="lp-lab" ${tx('Nächste Prüfung', 'Next exam')}></span>
           <div class="lp-count"><b>${daysTo(ne.ex)}</b><span ${tx(daysTo(ne.ex) === 1 ? 'Tag' : 'Tage', daysTo(ne.ex) === 1 ? 'day' : 'days')}></span></div>
           <div class="lp-ne"><span class="lp-dot" style="--sc:${scol(ne.s)}"></span><b>${esc(ne.s.n)}</b></div><small>${esc(fmtDay(ne.ex, { weekday:'long', day:'numeric', month:'long' }))}${ne.s.tm ? ', ' + esc(ne.s.tm) + (ne.s.te ? (L() === 'en' ? ' to ' : ' bis ') + esc(ne.s.te) : '') : ''}${ne.s.rm ? ' · ' + esc(ne.s.rm) : ''}</small>`
           : `<span class="lp-lab" ${tx('Nächste Prüfung', 'Next exam')}></span><p class="lp-muted" ${tx('Trag bei deinen Fächern das Prüfungsdatum ein.', 'Add the exam date to your subjects.')}></p>`}
@@ -6962,22 +6999,148 @@ SOFTWARE.`;
       }
       el.innerHTML = html;
     }
-    function renderTodayBar(){
-      const el = $('lpToday'); if(!el) return; const t = todayISO();
-      const parts = HALVES.filter(h => slot(t, h).length).map(h => { const ids = slot(t, h), done = slotDone(t, h);
-        const links = ids.flatMap(id => (subj(id).links || []).slice(0, 3));
-        return `<div class="lp-tb${done ? ' done' : ''}"><span class="lp-half" ${tx(HN[h][0], HN[h][1])}></span><span class="lp-today-s">${ids.map(chipHtml).join('<span class="lp-then" aria-hidden="true">→</span>')}</span>${links.length ? `<span class="lp-links">${links.map(linkChip).join('')}</span>` : ''}${done ? `<span class="lp-tbdone" ${tx('✓ erledigt', '✓ done')}></span>` : ''}</div>`; });
-      el.hidden = !parts.length;
-      el.innerHTML = parts.length ? `<span class="lp-lab" ${tx('Heute', 'Today')}></span><div class="lp-tbrow">${parts.join('')}</div>` : '';
+    // ---------- exam day card (the day before and on the day) ----------
+    function examSoon(){ const t = todayISO(); return exams().filter(e => e.ex >= t && daysTo(e.ex) <= 1); }
+    function examCard(s, wide){
+      const d = daysTo(s.ex), done = s.chkDone || [];
+      const time = s.tm ? esc(s.tm) + (s.te ? (L() === 'en' ? ' to ' : ' bis ') + esc(s.te) : '') : '';
+      const where = [s.rm ? (L() === 'en' ? 'Room ' : 'Raum ') + esc(s.rm) : '', s.seat ? (L() === 'en' ? 'Seat ' : 'Platz ') + esc(s.seat) : ''].filter(Boolean).join(' · ');
+      return `<div class="lp-exc${wide ? ' wide' : ''}" style="--sc:${scol(s)}">
+        <div class="lp-exc-h"><span class="lp-lab" ${tx(d === 0 ? 'Heute Prüfung' : 'Morgen Prüfung', d === 0 ? 'Exam today' : 'Exam tomorrow')}></span><b class="lp-exc-n"><span class="lp-dot"></span>${esc(s.n)}</b>
+          <span class="lp-exc-m">${time ? `<span>${time}</span>` : ''}${where ? `<span>${where}</span>` : ''}${!s.rm || !s.seat ? `<a href="${esc($('lpExamLink').href)}" target="_blank" rel="noopener" ${tx(s.rm ? 'Sitzplatz nachschauen ↗' : 'Raum und Sitzplatz nachschauen ↗', s.rm ? 'Look up your seat ↗' : 'Look up room and seat ↗')}></a>` : ''}</span></div>
+        ${(s.chk || []).length ? `<div class="lp-exc-c"><span class="lp-lab" ${tx('Dabei?', 'Got it?')}></span>${s.chk.map((c, i) => `<label class="lp-exc-i"><input type="checkbox" data-exchk="${s.id}|${i}"${done.includes(i) ? ' checked' : ''}><span>${esc(c)}</span></label>`).join('')}</div>` : ''}
+        <p class="lp-exc-g" ${tx(d === 0 ? 'Viel Erfolg! Du hast dich vorbereitet.' : 'Früh schlafen, morgen klappt das.', d === 0 ? 'Good luck! You have prepared for this.' : 'Get some sleep, tomorrow will go well.')}></p></div>`;
     }
+    document.addEventListener('change', e => { const c = e.target.closest('[data-exchk]'); if(!c) return; const [sid, i] = c.dataset.exchk.split('|'), s = subj(sid); if(!s) return;
+      s.chkDone = (s.chkDone || []).filter(x => x !== +i); if(c.checked) s.chkDone.push(+i); saveStudy(); document.querySelectorAll(`[data-exchk="${sid}|${i}"]`).forEach(x => { x.checked = c.checked; }); });
+    function renderTodayBar(){
+      const el = $('lpToday'); if(!el) return; const soon = examSoon();
+      el.hidden = !soon.length; el.innerHTML = soon.map(e => examCard(e.s, true)).join('');
+    }
+
+    // ---------- gentle catch-up: no daily nagging, one quiet card, dismissable ----------
+    function missedSlots(){
+      const t = todayISO(), ok = study.missOk || [], out = [];
+      for(let i = 7; i >= 1; i--){ const iso = addDays(t, -i); HALVES.forEach(h => { const ids = slot(iso, h); if(ids.length && !slotDone(iso, h) && !ok.includes(iso + '|' + h)) out.push({ iso, h, ids }); }); }
+      return out;
+    }
+    function catchUpOptions(miss){
+      const t = todayISO(), used = new Set(), out = [];
+      const ratio = id => { const p = progress(id); return p.plan ? p.done / p.plan : 0; };
+      [...new Set(miss.flatMap(m => m.ids))].forEach(x => {
+        const sx = subj(x); if(!sx || (sx.ex && sx.ex <= t)) return;
+        let best = null;
+        for(let i = 1; i <= 21; i++){ const iso = addDays(t, i); if(sx.ex && iso >= sx.ex) break;
+          HALVES.forEach(h => { const ids = slot(iso, h); if(ids.length !== 1 || ids[0] === x || used.has(iso + h)) return; const y = subj(ids[0]); if(!y) return;
+            if(y.ex && daysTo(y.ex) - i <= 3) return;   // never take time away right before another exam
+            const sc = ratio(y.id) - ratio(x) - i * 0.01; if(!best || sc > best.sc) best = { iso, h, y, sc }; }); }
+        if(best && best.sc > -0.5){ used.add(best.iso + best.h); out.push({ x:sx, ...best }); }
+      });
+      return out.slice(0, 3);
+    }
+    let missOpen = false;
+    function renderMiss(){
+      const el = $('lpMiss'); if(!el) return; const miss = missedSlots();
+      if(miss.length < 2 && !missOpen){ el.hidden = true; return; }   // a single forgotten half day isn't worth a card
+      if(!miss.length){ el.hidden = true; missOpen = false; return; }
+      const opts = missOpen ? catchUpOptions(miss) : [];
+      el.hidden = false;
+      el.innerHTML = `<div class="lp-miss-t"><span ${tx(`${miss.length} ${miss.length === 1 ? 'Halbtag' : 'Halbtage'} der letzten Tage ${miss.length === 1 ? 'ist' : 'sind'} nicht abgehakt. Vergessen abzuhaken oder nachholen?`, `${miss.length} half day${miss.length === 1 ? '' : 's'} from the last few days ${miss.length === 1 ? 'is' : 'are'} not ticked off. Forgot to tick, or catch up?`)}></span>
+        <span class="lp-note-b"><button type="button" class="d2-qskip" data-miss="hide" ${tx('Ausblenden', 'Hide')}></button><button type="button" class="d2-btn ghost" data-miss="done" ${tx('War erledigt', 'Was done')}></button>${missOpen ? '' : `<button type="button" class="d2-btn" data-miss="plan" ${tx('Nachholen', 'Catch up')}></button>`}</span></div>
+        ${missOpen ? (opts.length ? `<div class="lp-miss-o">${opts.map((o, k) => `<div class="lp-miss-r"><span>${esc(fmtDay(o.iso))} · ${esc(L() === 'en' ? HN[o.h][1] : HN[o.h][0])}: <b style="color:${scol(o.x)}">${esc(o.x.n)}</b> <span ${tx(`statt ${o.y.n}`, `instead of ${o.y.n}`)}></span></span><button type="button" class="d2-btn" data-miss-swap="${k}" ${tx('Tauschen', 'Swap')}></button></div>`).join('')}</div>`
+          : `<p class="lp-muted" ${tx('Gerade gibt es keinen passenden Halbtag zum Tauschen. Du kannst im Kalender selbst umplanen.', 'No good half day to swap right now. You can replan in the calendar yourself.')}></p>`) : ''}`;
+      el._opts = opts; el._miss = miss; applyLang(lang);
+    }
+    $('lpMiss').addEventListener('click', e => {
+      const el = $('lpMiss'), b = e.target.closest('[data-miss]'), sw = e.target.closest('[data-miss-swap]');
+      const hideAll = () => { study.missOk = (study.missOk || []).concat(el._miss.map(m => m.iso + '|' + m.h)).slice(-200); };
+      if(b && b.dataset.miss === 'hide'){ hideAll(); missOpen = false; saveStudy(); trackEvent('study-miss-hide'); renderStudy(); }
+      else if(b && b.dataset.miss === 'done'){ el._miss.forEach(m => { const d = study.plan[m.iso]; if(d) d[m.h + 'd'] = true; }); missOpen = false; saveStudy(); trackEvent('study-miss-done'); renderStudy(); }
+      else if(b && b.dataset.miss === 'plan'){ missOpen = true; renderMiss(); }
+      else if(sw){ const o = el._opts[+sw.dataset.missSwap]; setSlot(o.iso, o.h, [o.x.id], false);
+        const m = el._miss.find(m => m.ids.includes(o.x.id)); if(m) study.missOk = (study.missOk || []).concat(m.iso + '|' + m.h);
+        saveStudy(); trackEvent('study-miss-swap'); renderStudy(); }
+    });
+
+    // ---------- review: week summary, heatmap of the study phase, story ----------
+    let revWk = 0;
+    const mondayOf = iso => addDays(iso, -((new Date(iso + 'T12:00').getDay() + 6) % 7));
+    function weekStats(off){
+      const mon = addDays(mondayOf(todayISO()), -7 * off), days = [...Array(7)].map((_, i) => addDays(mon, i));
+      const per = {}; let done = 0, plan = 0, min = 0, px = 0;
+      days.forEach(iso => { HALVES.forEach(h => { const ids = slot(iso, h); if(!ids.length) return; plan++; if(slotDone(iso, h)){ done++; ids.forEach(id => { per[id] = (per[id] || 0) + 1 / ids.length; }); } });
+        const lg = (study.log || {})[iso] || {}; Object.values(lg).forEach(m => { min += m; }); });
+      study.subjects.forEach(s => (s.px || []).forEach(x => { if(days.includes(x.d)) px++; }));
+      return { mon, sun:days[6], per, done, plan, min, px };
+    }
+    function heat(){
+      const t = todayISO(), ex = exams(), keys = Object.keys(study.plan).sort();
+      let start = mondayOf(keys.length && keys[0] < addDays(t, -27) ? keys[0] : addDays(t, -27));
+      const endR = ex.length && ex[ex.length - 1].ex > t ? ex[ex.length - 1].ex : t, end = addDays(mondayOf(endR), 6);
+      const exD = new Set(ex.map(e => e.ex)), weeks = [];
+      for(let w = start; w <= end && weeks.length < 26; w = addDays(w, 7)) weeks.push([...Array(7)].map((_, i) => { const iso = addDays(w, i); let n = 0; HALVES.forEach(h => { if(slotDone(iso, h)) n++; }); return { iso, n, ex:exD.has(iso), fut:iso > t }; }));
+      return weeks;
+    }
+    const fmtMin = m => m >= 60 ? `${Math.floor(m / 60)} h ${m % 60 ? (m % 60) + ' min' : ''}`.trim() : `${m} min`;
+    function renderReview(){
+      const el = $('lpReview'); if(!el) return;
+      const any = Object.keys(study.plan).length || Object.keys(study.log || {}).length; el.hidden = !any; if(!any) return;
+      $('lpRevWk').querySelectorAll('[data-wk]').forEach(b => b.classList.toggle('on', +b.dataset.wk === revWk));
+      const w = weekStats(revWk), mx = Math.max(1, ...Object.values(w.per));
+      const rows = study.subjects.filter(s => w.per[s.id]).sort((a, b) => w.per[b.id] - w.per[a.id]).map(s => `<div class="lp-rv-r" style="--sc:${scol(s)}"><span>${esc(s.n)}</span><span class="lp-bar"><i style="width:${Math.round(w.per[s.id] / mx * 100)}%"></i></span><b>${Math.round(w.per[s.id] * 10) / 10}</b></div>`).join('');
+      const hm = heat();
+      $('lpRevBody').innerHTML = `<div class="lp-rv-top">
+          <div class="lp-fact"><small ${tx('Halbtage erledigt', 'Half days done')}></small><b>${w.done} <span class="lp-of" ${tx(`von ${w.plan}`, `of ${w.plan}`)}></span></b></div>
+          <div class="lp-fact"><small ${tx('Lernzeit mit Timer', 'Time with timer')}></small><b>${fmtMin(w.min)}</b></div>
+          <div class="lp-fact"><small ${tx('Altklausuren', 'Past exams')}></small><b>${w.px}</b></div></div>
+        <div class="lp-rv-grid"><div class="lp-rv-subs"><span class="lp-lab"><span>${esc(fmtDay(w.mon, { day:'numeric', month:'short' }))}${L() === 'en' ? ' to ' : ' bis '}${esc(fmtDay(w.sun, { day:'numeric', month:'short' }))}</span><small ${tx('Halbtage pro Fach', 'Half days per subject')}></small></span>${rows || `<p class="lp-muted" ${tx('In dieser Woche noch nichts abgehakt.', 'Nothing ticked off this week yet.')}></p>`}</div>
+          <div class="lp-rv-heat"><span class="lp-lab"><span ${tx('Lernphase', 'Study phase')}></span><small ${tx('abgehakte Halbtage pro Tag', 'ticked-off half days per day')}></small></span>
+            <div class="lp-heat">${hm.map(wk => `<div class="lp-heat-w">${wk.map(c => `<i class="h${Math.min(3, c.n)}${c.ex ? ' ex' : ''}${c.fut ? ' fut' : ''}${c.iso === todayISO() ? ' now' : ''}" title="${esc(fmtDay(c.iso))}: ${c.n}"></i>`).join('')}</div>`).join('')}</div>
+            <div class="lp-heat-l"><span ${tx('weniger', 'less')}></span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><span ${tx('mehr', 'more')}></span><i class="ex"></i><span ${tx('Prüfung', 'Exam')}></span></div></div></div>`;
+      applyLang(lang);
+    }
+    $('lpRevWk').addEventListener('click', e => { const b = e.target.closest('[data-wk]'); if(b){ revWk = +b.dataset.wk; renderReview(); } });
+    async function drawReview(){
+      const en = L() === 'en', w = weekStats(revWk), hm = heat(), ne = nextExam();
+      await Promise.all(['700 100px Fraunces', '600 40px Fraunces', '500 40px Manrope', '700 40px Manrope', '800 40px Manrope', '500 24px "IBM Plex Mono"'].map(f => document.fonts.load(f).catch(() => {})));
+      const C = document.createElement('canvas'); C.width = 1080; C.height = 1920; const c = C.getContext('2d');
+      c.fillStyle = '#0F1A2B'; c.fillRect(0, 0, 1080, 1920);
+      c.fillStyle = '#FFFFFF'; c.font = '700 54px Fraunces, Georgia, serif'; c.fillText('sg/unihub', 90, 160);
+      c.fillStyle = '#9FB2CC'; c.font = '500 30px "IBM Plex Mono", monospace'; c.fillText((en ? 'MY STUDY WEEK · ' : 'MEINE LERNWOCHE · ') + fmtDay(w.mon, { day:'numeric', month:'short' }).toUpperCase() + (en ? ' TO ' : ' BIS ') + fmtDay(w.sun, { day:'numeric', month:'short' }).toUpperCase(), 90, 260);
+      c.fillStyle = '#FFFFFF'; c.font = '700 230px Fraunces, Georgia, serif'; c.fillText(String(w.done), 82, 500);
+      const nw = c.measureText(String(w.done)).width; c.font = '600 52px Fraunces, Georgia, serif'; c.fillStyle = '#C9D6E6';
+      c.fillText(en ? (w.done === 1 ? 'half day' : 'half days') : (w.done === 1 ? 'Halbtag' : 'Halbtage'), 110 + nw, 430); c.fillText(en ? 'studied' : 'gelernt', 110 + nw, 495);
+      if(w.min){ c.fillStyle = '#6EE7B7'; c.font = '700 44px Manrope, sans-serif'; c.fillText((en ? '+ ' : '+ ') + fmtMin(w.min) + (en ? ' focused with the timer' : ' konzentriert mit Timer'), 90, 590); }
+      let y = 720; const subs = study.subjects.filter(s => w.per[s.id]).sort((a, b) => w.per[b.id] - w.per[a.id]).slice(0, 5), mx = Math.max(1, ...subs.map(s => w.per[s.id]));
+      subs.forEach(s => { c.fillStyle = '#FFFFFF'; c.font = '700 40px Manrope, sans-serif'; c.fillText(s.n.length > 26 ? s.n.slice(0, 25) + '…' : s.n, 90, y);
+        c.fillStyle = '#9FB2CC'; c.font = '700 36px Manrope, sans-serif'; const v = String(Math.round(w.per[s.id] * 10) / 10); c.fillText(v, 990 - c.measureText(v).width, y);
+        c.fillStyle = '#1E2D45'; rr(c, 90, y + 22, 900, 22, 11); c.fill(); c.fillStyle = scol(s); rr(c, 90, y + 22, Math.max(22, 900 * w.per[s.id] / mx), 22, 11); c.fill(); y += 118; });
+      if(!subs.length){ c.fillStyle = '#9FB2CC'; c.font = '500 38px Manrope, sans-serif'; c.fillText(en ? 'The plan is set. Let\'s go.' : 'Der Plan steht. Los geht\'s.', 90, y); y += 100; }
+      y = y + 40;
+      c.fillStyle = '#9FB2CC'; c.font = '500 26px "IBM Plex Mono", monospace'; c.fillText(en ? 'STUDY PHASE' : 'LERNPHASE', 90, y); y += 30;
+      const cols = hm.length, cs = Math.min(56, Math.floor((900 - (cols - 1) * 10) / cols)), gap = 10;
+      const shade = n => ['#1E2D45', 'rgba(52,211,153,.35)', 'rgba(52,211,153,.65)', '#34D399'][Math.min(3, n)];
+      hm.forEach((wk, wi) => wk.forEach((d, di) => { const x = 90 + wi * (cs + gap), yy = y + di * (cs + gap); c.fillStyle = d.fut && !d.n ? '#16233A' : shade(d.n); rr(c, x, yy, cs, cs, 8); c.fill();
+        if(d.ex){ c.strokeStyle = '#FFFFFF'; c.lineWidth = 4; rr(c, x + 2, yy + 2, cs - 4, cs - 4, 7); c.stroke(); } }));
+      y += 7 * (cs + gap) + 70;
+      if(ne){ c.fillStyle = '#FFFFFF'; c.font = '700 42px Manrope, sans-serif'; const d = daysTo(ne.ex); c.fillText(en ? `${ne.s.n}: exam in ${d} day${d === 1 ? '' : 's'}` : `${ne.s.n}: Prüfung in ${d} ${d === 1 ? 'Tag' : 'Tagen'}`, 90, Math.min(y, 1740)); }
+      c.fillStyle = '#9FB2CC'; c.font = '500 34px Manrope, sans-serif'; c.fillText(en ? 'Plan your study phase on sgunihub.ch' : 'Plane deine Lernphase auf sgunihub.ch', 90, 1840);
+      return new Promise(r => C.toBlob(r, 'image/png'));
+    }
+    $('lpRevShare').addEventListener('click', async () => {
+      const b = await drawReview(); if(!b) return; const f = new File([b], 'sgunihub-lernwoche.png', { type:'image/png' });
+      if(navigator.canShare && navigator.canShare({ files:[f] })){ try{ await navigator.share({ files:[f], text:'sgunihub.ch' }); return; }catch(e){ if(e && e.name === 'AbortError') return; } }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'sgunihub-lernwoche.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    });
+
     function renderStudyPage(){
       if(!$('lpPage')) return;
       const ex = exams(), ne = nextExam(), n = study.subjects.length;
       $('lpEmpty').hidden = !!n; $('lpMain').hidden = !n;
-      $('lpSub').dataset.de = n ? `${n} ${n === 1 ? 'Fach' : 'Fächer'}${ne ? ` · noch ${daysTo(ne.ex)} Tage bis zur nächsten Prüfung` : ''}` : 'Plane deine Lernphase in Halbtagen: Vormittag und Nachmittag, ohne Uhrzeiten.';
-      $('lpSub').dataset.en = n ? `${n} subject${n === 1 ? '' : 's'}${ne ? ` · ${daysTo(ne.ex)} days to the next exam` : ''}` : 'Plan your study phase in half days: morning and afternoon, no clock times.';
+      $('lpSub').dataset.de = n ? `${n} ${n === 1 ? 'Fach' : 'Fächer'}${ne ? (daysTo(ne.ex) === 0 ? ' · heute ist Prüfung' : ` · noch ${daysTo(ne.ex)} ${daysTo(ne.ex) === 1 ? 'Tag' : 'Tage'} bis zur nächsten Prüfung`) : ''}` : 'Plane deine Lernphase in Halbtagen: Vormittag und Nachmittag, ohne Uhrzeiten.';
+      $('lpSub').dataset.en = n ? `${n} subject${n === 1 ? '' : 's'}${ne ? (daysTo(ne.ex) === 0 ? ' · exam today' : ` · ${daysTo(ne.ex)} day${daysTo(ne.ex) === 1 ? '' : 's'} to the next exam`) : ''}` : 'Plan your study phase in half days: morning and afternoon, no clock times.';
       $('lpPlanBtn').hidden = !exams().some(e => e.ex > todayISO());
-      renderTodayBar(); renderTimeline(); renderSubjects(); renderCalendar(); renderRoomBtns(); applyLang(lang);
+      renderTodayBar(); renderMiss(); renderTimeline(); renderSubjects(); renderCalendar(); renderReview(); renderRoomBtns(); applyLang(lang);
     }
     function renderStudy(){ renderStudyCard(); renderStudyPage(); applyLayout(); if(typeof renderLive === 'function') try{ renderLive(); }catch(e){} applyLang(lang); }
 
