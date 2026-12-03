@@ -1582,6 +1582,7 @@
   .d2-datenative{ position:absolute; right:0; bottom:0; width:1px; height:1px; opacity:0; pointer-events:none; border:0; padding:0; }
   .d2-datehint{ min-height:1.1em; font-size:.74rem; font-weight:500; color:var(--text-2); }
   .d2-datehint.bad{ color:#B42318; }
+  .d2-cmpopen{ align-self:flex-start; text-decoration:none; margin:2px 0 4px; } .d2-cmpopen svg:last-child{ width:14px; height:14px; }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -1933,11 +1934,12 @@
             <p data-de="Verbinde deinen persönlichen Compass-Kalender. Dann siehst du in Als Nächstes deinen nächsten Kurs und unter Kurse deine kommenden Lektionen. Der Link bleibt nur in diesem Browser und wird nirgends gespeichert." data-en="Connect your personal Compass calendar. Coming up then shows your next class, and Classes lists your upcoming sessions. The link stays in this browser only and is never stored anywhere else."></p>
             <div id="d2CmpOff">
               <ol class="d2-steps">
-                <li data-de="Öffne compass.unisg.ch und gehe zu «Stundenplan &amp; Kalender»." data-en="Open compass.unisg.ch and go to «Stundenplan &amp; Kalender» (timetable and calendar)."></li>
+                <li data-de="Öffne in Compass «Stundenplan &amp; Kalender», am schnellsten mit dem Knopf unten." data-en="Open «Stundenplan &amp; Kalender» (timetable and calendar) in Compass, quickest with the button below."></li>
                 <li data-de="Optional: Wähle bei «Zusätzliche Termine» deine Filter, zum Beispiel Bachelor." data-en="Optional: pick your filters under «Zusätzliche Termine» (additional dates), for example Bachelor."></li>
                 <li data-de="Kopiere ganz oben deinen persönlichen Link mit dem Kopier-Symbol. Er beginnt mit https://integration.unisg.ch/handler/CalendarFeeds/" data-en="At the top, copy your personal link with the copy icon. It starts with https://integration.unisg.ch/handler/CalendarFeeds/"></li>
                 <li data-de="Füge ihn hier ein und klicke auf Verbinden." data-en="Paste it here and click Connect."></li>
               </ol>
+              <a class="d2-btn ghost d2-cmpopen" href="https://compass.unisg.ch/timetable" target="_blank" rel="noopener" data-goatcounter-click="compass-open-timetable"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H53.39a8,8,0,0,0,7.23-4.57,48,48,0,0,1,86.76,0,8,8,0,0,0,7.23,4.57H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM80,144a24,24,0,1,1,24,24A24,24,0,0,1,80,144Zm136,56H159.43a64.39,64.39,0,0,0-28.83-26.16,40,40,0,1,0-53.2,0A64.39,64.39,0,0,0,48.57,200H40V56H216ZM56,96V80a8,8,0,0,1,8-8H192a8,8,0,0,1,8,8v96a8,8,0,0,1-8,8H176a8,8,0,0,1,0-16h8V88H72v8a8,8,0,0,1-16,0Z"/></svg><span data-de="Compass-Stundenplan öffnen" data-en="Open Compass timetable"></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
               <p class="d2-addnote" data-de="Tipp: Teile diesen Link mit niemandem. Mit «Link neu generieren» in Compass machst du einen alten Link ungültig." data-en="Tip: never share this link. «Link neu generieren» (regenerate link) in Compass makes an old link invalid."></p>
               <div class="d2-cmprow">
                 <input class="d2-input" id="d2CmpUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://integration.unisg.ch/handler/CalendarFeeds/...">
@@ -2306,7 +2308,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.4.1): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.4.2): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -2726,7 +2728,7 @@
         <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.4.1</p>
+      <p class="credit">Eloori Interactive · v1.4.2</p>
     </div>
   </footer>
 
