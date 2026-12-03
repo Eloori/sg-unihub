@@ -1775,6 +1775,15 @@
   .lp-tag-ro{ padding:4px 12px; }
   .lp-fnotes{ margin:0; white-space:pre-wrap; font-size:.9rem; line-height:1.5; }
   #lpFactModal .lp-sec[hidden]{ display:none; }
+  .lp-note{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .lp-note-b{ display:flex; align-items:center; gap:12px; } .lp-note .d2-btn{ min-height:34px; font-size:.8rem; padding:0 14px; } .lp-note [hidden]{ display:none; }
+  .lp-roombtn.in{ background:transparent; color:var(--text-2); border:1px solid var(--line); box-shadow:none; }
+  .lp-roombtn.in .lp-pulse{ animation:none; background:#34D399; opacity:.7; }
+  .lp-todaybar{ padding:14px 20px; flex-direction:row; align-items:flex-start; gap:16px; flex-wrap:wrap; } .lp-todaybar[hidden]{ display:none !important; }
+  .lp-todaybar > .lp-lab{ padding-top:8px; }
+  .lp-tbrow{ flex:1; display:flex; flex-direction:column; gap:8px; min-width:0; }
+  .lp-tb{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; } .lp-tb .lp-today-s{ flex:0 1 auto; }
+  .lp-tb.done .lp-chip{ opacity:.6; } .lp-tbdone{ font-size:.76rem; font-weight:700; color:#047857; } :root[data-theme="dark"] .lp-tbdone{ color:#6EE7B7; }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -2287,7 +2296,6 @@
           </div>
           <div class="lp-actions">
             <a class="d2-btn ghost" id="lpExamLink" href="https://compass.unisg.ch" target="_blank" rel="noopener" data-goatcounter-click="study-exam-overview"><span data-de="Prüfungsübersicht HSG" data-en="HSG exam overview"></span> ↗</a>
-            <button type="button" class="d2-btn ghost" data-lp-add data-de="+ Fach" data-en="+ Subject"></button>
             <button type="button" class="d2-btn ghost lp-planbtn" id="lpPlanBtn" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></svg><span data-de="Plan vorschlagen" data-en="Suggest a plan"></span></button>
             <button type="button" class="d2-btn lp-roombtn" data-room data-goatcounter-click="room-open-page"><span class="lp-pulse" aria-hidden="true"></span><span data-de="Lernraum beitreten" data-en="Join study room"></span></button>
           </div>
@@ -2305,6 +2313,7 @@
         </div>
 
         <div id="lpMain" hidden>
+          <div class="d2-card lp-todaybar" id="lpToday" hidden></div>
           <div class="d2-card lp-tlcard" id="lpTimeline" hidden></div>
           <div class="lp-grid">
             <aside class="lp-aside">
@@ -2313,8 +2322,8 @@
               <button type="button" class="lp-addsubj" data-lp-add data-de="+ Fach mit Prüfungsdatum" data-en="+ Subject with exam date"></button>
             </aside>
             <section class="d2-card lp-calcard">
-              <div class="lp-calhead"><h3 class="d2-h" id="lpMonthT"></h3><div class="lp-calr"><button type="button" class="d2-qskip" id="lpUndo" hidden data-de="Vorschlag rückgängig" data-en="Undo suggestion"></button><div class="d2-seg lp-months" id="lpMonths"></div></div></div>
-              <p class="lp-note" id="lpNote" hidden></p>
+              <div class="lp-calhead"><h3 class="d2-h" id="lpMonthT"></h3><div class="lp-calr"><button type="button" class="d2-qskip" id="lpUndo" hidden></button><div class="d2-seg lp-months" id="lpMonths"></div></div></div>
+              <div class="lp-note" id="lpNote" hidden><span id="lpNoteT"></span><span class="lp-note-b"><button type="button" class="d2-qskip" id="lpUndo2" data-de="Rückgängig" data-en="Undo"></button><button type="button" class="d2-btn" id="lpAccept" data-de="Übernehmen" data-en="Keep"></button></span></div>
               <div class="lp-cal" id="lpCal"></div>
               <p class="lp-muted lp-legend" data-de="Halbtag antippen: ein oder zwei Fächer wählen und erledigt abhaken. Pläne ändern sich, du kannst jederzeit umstellen." data-en="Tap a half day: pick one or two subjects and tick it off when done. Plans change, you can switch any time."></p>
             </section>
@@ -6953,6 +6962,14 @@ SOFTWARE.`;
       }
       el.innerHTML = html;
     }
+    function renderTodayBar(){
+      const el = $('lpToday'); if(!el) return; const t = todayISO();
+      const parts = HALVES.filter(h => slot(t, h).length).map(h => { const ids = slot(t, h), done = slotDone(t, h);
+        const links = ids.flatMap(id => (subj(id).links || []).slice(0, 3));
+        return `<div class="lp-tb${done ? ' done' : ''}"><span class="lp-half" ${tx(HN[h][0], HN[h][1])}></span><span class="lp-today-s">${ids.map(chipHtml).join('<span class="lp-then" aria-hidden="true">→</span>')}</span>${links.length ? `<span class="lp-links">${links.map(linkChip).join('')}</span>` : ''}${done ? `<span class="lp-tbdone" ${tx('✓ erledigt', '✓ done')}></span>` : ''}</div>`; });
+      el.hidden = !parts.length;
+      el.innerHTML = parts.length ? `<span class="lp-lab" ${tx('Heute', 'Today')}></span><div class="lp-tbrow">${parts.join('')}</div>` : '';
+    }
     function renderStudyPage(){
       if(!$('lpPage')) return;
       const ex = exams(), ne = nextExam(), n = study.subjects.length;
@@ -6960,7 +6977,7 @@ SOFTWARE.`;
       $('lpSub').dataset.de = n ? `${n} ${n === 1 ? 'Fach' : 'Fächer'}${ne ? ` · noch ${daysTo(ne.ex)} Tage bis zur nächsten Prüfung` : ''}` : 'Plane deine Lernphase in Halbtagen: Vormittag und Nachmittag, ohne Uhrzeiten.';
       $('lpSub').dataset.en = n ? `${n} subject${n === 1 ? '' : 's'}${ne ? ` · ${daysTo(ne.ex)} days to the next exam` : ''}` : 'Plan your study phase in half days: morning and afternoon, no clock times.';
       $('lpPlanBtn').hidden = !exams().some(e => e.ex > todayISO());
-      renderTimeline(); renderSubjects(); renderCalendar(); applyLang(lang);
+      renderTodayBar(); renderTimeline(); renderSubjects(); renderCalendar(); renderRoomBtns(); applyLang(lang);
     }
     function renderStudy(){ renderStudyCard(); renderStudyPage(); applyLayout(); if(typeof renderLive === 'function') try{ renderLive(); }catch(e){} applyLang(lang); }
 
@@ -7210,11 +7227,13 @@ SOFTWARE.`;
         if(!HALVES.some(h => (d[h] || []).length)) delete study.plan[iso]; }); }
       lpLastGen = suggestPlan(Object.assign({ w:lpP.w }, pr)); saveStudy(); trackEvent('study-suggest-' + lpP.pm);
       closePlan(); renderStudy();
-      const n = $('lpNote'); n.dataset.de = lpLastGen.length ? `${lpLastGen.length} Halbtage geplant. Tippe einen Halbtag an, um ihn zu ändern, oder mach den Vorschlag rückgängig.` : 'Es gab keine leeren Halbtage zu füllen.'; n.dataset.en = lpLastGen.length ? `${lpLastGen.length} half days planned. Tap a half day to change it.` : 'There were no empty half days to fill.'; n.hidden = false;
-      $('lpUndo').hidden = !lpLastGen.length; applyLang(lang);
+      const n = $('lpNoteT'); $('lpNote').hidden = false; $('lpUndo2').hidden = $('lpAccept').hidden = !lpLastGen.length; n.dataset.de = lpLastGen.length ? `${lpLastGen.length} Halbtage geplant. Tippe einen Halbtag an, um ihn zu ändern, oder mach den Vorschlag rückgängig.` : 'Es gab keine leeren Halbtage zu füllen.'; n.dataset.en = lpLastGen.length ? `${lpLastGen.length} half days planned. Tap a half day to change it.` : 'There were no empty half days to fill.';
+      if(!lpLastGen.length) setTimeout(() => { $('lpNote').hidden = true; }, 5000); applyLang(lang);
     });
     $('lpUndo').addEventListener('click', () => { if(lpSnap){ try{ study.plan = JSON.parse(lpSnap); }catch(e){} }
-      lpLastGen = null; lpSnap = null; saveStudy(); $('lpUndo').hidden = true; $('lpNote').hidden = true; renderStudy(); });
+      lpLastGen = null; lpSnap = null; saveStudy(); $('lpNote').hidden = true; renderStudy(); trackEvent('study-suggest-undo'); });
+    $('lpUndo2').addEventListener('click', () => $('lpUndo').click());
+    $('lpAccept').addEventListener('click', () => { lpLastGen = null; lpSnap = null; $('lpNote').hidden = true; trackEvent('study-suggest-keep'); });
 
     // ---------- Lernraum: timer (this device only), anonymous live count, past-exam mode ----------
     const TM_KEY = 'sgunihub-timer-v1';
@@ -7325,8 +7344,13 @@ SOFTWARE.`;
       if(tm.mode === 'free') return ['Lernzeit', 'Study time'];
       return tm.phase === 'work' ? ['Lernen', 'Studying'] : ['Pause', 'Break'];
     }
+    function renderRoomBtns(){
+      document.querySelectorAll('[data-room]').forEach(b => { b.classList.toggle('in', !!tm); const sp = b.querySelector('span:last-child');
+        if(sp){ sp.dataset.de = tm ? 'Du bist im Lernraum' : (b.id === 'lpFRoom' ? 'Lernraum mit diesem Fach' : 'Lernraum beitreten'); sp.dataset.en = tm ? "You're in the study room" : (b.id === 'lpFRoom' ? 'Study room with this subject' : 'Join study room'); sp.textContent = L() === 'en' ? sp.dataset.en : sp.dataset.de; } });
+    }
     function renderTimer(){
       const el = $('lpTimer');
+      renderRoomBtns();
       if(!tm){ el.hidden = true; document.title = baseTitle; if(pip){ try{ pip.close(); }catch(e){} } return; }
       const s = subj(tm.sid) || { n:'?', c:0 }, pl = phaseLabel(), t = timeLabel();
       el.hidden = false; el.style.setProperty('--sc', scol(s));
