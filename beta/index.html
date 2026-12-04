@@ -1961,6 +1961,66 @@
   .d2-btn.lp-roombtn:not(.in):hover{ background:color-mix(in srgb, #10B981 15%, var(--surface)); border-color:color-mix(in srgb, #10B981 50%, var(--line)); }
   :root[data-theme="dark"] .d2-btn.lp-roombtn:not(.in){ color:#6EE7B7; background:color-mix(in srgb, #10B981 12%, var(--surface)); }
   .lp-roombtn .lp-pulse{ width:8px; height:8px; }
+  /* ---------- streak flame ---------- */
+  .cp-flame{ display:inline-flex; align-items:center; gap:3px; font-weight:800; font-size:.86rem; line-height:1; }
+  .cp-flame svg{ width:18px; height:18px; flex:none; }
+  .cp-flame .fl-o{ fill:#F97316; } .cp-flame .fl-i{ fill:#FDE68A; }
+  .cp-flame.on b{ color:#C2410C; } :root[data-theme="dark"] .cp-flame.on b{ color:#FDBA74; }
+  .cp-flame.wait .fl-o{ fill:none; stroke:#F97316; stroke-width:1.6; } .cp-flame.wait .fl-i{ fill:#FDBA74; opacity:.6; } .cp-flame.wait b{ color:#C2410C; }
+  .cp-flame.off .fl-o{ fill:#CBD5E1; } .cp-flame.off .fl-i{ fill:#F1F5F9; } .cp-flame.off b{ color:var(--text-2); }
+  :root[data-theme="dark"] .cp-flame.off .fl-o{ fill:#475569; } :root[data-theme="dark"] .cp-flame.off .fl-i{ fill:#64748B; }
+  .cp-flame.on svg{ animation:cpFlick 2.4s ease-in-out infinite; transform-origin:50% 90%; }
+  @keyframes cpFlick{ 0%,100%{ transform:scale(1) rotate(0); } 40%{ transform:scale(1.06,.97) rotate(-2deg); } 70%{ transform:scale(.97,1.04) rotate(2deg); } }
+  @media (prefers-reduced-motion:reduce){ .cp-flame.on svg{ animation:none; } }
+  .cp-flame.dash svg{ width:20px; height:20px; } .cp-flame.dash b{ font-size:.95rem; }
+  .lp-todocol{ position:relative; }
+  .lp-streakd{ margin-top:auto; align-self:flex-end; display:inline-flex; align-items:center; gap:6px; border:0; background:transparent; padding:6px 8px; border-radius:999px; font:inherit; font-size:.76rem; font-weight:700; color:var(--text-2); cursor:pointer; }
+  .lp-streakd:hover{ background:var(--bg); }
+  /* header button: streak and balance */
+  .d2-btn.cp-open{ gap:8px; padding:0 14px; font-variant-numeric:tabular-nums; }
+  .cp-open b{ font-weight:800; } .cp-sep{ width:1px; height:18px; background:var(--line); }
+  .cp-coin{ flex:none; display:block; }
+  /* earned popup */
+  .cp-pop{ position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:60; display:flex; align-items:center; gap:8px; background:#0F1A2B; color:#FFFFFF; padding:9px 16px 9px 12px; border-radius:999px; box-shadow:0 12px 30px rgba(15,26,43,.3); font-size:.9rem; }
+  .cp-pop[hidden]{ display:none; } .cp-pop b{ font-size:1.05rem; color:#FCD34D; } .cp-pop span{ color:#C9D6E6; font-size:.8rem; }
+  .cp-pop.go{ animation:cpPop .5s cubic-bezier(.2,1.4,.4,1); } @keyframes cpPop{ from{ transform:translate(-50%, 16px) scale(.9); opacity:0; } to{ transform:translate(-50%, 0) scale(1); opacity:1; } }
+  /* ---------- campus dialog ---------- */
+  .cp-dlg{ max-width:1180px; width:100%; max-height:calc(100dvh - 32px); display:flex; flex-direction:column; gap:14px; padding:22px 24px; }
+  .cp-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; } .cp-ht{ display:flex; flex-direction:column; gap:4px; } .cp-ht .d2-h{ margin:0; font-size:1.9rem; } .cp-ht p{ margin:0; }
+  .cp-body{ display:grid; grid-template-columns:minmax(0, 1fr) 360px; gap:18px; min-height:0; }
+  .cp-mapwrap{ position:relative; background:linear-gradient(#EEF4FA, #F7FAF3); border:1px solid var(--line); border-radius:20px; overflow:hidden; display:flex; align-items:center; justify-content:center; min-height:0; }
+  :root[data-theme="dark"] .cp-mapwrap{ background:#18202B; }
+  #cpMap{ width:100%; height:auto; max-height:calc(100dvh - 200px); display:block; font-family:var(--font-body, Manrope, sans-serif); }
+  #cpMap [data-cp]{ cursor:pointer; outline:none; } #cpMap [data-cp]:hover > polygon:first-child, #cpMap [data-cp]:focus-visible > polygon:first-child{ filter:brightness(1.06); }
+  #cpMap .cp-plot:hover circle{ fill:#E8EEF6; }
+  .cp-hint{ position:absolute; left:14px; bottom:12px; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:.76rem; font-weight:700; color:var(--text-2); }
+  .cp-side{ display:flex; flex-direction:column; gap:12px; overflow-y:auto; min-height:0; scrollbar-width:thin; }
+  .cp-wallet{ background:#0F1A2B; color:#FFFFFF; border-radius:18px; padding:16px 18px; display:flex; flex-direction:column; gap:12px; }
+  .cp-bal{ display:flex; align-items:center; gap:12px; } .cp-bal span{ display:flex; flex-direction:column; } .cp-bal b{ font-family:var(--font-display); font-size:2rem; line-height:1; } .cp-bal small{ color:#9FB2CC; font-size:.8rem; }
+  .cp-stats{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; } .cp-stats > div{ background:#1B2A40; border-radius:11px; padding:8px 10px; display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .cp-stats small{ font-size:.68rem; color:#9FB2CC; } .cp-stats b{ font-size:.9rem; display:flex; align-items:center; gap:4px; white-space:nowrap; } .cp-stats .cp-flame svg{ width:15px; height:15px; } .cp-stats .cp-flame b{ display:none; }
+  .cp-card{ border:1px solid var(--line); border-radius:18px; padding:12px 16px 6px; display:flex; flex-direction:column; background:var(--surface); }
+  .cp-row{ display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--line); } .cp-card .lp-lab + div > .cp-row:first-child{ border-top:0; }
+  .cp-row.sel{ background:color-mix(in srgb, var(--accent) 7%, var(--surface)); margin:0 -10px; padding:9px 10px; border-radius:12px; }
+  .cp-sw{ width:30px; height:30px; border-radius:9px; background:var(--c); flex:none; } .cp-row.empty .cp-sw{ background:transparent; border:1.5px dashed color-mix(in srgb, var(--text-2) 55%, transparent); }
+  .cp-rt{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; } .cp-rt b{ display:flex; align-items:center; gap:7px; font-size:.9rem; }
+  .cp-rt small{ font-size:.76rem; color:var(--text-2); line-height:1.3; } .cp-rt .cp-next{ color:#047857; } :root[data-theme="dark"] .cp-rt .cp-next{ color:#6EE7B7; }
+  .cp-dots{ display:inline-flex; gap:3px; } .cp-dots i{ width:6px; height:6px; border-radius:50%; background:var(--line); } .cp-dots i.on{ background:#10B981; }
+  .d2-btn.cp-buy{ min-height:34px; padding:0 11px; font-size:.78rem; gap:5px; flex:none; } .d2-btn.cp-buy.poor{ opacity:.55; }
+  .cp-lock, .cp-max{ font-size:.72rem; font-weight:700; color:var(--text-2); text-align:right; max-width:110px; flex:none; }
+  .cp-decos{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; padding:6px 0 10px; }
+  .cp-deco{ display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 4px; border:1px solid var(--line); border-radius:12px; background:var(--surface); font:inherit; color:var(--text); cursor:pointer; }
+  .cp-deco:hover:not([disabled]){ border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); } .cp-deco[disabled]{ opacity:.55; cursor:default; } .cp-deco.poor{ opacity:.6; }
+  .cp-deco svg{ width:28px; height:28px; } .cp-deco b{ font-size:.76rem; } .cp-deco span{ display:inline-flex; align-items:center; gap:3px; font-size:.72rem; font-weight:800; color:var(--accent); } .cp-deco small{ font-size:.66rem; color:var(--text-2); }
+  .cp-rules{ font-size:.74rem; margin:0; line-height:1.45; }
+  @media (max-width:900px){ .cp-body{ grid-template-columns:1fr; overflow-y:auto; } .cp-side{ overflow:visible; } .cp-dlg{ padding:16px; } #cpMap{ max-height:none; } .cp-hint{ display:none; } }
+  @media (max-width:640px){ .cp-modal .cp-dlg{ max-height:100dvh; height:100dvh; border-radius:0; } .cp-ht p{ display:none; } }
+  .cp-body{ align-items:start; } .cp-body > *{ min-width:0; }
+  .cp-mapwrap{ align-self:start; }
+  @media (min-width:901px){ .cp-side{ max-height:calc(100dvh - 190px); } }
+  .cp-stats b{ white-space:normal; }
+  @media (max-width:640px){ .cp-row{ flex-wrap:wrap; } .cp-row .cp-rt{ flex:1 1 calc(100% - 44px); } .cp-row .d2-btn.cp-buy, .cp-row .cp-lock, .cp-row .cp-max{ margin-left:40px; } .cp-stats{ grid-template-columns:repeat(3, minmax(0, 1fr)); } .cp-bal b{ font-size:1.7rem; } }
+  @media (max-width:640px){ .cp-row .cp-lock, .cp-row .cp-max{ text-align:left; max-width:none; } }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -2474,6 +2534,7 @@
           <div class="lp-actions">
             <a class="d2-btn ghost" id="lpExamLink" href="https://compass.unisg.ch" target="_blank" rel="noopener" data-goatcounter-click="study-exam-overview"><span data-de="Prüfungsübersicht HSG" data-en="HSG exam overview"></span> ↗</a>
             <button type="button" class="d2-btn ghost lp-planbtn" id="lpPlanBtn" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></svg><span data-de="Plan vorschlagen" data-en="Suggest a plan"></span></button>
+            <button type="button" class="d2-btn ghost cp-open" data-cp-open data-de-title="Serie und Campus" data-en-title="Streak and campus" aria-label="Campus"></button>
             <button type="button" class="d2-btn ghost lp-bellbtn" id="lpPushBtn" data-de-title="Erinnerungen" data-en-title="Reminders" aria-label="Erinnerungen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></svg><i class="lp-belldot" aria-hidden="true"></i></button>
             <button type="button" class="d2-btn lp-roombtn" data-room data-goatcounter-click="room-open-page"><span class="lp-pulse" aria-hidden="true"></span><span data-de="Lernraum beitreten" data-en="Join study room"></span></button>
           </div>
@@ -3011,7 +3072,7 @@
             <p><strong>Stundenplan aus Compass (freiwillig):</strong> Wenn du deinen persönlichen Compass-Kalenderlink verbindest, bleibt dieser Link nur in deinem Browser. Um den Kalender zu laden, ruft dein Browser ihn direkt bei der Universität St.Gallen ab oder, falls das nicht möglich ist, über eine Weiterleitung bei Supabase. Diese Weiterleitung gibt die Daten nur an deinen Browser weiter und speichert weder den Link noch deinen Stundenplan. Die geladenen Termine der nächsten Wochen werden nur in deinem Browser zwischengespeichert. Über «Compass trennen» entfernst du Link und Termine.</p>
             <p><strong>Synchronisierung zwischen Geräten (freiwillig):</strong> Wenn du «Auf allen Geräten gleich» aktivierst, erzeugt dein Browser einen zufälligen geheimen Schlüssel, der im QR-Code bzw. Sync-Link steckt. Deine Dashboard-Einstellungen (Schnellzugriff, eigene Links, ToDos, eigene Fristen, Bereiche, Akzentfarbe, Name, Hell- oder Dunkelmodus, Kalender-Abo-Link und Compass-Kalenderlink) werden in deinem Browser mit diesem Schlüssel verschlüsselt (AES-256-GCM) und erst dann bei Supabase (Supabase Inc.) in einem europäischen Rechenzentrum gespeichert. Der Schlüssel selbst wird nie an uns oder Supabase übermittelt; gespeichert werden nur eine daraus abgeleitete zufällige Kennung, der verschlüsselte Datenblock und Zeitstempel. Weder wir noch Supabase können den Inhalt lesen. Wer den QR-Code oder Sync-Link kennt, kann dein Dashboard sehen; gib ihn deshalb nicht weiter. Über «Daten vom Server löschen» werden die Daten sofort gelöscht; Daten, die 18 Monate auf keinem Gerät genutzt wurden, löschen wir automatisch. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).</p>
             <p><strong>Lernplan und Lernraum:</strong> Fächer, Prüfungsdaten, Raum, Sitzplatz, Lern-Links, ToDos, Notizen, dein Halbtag-Plan und deine Lernzeiten werden nur in deinem Browser gespeichert (und, falls aktiviert, verschlüsselt synchronisiert, siehe oben). Während im Lernraum ein Timer läuft, sendet dein Browser etwa jede Minute eine zufällige Sitzungskennung an Supabase (Supabase Inc.), damit wir die Zahl gleichzeitig Lernender anzeigen können. Dabei werden weder Name, Fach noch andere Inhalte übertragen; gespeichert werden nur die Kennung und der Zeitpunkt. Die Kennung wird beim Beenden des Timers gelöscht, spätestens nach 10 Minuten. Hinweise bei Pausen zeigt dein Browser lokal an, wenn du Mitteilungen erlaubst.</p>
-            <p><strong>Lern-Erinnerungen (freiwillig):</strong> Wenn du Erinnerungen einschaltest, speichern wir bei Supabase (Supabase Inc.) den Push-Kanal deines Browsers (eine Adresse des Push-Dienstes deines Browserherstellers, z. B. Google, Apple oder Mozilla, mit zugehörigen Schlüsseln), die Sprache und die Zeitpunkte der nächsten Erinnerungen. Fächer oder Inhalte deines Lernplans werden nicht übertragen; die Mitteilungen enthalten nur einen allgemeinen Text. Beim Ausschalten wird der Eintrag gelöscht, sonst spätestens 60 Tage nach der letzten Aktualisierung.</p>
+            <p><strong>Lern-Erinnerungen (freiwillig):</strong> Wenn du Erinnerungen einschaltest, speichern wir bei Supabase (Supabase Inc.) den Push-Kanal deines Browsers (eine Adresse des Push-Dienstes deines Browserherstellers, z. B. Google, Apple oder Mozilla, mit zugehörigen Schlüsseln), die Sprache und die Zeitpunkte der nächsten Erinnerungen, bei laufendem Lernraum-Timer zusätzlich den Zeitpunkt des Rundenendes (danach gelöscht). Batzen und Campus bleiben in deinem Browser. Fächer oder Inhalte deines Lernplans werden nicht übertragen; die Mitteilungen enthalten nur einen allgemeinen Text. Beim Ausschalten wird der Eintrag gelöscht, sonst spätestens 60 Tage nach der letzten Aktualisierung.</p>
             <p><strong>Lernfreunde (freiwillig):</strong> Wenn du Lernfreunde einrichtest, erzeugt dein Browser eine zufällige Kennung und einen geheimen Schlüssel. Dein Name und nur die Angaben, die du zum Teilen auswählst (z. B. erledigte Halbtage, Lernzeit, wann du zuletzt gelernt hast, Fächer, Prüfungsdaten), werden in deinem Browser verschlüsselt und so bei Supabase gespeichert. Den Schlüssel enthält nur dein Einladungslink (hinter dem #, er wird nie an einen Server gesendet); wir können die Inhalte nicht lesen. Der Server sieht die zufälligen Kennungen und welche Kennungen Nachrichten austauschen. Du kannst deinen Link jederzeit zurücksetzen oder die Lernfreunde beenden, dann wird dein Profil gelöscht; unbenutzte Profile werden nach 180 Tagen gelöscht.</p>
           </div>
           <div class="legal-block">
@@ -3118,7 +3179,7 @@
             <p><strong>Timetable from Compass (optional):</strong> If you connect your personal Compass calendar link, the link stays in your browser only. To load the calendar, your browser fetches it directly from the University of St.Gallen or, if that is not possible, through a relay at Supabase. The relay only passes the data to your browser and stores neither the link nor your timetable. The loaded sessions for the coming weeks are cached in your browser only. «Disconnect Compass» removes the link and the sessions.</p>
             <p><strong>Sync between devices (optional):</strong> If you turn on «Same on all your devices», your browser creates a random secret key that is contained in the QR code or sync link. Your dashboard settings (quick access, own links, to-dos, own deadlines, sections, accent colour, name, light or dark mode, calendar subscription link and Compass calendar link) are encrypted in your browser with this key (AES-256-GCM) and only then stored with Supabase (Supabase Inc.) in a European data centre. The key itself is never sent to us or to Supabase; only a random identifier derived from it, the encrypted data and timestamps are stored. Neither we nor Supabase can read the content. Anyone who knows the QR code or sync link can see your dashboard, so do not share it. «Delete data from server» deletes the data immediately; data not used on any device for 18 months is deleted automatically. The legal basis is your consent (Art. 6(1)(a) GDPR).</p>
             <p><strong>Study plan and study room:</strong> Subjects, exam dates, room, seat, study links, to-dos, notes, your half-day plan and your study times are stored only in your browser (and, if turned on, synced encrypted, see above). While a timer runs in the study room, your browser sends a random session ID to Supabase (Supabase Inc.) about once a minute so we can show how many people are studying at the same time. No name, subject or other content is sent; only the ID and the time are stored. The ID is deleted when you stop the timer, at the latest after 10 minutes. Break notifications are shown locally by your browser if you allow notifications.</p>
-            <p><strong>Study reminders (optional):</strong> If you turn on reminders, we store with Supabase (Supabase Inc.) your browser's push channel (an address at your browser maker's push service, e.g. Google, Apple or Mozilla, with its keys), the language and the times of your next reminders. No subjects or plan contents are sent; notifications only contain a generic text. The entry is deleted when you turn reminders off, otherwise at the latest 60 days after its last update.</p>
+            <p><strong>Study reminders (optional):</strong> If you turn on reminders, we store with Supabase (Supabase Inc.) your browser's push channel (an address at your browser maker's push service, e.g. Google, Apple or Mozilla, with its keys), the language and the times of your next reminders, and while a study room timer runs the time the round ends (deleted afterwards). Batzen and your campus stay in your browser. No subjects or plan contents are sent; notifications only contain a generic text. The entry is deleted when you turn reminders off, otherwise at the latest 60 days after its last update.</p>
             <p><strong>Study friends (optional):</strong> If you set up study friends, your browser creates a random id and a secret key. Your name and only the details you choose to share (e.g. half days done, study time, when you last studied, subjects, exam dates) are encrypted in your browser and stored like that with Supabase. Only your invite link contains the key (after the #, it is never sent to a server); we cannot read the contents. The server sees the random ids and which ids exchange messages. You can reset your link or leave study friends at any time, which deletes your profile; unused profiles are deleted after 180 days.</p>
           </div>
           <div class="legal-block">
@@ -3239,6 +3300,9 @@
         <div class="d2-seg" id="lpRoomModes"><button type="button" data-rm-mode="p25">25 / 5</button><button type="button" data-rm-mode="p50">50 / 10</button><button type="button" data-rm-mode="p90">90 / 15</button><button type="button" data-rm-mode="free" data-de="Frei" data-en="Free"></button><button type="button" data-rm-mode="exam" data-de="Altklausur" data-en="Past exam"></button></div>
         <small class="lp-muted" id="lpRoomHint"></small>
         <small class="lp-muted" id="lpRoomExamNote" data-de="Für den Altklausur-Modus trägst du beim Fach Beginn und Ende der Prüfung ein." data-en="For past-exam mode, add the exam's start and end time to the subject."></small></div>
+      <div class="lp-sec" id="lpRoomFocus" hidden><b data-de="Am Handy" data-en="On your phone"></b>
+        <div class="d2-seg"><button type="button" data-rm-focus="1" data-de="Fokus-Modus" data-en="Focus mode"></button><button type="button" data-rm-focus="0" data-de="Handy weglegen" data-en="Put phone away"></button></div>
+        <small class="lp-muted" id="lpRoomFocusHint"></small></div>
       <div class="lp-donerow"><span><span data-de="Hinweis bei Pausen" data-en="Notify me at breaks"></span><small class="lp-muted lp-block" data-de="Mitteilung und kurzer Ton, auch wenn du in einem anderen Tab lernst." data-en="Notification and a short sound, even while you study in another tab."></small></span><button type="button" class="d2-switch" role="switch" aria-checked="false" id="lpRoomNotify" aria-label="Hinweis"></button></div>
       <div class="lp-foot"><span class="lp-muted" data-de="Der Timer läuft im Hintergrund weiter. Du kannst in deinem Lern-Tab bleiben." data-en="The timer keeps running in the background. Stay in your study tab."></span><button type="button" class="d2-btn" id="lpRoomGo" data-de="Lernraum beitreten" data-en="Join study room"></button></div>
     </div>
@@ -3327,6 +3391,26 @@
     <button type="button" class="lp-tmb" id="lpTmStop" data-de-title="Beenden" data-en-title="Stop" aria-label="Beenden">&#9632;</button>
   </div>
   <div class="lp-toast" id="lpToast" hidden role="status"></div>
+  <div class="cp-pop" id="cpPop" hidden role="status"></div>
+  <div class="d2-modal cp-modal" id="lpCampusModal" hidden>
+    <div class="d2-dialog cp-dlg" role="dialog" aria-modal="true" aria-labelledby="cpT">
+      <div class="cp-head">
+        <div class="cp-ht"><span class="eyebrow" data-de="Lernplan · Campus" data-en="Study plan · Campus"></span><h3 class="d2-h" id="cpT" data-de="Mein Campus" data-en="My campus"></h3>
+          <p class="lp-muted" data-de="Gebaut mit fokussierter Lernzeit. Jede Minute im Lernraum bringt 1 Batzen." data-en="Built with focused study time. Every minute in the study room earns 1 Batzen."></p></div>
+        <button type="button" class="ctrl-btn" id="cpClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+      </div>
+      <div class="cp-body">
+        <div class="cp-mapwrap"><svg id="cpMap" viewBox="56 0 688 496" role="img" aria-label="Campus"></svg>
+          <span class="cp-hint" data-de="Freien Platz antippen, dann rechts bauen" data-en="Tap a free plot, then build on the right"></span></div>
+        <div class="cp-side">
+          <div class="cp-wallet"><div class="cp-bal" id="cpBal"></div><div class="cp-stats" id="cpStats"></div></div>
+          <div class="cp-card"><span class="lp-lab" data-de="Gebäude" data-en="Buildings"></span><div id="cpList"></div></div>
+          <div class="cp-card"><span class="lp-lab" data-de="Dekoration" data-en="Decoration"></span><div class="cp-decos" id="cpDeco"></div></div>
+          <p class="lp-muted cp-rules" data-de="So verdienst du: 1 Batzen pro Lernminute im Lernraum. Ganze Runden +5, im freien Modus +5 pro Stunde, Altklausur +5." data-en="How you earn: 1 Batzen per study minute in the study room. Full rounds +5, free mode +5 per hour, past exam +5."></p>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="d2-modal" id="lpFactModal" hidden>
     <div class="d2-dialog lp-subjdlg lp-factdlg" role="dialog" aria-modal="true" aria-labelledby="lpFT">
       <div class="lp-dh"><h3 class="d2-h lp-ft" id="lpFT"></h3><span class="lp-foot-r"><button type="button" class="d2-btn ghost lp-editbtn" id="lpFEdit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M248,92.68a15.86,15.86,0,0,0-4.69-11.31L174.63,12.68a16,16,0,0,0-22.63,0L123.57,41.11l-58,21.77A16.06,16.06,0,0,0,55.35,75.23L32.11,214.68A8,8,0,0,0,40,224a8.4,8.4,0,0,0,1.32-.11l139.44-23.24a16,16,0,0,0,12.35-10.17l21.77-58L243.31,104A15.87,15.87,0,0,0,248,92.68Zm-69.87,92.19L63.32,204l47.37-47.37a28,28,0,1,0-11.32-11.32L52,192.7,71.13,77.86,126,57.29,198.7,130ZM112,132a12,12,0,1,1,12,12A12,12,0,0,1,112,132Zm96-15.32L139.31,48l24-24L232,92.68Z"/></svg><span data-de="Bearbeiten" data-en="Edit"></span></button><button type="button" class="ctrl-btn" id="lpFClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></span></div>
@@ -7149,6 +7233,7 @@ SOFTWARE.`;
       if(!chips && !ex) return `<div class="lp-tmw"><span class="lp-lab" ${tx('Morgen', 'Tomorrow')}></span><span class="lp-muted" ${tx('nichts geplant', 'nothing planned')}></span></div>`;
       return `<div class="lp-tmw"><span class="lp-lab" ${tx('Morgen', 'Tomorrow')}></span>${ex}${chips}</div>`;
     }
+    function fillDashFlame(){ const f = $('lpStreakDash'); if(f) try{ f.innerHTML = flameHTML('dash') + `<span ${tx('Serie', 'Streak')}></span>`; }catch(e){} }
     function renderStudyCard(){
       const el = $('d2Study'); if(!el) return;
       if(!study.subjects.length){
@@ -7176,9 +7261,10 @@ SOFTWARE.`;
           <div class="lp-ne"><span class="lp-dot" style="--sc:${scol(ne.s)}"></span><b>${esc(ne.s.n)}</b></div><small>${esc(fmtDay(ne.ex, { weekday:'long', day:'numeric', month:'long' }))}${ne.s.tm ? ', ' + esc(ne.s.tm) + (ne.s.te ? (L() === 'en' ? ' to ' : ' bis ') + esc(ne.s.te) : '') : ''}${ne.s.rm ? ' · ' + esc(ne.s.rm) : ''}</small>`
           : `<span class="lp-lab" ${tx('Nächste Prüfung', 'Next exam')}></span><p class="lp-muted" ${tx('Trag bei deinen Fächern das Prüfungsdatum ein.', 'Add the exam date to your subjects.')}></p>`}
           <button type="button" class="d2-btn lp-roombtn lp-roomcard" data-room data-goatcounter-click="room-open-card"><span class="lp-pulse" aria-hidden="true"></span><span ${tx('Lernraum beitreten', 'Join study room')}></span></button><small class="lp-live" data-live hidden></small></div>
-        <div class="lp-col lp-sep"><span class="lp-lab" ${tx('ToDos für heute', 'To-dos for today')}></span>
+        <div class="lp-col lp-sep lp-todocol"><span class="lp-lab" ${tx('ToDos für heute', 'To-dos for today')}></span>
           ${todos.length ? todos.slice(0, 4).map(({ x, s }) => `<label class="lp-todo"><input type="checkbox" data-lp-todo="${s.id}|${x.id}"><span style="--sc:${scol(s)}">${esc(x.t)}</span></label>`).join('') + (todos.length > 4 ? `<small class="lp-muted" ${tx(`und ${todos.length - 4} weitere`, `and ${todos.length - 4} more`)}></small>` : '')
-            : `<p class="lp-muted" ${tx(ids.length ? 'Keine offenen ToDos für die Fächer von heute.' : 'Heute ist nichts geplant.', ids.length ? "No open to-dos for today's subjects." : 'Nothing planned today.')}></p>`}</div></div>`;
+            : `<p class="lp-muted" ${tx(ids.length ? 'Keine offenen ToDos für die Fächer von heute.' : 'Heute ist nichts geplant.', ids.length ? "No open to-dos for today's subjects." : 'Nothing planned today.')}></p>`}
+          <button type="button" class="lp-streakd" id="lpStreakDash" data-cp-flame aria-label="Campus"></button></div></div>`;
     }
 
     // ---------- Lernplan page ----------
@@ -7579,7 +7665,7 @@ SOFTWARE.`;
     $('lpSubjects').addEventListener('scroll', fadeSubj, { passive:true });
     addEventListener('resize', () => fitAside());
     if(window.ResizeObserver){ const ro = new ResizeObserver(() => fitAside()); const cc = document.querySelector('#lpMain .lp-calcard'); if(cc) ro.observe(cc); const fc = $('lpFriends'); if(fc) ro.observe(fc); }
-    function renderStudy(){ renderStudyCard(); renderStudyPage(); applyLayout(); if(typeof renderLive === 'function') try{ renderLive(); }catch(e){} applyLang(lang); }
+    function renderStudy(){ renderStudyCard(); fillDashFlame(); try{ renderCpBtn(); }catch(e){} renderStudyPage(); applyLayout(); if(typeof renderLive === 'function') try{ renderLive(); }catch(e){} applyLang(lang); }
 
     // ---------- half-day picker ----------
     let lpPick = null;
@@ -7902,7 +7988,7 @@ SOFTWARE.`;
       if(tm){ $('lpTimer').classList.add('flash'); setTimeout(() => $('lpTimer').classList.remove('flash'), 900); return; }
       if(!study.subjects.length){ location.hash = '#lernplan'; openSubject(null); return; }
       const t = todayISO(), h = new Date().getHours() < 13 ? 'a' : 'p', today = slot(t, h).concat(slot(t, h === 'a' ? 'p' : 'a'));
-      rmSel = { sid:sid || today[0] || (nextExam() || {}).s && nextExam().s.id || study.subjects[0].id, mode:(study.prefs && study.prefs.tm) || 'p50', notify:!(study.prefs && study.prefs.tn === false) };
+      rmSel = { sid:sid || today[0] || (nextExam() || {}).s && nextExam().s.id || study.subjects[0].id, mode:(study.prefs && study.prefs.tm) || 'p50', notify:!(study.prefs && study.prefs.tn === false), focus:!(study.prefs && study.prefs.fm === false) };
       renderRoom(); $('lpRoomModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang); room();
     }
     function renderRoom(){
@@ -7917,6 +8003,9 @@ SOFTWARE.`;
       const x = H[rmSel.mode]; hint.dataset.de = x[0]; hint.dataset.en = x[1];
       $('lpRoomExamNote').hidden = canExam;
       const n = $('lpRoomNotify'); n.classList.toggle('on', rmSel.notify); n.setAttribute('aria-checked', rmSel.notify);
+      $('lpRoomFocus').hidden = !matchMedia('(pointer: coarse)').matches || rmSel.mode === 'free' && false;
+      $('lpRoomFocus').querySelectorAll('[data-rm-focus]').forEach(b => b.classList.toggle('on', (b.dataset.rmFocus === '1') === rmSel.focus));
+      const fh = $('lpRoomFocusHint'); fh.dataset.de = rmSel.focus ? 'Der Bildschirm bleibt an. Verlässt du die Seite länger als 10 Sekunden, bringt die Runde keine Batzen. Ganze Runden geben +5 Bonus.' : 'Du kannst das Handy sperren und weglegen, der Timer läuft weiter. Das Ende der Runde kommt als Mitteilung.'; fh.dataset.en = rmSel.focus ? 'The screen stays on. Leave the page for more than 10 seconds and the round earns no Batzen. Full rounds give +5 bonus.' : 'You can lock your phone and put it away, the timer keeps running. The end of the round arrives as a notification.';
       applyLang(lang);
     }
     function closeRoom(){ $('lpRoomModal').hidden = true; document.body.style.overflow = ''; }
@@ -7924,6 +8013,7 @@ SOFTWARE.`;
       if(e.target === $('lpRoomModal')){ closeRoom(); return; }
       const s = e.target.closest('[data-rm-sub]'); if(s){ rmSel.sid = s.dataset.rmSub; renderRoom(); return; }
       const m = e.target.closest('[data-rm-mode]'); if(m && !m.disabled){ rmSel.mode = m.dataset.rmMode; renderRoom(); return; }
+      const f = e.target.closest('[data-rm-focus]'); if(f){ rmSel.focus = f.dataset.rmFocus === '1'; renderRoom(); return; }
     });
     $('lpRoomNotify').addEventListener('click', async () => {
       rmSel.notify = !rmSel.notify;
@@ -7935,8 +8025,8 @@ SOFTWARE.`;
     $('lpRoomGo').addEventListener('click', () => {
       audioInit();
       if(rmSel.notify && 'Notification' in window && Notification.permission === 'default'){ try{ Notification.requestPermission(); }catch(e){} }
-      study.prefs = Object.assign({}, study.prefs || {}, { tm:rmSel.mode === 'exam' ? (study.prefs && study.prefs.tm) || 'p50' : rmSel.mode, tn:rmSel.notify }); saveStudy();
-      tm = { sid:rmSel.sid, mode:rmSel.mode, phase:'work', start:now(), paused:false, pauseAt:0, pausedMs:0, hide:false, notify:rmSel.notify, rid:Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 8) };
+      study.prefs = Object.assign({}, study.prefs || {}, { tm:rmSel.mode === 'exam' ? (study.prefs && study.prefs.tm) || 'p50' : rmSel.mode, tn:rmSel.notify, fm:rmSel.focus }); saveStudy();
+      tm = { sid:rmSel.sid, mode:rmSel.mode, phase:'work', start:now(), paused:false, pauseAt:0, pausedMs:0, hide:false, notify:rmSel.notify, focus:matchMedia('(pointer: coarse)').matches && rmSel.focus, rid:Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 8) };
       saveTm(); closeRoom(); trackEvent('room-start-' + tm.mode); startTick(); room('beat');
     });
 
@@ -7949,16 +8039,16 @@ SOFTWARE.`;
       try{ if(!tmW){ tmW = new Worker(URL.createObjectURL(new Blob(["let t;onmessage=e=>{clearTimeout(t);if(e.data>=0)t=setTimeout(()=>postMessage(1),e.data)}"], { type:'text/javascript' }))); tmW.onmessage = () => onTick(); } tmW.postMessage(ms); }catch(e){ tmW = null; }
       if(ms >= 0) tmEnd = setTimeout(onTick, ms);
     }
-    function startTick(){ clearInterval(tmTick); renderTimer(); tmTick = setInterval(onTick, 1000); armEnd(); if(typeof scheduleFr === 'function') scheduleFr(1500); }
+    function startTick(){ clearInterval(tmTick); renderTimer(); tmTick = setInterval(onTick, 1000); armEnd(); if(typeof scheduleFr === 'function') scheduleFr(1500); try{ cpWake(); cpTimerPush(); }catch(e){} }
     let beatAt = 0;
     function onTick(){
       if(!tm){ clearInterval(tmTick); return; }
       const len = phaseLen();
       if(!tm.paused && len && elapsed() >= len){
-        if(tm.mode === 'exam'){ notify('Die Zeit für die Altklausur ist um.', 'Time is up for the past exam.'); const min = logWork(len); finishExam(min); return; }
-        if(tm.phase === 'work'){ logWork(len); tm.phase = 'break'; notify(`Pause: ${MODES[tm.mode][1]} Minuten. Steh kurz auf.`, `Break: ${MODES[tm.mode][1]} minutes. Stand up for a moment.`); }
-        else { tm.phase = 'work'; notify('Pause vorbei. Weiter geht es.', 'Break is over. Back to it.'); }
-        tm.start = now(); tm.pausedMs = 0; saveTm(); armEnd();
+        if(tm.mode === 'exam'){ notify('Die Zeit für die Altklausur ist um.', 'Time is up for the past exam.'); const min = logWork(len); try{ cpEarn(min, 'exam'); }catch(e){} finishExam(min); return; }
+        if(tm.phase === 'work'){ const mw = logWork(len); try{ cpEarn(mw, 'round'); }catch(e){} tm.lost = false; tm.phase = 'break'; notify(`Pause: ${MODES[tm.mode][1]} Minuten. Steh kurz auf.`, `Break: ${MODES[tm.mode][1]} minutes. Stand up for a moment.`); }
+        else { tm.phase = 'work'; try{ cpBreak(); }catch(e){} notify('Pause vorbei. Weiter geht es.', 'Break is over. Back to it.'); }
+        tm.start = now(); tm.pausedMs = 0; saveTm(); armEnd(); try{ cpTimerPush(); }catch(e){}
       }
       if(now() - beatAt > 60000 && !document.hidden){ beatAt = now(); room('beat'); }
       renderTimer();
@@ -7993,13 +8083,14 @@ SOFTWARE.`;
       document.title = (tm.hide ? '' : `(${t}) `) + s.n + ' · sg/unihub';
       if(pip) renderPip();
     }
-    function togglePause(){ if(!tm) return; if(tm.paused){ tm.pausedMs += now() - tm.pauseAt; tm.paused = false; } else { tm.paused = true; tm.pauseAt = now(); } saveTm(); renderTimer(); armEnd(); }
+    function togglePause(){ if(!tm) return; if(tm.paused){ tm.pausedMs += now() - tm.pauseAt; tm.paused = false; } else { tm.paused = true; tm.pauseAt = now(); } saveTm(); renderTimer(); armEnd(); try{ if(tm.paused) cpUnwake(); else cpWake(); cpTimerPush(); }catch(e){} }
     function toggleHide(){ if(!tm) return; tm.hide = !tm.hide; saveTm(); renderTimer(); }
     function stopTimer(){
       if(!tm) return;
-      if(tm.mode === 'exam'){ const min = logWork(elapsed()); finishExam(min); return; }
+      if(tm.mode === 'exam'){ const min = logWork(elapsed()); try{ cpEarn(min, 'part'); }catch(e){} finishExam(min); return; }
       const min = tm.phase === 'work' ? logWork(elapsed()) : 0, sid = tm.sid;
-      room('leave'); tm = null; saveTm(); clearInterval(tmTick); armEnd(); renderTimer(); renderStudy(); if(typeof scheduleFr === 'function') scheduleFr(1500);
+      try{ cpEarn(min, tm.mode === 'free' ? 'free' : 'part'); }catch(e){}
+      room('leave'); tm = null; try{ cpUnwake(); cpTimerPush(); }catch(e){} saveTm(); clearInterval(tmTick); armEnd(); renderTimer(); renderStudy(); if(typeof scheduleFr === 'function') scheduleFr(1500);
       const t = todayISO(), h = ['a','p'].find(x => slot(t, x).includes(sid) && !slotDone(t, x)), s = subj(sid);
       const total = ((study.log || {})[t] || {})[sid] || 0;
       if(h && total >= 30) toast(`${min ? min + ' Min. ' : ''}${s ? s.n : ''} gelernt, heute total ${total} Min. Halbtag abhaken?`, `${min ? min + ' min of ' : ''}${s ? s.n : ''} done, ${total} min today. Tick off the half day?`, { de:'Abhaken', en:'Tick off', fn:() => { setSlot(t, h, slot(t, h), true); renderStudy(); } });
@@ -8033,7 +8124,7 @@ SOFTWARE.`;
     let exDone = null;
     function finishExam(min){
       const s = subj(tm.sid); exDone = { sid:tm.sid, min, r:0 };
-      room('leave'); tm = null; saveTm(); clearInterval(tmTick); renderTimer();
+      room('leave'); tm = null; saveTm(); clearInterval(tmTick); renderTimer(); try{ cpUnwake(); cpTimerPush(); }catch(e){}
       notify('Zeit ist um. Wie lief die Altklausur?', "Time's up. How did the past exam go?");
       $('lpExT').dataset.de = `Altklausur ${s ? s.n : ''}: wie lief es?`; $('lpExT').dataset.en = `Past exam ${s ? s.n : ''}: how did it go?`;
       $('lpExNote').value = ''; renderExRate(); $('lpExamModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang);
@@ -8070,7 +8161,7 @@ SOFTWARE.`;
     // The QR code / link carries a random secret. From it the browser derives an id
     // (the only thing the server sees) and an AES key. The server stores ciphertext only.
     const SYNC_KEY = 'sgunihub-sync-v1';
-    const SYNC_KEYS = ['sgunihub-study-v1', 'sgunihub-friends-v1', QUICK_KEY, TODO_KEY, CUSTOM_KEY, LAYOUT_KEY, DL_KEY, 'sgunihub-calsub-v1', 'sgunihub-compass-v1', 'sgunihub-todos-showdone', 'sgunihub-theme'];
+    const SYNC_KEYS = ['sgunihub-study-v1', 'sgunihub-friends-v1', 'sgunihub-campus-v1', QUICK_KEY, TODO_KEY, CUSTOM_KEY, LAYOUT_KEY, DL_KEY, 'sgunihub-calsub-v1', 'sgunihub-compass-v1', 'sgunihub-todos-showdone', 'sgunihub-theme'];
     const QRGEN = function(){var t=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();return t.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},t}();
     const sy = { st: store.get(SYNC_KEY, null), cred: null, dirty: new Set(), timer: null, applying: false, busy: false, lastPull: 0, err: false };
     const enc = new TextEncoder(), dec = new TextDecoder();
@@ -8556,6 +8647,305 @@ SOFTWARE.`;
       if(m) setTimeout(() => startJoin(m[1], m[2]), 300);
     })();
     renderFriends(); setTimeout(() => { frPut(); frPull(true); }, 2000);
+
+    // ---------- Campus: focused minutes earn "Batzen", spent on a small isometric campus ----------
+    // Everything stays in the browser (synced end-to-end like the study plan). Numbers stay small on purpose.
+    const CP_KEY = 'sgunihub-campus-v1';
+    let cp = Object.assign({ b:0, tot:0, bl:{ hg:1 }, deco:{}, day:'', maxSt:0 }, store.get(CP_KEY, {}));
+    const saveCp = () => store.set(CP_KEY, cp);
+    const isTouch = () => matchMedia('(pointer: coarse)').matches;
+    const CPB = [
+      { id:'hg', n:['Hauptgebäude', 'Main building'], x:3, y:3, w:3, d:2, h:[54, 72, 90], c:'#C7D3E2', flag:true, p:[0, 150, 400],
+        eff:lv => [`Stufe ${lv}: ${lv === 1 ? 'Bibliothek, Mensa, Café und Park möglich' : lv === 2 ? 'dazu Bank und Sporthalle' : 'dazu das Wohnheim'}`, `Level ${lv}: ${lv === 1 ? 'library, canteen, café and park available' : lv === 2 ? 'plus bank and sports hall' : 'plus the dorm'}`],
+        door:[4.5, 5.05], way:[[4.5, 6.5]], line:'r6' },
+      { id:'lib', n:['Bibliothek', 'Library'], x:0, y:0, w:2, d:2, h:[40, 58, 76], c:'#D8C3A0', roof:'#8A5A44', p:[60, 150, 300], need:1,
+        val:[2, 4, 6], eff:v => [`+${v} % Batzen pro Lernminute`, `+${v} % Batzen per study minute`], door:[1, 2.05], way:[[1, 2.5]], line:'r2' },
+      { id:'mensa', n:['Mensa', 'Canteen'], x:6, y:0, w:2, d:2, h:[30, 40, 52], c:'#E8B48A', p:[80, 200, 400], need:1,
+        val:[2, 3, 4], eff:v => [`+${v} Batzen pro eingehaltene Pause`, `+${v} Batzen per break you take`], door:[7, 2.05], way:[[7, 2.5]], line:'r2' },
+      { id:'cafe', n:['Café', 'Café'], x:0, y:3, w:1, d:2, h:[24, 30, 38], c:'#A9CFA9', roof:'#3F7D5A', p:[100, 250, 500], need:1,
+        val:[5, 7, 10], eff:v => [`+${v} Batzen am Tag ab 3 Tagen Serie`, `+${v} Batzen a day from a 3-day streak`], door:[1.05, 4], way:[[2.5, 4]], line:'c2' },
+      { id:'park', n:['Park', 'Park'], x:7, y:7, w:2, d:2, park:true, p:[50, 120], need:1,
+        eff:lv => [lv > 1 ? 'Teich und Brunnen, mehr Leute im Park' : 'Bäume und ein Teich', lv > 1 ? 'Pond and fountain, more people in the park' : 'Trees and a pond'], door:[7.6, 7.6], way:[[6.5, 6.5]], line:'r6' },
+      { id:'bank', n:['Bank', 'Bank'], x:7, y:3, w:2, d:2, h:[34, 46, 58], c:'#D9D2C3', roof:'#5B6B7F', p:[120, 300, 600], need:2,
+        val:[[1, 10], [1.5, 15], [2, 20]], eff:v => [`${v[0]} % Zins pro Lerntag, höchstens ${v[1]}`, `${v[0]} % interest per study day, at most ${v[1]}`], door:[8, 5.05], way:[[8, 5.6], [6.5, 6.5]], line:'r6' },
+      { id:'sport', n:['Sporthalle', 'Sports hall'], x:3, y:7, w:3, d:2, h:[26, 34, 42], c:'#B9C9E8', p:[200, 400, 800], need:2,
+        val:[10, 15, 20], eff:v => [`+${v} % im Altklausur-Modus`, `+${v} % in past-exam mode`], door:[4.5, 6.95], way:[[4.5, 6.5]], line:'r6' },
+      { id:'dorm', n:['Wohnheim', 'Dorm'], x:0, y:7, w:2, d:2, h:[44, 62, 80], c:'#E7C9C3', roof:'#9C4A3C', p:[260, 500, 900], need:3, streak:7,
+        val:[2, 4, 6], eff:v => [`${v} Leute mehr auf dem Campus`, `${v} more people on campus`], door:[2, 8], way:[[2.5, 8]], line:'c2' }];
+    const DECO = [
+      { id:'lantern', n:['Laterne', 'Lantern'], p:15, spots:[[1, 2], [4, 2], [7, 2], [2, 4], [2, 7.2], [5, 6]] },
+      { id:'tree', n:['Baum', 'Tree'], p:20, spots:[[8.6, .4], [.3, 5.5], [4.2, .3], [8.7, 6.4], [1.2, 8.7], [6.4, 4.4]] },
+      { id:'bench', n:['Sitzbank', 'Bench'], p:25, spots:[[3.4, 1.7], [5.3, 1.7], [1.7, 5.6], [6.1, 5.4]] },
+      { id:'poster', n:['Plakat', 'Poster'], p:40, spots:[[1.6, 3.05], [5.7, 3.05], [2.95, 5.6]] },
+      { id:'flag', n:['Fahne', 'Flag'], p:60, spots:[[6.1, 6.1], [2.95, 2.05]] },
+      { id:'fountain', n:['Brunnen', 'Fountain'], p:150, spots:[[6.5, 5.5]] }];
+    const DECO_ICON = { lantern:'<path d="M12 21V9M9 9h6l-1-4h-4z" fill="#FCD34D" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>',
+      tree:'<circle cx="12" cy="9" r="6" fill="#5E9E4F"/><path d="M12 15v6" stroke="#7A5C3E" stroke-width="2.2"/>',
+      bench:'<path d="M4 12h16M5 12v6M19 12v6M4 9h16" stroke="#7A5C3E" stroke-width="2" stroke-linecap="round"/>',
+      poster:'<rect x="6" y="4" width="12" height="11" rx="1.5" fill="#E0E7FF" stroke="#4338CA" stroke-width="1.4"/><path d="M12 15v6" stroke="#334155" stroke-width="1.8"/>',
+      flag:'<path d="M7 21V4" stroke="#334155" stroke-width="1.8"/><path d="M7 4h11l-3 4 3 4H7" fill="#10B981"/>',
+      fountain:'<ellipse cx="12" cy="16" rx="8" ry="3.5" fill="#8EC5E0" stroke="#6FAED0" stroke-width="1.4"/><path d="M12 15V7M9 9c1-2 5-2 6 0" stroke="#6FAED0" stroke-width="1.6" fill="none" stroke-linecap="round"/>' };
+    const COIN = s => `<svg class="cp-coin" aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F5B83D" stroke="#B7791F" stroke-width="1.6"/><circle cx="12" cy="12" r="6.2" fill="none" stroke="#B7791F" stroke-width="1.2" opacity=".55"/><path d="M12 8v8M9.5 10.2c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.5c0 2.3-5 1.4-5 3.8 0 .9 1 1.5 2.5 1.5s2.5-.6 2.5-1.6" fill="none" stroke="#8A5A10" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+    const FLAME = '<svg aria-hidden="true" viewBox="0 0 24 24"><path class="fl-o" d="M12.6 2.2c.4 2.6 2.1 4.3 3.6 6 1.5 1.7 2.8 3.5 2.8 6.1A7 7 0 0 1 12 21.2a7 7 0 0 1-7-6.9c0-2.6 1.3-4.6 3-6.2-.1 1.7.5 3.1 1.6 3.9.1-4.1 1.4-7.4 3-9.8z"/><path class="fl-i" d="M12.2 11.4c1.2 1.3 2.6 2.5 2.6 4.6a2.8 2.8 0 0 1-5.6 0c0-1.3.6-2.3 1.4-3.1.1.8.4 1.3 1 1.6 0-1.3.2-2.3.6-3.1z"/></svg>';
+    const cpLv = id => cp.bl[id] || 0;
+    const cpB = id => CPB.find(b => b.id === id);
+    const cpVal = id => { const b = cpB(id), lv = cpLv(id); return lv && b.val ? b.val[lv - 1] : null; };
+    const fmtB = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, L() === 'en' ? ',' : '’');
+    function cpActiveToday(){ const t = todayISO(); return HALVES.some(h => slotDone(t, h)) || Object.values(((study.log || {})[t]) || {}).some(m => m > 0); }
+    function cpStreak(){ try{ return streakDays(); }catch(e){ return 0; } }
+    function flameHTML(cls){
+      const n = cpStreak(), today = cpActiveToday(), st = !n ? 'off' : today ? 'on' : 'wait';
+      const lb = !n ? ['Noch keine Serie. Lerne heute, um eine zu starten.', 'No streak yet. Study today to start one.'] : today ? [`${n} ${n === 1 ? 'Tag' : 'Tage'} Serie`, `${n}-day streak`] : [`${n} ${n === 1 ? 'Tag' : 'Tage'} Serie, heute noch offen`, `${n}-day streak, today still open`];
+      const t = L() === 'en' ? lb[1] : lb[0];
+      return `<span class="cp-flame ${st}${cls ? ' ' + cls : ''}" role="img" aria-label="${esc(t)}" title="${esc(t)}" data-de-title="${esc(lb[0])}" data-en-title="${esc(lb[1])}">${FLAME}<b>${n}</b></span>`;
+    }
+    // ---------- earning ----------
+    function cpPop(n, why){
+      if(!n) return; const el = $('cpPop'); if(!el) return;
+      el.innerHTML = `${COIN(18)}<b>+${n}</b>${why ? `<span>${esc(why)}</span>` : ''}`; el.hidden = false; el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
+      clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, 3800);
+    }
+    function cpAdd(n){ cp.b += n; cp.tot += n; }
+    function cpDaily(){
+      const t = todayISO(); if(cp.day === t) return 0; cp.day = t; let extra = 0;
+      const st = cpStreak(); cp.maxSt = Math.max(cp.maxSt || 0, st);
+      if(cpLv('cafe') && st >= 3) extra += cpVal('cafe');
+      if(cpLv('bank')){ const [r, cap] = cpVal('bank'); extra += Math.min(cap, Math.floor(cp.b * r / 100)); }
+      return extra;
+    }
+    // kind: round (a full study phase), free (stopwatch), exam (past exam done), part (stopped early)
+    function cpEarn(min, kind){
+      if(!min || min < 1) return 0;
+      if(tm && tm.lost){ tm.lost = false; saveTm(); toast('Diese Runde bringt keine Batzen: du hast die Seite verlassen. Die Lernzeit zählt trotzdem.', 'No Batzen for this round: you left the page. Your study time still counts.'); return 0; }
+      const pct = (cpVal('lib') || 0) + (kind === 'exam' || (tm && tm.mode === 'exam') ? (cpVal('sport') || 0) : 0);
+      let n = Math.round(min * (1 + pct / 100)), bonus = 0;
+      if(kind === 'round' && (!isTouch() || (tm && tm.focus))) bonus += 5;
+      if(kind === 'free') bonus += Math.floor(min / 60) * 5;
+      if(kind === 'exam') bonus += 5;
+      const daily = cpDaily();
+      cpAdd(n + bonus + daily); saveCp(); trackEvent('campus-earn-' + kind);
+      cpPop(n + bonus + daily, L() === 'en' ? (bonus ? 'incl. bonus' : 'Batzen') : (bonus ? 'mit Bonus' : 'Batzen'));
+      renderCpBtn(); return n + bonus + daily;
+    }
+    function cpBreak(){ const v = cpVal('mensa'); if(!v) return; cpAdd(v); saveCp(); cpPop(v, L() === 'en' ? 'canteen: break taken' : 'Mensa: Pause gemacht'); renderCpBtn(); }
+
+    // ---------- focus mode on phones: keep the screen on, leaving the page for more than 10 s costs the round ----------
+    let wake = null;
+    async function cpWake(){ try{ if(tm && tm.focus && !tm.paused && 'wakeLock' in navigator && !wake && !document.hidden){ wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } }catch(e){ wake = null; } }
+    function cpUnwake(){ try{ if(wake) wake.release(); }catch(e){} wake = null; }
+    let awayW = null;
+    document.addEventListener('visibilitychange', () => {
+      if(!tm || !tm.focus || tm.paused || tm.phase !== 'work') return;
+      if(document.hidden){
+        tm.awayAt = Date.now(); saveTm();
+        try{ if(!awayW){ awayW = new Worker(URL.createObjectURL(new Blob(["let t;onmessage=e=>{clearTimeout(t);if(e.data>=0)t=setTimeout(()=>postMessage(1),e.data)}"], { type:'text/javascript' }))); awayW.onmessage = () => { if(document.hidden && tm && tm.awayAt) notify('Du bist noch im Lernraum. Komm in ein paar Sekunden zurück, sonst verfällt diese Runde.', 'You are still in the study room. Come back within a few seconds or this round is lost.'); }; } awayW.postMessage(2500); }catch(e){}
+      } else {
+        try{ if(awayW) awayW.postMessage(-1); }catch(e){}
+        if(tm.awayAt && Date.now() - tm.awayAt > 10000 && !tm.lost){ tm.lost = true; toast('Du warst länger als 10 Sekunden weg. Diese Runde bringt keine Batzen.', 'You were away for more than 10 seconds. This round earns no Batzen.'); }
+        tm.awayAt = 0; saveTm(); cpWake();
+      }
+    });
+    if(tm && tm.awayAt && Date.now() - tm.awayAt > 10000){ tm.lost = true; tm.awayAt = 0; saveTm(); }
+
+    // ---------- the end of a phase also arrives as a push (phone locked, tab asleep) ----------
+    async function cpTimerPush(){
+      try{
+        if(!pushOK() || Notification.permission !== 'granted' || !(tm ? tm.notify : true)) return;
+        const reg = await navigator.serviceWorker.getRegistration(); if(!reg) return;
+        let sub = await reg.pushManager.getSubscription();
+        const len = tm && !tm.paused ? phaseLen() : 0, at = len ? Math.floor((Date.now() + len - elapsed()) / 1000) : 0;
+        if(!sub){ if(!at) return; sub = await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:u8(VAPID) }); }
+        if(at && (rem.ep !== sub.endpoint || !rem.on)){
+          // make sure the server knows this channel (reminders off: an empty list)
+          if(rem.on) await pushSync(true);
+          else { await fetch(FN + 'push', { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ op:'sub', sub:sub.toJSON(), lang:L(), due:[] }) }); rem.ep = sub.endpoint; savePush(); }
+        }
+        const k = tm && tm.mode === 'exam' ? 'x' : tm && tm.phase === 'work' ? 'b' : 'w';
+        await fetch(FN + 'push', { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ op:'timer', endpoint:sub.endpoint, t:at, k, lang:L() }) });
+      }catch(e){}
+    }
+
+    // ---------- the map ----------
+    const TW = 72, TH = 36, OX = 400, OY = 140;
+    const iso = (x, y, z) => [OX + (x - y) * TW / 2, OY + (x + y) * TH / 2 - (z || 0)];
+    const P = a => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+    const shade = (hex, f) => '#' + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * f))).toString(16).padStart(2, '0')).join('');
+    const PATH = new Set([...Array(9)].flatMap((_, i) => [`${i},2`, `2,${i}`]).concat([2, 3, 4, 5, 6].map(x => `${x},6`)));
+    function treeSvg(x, y){ return `<ellipse cx="${x}" cy="${y + 1}" rx="8" ry="3" fill="rgba(15,26,43,.14)"/><rect x="${x - 1.5}" y="${y - 10}" width="3" height="10" fill="#7A5C3E"/><circle cx="${x}" cy="${y - 17}" r="10" fill="#5E9E4F"/><circle cx="${x - 4}" cy="${y - 20}" r="6" fill="#77B565"/>`; }
+    function pillSvg(cx, cy, text, opt){
+      const w = text.length * 7.2 + 24 + (opt.lv ? 28 : 0) + (opt.coin ? 16 : 0), light = !!opt.light;
+      let s = `<g class="cp-pill"><rect x="${cx - w / 2}" y="${cy - 11}" width="${w}" height="22" rx="11" fill="${light ? '#FFFFFF' : '#0F1A2B'}" stroke="${light ? '#17395E' : '#0F1A2B'}"/>`;
+      if(opt.coin) s += `<circle cx="${cx - w / 2 + 14}" cy="${cy}" r="5.5" fill="#F5B83D" stroke="#B7791F" stroke-width="1.2"/>`;
+      s += `<text x="${cx - w / 2 + 12 + (opt.coin ? 16 : 0)}" y="${cy + 4}" font-size="11.5" font-weight="700" fill="${light ? '#17395E' : '#FFFFFF'}">${esc(text)}</text>`;
+      if(opt.lv) for(let i = 0; i < opt.lv[1]; i++) s += `<circle cx="${cx + w / 2 - 30 + i * 8}" cy="${cy}" r="2.6" fill="${i < opt.lv[0] ? '#34D399' : 'rgba(255,255,255,.3)'}"/>`;
+      return s + '</g>';
+    }
+    function cpLocked(b){ if(!b.need || cpLv(b.id)) return null; if(cpLv('hg') < b.need) return [`ab Hauptgebäude Stufe ${b.need}`, `needs main building level ${b.need}`]; if(b.streak && (cp.maxSt || 0) < b.streak && cpStreak() < b.streak) return [`ab ${b.streak} Tagen Serie`, `from a ${b.streak}-day streak`]; return null; }
+    function buildingSvg(b){
+      const lv = cpLv(b.id), en = L() === 'en', [x, y, w, d] = [b.x, b.y, b.w, b.d];
+      const A = iso(x, y), B = iso(x + w, y), C = iso(x + w, y + d), D = iso(x, y + d), [cx, cy] = iso(x + w / 2, y + d / 2);
+      if(!lv){
+        const lock = cpLocked(b);
+        let s = `<g class="cp-plot" data-cp="${b.id}" tabindex="0" role="button" aria-label="${esc(b.n[en ? 1 : 0])}"><polygon points="${P([A, B, C, D])}" fill="${lock ? '#D9E2D2' : '#E3EEDA'}" stroke="#7E9B6C" stroke-width="1.6" stroke-dasharray="6 5"/>`;
+        if(lock) s += `<rect x="${cx - 7}" y="${cy - 3}" width="14" height="11" rx="2.5" fill="#6B7A8C"/><path d="M${cx - 4} ${cy - 3}v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#6B7A8C" stroke-width="2"/>`;
+        else s += `<circle cx="${cx}" cy="${cy}" r="13" fill="#FFFFFF" stroke="#17395E" stroke-width="1.6"/><path d="M${cx - 5} ${cy}h10M${cx} ${cy - 5}v10" stroke="#17395E" stroke-width="2" stroke-linecap="round"/>`;
+        return s + pillSvg(cx, cy + 26, `${b.n[en ? 1 : 0]} · ${lock ? (en ? 'locked' : 'gesperrt') : fmtB(b.p[0])}`, { light:true, coin:!lock }) + '</g>';
+      }
+      let s = `<g class="cp-bld" data-cp="${b.id}" tabindex="0" role="button" aria-label="${esc(b.n[en ? 1 : 0])}">`;
+      if(b.park){
+        s += `<polygon points="${P([A, B, C, D])}" fill="#BBD9A4"/>`; const [px, py] = iso(x + w * .55, y + d * .6);
+        s += `<ellipse cx="${px}" cy="${py}" rx="${lv > 1 ? 34 : 26}" ry="${lv > 1 ? 15 : 11}" fill="#8EC5E0" stroke="#6FAED0" stroke-width="1.5"/>`;
+        if(lv > 1) s += `<path d="M${px} ${py - 2}v-12M${px - 5} ${py - 9}c2-4 8-4 10 0" stroke="#6FAED0" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+        [[x + .35, y + .4], [x + 1.6, y + .35], [x + .4, y + 1.6]].concat(lv > 1 ? [[x + 1.7, y + 1.7]] : []).forEach(t => { const [tx_, ty_] = iso(t[0], t[1]); s += treeSvg(tx_, ty_); });
+        return s + pillSvg(cx, cy - 34, b.n[en ? 1 : 0], { lv:[lv, b.p.length] }) + '</g>';
+      }
+      const Hh = b.h[lv - 1], col = b.c, [At, Bt, Ct, Dt] = [A, B, C, D].map(p => [p[0], p[1] - Hh]);
+      s += `<polygon points="${P([D, C, Ct, Dt])}" fill="${shade(col, .86)}"/><polygon points="${P([C, B, Bt, Ct])}" fill="${shade(col, .72)}"/>`;
+      const rows = Math.max(1, Math.floor((Hh - 14) / 18));
+      [[D, C, w], [C, B, d]].forEach(([P0, P1, len]) => { const n = Math.max(2, Math.floor(len * 2.2));
+        for(let i = 0; i < n; i++){ const t0 = (i + .28) / n, t1 = (i + .72) / n;
+          for(let r = 0; r < rows; r++){ const z0 = 10 + r * 18, z1 = z0 + 9, pt = (t, z) => [P0[0] + (P1[0] - P0[0]) * t, P0[1] + (P1[1] - P0[1]) * t - z];
+            s += `<polygon points="${P([pt(t0, z1), pt(t1, z1), pt(t1, z0), pt(t0, z0)])}" fill="${(i + r) % 3 === 0 ? '#FFF4C8' : '#DDE8F2'}"/>`; } } });
+      const dpt = (t, z) => [D[0] + (C[0] - D[0]) * t, D[1] + (C[1] - D[1]) * t - z];
+      s += `<polygon points="${P([dpt(.42, 0), dpt(.58, 0), dpt(.58, 13), dpt(.42, 13)])}" fill="${shade(col, .45)}"/>`;
+      if(b.roof){
+        const mA = [(At[0] + Dt[0]) / 2, (At[1] + Dt[1]) / 2 - 18], mB = [(Bt[0] + Ct[0]) / 2, (Bt[1] + Ct[1]) / 2 - 18];
+        s += `<polygon points="${P([Dt, Ct, mB, mA])}" fill="${b.roof}"/><polygon points="${P([At, Bt, mB, mA])}" fill="${shade(b.roof, 1.15)}"/><polygon points="${P([Ct, Bt, mB])}" fill="${shade(col, .8)}"/>`;
+      } else {
+        const c0 = [(At[0] + Ct[0]) / 2, (At[1] + Ct[1]) / 2], ins = [At, Bt, Ct, Dt].map(p => [p[0] + (c0[0] - p[0]) * .18, p[1] + (c0[1] - p[1]) * .18]);
+        s += `<polygon points="${P([At, Bt, Ct, Dt])}" fill="${shade(col, 1.08)}" stroke="${shade(col, .8)}"/><polygon points="${P(ins)}" fill="${shade(col, .95)}"/>`;
+      }
+      if(lv >= 3 || (b.flag && lv >= 2)){ const fx = (At[0] + Ct[0]) / 2, fy = (At[1] + Ct[1]) / 2 - (b.roof ? 18 : 0); s += `<line x1="${fx}" y1="${fy}" x2="${fx}" y2="${fy - 26}" stroke="#334155" stroke-width="1.6"/><path d="M${fx} ${fy - 26}l14 4l-14 5z" fill="#10B981"/>`; }
+      return s + pillSvg(cx, cy - Hh - (b.roof ? 26 : 14), b.n[en ? 1 : 0], { lv:[lv, b.p.length] }) + '</g>';
+    }
+    function decoSvg(){
+      let back = '';
+      DECO.forEach(dc => (dc.spots.slice(0, cp.deco[dc.id] || 0)).forEach(([x, y]) => { const [sx, sy] = iso(x, y);
+        if(dc.id === 'lantern') back += `<line x1="${sx}" y1="${sy}" x2="${sx}" y2="${sy - 20}" stroke="#334155" stroke-width="2"/><circle cx="${sx}" cy="${sy - 22}" r="4" fill="#FCD34D" stroke="#334155" stroke-width="1.2"/>`;
+        else if(dc.id === 'tree') back += treeSvg(sx, sy);
+        else if(dc.id === 'bench') back += `<path d="M${sx - 10} ${sy - 6}l20 -4M${sx - 10} ${sy - 2}l20 -4M${sx - 8} ${sy - 3}v5M${sx + 8} ${sy - 6}v5" stroke="#7A5C3E" stroke-width="2.4" stroke-linecap="round"/>`;
+        else if(dc.id === 'poster') back += `<line x1="${sx}" y1="${sy}" x2="${sx}" y2="${sy - 12}" stroke="#334155" stroke-width="2"/><rect x="${sx - 9}" y="${sy - 30}" width="18" height="18" rx="2" fill="#E0E7FF" stroke="#4338CA" stroke-width="1.4"/><text x="${sx}" y="${sy - 18}" font-size="7" font-weight="800" text-anchor="middle" fill="#4338CA">HSG</text>`;
+        else if(dc.id === 'flag') back += `<line x1="${sx}" y1="${sy}" x2="${sx}" y2="${sy - 34}" stroke="#334155" stroke-width="2"/><path d="M${sx} ${sy - 34}h16l-4 5 4 5h-16z" fill="#10B981"/>`;
+        else if(dc.id === 'fountain') back += `<ellipse cx="${sx}" cy="${sy}" rx="18" ry="8" fill="#8EC5E0" stroke="#6FAED0" stroke-width="2"/><path d="M${sx} ${sy - 2}v-14M${sx - 6} ${sy - 10}c2-5 10-5 12 0" stroke="#6FAED0" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+      }));
+      return back;
+    }
+    function campusSvg(){
+      const g = [iso(0, 0), iso(9, 0), iso(9, 9), iso(0, 9)], sk = g.map(p => [p[0], p[1] + 14]);
+      let s = `<polygon points="${P([g[1], g[2], sk[2], sk[1]])}" fill="#9DB88A"/><polygon points="${P([g[3], g[2], sk[2], sk[3]])}" fill="#B5CDA0"/><polygon points="${P(g)}" fill="#CFE3BC"/>`;
+      PATH.forEach(k => { const [x, y] = k.split(',').map(Number); s += `<polygon points="${P([iso(x, y), iso(x + 1, y), iso(x + 1, y + 1), iso(x, y + 1)])}" fill="#E9E2D3" stroke="#DCD3C0"/>`; });
+      [[.3, 1.3], [8.6, 8.7], [4.9, 8.8]].forEach(t => { const [a, b] = iso(t[0], t[1]); s += treeSvg(a, b); });
+      s += decoSvg();
+      // buildings back to front, with an empty layer after each one for the walkers
+      const order = CPB.slice().sort((a, b) => (a.x + a.w / 2 + a.y + a.d / 2) - (b.x + b.w / 2 + b.y + b.d / 2));
+      s += `<g data-cp-layer="-1"></g>` + order.map((b, i) => buildingSvg(b) + `<g data-cp-layer="${i}"></g>`).join('');
+      return { svg:s, order };
+    }
+
+    // ---------- walkers ----------
+    const LINES = { r2:p => [p[0], 2.5], c2:p => [2.5, p[1]], r6:p => [p[0], 6.5] };
+    const JUNC = { r2:[2.5, 2.5], r6:[2.5, 6.5] };
+    const EDGES = [{ id:'e1', door:[.2, 2.5], way:[], line:'r2' }, { id:'e2', door:[8.8, 2.5], way:[], line:'r2' }, { id:'e3', door:[2.5, 8.8], way:[], line:'c2' }];
+    function route(a, b){
+      const pa = a.way.length ? a.way[a.way.length - 1] : a.door, pb = b.way.length ? b.way[b.way.length - 1] : b.door;
+      let mid = [];
+      if(a.line !== b.line){ if(a.line !== 'c2') mid.push(JUNC[a.line]); if(b.line !== 'c2') mid.push(JUNC[b.line]); }
+      return [a.door].concat(a.way, mid, b.way.slice().reverse(), [b.door]).filter((p, i, arr) => !i || p[0] !== arr[i - 1][0] || p[1] !== arr[i - 1][1]);
+    }
+    let walkers = [], wRAF = 0, wLast = 0, cpOrder = [];
+    const WCOL = ['#1D4ED8', '#BE123C', '#047857', '#B45309', '#6D28D9', '#0E7490', '#4D7C0F', '#9333EA', '#DB2777', '#0F766E', '#C2410C', '#334155'];
+    function spots(){ return CPB.filter(b => cpLv(b.id) && !(b.park && false)).concat(EDGES); }
+    function newWalker(i){
+      const S = spots(), a = S[Math.floor(Math.random() * S.length)];
+      return { i, at:a, pts:null, seg:0, t:0, wait:Math.random() * 3, op:0, el:null };
+    }
+    function startWalkers(){
+      const svg = $('cpMap'); if(!svg) return; stopWalkers();
+      const n = Math.min(12, 2 + CPB.filter(b => b.id !== 'hg' && cpLv(b.id)).length + (cpVal('dorm') || 0));
+      walkers = [...Array(n)].map((_, i) => newWalker(i));
+      walkers.forEach(w => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'cp-walker'); g.setAttribute('opacity', '0');
+        g.innerHTML = `<ellipse cx="0" cy="1" rx="5.5" ry="2" fill="rgba(15,26,43,.2)"/><rect x="-4" y="-15" width="8" height="14" rx="4" fill="${WCOL[w.i % WCOL.length]}"/><circle cx="0" cy="-19" r="4.4" fill="${['#F2C9A6', '#C68B5E', '#8D5A3B', '#F5D7B8'][w.i % 4]}"/>`; w.el = g; });
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){ walkers.forEach(w => { const S = spots(), b = S[Math.floor(Math.random() * S.length)]; const p = (b.way[0] || b.door); place(w, p, 1); }); return; }
+      wLast = performance.now(); wRAF = requestAnimationFrame(stepWalkers);
+    }
+    function stopWalkers(){ cancelAnimationFrame(wRAF); wRAF = 0; walkers.forEach(w => w.el && w.el.remove()); walkers = []; }
+    function place(w, p, op){
+      const [sx, sy] = iso(p[0], p[1]), depth = p[0] + p[1];
+      let layer = -1; cpOrder.forEach((b, i) => { if(b.x + b.w / 2 + b.y + b.d / 2 < depth) layer = i; });
+      const host = $('cpMap').querySelector(`[data-cp-layer="${layer}"]`);
+      if(host && w.el.parentNode !== host) host.appendChild(w.el);
+      w.el.setAttribute('transform', `translate(${sx.toFixed(1)},${sy.toFixed(1)})`); w.el.setAttribute('opacity', op.toFixed(2));
+    }
+    function stepWalkers(ts){
+      const dt = Math.min(.1, (ts - wLast) / 1000); wLast = ts;
+      if(!$('cpMap') || $('lpCampusModal').hidden){ stopWalkers(); return; }
+      walkers.forEach(w => {
+        if(w.wait > 0){ w.wait -= dt; if(w.wait <= 0){ const S = spots().filter(s => s !== w.at); const b = S[Math.floor(Math.random() * S.length)] || w.at; w.pts = route(w.at, b); w.to = b; w.seg = 0; w.t = 0; } else { if(w.el.parentNode) w.el.setAttribute('opacity', '0'); return; } }
+        const p0 = w.pts[w.seg], p1 = w.pts[w.seg + 1]; if(!p1){ w.at = w.to; w.wait = 1.5 + Math.random() * 5; return; }
+        const len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) || .01; w.t += dt * 1.1 / len;
+        if(w.t >= 1){ w.seg++; w.t = 0; return; }
+        const p = [p0[0] + (p1[0] - p0[0]) * w.t, p0[1] + (p1[1] - p0[1]) * w.t];
+        const first = w.seg === 0, last = w.seg === w.pts.length - 2;
+        const op = first ? Math.min(1, w.t * 3) : last ? Math.min(1, (1 - w.t) * 3) : 1;
+        place(w, p, op);
+      });
+      wRAF = requestAnimationFrame(stepWalkers);
+    }
+
+    // ---------- the campus dialog ----------
+    let cpSel = null;
+    function cpTodayMin(){ return Object.values(((study.log || {})[todayISO()]) || {}).reduce((a, b) => a + b, 0); }
+    function cpInterest(){ if(!cpLv('bank')) return 0; const [r, cap] = cpVal('bank'); return Math.min(cap, Math.floor(cp.b * r / 100)); }
+    function renderCampus(){
+      const en = L() === 'en', { svg, order } = campusSvg(); cpOrder = order;
+      $('cpMap').innerHTML = svg;
+      $('cpBal').innerHTML = `${COIN(34)}<span><b>${fmtB(cp.b)}</b><small>Batzen</small></span>`;
+      const st = cpStreak();
+      $('cpStats').innerHTML = `<div><small ${tx('Fokus heute', 'Focus today')}></small><b>${cpTodayMin()} ${en ? 'min' : 'Min.'}</b></div><div><small ${tx('Serie', 'Streak')}></small><b>${flameHTML('sm')} ${st} ${en ? (st === 1 ? 'day' : 'days') : (st === 1 ? 'Tag' : 'Tage')}</b></div><div><small ${tx('Zins nächster Lerntag', 'Interest next study day')}></small><b>${cpLv('bank') ? '+' + cpInterest() : '–'}</b></div>`;
+      $('cpList').innerHTML = CPB.map(b => {
+        const lv = cpLv(b.id), max = b.p.length, lock = cpLocked(b), cost = lv < max ? b.p[lv] : null, val = b.val ? b.val[Math.max(0, lv - 1)] : null;
+        const effNow = b.eff(b.val ? val : Math.max(1, lv)), effNext = lv && lv < max ? b.eff(b.val ? b.val[lv] : lv + 1) : null;
+        const dots = [...Array(max)].map((_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('');
+        const btn = lock ? `<span class="cp-lock" ${tx(lock[0], lock[1])}></span>` : cost == null ? `<span class="cp-max" ${tx('voll ausgebaut', 'fully built')}></span>`
+          : `<button type="button" class="d2-btn cp-buy${cp.b < cost ? ' poor' : ''}" data-cp-buy="${b.id}" ${cp.b < cost ? 'aria-disabled="true"' : ''}>${lv ? `<span ${tx('Ausbauen', 'Upgrade')}></span>` : `<span ${tx('Bauen', 'Build')}></span>`}${COIN(15)}${fmtB(cost)}</button>`;
+        return `<div class="cp-row${cpSel === b.id ? ' sel' : ''}${lv ? '' : ' empty'}" data-cp-row="${b.id}"><span class="cp-sw" style="--c:${b.park ? '#BBD9A4' : b.c}"></span>
+          <span class="cp-rt"><b>${esc(b.n[en ? 1 : 0])}<span class="cp-dots">${dots}</span></b><small ${tx(lv || !b.val ? effNow[0] : effNow[0], lv || !b.val ? effNow[1] : effNow[1])}></small>${effNext ? `<small class="cp-next" ${tx('Nächste Stufe: ' + effNext[0], 'Next level: ' + effNext[1])}></small>` : ''}</span>${btn}</div>`;
+      }).join('');
+      $('cpDeco').innerHTML = DECO.map(dc => { const have = cp.deco[dc.id] || 0, full = have >= dc.spots.length;
+        return `<button type="button" class="cp-deco${cp.b < dc.p && !full ? ' poor' : ''}" data-cp-deco="${dc.id}" ${full ? 'disabled' : ''}><svg aria-hidden="true" viewBox="0 0 24 24">${DECO_ICON[dc.id]}</svg><b ${tx(dc.n[0], dc.n[1])}></b><span>${full ? (en ? 'all placed' : 'alle platziert') : COIN(13) + fmtB(dc.p)}</span><small>${have} / ${dc.spots.length}</small></button>`; }).join('');
+      applyLang(lang); startWalkers();
+    }
+    function openCampus(){ cp.maxSt = Math.max(cp.maxSt || 0, cpStreak()); renderCampus(); $('lpCampusModal').hidden = false; document.body.style.overflow = 'hidden'; trackEvent('campus-open'); }
+    function closeCampus(){ $('lpCampusModal').hidden = true; document.body.style.overflow = ''; stopWalkers(); }
+    function cpBuy(id){
+      const b = cpB(id), lv = cpLv(id); if(!b || cpLocked(b) || lv >= b.p.length) return;
+      const cost = b.p[lv]; if(cp.b < cost){ toast(`Dir fehlen noch ${fmtB(cost - cp.b)} Batzen. Eine Lernrunde bringt etwa 25 bis 50.`, `You need ${fmtB(cost - cp.b)} more Batzen. One study round brings about 25 to 50.`); return; }
+      cp.b -= cost; cp.bl[id] = lv + 1; saveCp(); trackEvent('campus-' + (lv ? 'upgrade-' : 'build-') + id);
+      cpSel = id; renderCampus(); renderCpBtn();
+      toast(lv ? `${b.n[0]} ist jetzt auf Stufe ${lv + 1}.` : `${b.n[0]} steht. Viel Spass auf deinem Campus.`, lv ? `${b.n[1]} is now level ${lv + 1}.` : `${b.n[1]} is built. Enjoy your campus.`);
+    }
+    function cpBuyDeco(id){
+      const dc = DECO.find(x => x.id === id), have = cp.deco[id] || 0; if(!dc || have >= dc.spots.length) return;
+      if(cp.b < dc.p){ toast(`Dir fehlen noch ${fmtB(dc.p - cp.b)} Batzen.`, `You need ${fmtB(dc.p - cp.b)} more Batzen.`); return; }
+      cp.b -= dc.p; cp.deco[id] = have + 1; saveCp(); trackEvent('campus-deco-' + id); renderCampus(); renderCpBtn();
+    }
+    $('lpCampusModal').addEventListener('click', e => {
+      if(e.target === $('lpCampusModal')){ closeCampus(); return; }
+      const b = e.target.closest('[data-cp-buy]'); if(b){ cpBuy(b.dataset.cpBuy); return; }
+      const d = e.target.closest('[data-cp-deco]'); if(d){ cpBuyDeco(d.dataset.cpDeco); return; }
+      const m = e.target.closest('#cpMap [data-cp]');
+      if(m){ cpSel = m.dataset.cp; $('cpList').querySelectorAll('[data-cp-row]').forEach(r => r.classList.toggle('sel', r.dataset.cpRow === cpSel)); const r = $('cpList').querySelector(`[data-cp-row="${cpSel}"]`); if(r) r.scrollIntoView({ behavior:'smooth', block:'nearest' }); }
+    });
+    $('lpCampusModal').addEventListener('keydown', e => { if((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('#cpMap [data-cp]')){ e.preventDefault(); e.target.closest('[data-cp]').dispatchEvent(new MouseEvent('click', { bubbles:true })); } });
+    $('cpClose').addEventListener('click', closeCampus);
+    document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('lpCampusModal').hidden) closeCampus(); });
+    function renderCpBtn(){
+      document.querySelectorAll('[data-cp-open]').forEach(b => { b.innerHTML = `${flameHTML()}<span class="cp-sep" aria-hidden="true"></span>${COIN(18)}<b>${fmtB(cp.b)}</b>`; });
+      fillDashFlame();
+      applyLang(lang);
+    }
+    document.addEventListener('click', e => { if(e.target.closest('[data-cp-open], [data-cp-flame]')){ e.preventDefault(); openCampus(); } });
+    renderCpBtn();
 
     fetch('termine.json', { cache:'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
       if(Array.isArray(d) && d.length){ TERMINE = d; renderGreeting(); renderNext(); applyLang(lang); }
