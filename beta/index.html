@@ -2027,6 +2027,9 @@
   .cp-stats{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; } .cp-stats > div{ background:#1B2A40; border-radius:11px; padding:8px 10px; display:flex; flex-direction:column; gap:3px; min-width:0; }
   .cp-stats small{ font-size:.68rem; color:#9FB2CC; } .cp-stats b{ font-size:.9rem; display:flex; align-items:center; gap:4px; white-space:nowrap; } .cp-stats .cp-flame svg{ width:15px; height:15px; } .cp-stats .cp-flame b{ display:none; }
   .cp-card{ border:1px solid var(--line); border-radius:18px; padding:12px 16px 6px; display:flex; flex-direction:column; background:var(--surface); }
+  .cp-share{ display:inline-grid; place-items:center; width:24px; height:24px; margin-left:6px; border:0; border-radius:50%; background:transparent; color:var(--text-2); cursor:pointer; vertical-align:middle; } .cp-share svg{ width:14px; height:14px; } .cp-share:hover{ background:var(--bg); color:var(--text); }
+  .cp-row.sel .cp-share{ background:#E6F7EF; color:#047857; } :root[data-theme="dark"] .cp-row.sel .cp-share{ background:rgba(52,211,153,.16); color:#6EE7B7; }
+  .cp-shdlg{ max-width:440px; } .cp-shimg{ width:100%; aspect-ratio:3 / 4; border-radius:14px; background:#0F1A2B; display:block; object-fit:cover; } .cp-shbtns{ display:flex; gap:8px; flex-wrap:wrap; } .cp-shbtns .d2-btn{ flex:1; justify-content:center; }
   .cp-row{ display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--line); } .cp-card .lp-lab + div > .cp-row:first-child{ border-top:0; }
   .cp-row.sel{ background:color-mix(in srgb, var(--accent) 7%, var(--surface)); margin:0 -10px; padding:9px 10px; border-radius:12px; }
   .cp-sw{ width:30px; height:30px; border-radius:9px; background:var(--c); flex:none; } .cp-row.empty .cp-sw{ background:transparent; border:1.5px dashed color-mix(in srgb, var(--text-2) 55%, transparent); }
@@ -9073,7 +9076,7 @@ SOFTWARE.`;
         const btn = lock ? `<span class="cp-lock" ${tx(lock[0], lock[1])}></span>` : cost == null ? `<span class="cp-max" ${tx('voll ausgebaut', 'fully built')}></span>`
           : `<button type="button" class="d2-btn cp-buy${cp.b < cost ? ' poor' : ''}" data-cp-buy="${b.id}" ${cp.b < cost ? 'aria-disabled="true"' : ''}>${lv ? `<span ${tx('Ausbauen', 'Upgrade')}></span>` : `<span ${tx('Bauen', 'Build')}></span>`}${COIN(15)}${fmtB(cost)}</button>`;
         return `<div class="cp-row${cpSel === b.id ? ' sel' : ''}${lv ? '' : ' empty'}" data-cp-row="${b.id}"><span class="cp-sw" style="--c:${b.park ? '#BBD9A4' : b.c}"></span>
-          <span class="cp-rt"><b>${esc(b.n[en ? 1 : 0])}<span class="cp-dots">${dots}</span></b><small ${tx(lv || !b.val ? effNow[0] : effNow[0], lv || !b.val ? effNow[1] : effNow[1])}></small>${effNext ? `<small class="cp-next" ${tx('Nächste Stufe: ' + effNext[0], 'Next level: ' + effNext[1])}></small>` : ''}</span>${btn}</div>`;
+          <span class="cp-rt"><b>${esc(b.n[en ? 1 : 0])}<span class="cp-dots">${dots}</span>${lv ? `<button type="button" class="cp-share" data-cp-share="${b.id}" title="${en ? 'Share as image' : 'Als Bild teilen'}" aria-label="${en ? 'Share' : 'Teilen'}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"/></svg></button>` : ''}</b><small ${tx(lv || !b.val ? effNow[0] : effNow[0], lv || !b.val ? effNow[1] : effNow[1])}></small>${effNext ? `<small class="cp-next" ${tx('Nächste Stufe: ' + effNext[0], 'Next level: ' + effNext[1])}></small>` : ''}</span>${btn}</div>`;
       }).join('');
       $('cpDeco').innerHTML = DECO.map(dc => { const have = cp.deco[dc.id] || 0, full = have >= dc.spots.length;
         return `<button type="button" class="cp-deco${cp.b < dc.p && !full ? ' poor' : ''}" data-cp-deco="${dc.id}" ${full ? 'disabled' : ''}><svg aria-hidden="true" viewBox="0 0 24 24">${DECO_ICON[dc.id]}</svg><b ${tx(dc.n[0], dc.n[1])}></b><span>${full ? (en ? 'all placed' : 'alle platziert') : COIN(13) + fmtB(dc.p)}</span><small>${have} / ${dc.spots.length}</small></button>`; }).join('');
@@ -9086,7 +9089,7 @@ SOFTWARE.`;
       const cost = b.p[lv]; if(cp.b < cost){ toast(`Dir fehlen noch ${fmtB(cost - cp.b)} Batzen. Eine Lernrunde bringt etwa 25 bis 50.`, `You need ${fmtB(cost - cp.b)} more Batzen. One study round brings about 25 to 50.`); return; }
       cp.b -= cost; cp.bl[id] = lv + 1; saveCp(); trackEvent('campus-' + (lv ? 'upgrade-' : 'build-') + id);
       cpSel = id; renderCampus(); renderCpBtn();
-      toast(lv ? `${b.n[0]} ist jetzt auf Stufe ${lv + 1}.` : `${b.n[0]} steht. Viel Spass auf deinem Campus.`, lv ? `${b.n[1]} is now level ${lv + 1}.` : `${b.n[1]} is built. Enjoy your campus.`);
+      toast(lv ? `${b.n[0]} ist jetzt auf Stufe ${lv + 1}.` : `${b.n[0]} steht. Viel Spass auf deinem Campus.`, lv ? `${b.n[1]} is now level ${lv + 1}.` : `${b.n[1]} is built. Enjoy your campus.`, { de:'Teilen', en:'Share', fn:() => cpShare(id) });
     }
     function cpBuyDeco(id){
       const dc = DECO.find(x => x.id === id), have = cp.deco[id] || 0; if(!dc || have >= dc.spots.length) return;
@@ -9095,6 +9098,7 @@ SOFTWARE.`;
     }
     $('lpCampusModal').addEventListener('click', e => {
       if(e.target === $('lpCampusModal')){ closeCampus(); return; }
+      const sh = e.target.closest('[data-cp-share]'); if(sh){ cpShare(sh.dataset.cpShare); return; }
       const b = e.target.closest('[data-cp-buy]'); if(b){ cpBuy(b.dataset.cpBuy); return; }
       const d = e.target.closest('[data-cp-deco]'); if(d){ cpBuyDeco(d.dataset.cpDeco); return; }
       const m = e.target.closest('#cpMap [data-cp]');
@@ -9103,6 +9107,72 @@ SOFTWARE.`;
     $('lpCampusModal').addEventListener('keydown', e => { if((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('#cpMap [data-cp]')){ e.preventDefault(); e.target.closest('[data-cp]').dispatchEvent(new MouseEvent('click', { bubbles:true })); } });
     $('cpClose').addEventListener('click', closeCampus);
     document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('lpCampusModal').hidden) closeCampus(); });
+    // ---------- share a building as an image (3:4, for Instagram and WhatsApp), drawn at 2x so it stays sharp ----------
+    function cpMapImg(sel, px){
+      const { svg } = campusSvg(), doc = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${svg}</svg>`, 'image/svg+xml'), r = doc.documentElement;
+      r.querySelectorAll('.cp-plot, [data-cp-layer]').forEach(n => n.remove());
+      // keep only the name tags of built buildings, no prices or locks
+      r.querySelectorAll('.cp-labels .cp-pill').forEach(p => { const rc = p.querySelector('rect'), coin = p.querySelector('circle[fill="#F5B83D"]'); if(coin || (rc && rc.getAttribute('fill') === '#FFFFFF')) (p.parentNode.matches('[data-cp]') ? p.parentNode : p).remove(); });
+      const b = r.querySelector(`.cp-bld[data-cp="${sel}"]`); if(b) b.setAttribute('filter', 'url(#cpGlow)');
+      const tag = r.querySelector(`.cp-labels [data-cp="${sel}"] rect`); if(tag){ tag.setAttribute('fill', '#059669'); tag.setAttribute('stroke', '#059669'); }
+      const w = px, h = Math.round(px * 496 / 688);
+      const out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 0 688 496" width="${w}" height="${h}" font-family="Manrope, Helvetica, Arial, sans-serif"><defs><filter id="cpGlow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#34D399" flood-opacity="1"/></filter></defs>${r.innerHTML}</svg>`;
+      return new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(out); });
+    }
+    async function drawCampusShare(id){
+      const en = L() === 'en', b = cpB(id), lv = cpLv(id); if(!b || !lv) return null;
+      await Promise.all(['900 100px Fraunces', '600 40px Fraunces', '500 40px Manrope', '700 40px Manrope', '800 40px Manrope', '500 20px "IBM Plex Mono"'].map(f => document.fonts.load(f).catch(() => {})));
+      const W = 1080, H = 1440, S = 2, C = document.createElement('canvas'); C.width = W * S; C.height = H * S; const c = C.getContext('2d'); c.scale(S, S);
+      const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#13243B'); g.addColorStop(1, '#0B1422'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      const rg = c.createRadialGradient(880, 150, 0, 880, 150, 620); rg.addColorStop(0, 'rgba(52,211,153,.16)'); rg.addColorStop(1, 'rgba(52,211,153,0)'); c.fillStyle = rg; c.fillRect(0, 0, W, H);
+      c.textBaseline = 'alphabetic';
+      c.fillStyle = '#FFFFFF'; c.font = '600 46px Fraunces'; c.fillText('sg/unihub', 72, 118);
+      c.fillStyle = '#9FB2CC'; c.font = '500 22px "IBM Plex Mono"'; const k0 = en ? 'MY CAMPUS' : 'MEIN CAMPUS'; c.fillText(k0, W - 72 - c.measureText(k0).width, 112);
+      const name = b.n[en ? 1 : 0], max = b.p.length;
+      c.fillStyle = '#6EE7B7'; c.font = '500 24px "IBM Plex Mono"'; c.fillText(lv === 1 ? (en ? 'NEWLY BUILT' : 'NEU GEBAUT') : (en ? `UPGRADED · LEVEL ${lv} OF ${max}` : `AUSGEBAUT · STUFE ${lv} VON ${max}`), 72, 236);
+      c.fillStyle = '#FFFFFF'; c.font = '900 96px Fraunces'; const l1 = en ? `My ${name.toLowerCase()}` : `${['hg', 'cafe', 'park', 'dorm'].includes(id) ? 'Mein' : 'Meine'} ${name}`;
+      let fs = 96; while(fs > 60){ c.font = `900 ${fs}px Fraunces`; if(c.measureText(l1).width <= 936) break; fs -= 4; } c.fillText(l1, 72, 340);
+      c.fillStyle = '#6EE7B7'; c.font = `600 ${fs}px Fraunces`; c.fillText(lv === 1 ? (en ? 'is built.' : 'steht.') : (en ? `is level ${lv}.` : `ist auf Stufe ${lv}.`), 72, 340 + fs * 1.08);
+      const eff = b.eff(b.val ? b.val[lv - 1] : lv); c.fillStyle = '#C9D6E6'; c.font = '500 32px Manrope'; c.fillText(fit(c, eff[en ? 1 : 0], 936), 72, 340 + fs * 1.08 + 70);
+      // the campus
+      const cy0 = 560, ch = 650; rr(c, 60, cy0, 960, ch, 34); const mg = c.createLinearGradient(0, cy0, 0, cy0 + ch); mg.addColorStop(0, '#EEF4FA'); mg.addColorStop(1, '#F7FAF3'); c.fillStyle = mg; c.fill();
+      try{ const im = await cpMapImg(id, 1800); const iw = 920, ih = iw * 496 / 688; c.save(); rr(c, 60, cy0, 960, ch, 34); c.clip(); c.drawImage(im, 80, cy0 + (ch - ih) / 2, iw, ih); c.restore(); }catch(e){}
+      // stats
+      const st = cpStreak(), nb = CPB.filter(x => cpLv(x.id)).length;
+      const chips = [[`${fmtB(cp.b)} Batzen`, 'coin'], [en ? `${st}-day streak` : `${st} ${st === 1 ? 'Tag' : 'Tage'} Serie`, 'flame'], [en ? `${nb} building${nb === 1 ? '' : 's'}` : `${nb} ${nb === 1 ? 'Gebäude' : 'Gebäude'}`, 'dot']];
+      let x = 60; c.font = '700 28px Manrope';
+      chips.forEach(([t, ic]) => { const w = 76 + c.measureText(t).width; rr(c, x, 1240, w, 62, 31); c.fillStyle = 'rgba(255,255,255,.08)'; c.fill();
+        const ix = x + 34, iy = 1271;
+        if(ic === 'coin'){ c.fillStyle = '#F5B83D'; c.beginPath(); c.arc(ix, iy, 13, 0, 7); c.fill(); c.strokeStyle = '#B7791F'; c.lineWidth = 2.5; c.stroke(); }
+        else if(ic === 'flame'){ c.fillStyle = st ? '#F97316' : '#64748B'; c.beginPath(); c.moveTo(ix, iy - 16); c.bezierCurveTo(ix + 14, iy - 4, ix + 13, iy + 14, ix, iy + 15); c.bezierCurveTo(ix - 13, iy + 14, ix - 14, iy - 2, ix - 4, iy - 9); c.bezierCurveTo(ix - 3, iy - 3, ix - 1, iy - 1, ix + 1, iy - 3); c.closePath(); c.fill(); }
+        else { c.fillStyle = '#34D399'; c.beginPath(); c.arc(ix, iy, 10, 0, 7); c.fill(); }
+        c.fillStyle = '#FFFFFF'; c.fillText(t, x + 58, 1281); x += w + 12; });
+      c.fillStyle = '#9FB2CC'; c.font = '500 28px Manrope'; c.fillText(en ? 'Study. Earn Batzen. Build your campus.' : 'Lernen. Batzen verdienen. Campus bauen.', 72, 1386);
+      c.font = '800 28px Manrope'; const u = 'sgunihub.ch', uw = c.measureText(u).width + 48; rr(c, W - 60 - uw, 1344, uw, 60, 30); c.fillStyle = '#34D399'; c.fill(); c.fillStyle = '#0B1F1C'; c.fillText(u, W - 60 - uw + 24, 1385);
+      return new Promise(r => C.toBlob(r, 'image/jpeg', .94));
+    }
+    let cpShareBlob = null, cpShareId = null;
+    function cpShareModal(){
+      let m = $('cpShareModal'); if(m) return m;
+      m = document.createElement('div'); m.className = 'd2-modal'; m.id = 'cpShareModal'; m.hidden = true; m.style.zIndex = '1200';
+      m.innerHTML = `<div class="d2-dialog cp-shdlg" role="dialog" aria-modal="true"><div style="display:flex;justify-content:space-between;align-items:center"><h3 class="d2-h sm" style="margin:0" data-de="Dein Campus als Bild" data-en="Your campus as an image"></h3><button type="button" class="ctrl-btn" id="cpShClose" aria-label="Close">×</button></div>
+        <img class="cp-shimg" id="cpShImg" alt=""><div class="cp-shbtns"><button type="button" class="d2-btn" id="cpShGo" hidden><span data-de="Teilen" data-en="Share"></span></button><button type="button" class="d2-btn ghost" id="cpShDl"><span data-de="Bild speichern" data-en="Save image"></span></button></div>
+        <small class="lp-muted" data-de="Format 3:4, passt für Instagram-Posts, Stories und WhatsApp." data-en="3:4 format, fits Instagram posts, stories and WhatsApp."></small></div>`;
+      document.body.appendChild(m);
+      const close = () => { m.hidden = true; };
+      m.addEventListener('click', e => { if(e.target === m) close(); }); m.querySelector('#cpShClose').addEventListener('click', close);
+      const file = () => new File([cpShareBlob], `sgunihub-campus-${cpShareId}.jpg`, { type:'image/jpeg' });
+      m.querySelector('#cpShGo').addEventListener('click', async () => { if(!cpShareBlob) return; try{ await navigator.share({ files:[file()], text:'sgunihub.ch' }); trackEvent('campus-share-native'); }catch(e){} });
+      m.querySelector('#cpShDl').addEventListener('click', () => { if(!cpShareBlob) return; const a = document.createElement('a'); a.href = URL.createObjectURL(cpShareBlob); a.download = file().name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); trackEvent('campus-share-download'); });
+      document.addEventListener('keydown', e => { if(e.key === 'Escape' && !m.hidden){ e.stopImmediatePropagation(); close(); } }, true);
+      return m;
+    }
+    async function cpShare(id){
+      const m = cpShareModal(); cpShareId = id; cpShareBlob = null; $('cpShImg').removeAttribute('src'); m.hidden = false; applyLang(lang);
+      const blob = await drawCampusShare(id); if(!blob) return; cpShareBlob = blob; $('cpShImg').src = URL.createObjectURL(blob);
+      const ok = !!(navigator.canShare && navigator.canShare({ files:[new File([blob], 'x.jpg', { type:'image/jpeg' })] })); $('cpShGo').hidden = !ok;
+      trackEvent('campus-share-open');
+    }
     function renderCpBtn(){
       document.querySelectorAll('[data-cp-open]').forEach(b => { b.innerHTML = `${flameHTML()}<span class="cp-sep" aria-hidden="true"></span>${COIN(18)}<b>${fmtB(cp.b)}</b>`; });
       fillDashFlame();
