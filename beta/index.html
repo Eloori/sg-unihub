@@ -8020,7 +8020,7 @@ SOFTWARE.`;
       // live badge in the timer bar, like a livestream: green dot, person, number of people studying right now (you included)
       const b = $('lpTmLive'), n = tm && roomN != null ? Math.max(1, roomN) : null;
       if(b){ b.hidden = n == null; if(n != null){ $('lpTmLiveN').textContent = n; b.title = L() === 'en' ? `${n} ${n === 1 ? 'person is' : 'people are'} studying right now` : `${n} ${n === 1 ? 'Person lernt' : 'Personen lernen'} gerade`; b.setAttribute('aria-label', b.title); } }
-      if(pip) renderPip();
+      if(pip) renderPip(); if(vp) drawVp();
     }
 
     // ---------- room dialog ----------
@@ -8169,21 +8169,35 @@ SOFTWARE.`;
     const pipOk = 'documentPictureInPicture' in window;
     const vpOk = !pipOk && !!HTMLCanvasElement.prototype.captureStream && (!!document.pictureInPictureEnabled || typeof HTMLVideoElement.prototype.webkitSetPresentationMode === 'function');
     $('lpTmPip').hidden = !(pipOk || vpOk);
+    // mini window drawn like the small timer chip: green live count and the time. Drawn at 3x so it stays sharp.
+    const PERSON = 'M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z';
     function drawVp(){
-      if(!vp || !tm) return; const c = vp.cv.getContext('2d'), W = vp.cv.width, H = vp.cv.height, s = subj(tm.sid) || { n:'?' }, pl = phaseLabel(), en = L() === 'en';
-      c.fillStyle = '#0F1A2B'; c.fillRect(0, 0, W, H);
-      c.fillStyle = scol(s); c.beginPath(); c.arc(38, 46, 9, 0, 7); c.fill();
-      c.fillStyle = '#9FB2CC'; c.font = '600 26px -apple-system, system-ui, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(String(s.n).slice(0, 26), 58, 47);
-      c.textAlign = 'right'; c.fillStyle = tm.phase === 'break' ? '#6EE7B7' : '#9FB2CC'; c.fillText(en ? pl[1] : pl[0], W - 30, 47);
-      c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = tm.hide ? '500 34px -apple-system, system-ui, sans-serif' : '500 96px ui-monospace, Menlo, monospace';
-      c.fillText(tm.hide ? (en ? 'Time hidden' : 'Zeit verborgen') : timeLabel(), W / 2, 165);
+      if(!vp || !tm) return; const c = vp.cv.getContext('2d'), W = vp.cv.width, H = vp.cv.height, s = subj(tm.sid) || { n:'?' }, en = L() === 'en';
+      const n = roomN != null ? Math.max(1, roomN) : null, mono = 'ui-monospace, "SF Mono", Menlo, monospace', sans = '-apple-system, system-ui, sans-serif';
+      c.fillStyle = '#0F1A2B'; c.fillRect(0, 0, W, H); c.textBaseline = 'middle';
+      const t = tm.hide ? (en ? 'Time hidden' : 'Zeit verborgen') : timeLabel();
+      c.font = tm.hide ? `600 64px ${sans}` : `600 132px ${mono}`; const tw = c.measureText(t).width;
+      let pw = 44;
+      if(n != null){ c.font = `800 72px ${sans}`; pw = 40 + 22 + 20 + 64 + 14 + c.measureText(String(n)).width + 40; }
+      const gap = 46, x0 = Math.round((W - pw - gap - tw) / 2), cy = H / 2;
+      if(n != null){
+        const ph = 120, py = cy - ph / 2, r = ph / 2;
+        c.fillStyle = 'rgba(52,211,153,.16)'; c.beginPath(); c.moveTo(x0 + r, py); c.arcTo(x0 + pw, py, x0 + pw, py + ph, r); c.arcTo(x0 + pw, py + ph, x0, py + ph, r); c.arcTo(x0, py + ph, x0, py, r); c.arcTo(x0, py, x0 + pw, py, r); c.closePath(); c.fill();
+        let x = x0 + 40;
+        c.fillStyle = 'rgba(52,211,153,.3)'; c.beginPath(); c.arc(x + 11, cy, 20, 0, 7); c.fill();
+        c.fillStyle = '#34D399'; c.beginPath(); c.arc(x + 11, cy, 11, 0, 7); c.fill(); x += 22 + 20;
+        c.save(); c.translate(x, cy - 32); c.scale(64 / 256, 64 / 256); c.fillStyle = '#6EE7B7'; c.fill(new Path2D(PERSON)); c.restore(); x += 64 + 14;
+        c.fillStyle = '#6EE7B7'; c.font = `800 72px ${sans}`; c.textAlign = 'left'; c.fillText(String(n), x, cy + 3);
+      } else { c.fillStyle = scol(s); c.beginPath(); c.arc(x0 + 22, cy, 22, 0, 7); c.fill(); }
+      c.fillStyle = tm.paused ? '#9FB2CC' : tm.phase === 'break' ? '#6EE7B7' : '#fff'; c.textAlign = 'left';
+      c.font = tm.hide ? `600 64px ${sans}` : `600 132px ${mono}`; c.fillText(t, x0 + pw + gap, cy + 6);
     }
     function closeVp(){ if(!vp) return; const x = vp; vp = null; try{ x.w.terminate(); }catch(e){} try{ if(document.pictureInPictureElement === x.v) document.exitPictureInPicture(); else if(x.v.webkitPresentationMode === 'picture-in-picture') x.v.webkitSetPresentationMode('inline'); }catch(e){} x.v.remove(); }
     // Safari only opens picture-in-picture straight from the click, with a video that is already playing.
     // So the hidden video is prepared as soon as the timer runs, and the click only switches it on.
     function prepVp(){
       if(vp || !vpOk || !tm) return;
-      const cv = document.createElement('canvas'); cv.width = 560; cv.height = 250;
+      const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 300;
       const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.autoplay = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
       v.style.cssText = 'position:fixed;left:0;bottom:0;width:4px;height:2px;opacity:.01;pointer-events:none;z-index:-1';
       document.body.appendChild(v);
@@ -8208,19 +8222,19 @@ SOFTWARE.`;
     }
     function syncVp(){ if(!vp || !tm) return; vpSync = true; try{ if(tm.paused) vp.v.pause(); else vp.v.play(); }catch(e){} setTimeout(() => { vpSync = false; }, 300); }
     function renderPip(){
-      if(!pip || !tm) return; const d = pip.document, s = subj(tm.sid) || { n:'?' }, pl = phaseLabel(), lt = liveText();
-      d.body.innerHTML = `<div style="font:600 13px system-ui,-apple-system,sans-serif;color:#fff;background:#0F1A2B;height:100vh;box-sizing:border-box;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between">
-        <div style="display:flex;justify-content:space-between;color:#9FB2CC;font-size:12px"><span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${scol(s)};margin-right:6px"></span>${esc(s.n)}</span><span>${esc(L() === 'en' ? pl[1] : pl[0])}</span></div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font:500 ${tm.hide ? '15px' : '34px'} ui-monospace,Menlo,monospace">${tm.hide ? esc(L() === 'en' ? 'Time hidden' : 'Zeit verborgen') : timeLabel()}</span>
-          <span style="display:flex;gap:6px"><button id="p" style="width:32px;height:32px;border-radius:50%;border:0;background:#fff;color:#0F1A2B;font-weight:800;cursor:pointer">${tm.paused ? '&#9654;' : '&#10073;&#10073;'}</button><button id="h" title="Zeit verbergen" style="width:32px;height:32px;border-radius:50%;border:1px solid #2E4566;background:transparent;color:#fff;cursor:pointer">${tm.hide ? '&#9711;' : '&#9679;'}</button></span></div>
-        <div style="font-size:11px;color:#9FB2CC;min-height:13px;display:flex;align-items:center;gap:8px">${roomN != null ? `<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(52,211,153,.14);color:#6EE7B7;border-radius:999px;padding:2px 8px;font-weight:800"><span style="width:7px;height:7px;border-radius:50%;background:#34D399;box-shadow:0 0 0 3px rgba(52,211,153,.25)"></span>&#128100; ${Math.max(1, roomN)}</span>` : ''}<span>${lt ? esc(L() === 'en' ? lt[1] : lt[0]) : ''}</span></div></div>`;
-      d.getElementById('p').onclick = togglePause; d.getElementById('h').onclick = toggleHide;
+      if(!pip || !tm) return; const d = pip.document, s = subj(tm.sid) || { n:'?' }, n = roomN != null ? Math.max(1, roomN) : null, en = L() === 'en';
+      const col = tm.paused ? '#9FB2CC' : tm.phase === 'break' ? '#6EE7B7' : '#fff';
+      d.body.innerHTML = `<div style="font:600 14px system-ui,-apple-system,sans-serif;color:#fff;background:#0F1A2B;height:100vh;box-sizing:border-box;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:14px">
+        ${n != null ? `<span style="display:inline-flex;align-items:center;gap:6px;background:rgba(52,211,153,.16);color:#6EE7B7;border-radius:999px;padding:5px 11px 5px 10px;font-weight:800;font-size:15px"><span style="width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 0 3px rgba(52,211,153,.28)"></span><svg viewBox="0 0 256 256" width="16" height="16" fill="currentColor"><path d="${PERSON}"/></svg>${n}</span>` : `<span style="width:11px;height:11px;border-radius:50%;background:${scol(s)}"></span>`}
+        <span style="font:600 ${tm.hide ? '15px system-ui,-apple-system,sans-serif' : '30px ui-monospace,Menlo,monospace'};color:${col};font-variant-numeric:tabular-nums">${tm.hide ? esc(en ? 'Time hidden' : 'Zeit verborgen') : timeLabel()}</span>
+        <button id="p" title="${en ? 'Pause' : 'Pause'}" style="width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:11px;cursor:pointer">${tm.paused ? '&#9654;' : '&#10073;&#10073;'}</button></div>`;
+      d.getElementById('p').onclick = togglePause;
     }
     $('lpTmPip').addEventListener('click', async () => {
       if(!tm) return;
       if(!pipOk){ if(vp && vp.open){ try{ if(document.pictureInPictureElement) document.exitPictureInPicture(); else vp.v.webkitSetPresentationMode('inline'); }catch(e){} vp.open = false; } else if(vpOk) openVp(); return; }
       if(pip){ try{ pip.close(); }catch(e){} return; }
-      try{ pip = await window.documentPictureInPicture.requestWindow({ width:280, height:130 }); pip.document.body.style.margin = '0';
+      try{ pip = await window.documentPictureInPicture.requestWindow({ width:250, height:64 }); pip.document.body.style.margin = '0';
         pip.addEventListener('pagehide', () => { pip = null; }); renderPip(); trackEvent('room-pip'); }catch(e){ pip = null; }
     });
 
