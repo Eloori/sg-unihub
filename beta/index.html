@@ -1968,6 +1968,8 @@
   .lp-tmw{ display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; margin-top:4px; padding-top:12px; border-top:1px dashed var(--line); font-size:.84rem; }
   .lp-tmw .lp-lab{ margin-right:2px; }
   .lp-tmw-i{ display:inline-flex; align-items:center; gap:6px; } .lp-tmw-i small{ font-size:.68rem; font-weight:800; color:var(--text-2); text-transform:uppercase; letter-spacing:.04em; }
+  .lp-chipb{ border:0; font-family:inherit; cursor:pointer; transition:filter .15s, box-shadow .15s; } .lp-chipb:hover{ box-shadow:inset 0 0 0 1.5px var(--sc); } .lp-chipb:focus-visible{ outline:2px solid var(--sc); outline-offset:2px; }
+  .lp-sl{ cursor:pointer; } .lp-sl:hover{ text-decoration:underline; text-underline-offset:3px; }
   .lp-tmw-i b{ color:var(--sc); font-weight:800; } .lp-tmw-i.ex b{ text-decoration:underline; text-underline-offset:3px; }
   :root[data-theme="dark"] .lp-tmw-i b{ color:color-mix(in srgb, var(--sc) 55%, #fff); }
   /* drag and drop in the calendar */
@@ -7264,14 +7266,14 @@ SOFTWARE.`;
       return t >= addDays(from, -42) && t <= to;
     }
     const linkChip = l => `<a class="lp-link" href="${esc(l.u)}" target="_blank" rel="noopener" data-goatcounter-click="study-link">${esc(l.t)} <span aria-hidden="true">↗</span></a>`;
-    const chipHtml = id => { const s = subj(id); return s ? `<span class="lp-chip" style="--sc:${scol(s)}">${esc(s.n)}</span>` : ''; };
+    const chipHtml = id => { const s = subj(id); return s ? `<button type="button" class="lp-chip lp-chipb" data-lp-subj="${s.id}" style="--sc:${scol(s)}" title="${esc(s.n)}">${esc(s.n)}</button>` : ''; };
 
     // ---------- dashboard card ----------
     function tomorrowLine(){
       const iso = addDays(todayISO(), 1), exT = exams().filter(e => e.ex === iso).map(e => e.s);
       const parts = halves().map(h => { const ids = slot(iso, h).filter(id => subj(id)); return ids.length ? { h, ids } : null; }).filter(Boolean);
       const one = parts.length > 1 && parts.every(p => p.ids.length === 1 && p.ids[0] === parts[0].ids[0]);
-      const chips = one ? `<span class="lp-tmw-i"><b style="--sc:${scol(subj(parts[0].ids[0]))}">${esc(subj(parts[0].ids[0]).n)}</b><small ${tx('ganzer Tag', 'all day')}></small></span>` : parts.map(p => `<span class="lp-tmw-i"><small>${esc(L() === 'en' ? HN[p.h][3] : HN[p.h][2])}</small>${p.ids.map(id => `<b style="--sc:${scol(subj(id))}">${esc(subj(id).n)}</b>`).join('<span class="lp-of">+</span>')}</span>`).join('');
+      const chips = one ? `<span class="lp-tmw-i"><b class="lp-sl" data-lp-subj="${parts[0].ids[0]}" style="--sc:${scol(subj(parts[0].ids[0]))}">${esc(subj(parts[0].ids[0]).n)}</b><small ${tx('ganzer Tag', 'all day')}></small></span>` : parts.map(p => `<span class="lp-tmw-i"><small>${esc(L() === 'en' ? HN[p.h][3] : HN[p.h][2])}</small>${p.ids.map(id => `<b class="lp-sl" data-lp-subj="${id}" style="--sc:${scol(subj(id))}">${esc(subj(id).n)}</b>`).join('<span class="lp-of">+</span>')}</span>`).join('');
       const ex = exT.map(s => `<span class="lp-tmw-i ex"><small ${tx('Prüfung', 'Exam')}></small><b style="--sc:${scol(s)}">${esc(s.n)}</b></span>`).join('');
       if(!chips && !ex) return `<div class="lp-tmw"><span class="lp-lab" ${tx('Morgen', 'Tomorrow')}></span><span class="lp-muted" ${tx('nichts geplant', 'nothing planned')}></span></div>`;
       return `<div class="lp-tmw"><span class="lp-lab" ${tx('Morgen', 'Tomorrow')}></span>${ex}${chips}</div>`;
