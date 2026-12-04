@@ -67,14 +67,16 @@
         "t": "Semesterrechnung FS 2027",
         "te": "Spring 2027 semester invoice",
         "s": "Kommt am Fr 11.12., zahlbar bis 15. Januar.",
-        "se": "Arrives Fri 11 Dec, due by 15 January."
+        "se": "Arrives Fri 11 Dec, due by 15 January.",
+        "from": "2026-12-11"
       },
       {
         "kind": "tipp",
         "t": "Letzte Vorlesungswoche",
         "te": "Last week of lectures",
         "s": "Der Lehrbetrieb endet am 19.12. Jetzt fallen die Prüfungstipps.",
-        "se": "Teaching ends on 19 Dec. This is when exam hints drop."
+        "se": "Teaching ends on 19 Dec. This is when exam hints drop.",
+        "from": "2026-12-11"
       }
     ]
   }

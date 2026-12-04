@@ -6075,9 +6075,10 @@ SOFTWARE.`;
       if(!ok && !open.length) return;
       $('d2WeeklyKw').textContent = (L() === 'en' ? 'Week ' : 'KW ') + (ok ? WEEK.kw : isoWeek(now));
       const icon = { frist:IC.clock, news:IC.news, tipp:IC.bulb, umfrage:IC.pen };
-      const all = ok ? WEEK.items.filter(it => !it.until || now <= new Date(it.until + 'T23:59')) : [];
-      // one item at a time, rotating every few seconds, so the card stays calm
-      const items = (all.length ? [all[wIdx % all.length]] : []).map(it => {
+      const all = ok ? WEEK.items.filter(it => (!it.until || now <= new Date(it.until + 'T23:59')) && (!it.from || now >= new Date(it.from + 'T00:00'))) : [];
+      // up to 4 boxes in total (your to-do takes one); if there is more news, it rotates every few seconds
+      const slots = open.length ? 3 : 4, show = all.length <= slots ? all : Array.from({ length:slots }, (_, i) => all[(wIdx + i) % all.length]);
+      const items = show.map(it => {
         const en = L() === 'en', inner = `<span class="d2-wi">${icon[it.kind] || IC.news}</span><span><b ${tx(it.t, it.te)} data-de-title="${escDesc(it.t)}" data-en-title="${escDesc(it.te || it.t)}">${esc(en ? it.te || it.t : it.t)}</b><small ${tx(it.s || '', it.se || it.s || '')}>${esc(en ? it.se || it.s || '' : it.s || '')}</small></span>`;
         const cls = `d2-witem d2-wrot${it.kind === 'frist' ? ' warn' : it.kind === 'umfrage' ? ' poll' : ''}`;
         return it.u ? `<a class="${cls}" href="${esc(it.u)}"${/^https?:/.test(it.u) ? ' target="_blank" rel="noopener"' : ''} data-goatcounter-click="weekly-${slug(it.t)}">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
@@ -6088,7 +6089,7 @@ SOFTWARE.`;
       }
       $('d2WeeklyItems').style.setProperty('--wn', items.length);
       $('d2WeeklyItems').innerHTML = items.join('');
-      clearTimeout(wRot); if(all.length > 1) wRot = setTimeout(() => { wIdx++; if(!document.hidden) renderWeekly(); else wRot = 0; }, 7000);
+      clearTimeout(wRot); if(all.length > slots) wRot = setTimeout(() => { wIdx++; if(!document.hidden) renderWeekly(); else wRot = 0; }, 7000);
     }
     document.addEventListener('visibilitychange', () => { if(!document.hidden && !wRot && WEEK) renderWeekly(); });
     $('d2WeeklyItems').addEventListener('click', e => { if(!e.target.closest('[data-weektodo]')) return; const c = document.querySelector('[data-card="todos"]'); if(c){ c.scrollIntoView({ behavior:'smooth', block:'center' }); setTimeout(() => $('d2TodoInput').focus({ preventScroll:true }), 400); } });
