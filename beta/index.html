@@ -1956,6 +1956,11 @@
   .d2-modal .d2-dialog{ overflow-y:auto; overscroll-behavior:contain; }
   @media (max-width:640px){ .d2-sharebody{ grid-template-columns:1fr; gap:14px; } .d2-sharepreview{ width:min(62vw, 230px); justify-self:center; } .d2-sharedlg{ max-height:calc(100dvh - 24px); } }
   @media (max-width:640px){ .d2-sharepreview{ width:min(46vw, 180px); } .d2-shareside > p:first-child{ order:9; font-size:.82rem; } .d2-shareside .d2-addnote{ order:10; } }
+  /* join study room: soft, live-green instead of a filled block */
+  .d2-btn.lp-roombtn:not(.in){ background:color-mix(in srgb, #10B981 9%, var(--surface)); color:#047857; border:1px solid color-mix(in srgb, #10B981 32%, var(--line)); box-shadow:none; font-weight:700; }
+  .d2-btn.lp-roombtn:not(.in):hover{ background:color-mix(in srgb, #10B981 15%, var(--surface)); border-color:color-mix(in srgb, #10B981 50%, var(--line)); }
+  :root[data-theme="dark"] .d2-btn.lp-roombtn:not(.in){ color:#6EE7B7; background:color-mix(in srgb, #10B981 12%, var(--surface)); }
+  .lp-roombtn .lp-pulse{ width:8px; height:8px; }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -6879,7 +6884,7 @@ SOFTWARE.`;
       const icons = await Promise.all(tiles.map(it => { const m = /<svg[\s\S]*<\/svg>/.exec(icon(it)); return m ? svgImg(m[0], T.acc) : Promise.resolve(null); }));
       // --- 1. the dashboard mock ---
       const MW = 1400, rows = Math.ceil(tiles.length / 4), MH = 300 + rows * 190 + (opts.todos ? 230 : 0);
-      const M = document.createElement('canvas'); M.width = MW; M.height = MH; const m = M.getContext('2d');
+      const S = 2, M = document.createElement('canvas'); M.width = MW * S; M.height = MH * S; const m = M.getContext('2d'); m.scale(S, S);   // drawn at 2x so the story stays sharp
       m.fillStyle = T.bg; m.fillRect(0, 0, MW, MH);
       m.fillStyle = T.text; m.font = '600 34px Fraunces'; m.fillText('sg/unihub', 48, 66);
       m.fillStyle = T.muted; m.font = '500 15px "IBM Plex Mono"'; m.fillText(en ? 'unofficial student project' : 'inoffizielles Studierendenprojekt', 230, 62);
@@ -6932,18 +6937,18 @@ SOFTWARE.`;
         });
       }
       // --- 2. the story ---
-      const W = 1080, H = 1920, C = document.createElement('canvas'); C.width = W; C.height = H; const c = C.getContext('2d');
+      const W = 1080, H = 1920, C = document.createElement('canvas'); C.width = W * S; C.height = H * S; const c = C.getContext('2d'); c.scale(S, S); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
       c.fillStyle = '#07090C'; c.fillRect(0, 0, W, H);
       const g1 = c.createRadialGradient(540, 340, 20, 540, 340, 620); g1.addColorStop(0, hexA(glow, .22)); g1.addColorStop(1, hexA(glow, 0)); c.fillStyle = g1; c.fillRect(0, 0, W, H);
       const g2 = c.createRadialGradient(540, 1330, 40, 540, 1330, 760); g2.addColorStop(0, hexA(glow, .16)); g2.addColorStop(1, hexA(glow, 0)); c.fillStyle = g2; c.fillRect(0, 0, W, H);
       c.fillStyle = 'rgba(255,255,255,.05)'; for(let x = 18; x < W; x += 36) for(let y = 18; y < 900; y += 36){ c.fillRect(x, y, 2, 2); }
       c.textAlign = 'center';
       c.font = '500 30px "IBM Plex Mono"'; const pill = en ? 'MY DASHBOARD' : 'MEIN DASHBOARD';
-      const pw = c.measureText(pill).width + 30 * pill.length * .18 + 70; rr(c, 540 - pw / 2, 150, pw, 64, 14); c.fillStyle = glow; c.shadowColor = hexA(glow, .5); c.shadowBlur = 40; c.fill(); c.shadowBlur = 0;
+      const pw = c.measureText(pill).width + 30 * pill.length * .18 + 70; rr(c, 540 - pw / 2, 150, pw, 64, 14); c.fillStyle = glow; c.shadowColor = hexA(glow, .5); c.shadowBlur = 40 * S; c.fill(); c.shadowBlur = 0;
       c.fillStyle = glowText; if('letterSpacing' in c) c.letterSpacing = '6px'; c.fillText(pill, 540 + 3, 193); if('letterSpacing' in c) c.letterSpacing = '0px';
       c.font = '900 168px Fraunces'; const wa = c.measureText('sg'), wb = c.measureText('/'), wc = c.measureText('unihub'), tw = wa.width + wb.width + wc.width, x0 = 540 - tw / 2;
       c.textAlign = 'left'; c.fillStyle = '#F5F5F4'; c.fillText('sg', x0, 420);
-      c.fillStyle = glow; c.shadowColor = hexA(glow, .7); c.shadowBlur = 50; c.fillText('/', x0 + wa.width, 420); c.shadowBlur = 0;
+      c.fillStyle = glow; c.shadowColor = hexA(glow, .7); c.shadowBlur = 50 * S; c.fillText('/', x0 + wa.width, 420); c.shadowBlur = 0;
       c.fillStyle = '#F5F5F4'; c.fillText('unihub', x0 + wa.width + wb.width, 420);
       c.textAlign = 'center';
       const t1 = en ? 'Every HSG tool. ' : 'Alle HSG-Tools. ', t2 = en ? 'My dashboard.' : 'Mein Dashboard.';
@@ -6964,7 +6969,7 @@ SOFTWARE.`;
       const py = 590 + Math.min(lines.length, 2) * 78 + 30;
       c.font = '700 36px Manrope'; const b1 = 'sgunihub.ch', b2 = wk || (en ? 'Now on Chrome' : 'Jetzt für Chrome');
       const w1 = c.measureText(b1).width + 84, w2 = c.measureText(b2).width + 84, bx = 540 - (w1 + w2 + 20) / 2;
-      rr(c, bx, py, w1, 84, 42); c.fillStyle = glow; c.shadowColor = hexA(glow, .45); c.shadowBlur = 40; c.fill(); c.shadowBlur = 0;
+      rr(c, bx, py, w1, 84, 42); c.fillStyle = glow; c.shadowColor = hexA(glow, .45); c.shadowBlur = 40 * S; c.fill(); c.shadowBlur = 0;
       c.fillStyle = glowText; c.fillText(b1, bx + 42, py + 54);
       rr(c, bx + w1 + 20, py, w2, 84, 42); c.fillStyle = 'rgba(255,255,255,.04)'; c.fill(); c.strokeStyle = 'rgba(255,255,255,.22)'; c.stroke();
       c.fillStyle = '#FFFFFF'; c.fillText(b2, bx + w1 + 62, py + 54);
@@ -6972,7 +6977,7 @@ SOFTWARE.`;
       const sc = 1240 / MW, top = Math.max(py + 190, H - 300 - MH * 1240 / MW);
       c.save(); c.translate(600, top); c.rotate(-0.08); c.transform(1, 0, -0.05, 1, 0, 0);
       const dw = MW * sc, dh = MH * sc;
-      c.shadowColor = hexA(glow, .55); c.shadowBlur = 60; rr(c, -dw / 2, 0, dw, dh, 26); c.fillStyle = T.bg; c.fill(); c.shadowBlur = 0;
+      c.shadowColor = hexA(glow, .55); c.shadowBlur = 60 * S; rr(c, -dw / 2, 0, dw, dh, 26); c.fillStyle = T.bg; c.fill(); c.shadowBlur = 0;
       c.save(); rr(c, -dw / 2, 0, dw, dh, 26); c.clip(); c.drawImage(M, -dw / 2, 0, dw, dh); c.restore();
       rr(c, -dw / 2, 0, dw, dh, 26); c.strokeStyle = hexA(glow, .6); c.lineWidth = 3; c.stroke();
       c.restore();
@@ -7406,7 +7411,7 @@ SOFTWARE.`;
     async function drawReview(){
       const en = L() === 'en', w = weekStats(revWk), hm = heat(), ne = nextExam();
       await Promise.all(['700 100px Fraunces', '600 40px Fraunces', '500 40px Manrope', '700 40px Manrope', '800 40px Manrope', '500 24px "IBM Plex Mono"'].map(f => document.fonts.load(f).catch(() => {})));
-      const C = document.createElement('canvas'); C.width = 1080; C.height = 1920; const c = C.getContext('2d');
+      const S = 2, C = document.createElement('canvas'); C.width = 1080 * S; C.height = 1920 * S; const c = C.getContext('2d'); c.scale(S, S);
       c.fillStyle = '#0F1A2B'; c.fillRect(0, 0, 1080, 1920);
       c.fillStyle = '#FFFFFF'; c.font = '700 54px Fraunces, Georgia, serif'; c.fillText('sg/unihub', 90, 160);
       c.fillStyle = '#9FB2CC'; c.font = '500 30px "IBM Plex Mono", monospace'; c.fillText((en ? 'MY STUDY WEEK · ' : 'MEINE LERNWOCHE · ') + fmtDay(w.mon, { day:'numeric', month:'short' }).toUpperCase() + (en ? ' TO ' : ' BIS ') + fmtDay(w.sun, { day:'numeric', month:'short' }).toUpperCase(), 90, 260);
