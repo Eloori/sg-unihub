@@ -1759,6 +1759,27 @@
   .lp-toast{ position:fixed; left:50%; bottom:92px; transform:translateX(-50%); z-index:460; display:flex; align-items:center; gap:12px; background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:14px; padding:10px 10px 10px 16px; box-shadow:0 12px 32px var(--shadow); font-size:.88rem; font-weight:600; max-width:calc(100vw - 32px); box-sizing:border-box; }
   .lp-toast[hidden]{ display:none; } .lp-toast .d2-btn{ min-height:36px; font-size:.82rem; flex:none; }
   .lp-toastx{ border:0; background:none; font-size:1.2rem; color:var(--text-2); cursor:pointer; width:30px; height:30px; flex:none; }
+  .lp-sec[hidden]{ display:none; }
+  .lp-tm-min, .fz-min{ border:0; padding:0; cursor:pointer; display:grid; place-items:center; }
+  .lp-tm-min::before, .fz-min::before{ content:''; width:9px; height:2px; border-radius:1px; background:currentColor; }
+  .lp-tm-min{ position:absolute; top:-7px; left:-7px; width:20px; height:20px; border-radius:50%; background:#FBBF24; color:#5B3A00; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+  .lp-tm-min:hover{ background:#F59E0B; }
+  .lp-timer.mini{ padding:8px 14px; gap:8px; cursor:pointer; left:auto; }
+  .lp-timer.mini > :not(.lp-dot):not(.lp-tm-time){ display:none; }
+  .lp-timer.mini .lp-tm-time{ font-size:1rem; min-width:0; }
+  .fz{ position:fixed; inset:0; z-index:470; background:#000; color:#E5E7EB; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; box-sizing:border-box; user-select:none; -webkit-user-select:none; touch-action:manipulation; }
+  .fz[hidden]{ display:none; }
+  .fz-min{ position:absolute; top:max(16px, env(safe-area-inset-top)); left:16px; width:32px; height:32px; border-radius:50%; background:#141414; color:#9CA3AF; transition:opacity .8s; }
+  .fz-c{ text-align:center; transition:opacity .8s; }
+  .fz-sub{ display:flex; align-items:center; justify-content:center; gap:8px; font-size:1rem; font-weight:600; color:#9CA3AF; } .fz .lp-dot{ background:var(--sc); }
+  .fz-ph{ font-size:.78rem; color:#6B7280; margin-top:6px; text-transform:uppercase; letter-spacing:.14em; font-weight:700; } .fz.brk .fz-ph{ color:#34D399; }
+  .fz-time{ font-family:var(--font-mono, ui-monospace, monospace); font-variant-numeric:tabular-nums; font-weight:300; font-size:min(24vw, 8rem); line-height:1; margin:20px 0 14px; color:#F3F4F6; }
+  .fz-time.sm{ font-size:1.2rem; color:#6B7280; }
+  .fz-hint{ font-size:.8rem; line-height:1.4; color:#4B5563; max-width:290px; margin:0 auto; }
+  .fz-btns{ position:absolute; bottom:max(32px, env(safe-area-inset-bottom)); display:flex; gap:20px; transition:opacity .8s; }
+  .fz-btns button{ width:58px; height:58px; border-radius:50%; border:1px solid #262626; background:#111; color:#D1D5DB; font-size:1rem; display:grid; place-items:center; cursor:pointer; padding:0; }
+  .fz.dim .fz-c{ opacity:.3; } .fz.dim .fz-btns, .fz.dim .fz-min{ opacity:0; pointer-events:none; }
+  body.fz-on{ overflow:hidden; } body.fz-on *:not(.fz):not(.fz *){ animation-play-state:paused !important; }
   @media (max-width:560px){ .lp-timer{ right:10px; left:10px; bottom:10px; } .lp-tm-t b{ max-width:90px; } .lp-tm-time{ font-size:1.15rem; min-width:60px; } }
   .lp-stat{ flex-wrap:wrap; } .lp-stat > div{ min-width:120px; }
   /* factsheet */
@@ -3381,6 +3402,7 @@
     </div>
   </div>
   <div class="lp-timer" id="lpTimer" hidden role="status">
+    <button type="button" class="lp-tm-min" id="lpTmMin" aria-label="Minimieren" data-de-title="Verkleinern" data-en-title="Minimize"></button>
     <span class="lp-dot"></span>
     <span class="lp-tm-t"><b id="lpTmSub"></b><small id="lpTmPh"></small></span>
     <span class="lp-tm-live" id="lpTmLive" hidden><i class="lp-tm-ld" aria-hidden="true"></i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg><b id="lpTmLiveN"></b></span>
@@ -3389,6 +3411,11 @@
     <button type="button" class="lp-tmb" id="lpTmHide" aria-pressed="false" data-de-title="Zeit verbergen oder zeigen" data-en-title="Hide or show the time" aria-label="Zeit verbergen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg></button>
     <button type="button" class="lp-tmb" id="lpTmPip" data-de-title="Mini-Fenster über allen Tabs" data-en-title="Mini window above all tabs" aria-label="Mini-Fenster"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z"/></svg></button>
     <button type="button" class="lp-tmb" id="lpTmStop" data-de-title="Beenden" data-en-title="Stop" aria-label="Beenden">&#9632;</button>
+  </div>
+  <div class="fz" id="fzOv" hidden role="dialog" aria-modal="true" aria-label="Fokus">
+    <button type="button" class="fz-min" id="fzMin" aria-label="Verkleinern" data-de-title="Verkleinern" data-en-title="Minimize"></button>
+    <div class="fz-c"><div class="fz-sub"><span class="lp-dot"></span><b id="fzSub"></b></div><div class="fz-ph" id="fzPh"></div><div class="fz-time" id="fzTime"></div><div class="fz-hint" id="fzHint"></div></div>
+    <div class="fz-btns"><button type="button" id="fzPause" aria-label="Pause">&#10073;&#10073;</button><button type="button" id="fzStop" aria-label="Beenden">&#9632;</button></div>
   </div>
   <div class="lp-toast" id="lpToast" hidden role="status"></div>
   <div class="cp-pop" id="cpPop" hidden role="status"></div>
@@ -7938,14 +7965,14 @@ SOFTWARE.`;
     // ---------- Lernraum: timer (this device only), anonymous live count, past-exam mode ----------
     const TM_KEY = 'sgunihub-timer-v1';
     const MODES = { p25:[25, 5], p50:[50, 10], p90:[90, 15], free:null, exam:'exam' };
-    let tm = store.get(TM_KEY, null), tmTick = null, pip = null, baseTitle = document.title, roomN = null;
+    let tm = store.get(TM_KEY, null), tmTick = null, pip = null, vp = null, vpSync = false, fzDimT = 0, wake = null, baseTitle = document.title, roomN = null;
     const saveTm = () => { if(tm) store.set(TM_KEY, tm); else { try{ localStorage.removeItem(TM_KEY); }catch(e){} } };
     const now = () => Date.now();
     const phaseLen = () => { if(!tm) return 0; if(tm.mode === 'exam') return (subj(tm.sid) || {}).du * 60000 || 0; const m = MODES[tm.mode]; return m ? (tm.phase === 'work' ? m[0] : m[1]) * 60000 : 0; };
     const elapsed = () => tm ? ((tm.paused ? tm.pauseAt : now()) - tm.start - tm.pausedMs) : 0;
     const fmtT = ms => { ms = Math.max(0, ms); const s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(x).padStart(2, '0'); };
     function logWork(ms){
-      const min = Math.round(ms / 60000); if(min < 1 || !tm) return 0;
+      const m = ms / 60000, min = m >= 10 ? Math.ceil(m - 0.002) : Math.floor(m); if(min < 1 || !tm) return 0;
       const t = todayISO(); study.log = study.log || {}; const d = study.log[t] = study.log[t] || {};
       d[tm.sid] = (d[tm.sid] || 0) + min; study.lastAt = Date.now(); saveStudy(); return min;
     }
@@ -8011,7 +8038,7 @@ SOFTWARE.`;
       const n = $('lpRoomNotify'); n.classList.toggle('on', rmSel.notify); n.setAttribute('aria-checked', rmSel.notify);
       $('lpRoomFocus').hidden = !matchMedia('(pointer: coarse)').matches || rmSel.mode === 'free' && false;
       $('lpRoomFocus').querySelectorAll('[data-rm-focus]').forEach(b => b.classList.toggle('on', (b.dataset.rmFocus === '1') === rmSel.focus));
-      const fh = $('lpRoomFocusHint'); fh.dataset.de = rmSel.focus ? 'Der Bildschirm bleibt an. Verlässt du die Seite länger als 10 Sekunden, bringt die Runde keine Batzen. Ganze Runden geben +5 Bonus.' : 'Du kannst das Handy sperren und weglegen, der Timer läuft weiter. Das Ende der Runde kommt als Mitteilung.'; fh.dataset.en = rmSel.focus ? 'The screen stays on. Leave the page for more than 10 seconds and the round earns no Batzen. Full rounds give +5 bonus.' : 'You can lock your phone and put it away, the timer keeps running. The end of the round arrives as a notification.';
+      const fh = $('lpRoomFocusHint'); fh.dataset.de = rmSel.focus ? 'Der Bildschirm bleibt an und zeigt nur einen grossen Timer auf Schwarz. Verlässt du die Seite länger als 10 Sekunden, bringt die Runde keine Batzen. Ganze Runden geben +5 Bonus.' : 'Du kannst das Handy sperren und weglegen, der Timer läuft weiter. Das Ende der Runde kommt als Mitteilung.'; fh.dataset.en = rmSel.focus ? 'The screen stays on and only shows a large timer on black. Leave the page for more than 10 seconds and the round earns no Batzen. Full rounds give +5 bonus.' : 'You can lock your phone and put it away, the timer keeps running. The end of the round arrives as a notification.';
       applyLang(lang);
     }
     function closeRoom(){ $('lpRoomModal').hidden = true; document.body.style.overflow = ''; }
@@ -8077,19 +8104,19 @@ SOFTWARE.`;
     function renderTimer(){
       const el = $('lpTimer');
       renderRoomBtns();
-      if(!tm){ el.hidden = true; document.title = baseTitle; if(pip){ try{ pip.close(); }catch(e){} } return; }
+      if(!tm){ el.hidden = true; document.title = baseTitle; if(pip){ try{ pip.close(); }catch(e){} } closeVp(); renderFz(); return; }
       const s = subj(tm.sid) || { n:'?', c:0 }, pl = phaseLabel(), t = timeLabel();
       el.hidden = false; el.style.setProperty('--sc', scol(s));
-      el.classList.toggle('brk', tm.phase === 'break'); el.classList.toggle('hid', !!tm.hide);
+      el.classList.toggle('brk', tm.phase === 'break'); el.classList.toggle('hid', !!tm.hide); el.classList.toggle('mini', !!tm.mini);
       $('lpTmSub').textContent = s.n; $('lpTmPh').dataset.de = pl[0]; $('lpTmPh').dataset.en = pl[1]; $('lpTmPh').textContent = L() === 'en' ? pl[1] : pl[0];
       $('lpTmTime').textContent = tm.hide ? '' : t;
       $('lpTmPause').classList.toggle('on', tm.paused); $('lpTmPause').setAttribute('aria-label', tm.paused ? 'Weiter' : 'Pause');
       $('lpTmPause').innerHTML = tm.paused ? '&#9654;' : '&#10073;&#10073;';
       $('lpTmHide').setAttribute('aria-pressed', !!tm.hide);
       document.title = (tm.hide ? '' : `(${t}) `) + s.n + ' · sg/unihub';
-      if(pip) renderPip();
+      if(pip) renderPip(); if(vp) drawVp(); renderFz();
     }
-    function togglePause(){ if(!tm) return; if(tm.paused){ tm.pausedMs += now() - tm.pauseAt; tm.paused = false; } else { tm.paused = true; tm.pauseAt = now(); } saveTm(); renderTimer(); armEnd(); try{ if(tm.paused) cpUnwake(); else cpWake(); cpTimerPush(); }catch(e){} }
+    function togglePause(){ if(!tm) return; if(tm.paused){ tm.pausedMs += now() - tm.pauseAt; tm.paused = false; } else { tm.paused = true; tm.pauseAt = now(); } saveTm(); renderTimer(); armEnd(); syncVp(); try{ if(tm.paused) cpUnwake(); else cpWake(); cpTimerPush(); }catch(e){} }
     function toggleHide(){ if(!tm) return; tm.hide = !tm.hide; saveTm(); renderTimer(); }
     function stopTimer(){
       if(!tm) return;
@@ -8105,11 +8132,59 @@ SOFTWARE.`;
     $('lpTmPause').addEventListener('click', togglePause);
     $('lpTmHide').addEventListener('click', toggleHide);
     $('lpTmStop').addEventListener('click', stopTimer);
+    // minimize: the bar shrinks to a small chip with the time; a tap on the chip brings it back
+    $('lpTmMin').addEventListener('click', e => { e.stopPropagation(); if(!tm) return; tm.mini = true; saveTm(); renderTimer(); });
+    $('lpTimer').addEventListener('click', e => { if(!tm || e.target.closest('button')) return;
+      if(tm.mini){ tm.mini = false; saveTm(); renderTimer(); return; }
+      if(tm.focus && tm.fzMin){ tm.fzMin = false; saveTm(); renderTimer(); } });
+
+    // ---------- focus screen on phones: black, large countdown, dims itself after a while ----------
+    function fzWake(){ $('fzOv').classList.remove('dim'); clearTimeout(fzDimT); fzDimT = setTimeout(() => $('fzOv').classList.add('dim'), 20000); }
+    function renderFz(){
+      const o = $('fzOv'), on = !!(tm && tm.focus && !tm.fzMin);
+      if(o.hidden === on){ o.hidden = !on; document.body.classList.toggle('fz-on', on); if(on) fzWake(); else clearTimeout(fzDimT); }
+      if(!on) return;
+      const s = subj(tm.sid) || { n:'?', c:0 }, pl = phaseLabel(), en = L() === 'en';
+      o.style.setProperty('--sc', scol(s)); o.classList.toggle('brk', tm.phase === 'break');
+      $('fzSub').textContent = s.n; $('fzPh').textContent = en ? pl[1] : pl[0];
+      const t = $('fzTime'); t.classList.toggle('sm', !!tm.hide); t.textContent = tm.hide ? (en ? 'Time hidden' : 'Zeit verborgen') : timeLabel();
+      $('fzHint').textContent = tm.phase === 'break' ? (en ? 'Break. You may leave the page now.' : 'Pause. Du darfst die Seite jetzt verlassen.') : (en ? 'Stay on this page. Leave it for more than 10 seconds and this round earns no Batzen.' : 'Bleib auf dieser Seite. Verlässt du sie länger als 10 Sekunden, bringt die Runde keine Batzen.');
+      $('fzPause').innerHTML = tm.paused ? '&#9654;' : '&#10073;&#10073;';
+    }
+    $('fzOv').addEventListener('pointerdown', fzWake, true);
+    $('fzMin').addEventListener('click', () => { if(!tm) return; tm.fzMin = true; saveTm(); renderTimer(); });
+    $('fzPause').addEventListener('click', togglePause);
+    $('fzStop').addEventListener('click', stopTimer);
     window.addEventListener('pagehide', () => { if(tm) room('leave'); });
 
     // ---------- mini window (Document Picture-in-Picture, Chrome and Edge) ----------
     const pipOk = 'documentPictureInPicture' in window;
-    $('lpTmPip').hidden = !pipOk;
+    const vpOk = !pipOk && !!document.pictureInPictureEnabled && !!HTMLCanvasElement.prototype.captureStream;
+    $('lpTmPip').hidden = !(pipOk || vpOk);
+    function drawVp(){
+      if(!vp || !tm) return; const c = vp.cv.getContext('2d'), W = vp.cv.width, H = vp.cv.height, s = subj(tm.sid) || { n:'?' }, pl = phaseLabel(), en = L() === 'en';
+      c.fillStyle = '#0F1A2B'; c.fillRect(0, 0, W, H);
+      c.fillStyle = scol(s); c.beginPath(); c.arc(38, 46, 9, 0, 7); c.fill();
+      c.fillStyle = '#9FB2CC'; c.font = '600 26px -apple-system, system-ui, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(String(s.n).slice(0, 26), 58, 47);
+      c.textAlign = 'right'; c.fillStyle = tm.phase === 'break' ? '#6EE7B7' : '#9FB2CC'; c.fillText(en ? pl[1] : pl[0], W - 30, 47);
+      c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = tm.hide ? '500 34px -apple-system, system-ui, sans-serif' : '500 96px ui-monospace, Menlo, monospace';
+      c.fillText(tm.hide ? (en ? 'Time hidden' : 'Zeit verborgen') : timeLabel(), W / 2, 165);
+    }
+    function closeVp(){ if(!vp) return; const x = vp; vp = null; try{ x.w.terminate(); }catch(e){} try{ if(document.pictureInPictureElement === x.v) document.exitPictureInPicture(); }catch(e){} x.v.remove(); }
+    async function openVp(){
+      const cv = document.createElement('canvas'); cv.width = 560; cv.height = 250;
+      const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', '');
+      v.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none';
+      document.body.appendChild(v);
+      const w = new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(1),1000)"], { type:'text/javascript' })));
+      vp = { cv, v, w }; drawVp(); v.srcObject = cv.captureStream(); w.onmessage = () => drawVp();
+      v.addEventListener('leavepictureinpicture', closeVp);
+      // the play/pause button in the mini window pauses the timer
+      v.addEventListener('pause', () => { if(vpSync || !vp || !tm || tm.paused) return; togglePause(); });
+      v.addEventListener('play', () => { if(vpSync || !vp || !tm || !tm.paused) return; togglePause(); });
+      try{ await v.play(); await v.requestPictureInPicture(); trackEvent('room-pip-video'); }catch(e){ closeVp(); toast('Das Mini-Fenster funktioniert in diesem Browser leider nicht.', 'The mini window does not work in this browser.'); }
+    }
+    function syncVp(){ if(!vp || !tm) return; vpSync = true; try{ if(tm.paused) vp.v.pause(); else vp.v.play(); }catch(e){} setTimeout(() => { vpSync = false; }, 300); }
     function renderPip(){
       if(!pip || !tm) return; const d = pip.document, s = subj(tm.sid) || { n:'?' }, pl = phaseLabel(), lt = liveText();
       d.body.innerHTML = `<div style="font:600 13px system-ui,-apple-system,sans-serif;color:#fff;background:#0F1A2B;height:100vh;box-sizing:border-box;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between">
@@ -8120,7 +8195,8 @@ SOFTWARE.`;
       d.getElementById('p').onclick = togglePause; d.getElementById('h').onclick = toggleHide;
     }
     $('lpTmPip').addEventListener('click', async () => {
-      if(!pipOk || !tm) return;
+      if(!tm) return;
+      if(!pipOk){ if(vp) closeVp(); else if(vpOk) openVp(); return; }
       if(pip){ try{ pip.close(); }catch(e){} return; }
       try{ pip = await window.documentPictureInPicture.requestWindow({ width:280, height:130 }); pip.document.body.style.margin = '0';
         pip.addEventListener('pagehide', () => { pip = null; }); renderPip(); trackEvent('room-pip'); }catch(e){ pip = null; }
@@ -8741,14 +8817,16 @@ SOFTWARE.`;
     function cpBreak(){ const v = cpVal('mensa'); if(!v) return; cpAdd(v); saveCp(); cpPop(v, L() === 'en' ? 'canteen: break taken' : 'Mensa: Pause gemacht'); renderCpBtn(); }
 
     // ---------- focus mode on phones: keep the screen on, leaving the page for more than 10 s costs the round ----------
-    let wake = null;
     async function cpWake(){ try{ if(tm && tm.focus && !tm.paused && 'wakeLock' in navigator && !wake && !document.hidden){ wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } }catch(e){ wake = null; } }
     function cpUnwake(){ try{ if(wake) wake.release(); }catch(e){} wake = null; }
-    let awayW = null;
+    let awayW = null, swReg = null;
+    try{ if('serviceWorker' in navigator) navigator.serviceWorker.getRegistration().then(r => { swReg = r || null; }); }catch(e){}
     document.addEventListener('visibilitychange', () => {
       if(!tm || !tm.focus || tm.paused || tm.phase !== 'work') return;
       if(document.hidden){
         tm.awayAt = Date.now(); saveTm();
+        // right away, while the page still runs: Safari on iPhone freezes the page a moment later, so a delayed warning would never arrive
+        try{ if(tm.notify && swReg && 'Notification' in window && Notification.permission === 'granted'){ swReg.showNotification('sg/unihub', { body:L() === 'en' ? 'Focus mode: come back within 10 seconds or this round earns no Batzen.' : 'Fokus-Modus: Komm in 10 Sekunden zurück, sonst bringt diese Runde keine Batzen.', icon:'apple-touch-icon-180.png', tag:'sgunihub-away', renotify:true }); return; } }catch(e){}
         try{ if(!awayW){ awayW = new Worker(URL.createObjectURL(new Blob(["let t;onmessage=e=>{clearTimeout(t);if(e.data>=0)t=setTimeout(()=>postMessage(1),e.data)}"], { type:'text/javascript' }))); awayW.onmessage = () => { if(document.hidden && tm && tm.awayAt) notify('Du bist noch im Lernraum. Komm in ein paar Sekunden zurück, sonst verfällt diese Runde.', 'You are still in the study room. Come back within a few seconds or this round is lost.'); }; } awayW.postMessage(2500); }catch(e){}
       } else {
         try{ if(awayW) awayW.postMessage(-1); }catch(e){}
