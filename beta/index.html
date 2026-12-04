@@ -2005,7 +2005,10 @@
   .lp-streakd:hover{ background:var(--bg); }
   /* header button: streak and balance */
   .d2-btn.cp-open{ gap:8px; padding:0 14px; font-variant-numeric:tabular-nums; }
-  .cp-open b{ font-weight:800; } .cp-sep{ width:1px; height:18px; background:var(--line); }
+  .cp-open b{ font-weight:800; } .cp-new{ font-size:.72rem; font-weight:800; color:#047857; background:#D1FAE5; border-radius:999px; padding:2px 7px; margin-left:-2px; } :root[data-theme="dark"] .cp-new{ color:#6EE7B7; background:rgba(52,211,153,.16); }
+  .cp-inbox{ display:flex; align-items:center; justify-content:space-between; gap:10px; background:rgba(52,211,153,.12); border:1px solid rgba(52,211,153,.28); border-radius:12px; padding:8px 8px 8px 12px; } .cp-inbox[hidden]{ display:none; }
+  .cp-ibt{ display:flex; flex-direction:column; gap:2px; min-width:0; } .cp-ibt small{ font-size:.68rem; color:#9FB2CC; } .cp-ibt b{ display:flex; align-items:center; gap:5px; flex-wrap:wrap; color:#6EE7B7; font-size:.92rem; } .cp-ibl{ color:#C9D6E6; font-weight:600; font-size:.76rem; }
+  .cp-ibok{ flex:none; border:0; border-radius:999px; background:#34D399; color:#0B1F1C; font-weight:800; font-size:.78rem; padding:6px 12px; cursor:pointer; font-family:inherit; } .cp-sep{ width:1px; height:18px; background:var(--line); }
   .cp-coin{ flex:none; display:block; }
   /* earned popup */
   .cp-pop{ position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:60; display:flex; align-items:center; gap:8px; background:#0F1A2B; color:#FFFFFF; padding:9px 16px 9px 12px; border-radius:999px; box-shadow:0 12px 30px rgba(15,26,43,.3); font-size:.9rem; }
@@ -3440,7 +3443,7 @@
         <div class="cp-mapwrap"><svg id="cpMap" viewBox="56 0 688 496" role="img" aria-label="Campus"></svg>
           <span class="cp-hint" data-de="Freien Platz antippen, dann rechts bauen" data-en="Tap a free plot, then build on the right"></span></div>
         <div class="cp-side">
-          <div class="cp-wallet"><div class="cp-bal" id="cpBal"></div><div class="cp-stats" id="cpStats"></div></div>
+          <div class="cp-wallet"><div class="cp-bal" id="cpBal"></div><div class="cp-stats" id="cpStats"></div><div class="cp-inbox" id="cpInbox" hidden></div></div>
           <div class="cp-card"><span class="lp-lab" data-de="Gebäude" data-en="Buildings"></span><div id="cpList"></div></div>
           <div class="cp-card"><span class="lp-lab" data-de="Dekoration" data-en="Decoration"></span><div class="cp-decos" id="cpDeco"></div></div>
           <p class="lp-muted cp-rules" data-de="So verdienst du: 1 Batzen pro Lernminute im Lernraum. Ganze Runden +5, im freien Modus +5 pro Stunde, Altklausur +5." data-en="How you earn: 1 Batzen per study minute in the study room. Full rounds +5, free mode +5 per hour, past exam +5."></p>
@@ -8867,13 +8870,22 @@ SOFTWARE.`;
       clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, 3800);
     }
     function cpAdd(n){ cp.b += n; cp.tot += n; }
-    function cpDaily(){
-      const t = todayISO(); if(cp.day === t) return 0; cp.day = t; let extra = 0;
+    // Daily credit, paid on your first visit of the day if you studied yesterday: café bonus (from a 3-day streak) and bank interest.
+    // It waits quietly as a small "+N" on the campus button and a note in the campus dialog, nothing pops up.
+    function cpMorning(){
+      const t = todayISO(); if(cp.day === t) return; cp.day = t;
+      const y = new Date(); y.setHours(0, 0, 0, 0); y.setDate(y.getDate() - 1);
+      const studied = Object.values(((study.log || {})[isoOf(y)]) || {}).some(m => m > 0);
       const st = cpStreak(); cp.maxSt = Math.max(cp.maxSt || 0, st);
-      if(cpLv('cafe') && st >= 3) extra += cpVal('cafe');
-      if(cpLv('bank')){ const [r, cap] = cpVal('bank'); extra += Math.min(cap, Math.floor(cp.b * r / 100)); }
-      return extra;
+      const items = [];
+      if(studied && cpLv('cafe') && st >= 3) items.push(['cafe', cpVal('cafe')]);
+      if(studied && cpLv('bank')){ const [r, cap] = cpVal('bank'), n = Math.min(cap, Math.floor(cp.b * r / 100)); if(n) items.push(['bank', n]); }
+      const sum = items.reduce((a, x) => a + x[1], 0);
+      if(sum){ cpAdd(sum); cp.inb = { d:t, items, seen:false }; trackEvent('campus-daily'); }
+      saveCp();
     }
+    const cpInbox = () => cp.inb && cp.inb.d === todayISO() && !cp.inb.ok ? cp.inb : null;
+    function cpDaily(){ return 0; }
     // kind: round (a full study phase), free (stopwatch), exam (past exam done), part (stopped early)
     function cpEarn(min, kind){
       if(!min || min < 1) return 0;
@@ -9068,7 +9080,11 @@ SOFTWARE.`;
       $('cpMap').innerHTML = svg;
       $('cpBal').innerHTML = `${COIN(34)}<span><b>${fmtB(cp.b)}</b><small>Batzen</small></span>`;
       const st = cpStreak();
-      $('cpStats').innerHTML = `<div><small ${tx('Fokus heute', 'Focus today')}></small><b>${cpTodayMin()} ${en ? 'min' : 'Min.'}</b></div><div><small ${tx('Serie', 'Streak')}></small><b>${flameHTML('sm')} ${st} ${en ? (st === 1 ? 'day' : 'days') : (st === 1 ? 'Tag' : 'Tage')}</b></div><div><small ${tx('Zins nächster Lerntag', 'Interest next study day')}></small><b>${cpLv('bank') ? '+' + cpInterest() : '–'}</b></div>`;
+      $('cpStats').innerHTML = `<div><small ${tx('Fokus heute', 'Focus today')}></small><b>${cpTodayMin()} ${en ? 'min' : 'Min.'}</b></div><div><small ${tx('Serie', 'Streak')}></small><b>${flameHTML('sm')} ${st} ${en ? (st === 1 ? 'day' : 'days') : (st === 1 ? 'Tag' : 'Tage')}</b></div><div title="${en ? 'Paid tomorrow if you study today' : 'Kommt morgen, wenn du heute lernst'}"><small ${tx('Zins morgen', 'Interest tomorrow')}></small><b>${cpLv('bank') ? '+' + cpInterest() : '–'}</b></div>`;
+      const ib = cpInbox();
+      $('cpInbox').hidden = !ib;
+      if(ib){ const nm = { cafe:['Café-Bonus', 'Café bonus'], bank:['Zinsen', 'Interest'] }, sum = ib.items.reduce((a, x) => a + x[1], 0);
+        $('cpInbox').innerHTML = `<span class="cp-ibt"><small ${tx('Für deinen Lerntag gestern', 'For studying yesterday')}></small><b>${COIN(15)}+${fmtB(sum)} <span class="cp-ibl">${ib.items.map(x => `${esc(nm[x[0]][en ? 1 : 0])} +${fmtB(x[1])}`).join(' · ')}</span></b></span><button type="button" class="cp-ibok" data-cp-ibok ${tx('OK', 'OK')}></button>`; }
       $('cpList').innerHTML = CPB.map(b => {
         const lv = cpLv(b.id), max = b.p.length, lock = cpLocked(b), cost = lv < max ? b.p[lv] : null, val = b.val ? b.val[Math.max(0, lv - 1)] : null;
         const effNow = b.eff(b.val ? val : Math.max(1, lv)), effNext = lv && lv < max ? b.eff(b.val ? b.val[lv] : lv + 1) : null;
@@ -9082,7 +9098,7 @@ SOFTWARE.`;
         return `<button type="button" class="cp-deco${cp.b < dc.p && !full ? ' poor' : ''}" data-cp-deco="${dc.id}" ${full ? 'disabled' : ''}><svg aria-hidden="true" viewBox="0 0 24 24">${DECO_ICON[dc.id]}</svg><b ${tx(dc.n[0], dc.n[1])}></b><span>${full ? (en ? 'all placed' : 'alle platziert') : COIN(13) + fmtB(dc.p)}</span><small>${have} / ${dc.spots.length}</small></button>`; }).join('');
       applyLang(lang); startWalkers();
     }
-    function openCampus(){ cp.maxSt = Math.max(cp.maxSt || 0, cpStreak()); renderCampus(); $('lpCampusModal').hidden = false; document.body.style.overflow = 'hidden'; trackEvent('campus-open'); }
+    function openCampus(){ cp.maxSt = Math.max(cp.maxSt || 0, cpStreak()); if(cp.inb && !cp.inb.seen){ cp.inb.seen = true; saveCp(); setTimeout(renderCpBtn, 0); } renderCampus(); $('lpCampusModal').hidden = false; document.body.style.overflow = 'hidden'; trackEvent('campus-open'); }
     function closeCampus(){ $('lpCampusModal').hidden = true; document.body.style.overflow = ''; stopWalkers(); }
     function cpBuy(id){
       const b = cpB(id), lv = cpLv(id); if(!b || cpLocked(b) || lv >= b.p.length) return;
@@ -9098,6 +9114,7 @@ SOFTWARE.`;
     }
     $('lpCampusModal').addEventListener('click', e => {
       if(e.target === $('lpCampusModal')){ closeCampus(); return; }
+      if(e.target.closest('[data-cp-ibok]')){ if(cp.inb){ cp.inb.ok = true; cp.inb.seen = true; saveCp(); } renderCampus(); renderCpBtn(); return; }
       const sh = e.target.closest('[data-cp-share]'); if(sh){ cpShare(sh.dataset.cpShare); return; }
       const b = e.target.closest('[data-cp-buy]'); if(b){ cpBuy(b.dataset.cpBuy); return; }
       const d = e.target.closest('[data-cp-deco]'); if(d){ cpBuyDeco(d.dataset.cpDeco); return; }
@@ -9174,12 +9191,15 @@ SOFTWARE.`;
       trackEvent('campus-share-open');
     }
     function renderCpBtn(){
-      document.querySelectorAll('[data-cp-open]').forEach(b => { b.innerHTML = `${flameHTML()}<span class="cp-sep" aria-hidden="true"></span>${COIN(18)}<b>${fmtB(cp.b)}</b>`; });
+      const ib = cpInbox(), nw = ib && !ib.seen ? ib.items.reduce((a, x) => a + x[1], 0) : 0;
+      document.querySelectorAll('[data-cp-open]').forEach(b => { b.innerHTML = `${flameHTML()}<span class="cp-sep" aria-hidden="true"></span>${COIN(18)}<b>${fmtB(cp.b)}</b>${nw ? `<span class="cp-new" title="${L() === 'en' ? 'New Batzen for yesterday' : 'Neue Batzen für gestern'}">+${fmtB(nw)}</span>` : ''}`; });
       fillDashFlame();
       applyLang(lang);
     }
     document.addEventListener('click', e => { if(e.target.closest('[data-cp-open], [data-cp-flame]')){ e.preventDefault(); openCampus(); } });
+    try{ cpMorning(); }catch(e){}
     renderCpBtn();
+    document.addEventListener('visibilitychange', () => { if(!document.hidden && cp.day !== todayISO()){ try{ cpMorning(); renderCpBtn(); }catch(e){} } });
 
     fetch('termine.json', { cache:'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
       if(Array.isArray(d) && d.length){ TERMINE = d; renderGreeting(); renderNext(); applyLang(lang); }
