@@ -29,5 +29,52 @@
       "u": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WS4mp1YbWk-kEm8HGB9I7ryt-GP3o5FIp9hcG2ODYN9URVRJTFkyWEJNNVNSQks3UFFIQTBQSjdUSy4u",
       "until": "2026-12-10"
     }
-  ]
+  ],
+  "next": {
+    "kw": 50,
+    "from": "2026-12-07",
+    "to": "2026-12-13",
+    "url": "",
+    "items": [
+      {
+        "kind": "frist",
+        "t": "Austausch: Bewerbung bis Do 10.12.",
+        "te": "Exchange: apply by Thu 10 Dec",
+        "s": "Herbst 27 oder Frühling 28, bis 16 Uhr. Am selben Tag kommt dein Prüfungsplan in Compass.",
+        "se": "Autumn 27 or spring 28, by 4 pm. Same day your exam schedule appears in Compass.",
+        "u": "https://www.unisg.ch/de/studium/austauschprogramm/outgoing-hsg-studierende/",
+        "until": "2026-12-10"
+      },
+      {
+        "kind": "umfrage",
+        "t": "Wie findest du sg/unihub?",
+        "te": "How do you like sg/unihub?",
+        "s": "3 Minuten, anonym. Nur noch bis Donnerstag.",
+        "se": "3 minutes, anonymous. Only until Thursday.",
+        "u": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WS4mp1YbWk-kEm8HGB9I7ryt-GP3o5FIp9hcG2ODYN9URVRJTFkyWEJNNVNSQks3UFFIQTBQSjdUSy4u",
+        "until": "2026-12-10"
+      },
+      {
+        "kind": "news",
+        "t": "87 Mio. vom Kanton für die HSG",
+        "te": "CHF 87m from the canton for HSG",
+        "s": "Von rund 323 Mio. Budget 2027. Der Kantonsrat sagte 105 zu 7 Ja.",
+        "se": "Out of a budget of about CHF 323m for 2027. Parliament said yes 105 to 7."
+      },
+      {
+        "kind": "frist",
+        "t": "Semesterrechnung FS 2027",
+        "te": "Spring 2027 semester invoice",
+        "s": "Kommt am Fr 11.12., zahlbar bis 15. Januar.",
+        "se": "Arrives Fri 11 Dec, due by 15 January."
+      },
+      {
+        "kind": "tipp",
+        "t": "Letzte Vorlesungen am 18.12.",
+        "te": "Last lectures on 18 Dec",
+        "s": "Jetzt fallen die Prüfungstipps. Gut zuhören.",
+        "se": "This is when exam hints drop. Listen closely."
+      }
+    ]
+  }
 }
