@@ -1937,6 +1937,25 @@
   .lp-exc.mini{ gap:10px; } .lp-exc.mini .lp-exts{ grid-template-columns:repeat(3, minmax(0, 1fr)); } .lp-exc.mini .lp-exts > :first-child{ grid-column:auto; }
   .lp-exrow{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; } .lp-exrow .lp-excd{ margin-top:0; align-self:center; }
   .lp-exc.mini .lp-exc-n{ font-size:1.45rem; }
+  /* header link hidden with the study block */
+  [data-nav-study][hidden]{ display:none !important; }
+  /* tomorrow on the dashboard card */
+  .lp-tmw{ display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; margin-top:4px; padding-top:12px; border-top:1px dashed var(--line); font-size:.84rem; }
+  .lp-tmw .lp-lab{ margin-right:2px; }
+  .lp-tmw-i{ display:inline-flex; align-items:center; gap:6px; } .lp-tmw-i small{ font-size:.68rem; font-weight:800; color:var(--text-2); text-transform:uppercase; letter-spacing:.04em; }
+  .lp-tmw-i b{ color:var(--sc); font-weight:800; } .lp-tmw-i.ex b{ text-decoration:underline; text-underline-offset:3px; }
+  :root[data-theme="dark"] .lp-tmw-i b{ color:color-mix(in srgb, var(--sc) 55%, #fff); }
+  /* drag and drop in the calendar */
+  #lpCal .lp-slot:not(.empty){ cursor:grab; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+  .lp-dragging, .lp-dragging *{ cursor:grabbing !important; }
+  .lp-dragsrc{ opacity:.35; }
+  .lp-droppable{ outline:2px dashed color-mix(in srgb, var(--accent) 55%, transparent); outline-offset:-2px; }
+  .lp-dropover{ outline:2px solid var(--accent); background:color-mix(in srgb, var(--accent) 12%, var(--surface)) !important; }
+  .lp-ghost{ position:fixed; left:0; top:0; z-index:9999; pointer-events:none; margin:0; box-shadow:0 14px 30px rgba(15,26,43,.25); transform-origin:0 0; opacity:.95; }
+  /* dialogs never cut off content on small screens */
+  .d2-modal .d2-dialog{ overflow-y:auto; overscroll-behavior:contain; }
+  @media (max-width:640px){ .d2-sharebody{ grid-template-columns:1fr; gap:14px; } .d2-sharepreview{ width:min(62vw, 230px); justify-self:center; } .d2-sharedlg{ max-height:calc(100dvh - 24px); } }
+  @media (max-width:640px){ .d2-sharepreview{ width:min(46vw, 180px); } .d2-shareside > p:first-child{ order:9; font-size:.82rem; } .d2-shareside .d2-addnote{ order:10; } }
 
   .footer-social{ display:flex; gap:1rem; }
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
@@ -1964,7 +1983,7 @@
       </button>
       <nav class="menu-panel" id="menuPanel">
         <a href="#dashboard" data-view-link="dashboard" data-de="Dashboard" data-en="Dashboard"></a>
-        <a href="#lernplan" data-view-link="lernplan" data-de="Lernplan" data-en="Study plan"></a>
+        <a href="#lernplan" data-view-link="lernplan" data-nav-study data-de="Lernplan" data-en="Study plan"></a>
         <a href="#guide" data-view-link="guide" data-de="Neu an der HSG" data-en="New to HSG"></a>
         <a href="arriving.html" data-goatcounter-click="menu-arriving" data-de="Ankommen &amp; Wohnen" data-en="Arriving &amp; Housing"></a>
         <a href="#bachelorarbeit" data-view-link="bachelorarbeit" data-de="Bachelorarbeit" data-en="Bachelor's Thesis"></a>
@@ -1988,7 +2007,7 @@
     </div>
     <nav class="d2-nav" aria-label="Hauptmenü">
       <a href="#dashboard" data-view-link="dashboard" data-de="Dashboard" data-en="Dashboard"></a>
-      <a href="#lernplan" data-view-link="lernplan" data-de="Lernplan" data-en="Study plan"></a>
+      <a href="#lernplan" data-view-link="lernplan" data-nav-study data-de="Lernplan" data-en="Study plan"></a>
       <a href="#guide" data-view-link="guide" data-de="Neu an der HSG" data-en="New to HSG"></a>
       <a href="#journey" data-view-link="journey" data-de="Deine Studienreise" data-en="Your Study Journey"></a>
       <a href="#bachelorarbeit" data-view-link="bachelorarbeit" data-de="Bachelorarbeit" data-en="Bachelor's Thesis"></a>
@@ -6714,6 +6733,7 @@ SOFTWARE.`;
       root.querySelectorAll('[data-block]').forEach(el => {
         const b = el.dataset.block;
         el.hidden = b === 'study' ? !studyShown() : (!!layout.hidden[b] || (b === 'weekly' && el.dataset.empty !== ''));
+        if(b === 'study') document.querySelectorAll('[data-nav-study]').forEach(a => { a.hidden = !studyShown(); });
       });
       const row = $('d2Row3'); let n = 0;
       row.querySelectorAll('[data-card]').forEach(c => { const off = !!layout.hidden['card-' + c.dataset.card]; c.hidden = off; if(!off) n++; });
@@ -7115,6 +7135,15 @@ SOFTWARE.`;
     const chipHtml = id => { const s = subj(id); return s ? `<span class="lp-chip" style="--sc:${scol(s)}">${esc(s.n)}</span>` : ''; };
 
     // ---------- dashboard card ----------
+    function tomorrowLine(){
+      const iso = addDays(todayISO(), 1), exT = exams().filter(e => e.ex === iso).map(e => e.s);
+      const parts = halves().map(h => { const ids = slot(iso, h).filter(id => subj(id)); return ids.length ? { h, ids } : null; }).filter(Boolean);
+      const one = parts.length > 1 && parts.every(p => p.ids.length === 1 && p.ids[0] === parts[0].ids[0]);
+      const chips = one ? `<span class="lp-tmw-i"><b style="--sc:${scol(subj(parts[0].ids[0]))}">${esc(subj(parts[0].ids[0]).n)}</b><small ${tx('ganzer Tag', 'all day')}></small></span>` : parts.map(p => `<span class="lp-tmw-i"><small>${esc(L() === 'en' ? HN[p.h][3] : HN[p.h][2])}</small>${p.ids.map(id => `<b style="--sc:${scol(subj(id))}">${esc(subj(id).n)}</b>`).join('<span class="lp-of">+</span>')}</span>`).join('');
+      const ex = exT.map(s => `<span class="lp-tmw-i ex"><small ${tx('Prüfung', 'Exam')}></small><b style="--sc:${scol(s)}">${esc(s.n)}</b></span>`).join('');
+      if(!chips && !ex) return `<div class="lp-tmw"><span class="lp-lab" ${tx('Morgen', 'Tomorrow')}></span><span class="lp-muted" ${tx('nichts geplant', 'nothing planned')}></span></div>`;
+      return `<div class="lp-tmw"><span class="lp-lab" ${tx('Morgen', 'Tomorrow')}></span>${ex}${chips}</div>`;
+    }
     function renderStudyCard(){
       const el = $('d2Study'); if(!el) return;
       if(!study.subjects.length){
@@ -7136,7 +7165,7 @@ SOFTWARE.`;
       el.innerHTML = `<div class="lp-card">
         <div class="lp-col"><div class="lp-hrow"><h2 class="d2-h" ${tx('Lernplan heute', 'Study plan today')}></h2><a href="#lernplan" data-view-link="lernplan" class="lp-more" ${tx('Ganzer Plan →', 'Full plan →')}></a></div>
           ${HALVES.filter(h => h !== 'e' || evOn()).map(h => row(h, HN[h])).join('')}
-          ${links.length ? `<div class="lp-links">${links.map(linkChip).join('')}</div>` : ''}</div>
+          ${links.length ? `<div class="lp-links">${links.map(linkChip).join('')}</div>` : ''}${tomorrowLine()}</div>
         <div class="lp-col lp-sep">${ne && daysTo(ne.ex) <= 1 ? examCard(ne.s, false) : ne ? `<span class="lp-lab" ${tx('Nächste Prüfung', 'Next exam')}></span>
           <div class="lp-count"><b>${daysTo(ne.ex)}</b><span ${tx(daysTo(ne.ex) === 1 ? 'Tag' : 'Tage', daysTo(ne.ex) === 1 ? 'day' : 'days')}></span></div>
           <div class="lp-ne"><span class="lp-dot" style="--sc:${scol(ne.s)}"></span><b>${esc(ne.s.n)}</b></div><small>${esc(fmtDay(ne.ex, { weekday:'long', day:'numeric', month:'long' }))}${ne.s.tm ? ', ' + esc(ne.s.tm) + (ne.s.te ? (L() === 'en' ? ' to ' : ' bis ') + esc(ne.s.te) : '') : ''}${ne.s.rm ? ' · ' + esc(ne.s.rm) : ''}</small>`
@@ -7198,6 +7227,57 @@ SOFTWARE.`;
       }
       el.innerHTML = html;
     }
+    // ---------- drag a subject to another half day of the same day (mouse: drag, touch: hold, then drag) ----------
+    (function(){
+      const cal = $('lpCal'); if(!cal) return;
+      let st = null, swallow = false;
+      const slotAt = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest('#lpCal [data-lp-slot]'); };
+      function begin(){
+        st.on = true; const r = st.el.getBoundingClientRect(), g = st.el.cloneNode(true);
+        st.el.classList.add('lp-dragsrc'); cal.classList.add('lp-dragging');
+        g.className = st.el.className + ' lp-ghost'; g.removeAttribute('data-lp-slot'); g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
+        st.dx = st.x - r.left; st.dy = st.y - r.top; document.body.appendChild(g); st.g = g; move(st.x, st.y);
+        cal.querySelectorAll(`[data-lp-slot^="${st.iso}|"]`).forEach(s => { if(s !== st.el) s.classList.add('lp-droppable'); });
+        if(navigator.vibrate && st.touch) try{ navigator.vibrate(12); }catch(e){}
+      }
+      function move(x, y){
+        st.g.style.transform = `translate(${x - st.dx}px, ${y - st.dy}px)`;
+        const t = slotAt(x, y), ok = t && t !== st.el && t.dataset.lpSlot.split('|')[0] === st.iso ? t : null;
+        if(ok !== st.over){ if(st.over) st.over.classList.remove('lp-dropover'); st.over = ok; if(ok) ok.classList.add('lp-dropover'); }
+      }
+      function end(drop){
+        clearTimeout(st.hold);
+        if(st.on){
+          swallow = true; setTimeout(() => { swallow = false; }, 400);
+          st.g.remove(); st.el.classList.remove('lp-dragsrc'); cal.classList.remove('lp-dragging');
+          cal.querySelectorAll('.lp-droppable, .lp-dropover').forEach(s => s.classList.remove('lp-droppable', 'lp-dropover'));
+          if(drop && st.over){
+            const h2 = st.over.dataset.lpSlot.split('|')[1], h1 = st.h, d = study.plan[st.iso] = study.plan[st.iso] || {};
+            ['', 'd', 's'].forEach(k => { const a = d[h1 + k], b = d[h2 + k]; if(b === undefined) delete d[h1 + k]; else d[h1 + k] = b; if(a === undefined) delete d[h2 + k]; else d[h2 + k] = a; });
+            saveStudy(); trackEvent('study-drag'); renderStudy();
+          }
+        }
+        document.removeEventListener('pointermove', onMove); document.removeEventListener('pointerup', onUp); document.removeEventListener('pointercancel', onCancel);
+        st = null;
+      }
+      function onMove(e){ if(!st || e.pointerId !== st.id) return;
+        if(!st.on){ const far = Math.hypot(e.clientX - st.x, e.clientY - st.y) > (st.touch ? 10 : 6);
+          if(far){ if(st.touch){ end(false); return; } begin(); } else return; }
+        e.preventDefault(); move(e.clientX, e.clientY); }
+      const onUp = e => { if(st && e.pointerId === st.id) end(true); };
+      const onCancel = e => { if(st && e.pointerId === st.id) end(false); };
+      cal.addEventListener('pointerdown', e => {
+        const el = e.target.closest('[data-lp-slot]'); if(!el || el.classList.contains('empty') || e.button > 0 || st) return;
+        const [iso, h] = el.dataset.lpSlot.split('|');
+        st = { el, iso, h, id:e.pointerId, x:e.clientX, y:e.clientY, touch:e.pointerType !== 'mouse', on:false, over:null };
+        if(st.touch) st.hold = setTimeout(() => { if(st && !st.on) begin(); }, 350);
+        document.addEventListener('pointermove', onMove, { passive:false }); document.addEventListener('pointerup', onUp); document.addEventListener('pointercancel', onCancel);
+      });
+      // while a touch drag runs, the page must not scroll
+      cal.addEventListener('touchmove', e => { if(st && st.on) e.preventDefault(); }, { passive:false });
+      cal.addEventListener('contextmenu', e => { if(st) e.preventDefault(); });
+      cal.addEventListener('click', e => { if(swallow){ e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
+    })();
     // ---------- exam day card (the day before and on the day) ----------
     function examSoon(){ const t = todayISO(); return exams().filter(e => e.ex >= t && daysTo(e.ex) <= 1); }
     function examCard(s, wide){
@@ -7705,7 +7785,7 @@ SOFTWARE.`;
     function suggestPlan(pr){
       const t = todayISO(), WF = [0.6, 1, 1.6], ex = exams().filter(e => e.ex > t);
       if(!ex.length) return [];
-      const last = ex[ex.length - 1].ex, made = [], need = {}, got = {};
+      const last = ex[ex.length - 1].ex, made = [], need = {}, got = {}, morn = {}; let runS = null, runN = 0;
       ex.forEach(e => { need[e.s.id] = 0; got[e.s.id] = 0; });
       // count already planned half days per subject (from today on) so the suggestion balances around them
       Object.keys(study.plan).forEach(iso => { if(iso < t) return; HALVES.forEach(h => slot(iso, h).forEach(id => { if(id in got) got[id] += 1 / slot(iso, h).length; })); });
@@ -7728,6 +7808,14 @@ SOFTWARE.`;
           if(!id) return; am = id;
           const d = study.plan[iso] = study.plan[iso] || {}; d[h] = [id]; d[h + 'd'] = false; d[h + 's'] = 1; got[id] += 1; made.push(iso + '|' + h);
         });
+        // mornings are often the most focused time: don't always give them to the same subject.
+        // Keep the order for two days, then switch (or earlier once a subject has had 2 more mornings than the other).
+        const dd = study.plan[iso];
+        if(dd && dd.as && dd.ps && (dd.a || []).length === 1 && (dd.p || []).length === 1 && dd.a[0] !== dd.p[0]){
+          const A = dd.a[0], P = dd.p[0], P1 = elig.find(e => e.s.id === P && daysTo(e.ex) - daysTo(iso) === 1);
+          if(!P1 && ((runS === A && runN >= 2) || (morn[A] || 0) - (morn[P] || 0) >= 2)){ dd.a = [P]; dd.p = [A]; }
+        }
+        if(dd && (dd.a || []).length){ dd.a.forEach(x => { morn[x] = (morn[x] || 0) + 1; }); if(dd.a[0] === runS) runN++; else { runS = dd.a[0]; runN = 1; } }
       }
       return made;
     }
