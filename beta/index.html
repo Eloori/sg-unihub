@@ -8172,40 +8172,43 @@ SOFTWARE.`;
     // mini window drawn like the small timer chip: green live count and the time. Drawn at 3x so it stays sharp.
     const PERSON = 'M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z';
     function drawVp(){
-      if(!vp || !tm) return; const c = vp.cv.getContext('2d'), W = vp.cv.width, H = vp.cv.height, s = subj(tm.sid) || { n:'?' }, en = L() === 'en';
+      if(!vp || !tm) return; const c = vp.cv.getContext('2d'), W = vp.cv.width, H = vp.cv.height, s = subj(tm.sid) || { n:'?' };
       const n = roomN != null ? Math.max(1, roomN) : null, mono = 'ui-monospace, "SF Mono", Menlo, monospace', sans = '-apple-system, system-ui, sans-serif';
-      c.fillStyle = '#0F1A2B'; c.fillRect(0, 0, W, H); c.textBaseline = 'middle';
-      const t = tm.hide ? (en ? 'Time hidden' : 'Zeit verborgen') : timeLabel();
-      c.font = tm.hide ? `600 64px ${sans}` : `600 132px ${mono}`; const tw = c.measureText(t).width;
+      const off = !!tm.paused, fg = off ? '#9FB2CC' : '#6EE7B7', cy = H / 2;
+      c.fillStyle = '#0F1A2B'; c.fillRect(0, 0, W, H); c.textBaseline = 'middle'; c.textAlign = 'left';
+      const t = tm.hide ? '' : timeLabel();
+      c.font = `600 120px ${mono}`; const tw = t ? c.measureText(t).width : 0;
       let pw = 44;
-      if(n != null){ c.font = `800 72px ${sans}`; pw = 40 + 22 + 20 + 64 + 14 + c.measureText(String(n)).width + 40; }
-      const gap = 46, x0 = Math.round((W - pw - gap - tw) / 2), cy = H / 2;
+      if(n != null){ c.font = `800 66px ${sans}`; pw = 36 + 22 + 18 + 58 + 12 + c.measureText(String(n)).width + 36; }
+      const gap = t ? 40 : 0, x0 = Math.round((W - pw - gap - tw) / 2);
+      // status mark: green dot while studying, two grey bars while paused
+      const mark = (x, r) => { if(off){ c.fillStyle = fg; c.fillRect(x - r * .55, cy - r, r * .4, r * 2); c.fillRect(x + r * .15, cy - r, r * .4, r * 2); }
+        else { c.fillStyle = 'rgba(52,211,153,.3)'; c.beginPath(); c.arc(x, cy, r * 1.8, 0, 7); c.fill(); c.fillStyle = '#34D399'; c.beginPath(); c.arc(x, cy, r, 0, 7); c.fill(); } };
       if(n != null){
-        const ph = 120, py = cy - ph / 2, r = ph / 2;
-        c.fillStyle = 'rgba(52,211,153,.16)'; c.beginPath(); c.moveTo(x0 + r, py); c.arcTo(x0 + pw, py, x0 + pw, py + ph, r); c.arcTo(x0 + pw, py + ph, x0, py + ph, r); c.arcTo(x0, py + ph, x0, py, r); c.arcTo(x0, py, x0 + pw, py, r); c.closePath(); c.fill();
-        let x = x0 + 40;
-        c.fillStyle = 'rgba(52,211,153,.3)'; c.beginPath(); c.arc(x + 11, cy, 20, 0, 7); c.fill();
-        c.fillStyle = '#34D399'; c.beginPath(); c.arc(x + 11, cy, 11, 0, 7); c.fill(); x += 22 + 20;
-        c.save(); c.translate(x, cy - 32); c.scale(64 / 256, 64 / 256); c.fillStyle = '#6EE7B7'; c.fill(new Path2D(PERSON)); c.restore(); x += 64 + 14;
-        c.fillStyle = '#6EE7B7'; c.font = `800 72px ${sans}`; c.textAlign = 'left'; c.fillText(String(n), x, cy + 3);
-      } else { c.fillStyle = scol(s); c.beginPath(); c.arc(x0 + 22, cy, 22, 0, 7); c.fill(); }
-      c.fillStyle = tm.paused ? '#9FB2CC' : tm.phase === 'break' ? '#6EE7B7' : '#fff'; c.textAlign = 'left';
-      c.font = tm.hide ? `600 64px ${sans}` : `600 132px ${mono}`; c.fillText(t, x0 + pw + gap, cy + 6);
+        const ph = 110, py = cy - ph / 2, r = ph / 2;
+        c.fillStyle = off ? 'rgba(159,178,204,.14)' : 'rgba(52,211,153,.16)'; c.beginPath(); c.moveTo(x0 + r, py); c.arcTo(x0 + pw, py, x0 + pw, py + ph, r); c.arcTo(x0 + pw, py + ph, x0, py + ph, r); c.arcTo(x0, py + ph, x0, py, r); c.arcTo(x0, py, x0 + pw, py, r); c.closePath(); c.fill();
+        let x = x0 + 36; mark(x + 11, off ? 17 : 11); x += 22 + 18;
+        c.save(); c.translate(x, cy - 29); c.scale(58 / 256, 58 / 256); c.fillStyle = fg; c.fill(new Path2D(PERSON)); c.restore(); x += 58 + 12;
+        c.fillStyle = fg; c.font = `800 66px ${sans}`; c.fillText(String(n), x, cy + 3);
+      } else if(off) mark(x0 + 22, 20);
+      else { c.fillStyle = scol(s); c.beginPath(); c.arc(x0 + 22, cy, 22, 0, 7); c.fill(); }
+      if(t){ c.fillStyle = off ? '#9FB2CC' : tm.phase === 'break' ? '#6EE7B7' : '#fff'; c.font = `600 120px ${mono}`; c.fillText(t, x0 + pw + gap, cy + 6); }
     }
     function closeVp(){ if(!vp) return; const x = vp; vp = null; try{ x.w.terminate(); }catch(e){} try{ if(document.pictureInPictureElement === x.v) document.exitPictureInPicture(); else if(x.v.webkitPresentationMode === 'picture-in-picture') x.v.webkitSetPresentationMode('inline'); }catch(e){} x.v.remove(); }
     // Safari only opens picture-in-picture straight from the click, with a video that is already playing.
     // So the hidden video is prepared as soon as the timer runs, and the click only switches it on.
     function prepVp(){
       if(vp || !vpOk || !tm) return;
-      const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 300;
+      const cv = document.createElement('canvas'); cv.width = 960; cv.height = 200;
       const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.autoplay = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
       v.style.cssText = 'position:fixed;left:0;bottom:0;width:4px;height:2px;opacity:.01;pointer-events:none;z-index:-1';
       document.body.appendChild(v);
       const w = new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(1),1000)"], { type:'text/javascript' })));
       vp = { cv, v, w, open:false }; drawVp(); v.srcObject = cv.captureStream(4); w.onmessage = () => drawVp();
       const off = () => { if(vp) vp.open = false; };
+      v.addEventListener('enterpictureinpicture', () => setTimeout(syncVp, 50));
       v.addEventListener('leavepictureinpicture', off);
-      v.addEventListener('webkitpresentationmodechanged', () => { if(vp && v.webkitPresentationMode !== 'picture-in-picture') off(); });
+      v.addEventListener('webkitpresentationmodechanged', () => { if(!vp) return; if(v.webkitPresentationMode !== 'picture-in-picture') off(); else setTimeout(syncVp, 50); });
       // the play/pause button in the mini window pauses the timer
       v.addEventListener('pause', () => { if(vpSync || !vp || !vp.open || !tm || tm.paused) return; togglePause(); });
       v.addEventListener('play', () => { if(vpSync || !vp || !vp.open || !tm || !tm.paused) return; togglePause(); });
@@ -8214,7 +8217,8 @@ SOFTWARE.`;
     function openVp(){
       if(!vp) prepVp(); if(!vp) return;
       const v = vp.v, fail = () => { if(vp) vp.open = false; toast('Das Mini-Fenster ging nicht auf. Tippe nochmals darauf.', 'The mini window did not open. Tap it once more.'); };
-      vp.open = true;
+      vpSync = true; if(!tm.paused){ try{ const pr = v.play(); if(pr) pr.catch(() => {}); }catch(e){} } setTimeout(() => { vpSync = false; }, 600);
+      vp.open = true; drawVp();
       try{
         if(typeof v.webkitSetPresentationMode === 'function' && v.webkitSupportsPresentationMode && v.webkitSupportsPresentationMode('picture-in-picture')){ v.webkitSetPresentationMode('picture-in-picture'); trackEvent('room-pip-video'); }
         else v.requestPictureInPicture().then(() => trackEvent('room-pip-video'), fail);
@@ -8222,19 +8226,18 @@ SOFTWARE.`;
     }
     function syncVp(){ if(!vp || !tm) return; vpSync = true; try{ if(tm.paused) vp.v.pause(); else vp.v.play(); }catch(e){} setTimeout(() => { vpSync = false; }, 300); }
     function renderPip(){
-      if(!pip || !tm) return; const d = pip.document, s = subj(tm.sid) || { n:'?' }, n = roomN != null ? Math.max(1, roomN) : null, en = L() === 'en';
-      const col = tm.paused ? '#9FB2CC' : tm.phase === 'break' ? '#6EE7B7' : '#fff';
-      d.body.innerHTML = `<div style="font:600 14px system-ui,-apple-system,sans-serif;color:#fff;background:#0F1A2B;height:100vh;box-sizing:border-box;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:14px">
-        ${n != null ? `<span style="display:inline-flex;align-items:center;gap:6px;background:rgba(52,211,153,.16);color:#6EE7B7;border-radius:999px;padding:5px 11px 5px 10px;font-weight:800;font-size:15px"><span style="width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 0 3px rgba(52,211,153,.28)"></span><svg viewBox="0 0 256 256" width="16" height="16" fill="currentColor"><path d="${PERSON}"/></svg>${n}</span>` : `<span style="width:11px;height:11px;border-radius:50%;background:${scol(s)}"></span>`}
-        <span style="font:600 ${tm.hide ? '15px system-ui,-apple-system,sans-serif' : '30px ui-monospace,Menlo,monospace'};color:${col};font-variant-numeric:tabular-nums">${tm.hide ? esc(en ? 'Time hidden' : 'Zeit verborgen') : timeLabel()}</span>
-        <button id="p" title="${en ? 'Pause' : 'Pause'}" style="width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:11px;cursor:pointer">${tm.paused ? '&#9654;' : '&#10073;&#10073;'}</button></div>`;
+      if(!pip || !tm) return; const d = pip.document, s = subj(tm.sid) || { n:'?' }, n = roomN != null ? Math.max(1, roomN) : null, off = !!tm.paused, fg = off ? '#9FB2CC' : '#6EE7B7';
+      const mark = off ? `<span style="display:inline-flex;gap:2px"><i style="width:3px;height:9px;background:${fg};border-radius:1px"></i><i style="width:3px;height:9px;background:${fg};border-radius:1px"></i></span>` : `<span style="width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 0 3px rgba(52,211,153,.28)"></span>`;
+      d.body.innerHTML = `<div id="p" title="Pause" style="font:600 14px system-ui,-apple-system,sans-serif;color:#fff;background:#0F1A2B;height:100vh;box-sizing:border-box;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;user-select:none">
+        ${n != null ? `<span style="display:inline-flex;align-items:center;gap:6px;background:${off ? 'rgba(159,178,204,.14)' : 'rgba(52,211,153,.16)'};color:${fg};border-radius:999px;padding:4px 10px 4px 9px;font-weight:800;font-size:14px">${mark}<svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor"><path d="${PERSON}"/></svg>${n}</span>` : off ? mark : `<span style="width:10px;height:10px;border-radius:50%;background:${scol(s)}"></span>`}
+        ${tm.hide ? '' : `<span style="font:600 24px ui-monospace,Menlo,monospace;color:${off ? '#9FB2CC' : tm.phase === 'break' ? '#6EE7B7' : '#fff'};font-variant-numeric:tabular-nums">${timeLabel()}</span>`}</div>`;
       d.getElementById('p').onclick = togglePause;
     }
     $('lpTmPip').addEventListener('click', async () => {
       if(!tm) return;
       if(!pipOk){ if(vp && vp.open){ try{ if(document.pictureInPictureElement) document.exitPictureInPicture(); else vp.v.webkitSetPresentationMode('inline'); }catch(e){} vp.open = false; } else if(vpOk) openVp(); return; }
       if(pip){ try{ pip.close(); }catch(e){} return; }
-      try{ pip = await window.documentPictureInPicture.requestWindow({ width:250, height:64 }); pip.document.body.style.margin = '0';
+      try{ pip = await window.documentPictureInPicture.requestWindow({ width:190, height:46 }); pip.document.body.style.margin = '0';
         pip.addEventListener('pagehide', () => { pip = null; }); renderPip(); trackEvent('room-pip'); }catch(e){ pip = null; }
     });
 
