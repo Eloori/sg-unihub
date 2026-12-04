@@ -1298,6 +1298,7 @@
   .d2-weekly-head .d2-linkbtn{ display:inline-flex; align-items:center; gap:4px; padding:0; border:0; margin:0; width:auto; font-size:.8rem; }
   .d2-weekly-head .d2-linkbtn svg{ width:13px; height:13px; }
   .d2-weekly-items{ flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; min-width:260px; }
+  .d2-wrot{ animation:d2WRot .45s ease; } @keyframes d2WRot{ from{ opacity:0; transform:translateY(4px); } to{ opacity:1; transform:none; } } @media (prefers-reduced-motion:reduce){ .d2-wrot{ animation:none; } }
   .d2-witem{ display:flex; gap:12px; padding:12px; border-radius:14px; background:var(--bg); border:1px solid var(--line); color:var(--text); text-decoration:none; transition:border-color .2s; }
   a.d2-witem:hover{ border-color:var(--accent); }
   .d2-witem.warn{ background:#FFF1E0; border-color:#F6D9B5; }
@@ -1762,10 +1763,12 @@
   .lp-sec[hidden]{ display:none; }
   .lp-tm-min, .fz-min{ border:0; padding:0; cursor:pointer; display:grid; place-items:center; }
   .lp-tm-min::before, .fz-min::before{ content:''; width:9px; height:2px; border-radius:1px; background:currentColor; }
-  .lp-tm-min{ position:absolute; top:-7px; left:-7px; width:20px; height:20px; border-radius:50%; background:#FBBF24; color:#5B3A00; box-shadow:0 2px 6px rgba(0,0,0,.25); }
-  .lp-tm-min:hover{ background:#F59E0B; }
+  .lp-tm-min{ position:absolute; top:-6px; left:-6px; width:18px; height:18px; border-radius:50%; background:#2E4566; color:#C9D6E6; box-shadow:0 0 0 2px #0F1A2B; opacity:.85; transition:opacity .15s, background .15s; }
+  .lp-tm-min:hover{ background:#3B5A80; color:#fff; opacity:1; }
   .lp-timer.mini{ padding:8px 14px; gap:8px; cursor:pointer; left:auto; }
-  .lp-timer.mini > :not(.lp-dot):not(.lp-tm-time){ display:none; }
+  .lp-timer.mini > :not(.lp-dot):not(.lp-tm-time):not(.lp-tm-live){ display:none; }
+  .lp-timer.mini:has(.lp-tm-live:not([hidden])) .lp-dot{ display:none; }
+  .lp-timer.mini .lp-tm-live svg{ display:block; }
   .lp-timer.mini .lp-tm-time{ font-size:1rem; min-width:0; }
   .fz{ position:fixed; inset:0; z-index:470; background:#000; color:#E5E7EB; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; box-sizing:border-box; user-select:none; -webkit-user-select:none; touch-action:manipulation; }
   .fz[hidden]{ display:none; }
@@ -6803,7 +6806,7 @@ SOFTWARE.`;
     })();
 
     // ---------- "Diese Woche" (from woche.json, filled from News of the Week) ----------
-    let WEEK = null;
+    let WEEK = null, wIdx = 0, wRot = 0;
     function isoWeek(d){ const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((t - y) / DAY + 1) / 7); }
     function renderWeekly(){
       const el = $('d2Weekly'), now = new Date();
@@ -6814,9 +6817,11 @@ SOFTWARE.`;
       if(!ok && !open.length) return;
       $('d2WeeklyKw').textContent = (L() === 'en' ? 'Week ' : 'KW ') + (ok ? WEEK.kw : isoWeek(now));
       const icon = { frist:IC.clock, news:IC.news, tipp:IC.bulb, umfrage:IC.pen };
-      const items = (ok ? WEEK.items.filter(it => !it.until || now <= new Date(it.until + 'T23:59')).slice(0, 3) : []).map(it => {
-        const inner = `<span class="d2-wi">${icon[it.kind] || IC.news}</span><span><b ${tx(it.t, it.te)} data-de-title="${escDesc(it.t)}" data-en-title="${escDesc(it.te || it.t)}"></b><small ${tx(it.s || '', it.se || it.s || '')}></small></span>`;
-        const cls = `d2-witem${it.kind === 'frist' ? ' warn' : it.kind === 'umfrage' ? ' poll' : ''}`;
+      const all = ok ? WEEK.items.filter(it => !it.until || now <= new Date(it.until + 'T23:59')) : [];
+      // one item at a time, rotating every few seconds, so the card stays calm
+      const items = (all.length ? [all[wIdx % all.length]] : []).map(it => {
+        const en = L() === 'en', inner = `<span class="d2-wi">${icon[it.kind] || IC.news}</span><span><b ${tx(it.t, it.te)} data-de-title="${escDesc(it.t)}" data-en-title="${escDesc(it.te || it.t)}">${esc(en ? it.te || it.t : it.t)}</b><small ${tx(it.s || '', it.se || it.s || '')}>${esc(en ? it.se || it.s || '' : it.s || '')}</small></span>`;
+        const cls = `d2-witem d2-wrot${it.kind === 'frist' ? ' warn' : it.kind === 'umfrage' ? ' poll' : ''}`;
         return it.u ? `<a class="${cls}" href="${esc(it.u)}"${/^https?:/.test(it.u) ? ' target="_blank" rel="noopener"' : ''} data-goatcounter-click="weekly-${slug(it.t)}">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
       });
       if(open.length){
@@ -6825,7 +6830,9 @@ SOFTWARE.`;
       }
       $('d2WeeklyItems').style.setProperty('--wn', items.length);
       $('d2WeeklyItems').innerHTML = items.join('');
+      clearTimeout(wRot); if(all.length > 1) wRot = setTimeout(() => { wIdx++; if(!document.hidden) renderWeekly(); else wRot = 0; }, 7000);
     }
+    document.addEventListener('visibilitychange', () => { if(!document.hidden && !wRot && WEEK) renderWeekly(); });
     $('d2WeeklyItems').addEventListener('click', e => { if(!e.target.closest('[data-weektodo]')) return; const c = document.querySelector('[data-card="todos"]'); if(c){ c.scrollIntoView({ behavior:'smooth', block:'center' }); setTimeout(() => $('d2TodoInput').focus({ preventScroll:true }), 400); } });
     $('d2WeeklyNl').addEventListener('click', () => { if(WEEK && WEEK.url) window.open(WEEK.url, '_blank', 'noopener'); else { const b = document.getElementById('nlOpen'); if(b) b.click(); } });
     fetch('woche.json', { cache:'no-cache' }).then(r => r.ok ? r.json() : null).then(d => { if(d){ if(d.next && new Date(d.next.from + 'T00:00') <= new Date()) d = d.next; WEEK = d; renderWeekly(); applyLang(lang); } }).catch(() => {});
@@ -8114,7 +8121,7 @@ SOFTWARE.`;
       $('lpTmPause').innerHTML = tm.paused ? '&#9654;' : '&#10073;&#10073;';
       $('lpTmHide').setAttribute('aria-pressed', !!tm.hide);
       document.title = (tm.hide ? '' : `(${t}) `) + s.n + ' · sg/unihub';
-      if(pip) renderPip(); if(vp) drawVp(); renderFz();
+      if(pip) renderPip(); if(vp) drawVp(); else setTimeout(() => { try{ prepVp(); }catch(e){} }, 0); renderFz();
     }
     function togglePause(){ if(!tm) return; if(tm.paused){ tm.pausedMs += now() - tm.pauseAt; tm.paused = false; } else { tm.paused = true; tm.pauseAt = now(); } saveTm(); renderTimer(); armEnd(); syncVp(); try{ if(tm.paused) cpUnwake(); else cpWake(); cpTimerPush(); }catch(e){} }
     function toggleHide(){ if(!tm) return; tm.hide = !tm.hide; saveTm(); renderTimer(); }
@@ -8159,7 +8166,7 @@ SOFTWARE.`;
 
     // ---------- mini window (Document Picture-in-Picture, Chrome and Edge) ----------
     const pipOk = 'documentPictureInPicture' in window;
-    const vpOk = !pipOk && !!document.pictureInPictureEnabled && !!HTMLCanvasElement.prototype.captureStream;
+    const vpOk = !pipOk && !!HTMLCanvasElement.prototype.captureStream && (!!document.pictureInPictureEnabled || typeof HTMLVideoElement.prototype.webkitSetPresentationMode === 'function');
     $('lpTmPip').hidden = !(pipOk || vpOk);
     function drawVp(){
       if(!vp || !tm) return; const c = vp.cv.getContext('2d'), W = vp.cv.width, H = vp.cv.height, s = subj(tm.sid) || { n:'?' }, pl = phaseLabel(), en = L() === 'en';
@@ -8170,19 +8177,33 @@ SOFTWARE.`;
       c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = tm.hide ? '500 34px -apple-system, system-ui, sans-serif' : '500 96px ui-monospace, Menlo, monospace';
       c.fillText(tm.hide ? (en ? 'Time hidden' : 'Zeit verborgen') : timeLabel(), W / 2, 165);
     }
-    function closeVp(){ if(!vp) return; const x = vp; vp = null; try{ x.w.terminate(); }catch(e){} try{ if(document.pictureInPictureElement === x.v) document.exitPictureInPicture(); }catch(e){} x.v.remove(); }
-    async function openVp(){
+    function closeVp(){ if(!vp) return; const x = vp; vp = null; try{ x.w.terminate(); }catch(e){} try{ if(document.pictureInPictureElement === x.v) document.exitPictureInPicture(); else if(x.v.webkitPresentationMode === 'picture-in-picture') x.v.webkitSetPresentationMode('inline'); }catch(e){} x.v.remove(); }
+    // Safari only opens picture-in-picture straight from the click, with a video that is already playing.
+    // So the hidden video is prepared as soon as the timer runs, and the click only switches it on.
+    function prepVp(){
+      if(vp || !vpOk || !tm) return;
       const cv = document.createElement('canvas'); cv.width = 560; cv.height = 250;
-      const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', '');
-      v.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none';
+      const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.autoplay = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+      v.style.cssText = 'position:fixed;left:0;bottom:0;width:4px;height:2px;opacity:.01;pointer-events:none;z-index:-1';
       document.body.appendChild(v);
       const w = new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(1),1000)"], { type:'text/javascript' })));
-      vp = { cv, v, w }; drawVp(); v.srcObject = cv.captureStream(); w.onmessage = () => drawVp();
-      v.addEventListener('leavepictureinpicture', closeVp);
+      vp = { cv, v, w, open:false }; drawVp(); v.srcObject = cv.captureStream(4); w.onmessage = () => drawVp();
+      const off = () => { if(vp) vp.open = false; };
+      v.addEventListener('leavepictureinpicture', off);
+      v.addEventListener('webkitpresentationmodechanged', () => { if(vp && v.webkitPresentationMode !== 'picture-in-picture') off(); });
       // the play/pause button in the mini window pauses the timer
-      v.addEventListener('pause', () => { if(vpSync || !vp || !tm || tm.paused) return; togglePause(); });
-      v.addEventListener('play', () => { if(vpSync || !vp || !tm || !tm.paused) return; togglePause(); });
-      try{ await v.play(); await v.requestPictureInPicture(); trackEvent('room-pip-video'); }catch(e){ closeVp(); toast('Das Mini-Fenster funktioniert in diesem Browser leider nicht.', 'The mini window does not work in this browser.'); }
+      v.addEventListener('pause', () => { if(vpSync || !vp || !vp.open || !tm || tm.paused) return; togglePause(); });
+      v.addEventListener('play', () => { if(vpSync || !vp || !vp.open || !tm || !tm.paused) return; togglePause(); });
+      vpSync = true; v.play().catch(() => {}).then(() => { if(tm && tm.paused) try{ v.pause(); }catch(e){} setTimeout(() => { vpSync = false; }, 300); });
+    }
+    function openVp(){
+      if(!vp) prepVp(); if(!vp) return;
+      const v = vp.v, fail = () => { if(vp) vp.open = false; toast('Das Mini-Fenster ging nicht auf. Tippe nochmals darauf.', 'The mini window did not open. Tap it once more.'); };
+      vp.open = true;
+      try{
+        if(typeof v.webkitSetPresentationMode === 'function' && v.webkitSupportsPresentationMode && v.webkitSupportsPresentationMode('picture-in-picture')){ v.webkitSetPresentationMode('picture-in-picture'); trackEvent('room-pip-video'); }
+        else v.requestPictureInPicture().then(() => trackEvent('room-pip-video'), fail);
+      }catch(e){ fail(); }
     }
     function syncVp(){ if(!vp || !tm) return; vpSync = true; try{ if(tm.paused) vp.v.pause(); else vp.v.play(); }catch(e){} setTimeout(() => { vpSync = false; }, 300); }
     function renderPip(){
@@ -8196,7 +8217,7 @@ SOFTWARE.`;
     }
     $('lpTmPip').addEventListener('click', async () => {
       if(!tm) return;
-      if(!pipOk){ if(vp) closeVp(); else if(vpOk) openVp(); return; }
+      if(!pipOk){ if(vp && vp.open){ try{ if(document.pictureInPictureElement) document.exitPictureInPicture(); else vp.v.webkitSetPresentationMode('inline'); }catch(e){} vp.open = false; } else if(vpOk) openVp(); return; }
       if(pip){ try{ pip.close(); }catch(e){} return; }
       try{ pip = await window.documentPictureInPicture.requestWindow({ width:280, height:130 }); pip.document.body.style.margin = '0';
         pip.addEventListener('pagehide', () => { pip = null; }); renderPip(); trackEvent('room-pip'); }catch(e){ pip = null; }

@@ -1298,6 +1298,7 @@
   .d2-weekly-head .d2-linkbtn{ display:inline-flex; align-items:center; gap:4px; padding:0; border:0; margin:0; width:auto; font-size:.8rem; }
   .d2-weekly-head .d2-linkbtn svg{ width:13px; height:13px; }
   .d2-weekly-items{ flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; min-width:260px; }
+  .d2-wrot{ animation:d2WRot .45s ease; } @keyframes d2WRot{ from{ opacity:0; transform:translateY(4px); } to{ opacity:1; transform:none; } } @media (prefers-reduced-motion:reduce){ .d2-wrot{ animation:none; } }
   .d2-witem{ display:flex; gap:12px; padding:12px; border-radius:14px; background:var(--bg); border:1px solid var(--line); color:var(--text); text-decoration:none; transition:border-color .2s; }
   a.d2-witem:hover{ border-color:var(--accent); }
   .d2-witem.warn{ background:#FFF1E0; border-color:#F6D9B5; }
@@ -6063,7 +6064,7 @@ SOFTWARE.`;
     })();
 
     // ---------- "Diese Woche" (from woche.json, filled from News of the Week) ----------
-    let WEEK = null;
+    let WEEK = null, wIdx = 0, wRot = 0;
     function isoWeek(d){ const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((t - y) / DAY + 1) / 7); }
     function renderWeekly(){
       const el = $('d2Weekly'), now = new Date();
@@ -6074,9 +6075,11 @@ SOFTWARE.`;
       if(!ok && !open.length) return;
       $('d2WeeklyKw').textContent = (L() === 'en' ? 'Week ' : 'KW ') + (ok ? WEEK.kw : isoWeek(now));
       const icon = { frist:IC.clock, news:IC.news, tipp:IC.bulb, umfrage:IC.pen };
-      const items = (ok ? WEEK.items.filter(it => !it.until || now <= new Date(it.until + 'T23:59')).slice(0, 3) : []).map(it => {
-        const inner = `<span class="d2-wi">${icon[it.kind] || IC.news}</span><span><b ${tx(it.t, it.te)} data-de-title="${escDesc(it.t)}" data-en-title="${escDesc(it.te || it.t)}"></b><small ${tx(it.s || '', it.se || it.s || '')}></small></span>`;
-        const cls = `d2-witem${it.kind === 'frist' ? ' warn' : it.kind === 'umfrage' ? ' poll' : ''}`;
+      const all = ok ? WEEK.items.filter(it => !it.until || now <= new Date(it.until + 'T23:59')) : [];
+      // one item at a time, rotating every few seconds, so the card stays calm
+      const items = (all.length ? [all[wIdx % all.length]] : []).map(it => {
+        const en = L() === 'en', inner = `<span class="d2-wi">${icon[it.kind] || IC.news}</span><span><b ${tx(it.t, it.te)} data-de-title="${escDesc(it.t)}" data-en-title="${escDesc(it.te || it.t)}">${esc(en ? it.te || it.t : it.t)}</b><small ${tx(it.s || '', it.se || it.s || '')}>${esc(en ? it.se || it.s || '' : it.s || '')}</small></span>`;
+        const cls = `d2-witem d2-wrot${it.kind === 'frist' ? ' warn' : it.kind === 'umfrage' ? ' poll' : ''}`;
         return it.u ? `<a class="${cls}" href="${esc(it.u)}"${/^https?:/.test(it.u) ? ' target="_blank" rel="noopener"' : ''} data-goatcounter-click="weekly-${slug(it.t)}">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
       });
       if(open.length){
@@ -6085,7 +6088,9 @@ SOFTWARE.`;
       }
       $('d2WeeklyItems').style.setProperty('--wn', items.length);
       $('d2WeeklyItems').innerHTML = items.join('');
+      clearTimeout(wRot); if(all.length > 1) wRot = setTimeout(() => { wIdx++; if(!document.hidden) renderWeekly(); else wRot = 0; }, 7000);
     }
+    document.addEventListener('visibilitychange', () => { if(!document.hidden && !wRot && WEEK) renderWeekly(); });
     $('d2WeeklyItems').addEventListener('click', e => { if(!e.target.closest('[data-weektodo]')) return; const c = document.querySelector('[data-card="todos"]'); if(c){ c.scrollIntoView({ behavior:'smooth', block:'center' }); setTimeout(() => $('d2TodoInput').focus({ preventScroll:true }), 400); } });
     $('d2WeeklyNl').addEventListener('click', () => { if(WEEK && WEEK.url) window.open(WEEK.url, '_blank', 'noopener'); else { const b = document.getElementById('nlOpen'); if(b) b.click(); } });
     fetch('woche.json', { cache:'no-cache' }).then(r => r.ok ? r.json() : null).then(d => { if(d){ if(d.next && new Date(d.next.from + 'T00:00') <= new Date()) d = d.next; WEEK = d; renderWeekly(); applyLang(lang); } }).catch(() => {});

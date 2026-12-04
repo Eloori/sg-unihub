@@ -59,7 +59,8 @@
         "t": "87 Mio. vom Kanton für die HSG",
         "te": "CHF 87m from the canton for HSG",
         "s": "Von rund 323 Mio. Budget 2027. Der Kantonsrat sagte 105 zu 7 Ja.",
-        "se": "Out of a budget of about CHF 323m for 2027. Parliament said yes 105 to 7."
+        "se": "Out of a budget of about CHF 323m for 2027. Parliament said yes 105 to 7.",
+        "until": "2026-12-10"
       },
       {
         "kind": "frist",
@@ -70,10 +71,10 @@
       },
       {
         "kind": "tipp",
-        "t": "Letzte Vorlesungen am 18.12.",
-        "te": "Last lectures on 18 Dec",
-        "s": "Jetzt fallen die Prüfungstipps. Gut zuhören.",
-        "se": "This is when exam hints drop. Listen closely."
+        "t": "Letzte Vorlesungswoche",
+        "te": "Last week of lectures",
+        "s": "Der Lehrbetrieb endet am 19.12. Jetzt fallen die Prüfungstipps.",
+        "se": "Teaching ends on 19 Dec. This is when exam hints drop."
       }
     ]
   }
