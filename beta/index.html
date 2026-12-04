@@ -3416,7 +3416,7 @@
     <button type="button" class="lp-tmb" id="lpTmPip" data-de-title="Mini-Fenster über allen Tabs" data-en-title="Mini window above all tabs" aria-label="Mini-Fenster"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z"/></svg></button>
     <button type="button" class="lp-tmb" id="lpTmStop" data-de-title="Beenden" data-en-title="Stop" aria-label="Beenden">&#9632;</button>
   </div>
-  <div class="lp-timer lp-tmr" id="lpTmRemote" hidden role="status"><span class="lp-dot"></span><span class="lp-tm-t"><b id="lpTmrSub"></b><small data-de="Auf deinem anderen Gerät" data-en="On your other device"></small></span><span class="lp-tm-time" id="lpTmrTime"></span></div>
+  <div class="lp-timer lp-tmr" id="lpTmRemote" hidden role="status"><span class="lp-dot"></span><span class="lp-tm-t"><b id="lpTmrSub"></b><small data-de="Auf deinem anderen Gerät" data-en="On your other device"></small></span><span class="lp-tm-time" id="lpTmrTime"></span><button type="button" class="lp-tmb" id="lpTmrEnd" data-de-title="Dort beenden" data-en-title="Stop it there" aria-label="Dort beenden">&#9632;</button></div>
   <div class="fz" id="fzOv" hidden role="dialog" aria-modal="true" aria-label="Fokus">
     <button type="button" class="fz-min" id="fzMin" aria-label="Verkleinern" data-de-title="Verkleinern" data-en-title="Minimize"></button>
     <div class="fz-c"><div class="fz-sub"><span class="lp-dot"></span><b id="fzSub"></b></div><div class="fz-ph" id="fzPh"></div><div class="fz-time" id="fzTime"></div><div class="fz-hint" id="fzHint"></div></div>
@@ -7979,7 +7979,7 @@ SOFTWARE.`;
     const saveTm = () => { if(tm) store.set(TM_KEY, tm); else { try{ localStorage.removeItem(TM_KEY); }catch(e){} } saveAct(); };
     // One study room per person: the running timer is shared (encrypted, via sync) with your other devices,
     // so they show it instead of letting you start a second one. Only this device counts the minutes and Batzen.
-    const ACT_KEY = 'sgunihub-active-v1', ACT_STALE = 15 * 60000;
+    const ACT_KEY = 'sgunihub-active-v1', ACT_STALE = 4 * 3600000;
     let myDev = null; try{ myDev = localStorage.getItem('sgunihub-dev'); if(!myDev){ myDev = Math.random().toString(36).slice(2, 12); localStorage.setItem('sgunihub-dev', myDev); } }catch(e){ myDev = 'x'; }
     let actAt = 0;
     function saveAct(){
@@ -7988,7 +7988,11 @@ SOFTWARE.`;
         store.set(ACT_KEY, { dev:myDev, n:s.n || '', c:s.c || 0, mode:tm.mode, phase:tm.phase, start:tm.start, paused:!!tm.paused, pauseAt:tm.pauseAt || 0, pausedMs:tm.pausedMs || 0, len:phaseLen(), at:actAt }); }
       else if(cur && cur.dev === myDev){ try{ localStorage.removeItem(ACT_KEY); }catch(e){} }
     }
-    function remoteAct(){ const a = store.get(ACT_KEY, null); return !tm && a && a.dev !== myDev && Date.now() - a.at < ACT_STALE ? a : null; }
+    function remoteAct(){ const a = store.get(ACT_KEY, null); return !tm && a && !a.stop && a.dev !== myDev && Date.now() - a.at < ACT_STALE ? a : null; }
+    // end the timer on the other device from here (e.g. the laptop was closed while it ran)
+    function endRemote(){ const a = remoteAct(); if(!a) return; store.set(ACT_KEY, { dev:myDev, stop:a.dev, at:Date.now() }); renderRemote(); toast('Der Timer auf dem anderen Gerät wird beendet. Du kannst jetzt hier starten.', 'The timer on your other device is being stopped. You can start here now.'); }
+    // the other device ended our timer: stop here too (finished rounds are already counted)
+    function stoppedRemotely(){ if(!tm) return; room('leave'); tm = null; try{ cpUnwake(); cpTimerPush(); }catch(e){} saveTm(); clearInterval(tmTick); armEnd(); renderTimer(); renderStudy(); toast('Der Timer wurde auf einem anderen Gerät beendet.', 'The timer was stopped on another device.'); }
     let actT = 0;
     function renderRemote(){
       const el = $('lpTmRemote'); if(!el) return; const a = remoteAct();
@@ -7997,8 +8001,9 @@ SOFTWARE.`;
       const tick = () => { if(!remoteAct()){ renderRemote(); return; } const e = (a.paused ? a.pauseAt : Date.now()) - a.start - a.pausedMs; $('lpTmrTime').textContent = a.paused ? (L() === 'en' ? 'Paused' : 'Pausiert') : a.len ? fmtT(a.len - e) : fmtT(e); };
       tick(); actT = setInterval(tick, 1000); applyLang(lang);
     }
+    $('lpTmrEnd') && $('lpTmrEnd').addEventListener('click', endRemote);
     function flashRemote(){ const el = $('lpTmRemote'); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 900);
-      toast('Du bist schon auf einem anderen Gerät im Lernraum. Beende den Timer dort, um hier zu starten.', 'You are already in the study room on another device. Stop the timer there to start here.'); }
+      toast('Du bist schon auf einem anderen Gerät im Lernraum. Beende den Timer dort oder hier mit dem Stopp-Knopf unten rechts.', 'You are already in the study room on another device. Stop it there, or here with the stop button at the bottom right.'); }
 
     const now = () => Date.now();
     const phaseLen = () => { if(!tm) return 0; if(tm.mode === 'exam') return (subj(tm.sid) || {}).du * 60000 || 0; const m = MODES[tm.mode]; return m ? (tm.phase === 'work' ? m[0] : m[1]) * 60000 : 0; };
@@ -8151,7 +8156,7 @@ SOFTWARE.`;
       $('lpTmPause').innerHTML = tm.paused ? '&#9654;' : '&#10073;&#10073;';
       $('lpTmHide').setAttribute('aria-pressed', !!tm.hide);
       document.title = (tm.hide ? '' : `(${t}) `) + s.n + ' · sg/unihub';
-      if(pip) renderPip(); if(vp) drawVp(); else setTimeout(() => { try{ prepVp(); }catch(e){} }, 0); renderFz();
+      if(pip) renderPip(); if(vp) drawVp(); renderFz();
     }
     function togglePause(){ if(!tm) return; if(tm.paused){ tm.pausedMs += now() - tm.pauseAt; tm.paused = false; } else { tm.paused = true; tm.pauseAt = now(); } saveTm(); renderTimer(); armEnd(); syncVp(); try{ if(tm.paused) cpUnwake(); else cpWake(); cpTimerPush(); }catch(e){} }
     function toggleHide(){ if(!tm) return; tm.hide = !tm.hide; saveTm(); renderTimer(); }
@@ -8196,7 +8201,7 @@ SOFTWARE.`;
 
     // ---------- mini window (Document Picture-in-Picture, Chrome and Edge) ----------
     const pipOk = 'documentPictureInPicture' in window;
-    const vpOk = !pipOk && !!HTMLCanvasElement.prototype.captureStream && (!!document.pictureInPictureEnabled || typeof HTMLVideoElement.prototype.webkitSetPresentationMode === 'function');
+    const vpOk = !pipOk && !!document.pictureInPictureEnabled && !!HTMLCanvasElement.prototype.captureStream;
     $('lpTmPip').hidden = !(pipOk || vpOk);
     // mini window drawn like the small timer chip: green live count and the time. Drawn at 3x so it stays sharp.
     const PERSON = 'M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z';
@@ -8224,34 +8229,25 @@ SOFTWARE.`;
       if(t){ c.fillStyle = off ? '#9FB2CC' : tm.phase === 'break' ? '#6EE7B7' : '#fff'; c.font = `600 120px ${mono}`; c.fillText(t, x0 + pw + gap, cy + 6); }
     }
     function closeVp(){ if(!vp) return; const x = vp; vp = null; try{ x.w.terminate(); }catch(e){} try{ if(document.pictureInPictureElement === x.v) document.exitPictureInPicture(); else if(x.v.webkitPresentationMode === 'picture-in-picture') x.v.webkitSetPresentationMode('inline'); }catch(e){} x.v.remove(); }
-    // Safari only opens picture-in-picture straight from the click, with a video that is already playing.
-    // So the hidden video is prepared as soon as the timer runs, and the click only switches it on.
-    function prepVp(){
-      if(vp || !vpOk || !tm) return;
+    // Safari: the mini window is a video of a canvas. Built on the click (like the first version, which Safari showed),
+    // and kept playing: Safari pauses it on its own while it opens, so play/pause events in that moment are ignored.
+    async function openVp(){
+      if(vp) closeVp();
       const cv = document.createElement('canvas'); cv.width = 960; cv.height = 200;
-      const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.autoplay = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
-      v.style.cssText = 'position:fixed;left:0;bottom:0;width:4px;height:2px;opacity:.01;pointer-events:none;z-index:-1';
+      const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', '');
+      v.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none';
       document.body.appendChild(v);
       const w = new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(1),1000)"], { type:'text/javascript' })));
-      vp = { cv, v, w, open:false }; drawVp(); v.srcObject = cv.captureStream(4); w.onmessage = () => drawVp();
-      const off = () => { if(vp) vp.open = false; };
-      v.addEventListener('enterpictureinpicture', () => setTimeout(syncVp, 50));
-      v.addEventListener('leavepictureinpicture', off);
-      v.addEventListener('webkitpresentationmodechanged', () => { if(!vp) return; if(v.webkitPresentationMode !== 'picture-in-picture') off(); else setTimeout(syncVp, 50); });
+      vp = { cv, v, w, open:true, quiet:Date.now() + 2500 }; drawVp(); v.srcObject = cv.captureStream(); w.onmessage = () => { drawVp(); keep(); };
+      // while the timer runs, the video must run too (otherwise Safari shows a paused, empty frame)
+      const keep = () => { if(vp && vp.v === v && tm && !tm.paused && v.paused){ vpSync = true; v.play().catch(() => {}).finally(() => setTimeout(() => { vpSync = false; }, 300)); } };
+      v.addEventListener('leavepictureinpicture', closeVp);
+      v.addEventListener('enterpictureinpicture', () => { if(vp) vp.quiet = Date.now() + 1500; drawVp(); keep(); });
       // the play/pause button in the mini window pauses the timer
-      v.addEventListener('pause', () => { if(vpSync || !vp || !vp.open || !tm || tm.paused) return; togglePause(); });
-      v.addEventListener('play', () => { if(vpSync || !vp || !vp.open || !tm || !tm.paused) return; togglePause(); });
-      vpSync = true; v.play().catch(() => {}).then(() => { if(tm && tm.paused) try{ v.pause(); }catch(e){} setTimeout(() => { vpSync = false; }, 300); });
-    }
-    function openVp(){
-      if(!vp) prepVp(); if(!vp) return;
-      const v = vp.v, fail = () => { if(vp) vp.open = false; toast('Das Mini-Fenster ging nicht auf. Tippe nochmals darauf.', 'The mini window did not open. Tap it once more.'); };
-      vpSync = true; if(!tm.paused){ try{ const pr = v.play(); if(pr) pr.catch(() => {}); }catch(e){} } setTimeout(() => { vpSync = false; }, 600);
-      vp.open = true; drawVp();
-      try{
-        if(typeof v.webkitSetPresentationMode === 'function' && v.webkitSupportsPresentationMode && v.webkitSupportsPresentationMode('picture-in-picture')){ v.webkitSetPresentationMode('picture-in-picture'); trackEvent('room-pip-video'); }
-        else v.requestPictureInPicture().then(() => trackEvent('room-pip-video'), fail);
-      }catch(e){ fail(); }
+      v.addEventListener('pause', () => { if(vpSync || !vp || Date.now() < vp.quiet || !tm || tm.paused) return; togglePause(); });
+      v.addEventListener('play', () => { if(vpSync || !vp || Date.now() < vp.quiet || !tm || !tm.paused) return; togglePause(); });
+      try{ await v.play(); drawVp(); await v.requestPictureInPicture(); trackEvent('room-pip-video'); keep(); }
+      catch(e){ closeVp(); toast('Das Mini-Fenster ging nicht auf. Versuche es nochmals.', 'The mini window did not open. Please try again.'); }
     }
     function syncVp(){ if(!vp || !tm) return; vpSync = true; try{ if(tm.paused) vp.v.pause(); else vp.v.play(); }catch(e){} setTimeout(() => { vpSync = false; }, 300); }
     function renderPip(){
@@ -8264,7 +8260,7 @@ SOFTWARE.`;
     }
     $('lpTmPip').addEventListener('click', async () => {
       if(!tm) return;
-      if(!pipOk){ if(vp && vp.open){ try{ if(document.pictureInPictureElement) document.exitPictureInPicture(); else vp.v.webkitSetPresentationMode('inline'); }catch(e){} vp.open = false; } else if(vpOk) openVp(); return; }
+      if(!pipOk){ if(vp) closeVp(); else if(vpOk) openVp(); return; }
       if(pip){ try{ pip.close(); }catch(e){} return; }
       try{ pip = await window.documentPictureInPicture.requestWindow({ width:190, height:46 }); pip.document.body.style.margin = '0';
         pip.addEventListener('pagehide', () => { pip = null; }); renderPip(); trackEvent('room-pip'); }catch(e){ pip = null; }
@@ -8343,7 +8339,9 @@ SOFTWARE.`;
     function applyRemote(keys, keepDirty, known){
       let changed = false; sy.applying = true; syHeal = [];
       try{ SYNC_KEYS.forEach(k => { if(keepDirty && sy.dirty.has(k)) return; const v = keys[k], cur = localStorage.getItem(k);
-        if(k === ACT_KEY){ const mine = store.get(ACT_KEY, null), own = tm && mine && mine.dev === myDev; if(v == null){ if(cur != null && !own && Array.isArray(known) && known.includes(k)) localStorage.removeItem(k); } else if(v !== cur && !own) localStorage.setItem(k, v); return; }
+        if(k === ACT_KEY){ const mine = store.get(ACT_KEY, null); let rv = null; try{ rv = v && JSON.parse(v); }catch(e){}
+          if(rv && rv.stop === myDev && tm){ localStorage.setItem(k, v); setTimeout(stoppedRemotely, 0); return; }
+          const own = tm && mine && mine.dev === myDev; if(v == null){ if(cur != null && !own && Array.isArray(known) && known.includes(k)) localStorage.removeItem(k); } else if(v !== cur && !own) localStorage.setItem(k, v); return; }
         if(v == null){ if(cur != null){ if((Array.isArray(known) ? known : OLD_SYNC_KEYS).includes(k)){ localStorage.removeItem(k); changed = true; } else syHeal.push(k); } } else if(v !== cur){ localStorage.setItem(k, v); changed = true; } }); }
       finally{ sy.applying = false; try{ renderRemote(); }catch(e){} }
       return changed;
