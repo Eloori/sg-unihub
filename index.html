@@ -1444,7 +1444,7 @@
   .d2-shareside{ display:flex; flex-direction:column; gap:12px; }
   .d2-shareside > p{ margin:0; font-size:.88rem; color:var(--text-2); line-height:1.5; }
   .d2-shareside .d2-btn{ gap:8px; } .d2-shareside .d2-btn svg{ width:17px; height:17px; }
-  .d2-shareside .d2-btn[hidden]{ display:none; }
+  .d2-shareside .d2-btn[hidden], #lpFrRoom[hidden]{ display:none; }
   .d2-shareside .d2-check[hidden]{ display:none; }
   @media (max-width: 640px){ .d2-sharebody{ grid-template-columns:minmax(0,1fr); } .d2-sharepreview{ max-width:220px; margin:0 auto; } }
   .d2-shareside label.d2-check{ display:flex; align-items:center; gap:10px; font-size:.86rem; font-weight:600; color:var(--text); cursor:pointer; }
@@ -8302,7 +8302,7 @@ SOFTWARE.`;
     }
     function renderRoomBtns(){
       document.querySelectorAll('[data-room]').forEach(b => { b.classList.toggle('in', !!tm); const sp = b.querySelector('span:last-child');
-        if(sp){ const ra = !tm && remoteAct(); b.classList.toggle('in', !!tm || !!ra); sp.dataset.de = tm ? 'Du bist im Lernraum' : ra ? 'Im Lernraum auf anderem Gerät' : (b.id === 'lpFRoom' ? 'Lernraum mit diesem Fach' : 'Lernraum beitreten'); sp.dataset.en = tm ? "You're in the study room" : ra ? 'In the study room on another device' : (b.id === 'lpFRoom' ? 'Study room with this subject' : 'Join study room'); sp.textContent = L() === 'en' ? sp.dataset.en : sp.dataset.de; } });
+        if(sp){ const ra = !tm && remoteAct(); b.classList.toggle('in', !!tm || !!ra); if(b.id === 'lpFrRoom'){ b.hidden = !!tm || !!ra; if(b.hidden) return; } sp.dataset.de = tm ? 'Du bist im Lernraum' : ra ? 'Im Lernraum auf anderem Gerät' : (b.id === 'lpFRoom' ? 'Lernraum mit diesem Fach' : 'Lernraum beitreten'); sp.dataset.en = tm ? "You're in the study room" : ra ? 'In the study room on another device' : (b.id === 'lpFRoom' ? 'Study room with this subject' : 'Join study room'); sp.textContent = L() === 'en' ? sp.dataset.en : sp.dataset.de; } });
     }
     function renderTimer(){
       const el = $('lpTimer');
