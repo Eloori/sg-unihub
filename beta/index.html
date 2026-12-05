@@ -8477,9 +8477,22 @@ SOFTWARE.`;
     const OLD_SYNC_KEYS = [QUICK_KEY, TODO_KEY, CUSTOM_KEY, LAYOUT_KEY, DL_KEY, 'sgunihub-calsub-v1', 'sgunihub-compass-v1', 'sgunihub-todos-showdone', 'sgunihub-theme'];
     // keys the remote snapshot left out because its device doesn't know them (an older version): upload them again
     let syHeal = [];
+    function mergeFr(L, R){
+      if(!R || !R.me) return L; if(!L || !L.me) return R;
+      const same = L.me.id === R.me.id, base = same || (R.list || []).length >= (L.list || []).length ? R : L, other = base === R ? L : R;
+      const gone = [...new Set([...(L.gone || []), ...(R.gone || [])])].slice(-50);
+      const list = (base.list || []).slice(); (other.list || []).forEach(f => { const x = list.find(y => y.id === f.id); if(!x){ if(f.id !== base.me.id) list.push(f); } else if((f.at || 0) > (x.at || 0) && f.key) Object.assign(x, { key:f.key, n:f.n || x.n }); });
+      const me = Object.assign({}, base.me); if(same) me.putAt = Math.max(L.me.putAt || 0, R.me.putAt || 0);
+      return Object.assign({}, base, { me, list:list.filter(f => !gone.includes(f.id)), gone });
+    }
     function applyRemote(keys, keepDirty, known){
       let changed = false; sy.applying = true; syHeal = [];
-      try{ SYNC_KEYS.forEach(k => { if(keepDirty && sy.dirty.has(k)) return; const v = keys[k], cur = localStorage.getItem(k);
+      try{ SYNC_KEYS.forEach(k => {
+        // friends are merged, not overwritten: a new friend arrives on whichever device reads the inbox first
+        if(k === 'sgunihub-friends-v1' && keys[k] != null && localStorage.getItem(k) != null && keys[k] !== localStorage.getItem(k)){
+          try{ const cur = localStorage.getItem(k), mv = JSON.stringify(mergeFr(JSON.parse(cur), JSON.parse(keys[k])));
+            if(mv !== cur){ localStorage.setItem(k, mv); try{ fr = JSON.parse(mv); setTimeout(() => { try{ renderFriends(); frPull(true); }catch(e){} }, 0); }catch(e){} } if(mv !== keys[k]) syHeal.push(k); return; }catch(e){} }
+        if(keepDirty && sy.dirty.has(k)) return; const v = keys[k], cur = localStorage.getItem(k);
         if(k === ACT_KEY){ const mine = store.get(ACT_KEY, null); let rv = null; try{ rv = v && JSON.parse(v); }catch(e){}
           if(rv && rv.stop === myDev && tm){ localStorage.setItem(k, v); setTimeout(stoppedRemotely, 0); return; }
           const own = tm && mine && mine.dev === myDev; if(v == null){ if(cur != null && !own && Array.isArray(known) && known.includes(k)) localStorage.removeItem(k); } else if(v !== cur && !own) localStorage.setItem(k, v); return; }
@@ -8740,7 +8753,7 @@ SOFTWARE.`;
           let x = null; for(const k of [fr.me.key].concat(fr.me.old || [])){ try{ x = await openK(k, b); break; }catch(e){} }
           if(!x || !okFrId(x.id) || x.id === fr.me.id || typeof x.key !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(x.key)) continue;
           const f = fr.list.find(f => f.id === x.id);
-          if(x.t === 'add'){ if(f){ f.key = x.key; f.lost = false; } else { fr.list.push({ id:x.id, key:x.key, n:String(x.n || '').slice(0, 24), at:Date.now() }); added.push(String(x.n || '').slice(0, 24)); } }
+          if(x.t === 'add'){ if(fr.gone) fr.gone = fr.gone.filter(g => g !== x.id); if(f){ f.key = x.key; f.lost = false; } else { fr.list.push({ id:x.id, key:x.key, n:String(x.n || '').slice(0, 24), at:Date.now() }); added.push(String(x.n || '').slice(0, 24)); } }
           else if(x.t === 'key' && f){ f.key = x.key; f.lost = false; }
         }
         if(m && m.length) saveFr();
@@ -8902,7 +8915,7 @@ SOFTWARE.`;
       if(frOpen === 'me'){ closeFriend(); openFrSet(); return; }
       const f = fr.list.find(x => x.id === frOpen); if(!f) return;
       if(!window.confirm(L() === 'en' ? `Remove ${f.n || 'this person'} from your friends? They will no longer see what you share.` : `${f.n || 'Diese Person'} aus deinen Lernfreunden entfernen? Sie sieht danach nicht mehr, was du teilst.`)) return;
-      fr.list = fr.list.filter(x => x.id !== f.id); delete frData[f.id]; saveFr(); closeFriend(); renderFriends(); trackEvent('friends-remove');
+      fr.list = fr.list.filter(x => x.id !== f.id); fr.gone = (fr.gone || []).concat(f.id).slice(-50); delete frData[f.id]; saveFr(); closeFriend(); renderFriends(); trackEvent('friends-remove');
       await frRotate();
     });
     // new key: only the remaining friends get it (old invite links stop working)
@@ -9014,7 +9027,7 @@ SOFTWARE.`;
         b.disabled = true; if(!(await frCreate(name, fj ? fj.c : 0, { wk:true, last:true, subj:false, ex:false }, fj && fj.a))){ fr = null; try{ localStorage.removeItem(FR_KEY); }catch(e){} b.disabled = false; toast('Der Server war gerade nicht erreichbar. Versuche es nochmals.', 'The server could not be reached. Please try again.'); return; } }
       b.disabled = true;
       const f = fr.list.find(x => x.id === j.id), n = String(j.p.n || '').slice(0, 24);
-      if(f){ f.key = j.key; f.lost = false; } else fr.list.push({ id:j.id, key:j.key, n, at:Date.now() });
+      if(fr.gone) fr.gone = fr.gone.filter(g => g !== j.id); if(f){ f.key = j.key; f.lost = false; } else fr.list.push({ id:j.id, key:j.key, n, at:Date.now() });
       frData[j.id] = j.p; saveFr();
       try{ await frApi({ op:'send', to:j.id, b:await sealK(j.key, { t:'add', id:fr.me.id, key:fr.me.key, n:fr.me.name }) }); }catch(e){}
       b.disabled = false; closeJoin(); trackEvent('friends-join-accept');
