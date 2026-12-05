@@ -7671,12 +7671,15 @@ SOFTWARE.`;
       study.subjects.forEach(s => (s.px || []).forEach(x => { if(days.includes(x.d)) px++; }));
       return { mon, sun:days[6], per, done, plan, min, px };
     }
+    // heatmap level from study time: timer minutes, or 90 min per ticked half day if that is more (for days without timer)
+    function dayStudy(iso){ const t = Object.values(((study.log || {})[iso]) || {}).reduce((a, b) => a + b, 0), h = HALVES.filter(x => slotDone(iso, x)).length; return { t, h, m:Math.max(t, h * 90) }; }
+    const heatLvl = m => !m ? 0 : m < 120 ? 1 : m < 300 ? 2 : 3;
     function heat(){
       const t = todayISO(), ex = exams(), keys = Object.keys(study.plan).sort();
       let start = mondayOf(keys.length && keys[0] < addDays(t, -27) ? keys[0] : addDays(t, -27));
       const endR = ex.length && ex[ex.length - 1].ex > t ? ex[ex.length - 1].ex : t, end = addDays(mondayOf(endR), 6);
       const exD = new Set(ex.map(e => e.ex)), weeks = [];
-      for(let w = start; w <= end && weeks.length < 26; w = addDays(w, 7)) weeks.push([...Array(7)].map((_, i) => { const iso = addDays(w, i); let n = 0; HALVES.forEach(h => { if(slotDone(iso, h)) n++; }); return { iso, n, ex:exD.has(iso), fut:iso > t }; }));
+      for(let w = start; w <= end && weeks.length < 26; w = addDays(w, 7)) weeks.push([...Array(7)].map((_, i) => { const iso = addDays(w, i), d = dayStudy(iso); return { iso, n:heatLvl(d.m), t:d.t, h:d.h, ex:exD.has(iso), fut:iso > t }; }));
       return weeks;
     }
     const fmtMin = m => m >= 60 ? `${Math.floor(m / 60)} h ${m % 60 ? (m % 60) + ' min' : ''}`.trim() : `${m} min`;
@@ -7693,8 +7696,8 @@ SOFTWARE.`;
           <div class="lp-fact"><small ${tx('Altklausuren', 'Past exams')}></small><b>${w.px}</b></div></div>
         <div class="lp-rv-grid"><div class="lp-rv-subs"><span class="lp-lab"><span>${esc(fmtDay(w.mon, { day:'numeric', month:'short' }))}${L() === 'en' ? ' to ' : ' bis '}${esc(fmtDay(w.sun, { day:'numeric', month:'short' }))}</span><small ${tx('Halbtage pro Fach', 'Half days per subject')}></small></span>${rows || `<p class="lp-muted" ${tx('In dieser Woche noch nichts abgehakt.', 'Nothing ticked off this week yet.')}></p>`}</div>
           <div class="lp-rv-heat"><span class="lp-lab"><span ${tx('Lernphase', 'Study phase')}></span><small ${tx('abgehakte Halbtage pro Tag', 'ticked-off half days per day')}></small></span>
-            <div class="lp-heat">${hm.map(wk => `<div class="lp-heat-w">${wk.map(c => `<i class="h${Math.min(3, c.n)}${c.ex ? ' ex' : ''}${c.fut ? ' fut' : ''}${c.iso === todayISO() ? ' now' : ''}" title="${esc(fmtDay(c.iso))}: ${c.n}"></i>`).join('')}</div>`).join('')}</div>
-            <div class="lp-heat-l"><span ${tx('weniger', 'less')}></span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><span ${tx('mehr', 'more')}></span><i class="ex"></i><span ${tx('Prüfung', 'Exam')}></span></div></div></div>`;
+            <div class="lp-heat">${hm.map(wk => `<div class="lp-heat-w">${wk.map(c => `<i class="h${Math.min(3, c.n)}${c.ex ? ' ex' : ''}${c.fut ? ' fut' : ''}${c.iso === todayISO() ? ' now' : ''}" title="${esc(fmtDay(c.iso))}: ${esc([c.t ? fmtMin(c.t) + (L() === 'en' ? ' with timer' : ' mit Timer') : '', c.h ? c.h + (L() === 'en' ? ' half day' + (c.h > 1 ? 's' : '') + ' done' : (c.h > 1 ? ' Halbtage' : ' Halbtag') + ' erledigt') : ''].filter(Boolean).join(', ') || '–')}"></i>`).join('')}</div>`).join('')}</div>
+            <div class="lp-heat-l" ${tx('Farbe nach Lernzeit: unter 2 h, 2 bis 5 h, ab 5 h', 'Colour by study time: under 2 h, 2 to 5 h, 5 h and more').replace(/data-(de|en)=/g, 'data-$1-title=')}><span ${tx('weniger', 'less')}></span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><span ${tx('mehr', 'more')}></span><i class="ex"></i><span ${tx('Prüfung', 'Exam')}></span></div></div></div>`;
       applyLang(lang);
     }
     $('lpRevWk').addEventListener('click', e => { const b = e.target.closest('[data-wk]'); if(b){ revWk = +b.dataset.wk; renderReview(); } });
@@ -8737,7 +8740,7 @@ SOFTWARE.`;
     function myProfile(){
       const sh = fr.me.sh || {}, p = { v:1, n:fr.me.name, c:fr.me.c, a:avFace(fr.me) };
       if(sh.wk){ const w = weekStats(0), t = todayISO(); p.wk = { d:w.done, p:w.plan, m:w.min }; p.st = streakDays();
-        p.hm = [...Array(28)].map((_, i) => { const iso = addDays(t, i - 27); return HALVES.filter(h => slotDone(iso, h)).length; }); }
+        p.hm = [...Array(28)].map((_, i) => heatLvl(dayStudy(addDays(t, i - 27)).m)); }
       if(sh.last){ p.last = lastStudied(); p.live = tm && !tm.paused ? Date.now() + 6 * 60000 : 0; }
       if(sh.subj) p.sj = study.subjects.slice(0, 12).map(s => ({ n:s.n, c:s.c || 0, h:progress(s.id).done, m:Object.values(study.log || {}).reduce((a, d) => a + (d[s.id] || 0), 0) }));
       if(sh.ex || sh.exd) p.ex = exams().filter(e => e.ex >= todayISO()).slice(0, 8).map(e => { const s = e.s, o = { n:e.s.n, d:e.ex, c:s.c || 0 };
