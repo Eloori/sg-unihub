@@ -144,3 +144,34 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
+// ---------- Lern-Erinnerungen (Web Push, v1.5) ----------
+// The server only sends a generic title and text (no subjects); tapping opens the study plan.
+self.addEventListener('push', (event) => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch (e) { d = { body: event.data && event.data.text() }; }
+  event.waitUntil(self.registration.showNotification(d.title || 'sg/unihub', {
+    body: d.body || '',
+    icon: new URL('apple-touch-icon-180.png', self.registration.scope).href,
+    badge: new URL('favicon-32.png', self.registration.scope).href,
+    tag: 'sgunihub-' + (d.k || 'm'),
+    data: { url: new URL(d.k === 's' ? './?rueckblick#lernplan' : './#lernplan', self.registration.scope).href },
+  }));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || self.registration.scope;
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    for (const c of list) {
+      if (c.url.startsWith(self.registration.scope) && 'focus' in c) { c.navigate(url).catch(() => {}); return c.focus(); }
+    }
+    return self.clients.openWindow(url);
+  }));
+});
+
+// The browser can renew the push channel on its own; tell open tabs so they re-register it.
+self.addEventListener('pushsubscriptionchange', (event) => {
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) =>
+    list.forEach((c) => c.postMessage({ type: 'sgunihub-push-renew' }))));
+});
