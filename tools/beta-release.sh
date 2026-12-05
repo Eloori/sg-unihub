@@ -24,7 +24,9 @@ cp beta/sw.js sw.js
 mkdir -p lernen
 sed 's#https://sgunihub.ch/beta/#https://sgunihub.ch/#g' beta/lernen/index.html > lernen/index.html
 cp beta/og-lernfreunde.jpg og-lernfreunde.jpg
+# alte Einladungslinks aus der Beta (sgunihub.ch/beta/lernen/#f=...) fuehren ab jetzt auf die Live-Seite
+sed -i.bak "s#'\.\./' + #'/' + #g" beta/lernen/index.html && rm -f beta/lernen/index.html.bak
 grep -q 'noindex' index.html arriving.html && { echo "Fehler: noindex noch drin"; exit 1; }
-git add index.html arriving.html woche.json jsqr.js sw.js lernen/index.html og-lernfreunde.jpg sitemap.xml
+git add index.html arriving.html woche.json jsqr.js sw.js lernen/index.html beta/lernen/index.html og-lernfreunde.jpg sitemap.xml
 git commit -q -m "$VER: neues Dashboard live (Beta uebernommen)"
 echo "Fertig. Jetzt noch: git push"
