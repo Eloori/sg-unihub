@@ -1774,8 +1774,13 @@
   .lp-tm-min{ position:absolute; top:-6px; left:-6px; width:18px; height:18px; border-radius:50%; background:#2E4566; color:#C9D6E6; box-shadow:0 0 0 2px #0F1A2B; opacity:.85; transition:opacity .15s, background .15s; }
   .lp-tm-min:hover{ background:#3B5A80; color:#fff; opacity:1; }
   .lp-tmr{ opacity:.92; padding:10px 16px; } .lp-tmr .lp-tm-t small{ color:#9FB2CC; } .lp-tmr.flash{ transform:scale(1.06); }
+  .lp-tm-tw{ position:relative; display:inline-flex; justify-content:flex-end; }
+  .lp-tm-skip{ position:absolute; right:-6px; top:50%; transform:translateY(-50%); display:none; white-space:nowrap; border:0; border-radius:10px; background:#34D399; color:#0B1F1C; font:inherit; font-size:.8rem; font-weight:800; padding:8px 12px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.25); }
+  .lp-timer.brk .lp-tm-tw:hover .lp-tm-skip, .lp-timer.brk .lp-tm-tw:focus-within .lp-tm-skip, .lp-timer.brk .lp-tm-tw.show .lp-tm-skip{ display:block; }
+  .lp-timer.brk .lp-tm-tw{ cursor:pointer; }
+  @media (hover:hover){ .lp-tm-min{ opacity:0 !important; pointer-events:none; } .lp-timer:hover .lp-tm-min, .lp-timer:focus-within .lp-tm-min{ opacity:.85 !important; pointer-events:auto; } .lp-timer .lp-tm-min:hover{ opacity:1 !important; } }
   .lp-timer.mini{ padding:8px 14px; gap:8px; cursor:pointer; left:auto; }
-  .lp-timer.mini > :not(.lp-dot):not(.lp-tm-time):not(.lp-tm-live){ display:none; }
+  .lp-timer.mini > :not(.lp-dot):not(.lp-tm-time):not(.lp-tm-live):not(.lp-tm-tw){ display:none; } .lp-timer.mini .lp-tm-skip{ display:none !important; }
   .lp-timer.mini:has(.lp-tm-live:not([hidden])) .lp-dot{ display:none; }
   .lp-timer.mini .lp-tm-live svg{ display:block; }
   .lp-timer.mini .lp-tm-time{ font-size:1rem; min-width:0; }
@@ -3451,7 +3456,7 @@
     <span class="lp-dot"></span>
     <span class="lp-tm-t"><b id="lpTmSub"></b><small id="lpTmPh"></small></span>
     <span class="lp-tm-live" id="lpTmLive" hidden><i class="lp-tm-ld" aria-hidden="true"></i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg><b id="lpTmLiveN"></b></span>
-    <span class="lp-tm-time" id="lpTmTime"></span>
+    <span class="lp-tm-tw"><span class="lp-tm-time" id="lpTmTime"></span><button type="button" class="lp-tm-skip" id="lpTmSkip" data-de="Pause überspringen" data-en="Skip break"></button></span>
     <button type="button" class="lp-tmb" id="lpTmPause" aria-label="Pause">&#10073;&#10073;</button>
     <button type="button" class="lp-tmb" id="lpTmHide" aria-pressed="false" data-de-title="Zeit verbergen oder zeigen" data-en-title="Hide or show the time" aria-label="Zeit verbergen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg></button>
     <button type="button" class="lp-tmb" id="lpTmPip" data-de-title="Mini-Fenster über allen Tabs" data-en-title="Mini window above all tabs" aria-label="Mini-Fenster"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z"/></svg></button>
@@ -8313,6 +8318,10 @@ SOFTWARE.`;
       else if(min) toast(`${min} Min. ${s ? s.n : ''} gelernt. Stark!`, `${min} min of ${s ? s.n : ''} done. Nice!`);
     }
     $('lpTmPause').addEventListener('click', togglePause);
+    // skip the rest of a break: hover the time (touch: tap it), then the button
+    function skipBreak(){ if(!tm || tm.phase !== 'break') return; tm.phase = 'work'; tm.start = now(); tm.pausedMs = 0; tm.paused = false; tm.lost = false; saveTm(); armEnd(); try{ cpTimerPush(); cpWake(); }catch(e){} renderTimer(); trackEvent('room-skip-break'); }
+    $('lpTmSkip').addEventListener('click', e => { e.stopPropagation(); skipBreak(); });
+    document.querySelector('#lpTimer .lp-tm-tw').addEventListener('click', e => { if(!tm || tm.phase !== 'break' || tm.mini || e.target.closest('#lpTmSkip')) return; const w = e.currentTarget; w.classList.add('show'); clearTimeout(w._t); w._t = setTimeout(() => w.classList.remove('show'), 3500); });
     $('lpTmHide').addEventListener('click', toggleHide);
     $('lpTmStop').addEventListener('click', stopTimer);
     // minimize: the bar shrinks to a small chip with the time; a tap on the chip brings it back
@@ -8343,7 +8352,8 @@ SOFTWARE.`;
     // ---------- mini window (Document Picture-in-Picture, Chrome and Edge) ----------
     const pipOk = 'documentPictureInPicture' in window;
     const vpOk = !pipOk && !!document.pictureInPictureEnabled && !!HTMLCanvasElement.prototype.captureStream;
-    $('lpTmPip').hidden = !(pipOk || vpOk);
+    // only browsers with a real mini window (Chrome, Edge); Safari's video version looked poor, so no button there
+    $('lpTmPip').hidden = !pipOk;
     // mini window drawn like the small timer chip: green live count and the time. Drawn at 3x so it stays sharp.
     const PERSON = 'M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z';
     function drawVp(){
