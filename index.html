@@ -2057,6 +2057,7 @@
   .cp-rl{ margin:12px 0 0; padding:10px 0; border-top:1.5px dashed #D9D2BE; border-bottom:1.5px dashed #D9D2BE; display:flex; flex-direction:column; gap:6px; }
   .cp-rl div, .cp-rtot{ display:flex; justify-content:space-between; gap:12px; align-items:baseline; font-size:.82rem; } .cp-rl span{ color:#3F4652; } .cp-rl b, .cp-rtot b{ font-family:var(--font-mono, ui-monospace, monospace); font-variant-numeric:tabular-nums; }
   .cp-rtot{ padding-top:10px; font-size:1rem; font-weight:800; } .cp-rtot b{ display:inline-flex; align-items:center; gap:6px; color:#047857; font-size:1.1rem; }
+  .cp-rses{ display:flex; justify-content:space-between; gap:12px; margin-top:6px; font-size:.76rem; color:#5B6472; } .cp-rses b{ font-family:var(--font-mono, ui-monospace, monospace); color:#101828; }
   .cp-rbal{ display:block; width:100%; margin-top:8px; border:0; background:none; padding:0; text-align:left; font:inherit; font-size:.74rem; color:#5B6472; cursor:pointer; } .cp-rbal b{ color:#101828; } .cp-rbal:hover span{ color:#047857; }
   @media (max-width:560px){ .cp-rcpt{ right:12px; left:12px; width:auto; bottom:148px; } }
   @media (prefers-reduced-motion:reduce){ .cp-rcpt{ transition:opacity .2s; transform:none; } }
@@ -9134,9 +9135,10 @@ SOFTWARE.`;
         <b class="cp-rtt">${esc(r.title)}</b>${r.s ? `<span class="cp-rs" style="--sc:${scol(r.s)}"><i></i>${esc(r.s.n)}</span>` : ''}
         <div class="cp-rl">${r.lines.map(([t, v]) => `<div><span>${esc(t)}</span><b>+${fmtB(v)}</b></div>`).join('')}</div>
         <div class="cp-rtot"><span>${en ? 'Total' : 'Total'}</span><b>${COIN(18)}+${fmtB(r.total)}</b></div>
+        ${r.ses ? `<div class="cp-rses"><span>${en ? `This session, ${r.ses.m} min in total` : `Diese Sitzung, total ${r.ses.m} Min.`}</span><b>+${fmtB(r.ses.b)}</b></div>` : ''}
         <button type="button" class="cp-rbal" data-rcpt-open>${en ? 'Balance' : 'Kontostand'} <b>${fmtB(cp.b)}</b> Batzen <span aria-hidden="true">→</span></button>`;
-      el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
-      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 9000);
+      const show = () => { el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 9000); };
+      if(document.hidden){ const w = () => { if(document.hidden) return; document.removeEventListener('visibilitychange', w); show(); }; document.addEventListener('visibilitychange', w); } else show();
     }
     function cpAdd(n){ cp.b += n; cp.tot += n; }
     // Daily credit, paid on your first visit of the day if you studied yesterday: café bonus (from a 3-day streak) and bank interest.
@@ -9169,8 +9171,10 @@ SOFTWARE.`;
       if(kind === 'exam'){ bonus += 5; lines.push([en ? 'Past exam done' : 'Altklausur geschafft', 5]); }
       const daily = cpDaily();
       cpAdd(n + bonus + daily); saveCp(); trackEvent('campus-earn-' + kind);
-      const s = tm && subj(tm.sid);
-      cpReceipt({ title:kind === 'round' ? (en ? 'Round complete' : 'Runde geschafft') : kind === 'exam' ? (en ? 'Past exam done' : 'Altklausur geschafft') : (en ? 'Study time saved' : 'Lernzeit gespeichert'), s, lines, total:n + bonus + daily });
+      const s = tm && subj(tm.sid), total = n + bonus + daily;
+      // running total of this timer session, so the last receipt also shows earlier rounds
+      let ses = null; if(tm){ const prev = tm.ses || { m:0, b:0 }; tm.ses = { m:prev.m + min, b:prev.b + total }; saveTm(); if(prev.m) ses = tm.ses; }
+      cpReceipt({ ses, title:kind === 'round' ? (en ? 'Round complete' : 'Runde geschafft') : kind === 'exam' ? (en ? 'Past exam done' : 'Altklausur geschafft') : (en ? 'Study time saved' : 'Lernzeit gespeichert'), s, lines, total:n + bonus + daily });
       renderCpBtn(); return n + bonus + daily;
     }
     function cpBreak(){ const v = cpVal('mensa'); if(!v) return; cpAdd(v); saveCp(); cpPop(v, L() === 'en' ? 'canteen: break taken' : 'Mensa: Pause gemacht'); renderCpBtn(); }
