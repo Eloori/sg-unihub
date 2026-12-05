@@ -2046,6 +2046,20 @@
   .cp-ibok{ flex:none; border:0; border-radius:999px; background:#34D399; color:#0B1F1C; font-weight:800; font-size:.78rem; padding:6px 12px; cursor:pointer; font-family:inherit; } .cp-sep{ width:1px; height:18px; background:var(--line); }
   .cp-coin{ flex:none; display:block; }
   /* earned popup */
+  .cp-rcpt{ position:fixed; right:20px; bottom:96px; z-index:465; width:290px; box-sizing:border-box; background:#FFFDF6; color:#101828; padding:14px 18px 22px; border-radius:14px 14px 0 0; box-shadow:0 18px 40px rgba(15,26,43,.28); font-family:var(--font-body, Manrope, sans-serif);
+    -webkit-mask:radial-gradient(circle 6px at 9px 100%, #0000 98%, #000) -9px 100% / 18px 100% repeat-x; mask:radial-gradient(circle 6px at 9px 100%, #0000 98%, #000) -9px 100% / 18px 100% repeat-x;
+    opacity:0; transform:translateY(16px) scale(.98); pointer-events:none; transition:opacity .3s, transform .45s cubic-bezier(.2,1.3,.4,1); }
+  .cp-rcpt.on{ opacity:1; transform:none; pointer-events:auto; }
+  .cp-rh{ display:flex; align-items:center; gap:8px; font-family:var(--font-mono, ui-monospace, monospace); font-size:.68rem; letter-spacing:.14em; color:#8A6A2B; } .cp-rk{ display:inline-flex; align-items:center; gap:6px; flex:1; } .cp-rt2{ letter-spacing:0; }
+  .cp-rx{ border:0; background:none; font-size:1.1rem; line-height:1; color:#8A8F98; cursor:pointer; padding:0 2px; }
+  .cp-rtt{ display:block; font-family:var(--font-display, Fraunces, serif); font-size:1.25rem; margin:8px 0 2px; }
+  .cp-rs{ display:inline-flex; align-items:center; gap:6px; font-size:.78rem; font-weight:700; color:#5B6472; } .cp-rs i{ width:8px; height:8px; border-radius:50%; background:var(--sc); }
+  .cp-rl{ margin:12px 0 0; padding:10px 0; border-top:1.5px dashed #D9D2BE; border-bottom:1.5px dashed #D9D2BE; display:flex; flex-direction:column; gap:6px; }
+  .cp-rl div, .cp-rtot{ display:flex; justify-content:space-between; gap:12px; align-items:baseline; font-size:.82rem; } .cp-rl span{ color:#3F4652; } .cp-rl b, .cp-rtot b{ font-family:var(--font-mono, ui-monospace, monospace); font-variant-numeric:tabular-nums; }
+  .cp-rtot{ padding-top:10px; font-size:1rem; font-weight:800; } .cp-rtot b{ display:inline-flex; align-items:center; gap:6px; color:#047857; font-size:1.1rem; }
+  .cp-rbal{ display:block; width:100%; margin-top:8px; border:0; background:none; padding:0; text-align:left; font:inherit; font-size:.74rem; color:#5B6472; cursor:pointer; } .cp-rbal b{ color:#101828; } .cp-rbal:hover span{ color:#047857; }
+  @media (max-width:560px){ .cp-rcpt{ right:12px; left:12px; width:auto; bottom:148px; } }
+  @media (prefers-reduced-motion:reduce){ .cp-rcpt{ transition:opacity .2s; transform:none; } }
   .cp-pop{ position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:60; display:flex; align-items:center; gap:8px; background:#0F1A2B; color:#FFFFFF; padding:9px 16px 9px 12px; border-radius:999px; box-shadow:0 12px 30px rgba(15,26,43,.3); font-size:.9rem; }
   .cp-pop[hidden]{ display:none; } .cp-pop b{ font-size:1.05rem; color:#FCD34D; } .cp-pop span{ color:#C9D6E6; font-size:.8rem; }
   .cp-pop.go{ animation:cpPop .5s cubic-bezier(.2,1.4,.4,1); } @keyframes cpPop{ from{ transform:translate(-50%, 16px) scale(.9); opacity:0; } to{ transform:translate(-50%, 0) scale(1); opacity:1; } }
@@ -9110,6 +9124,20 @@ SOFTWARE.`;
       el.innerHTML = `${COIN(18)}<b>+${n}</b>${why ? `<span>${esc(why)}</span>` : ''}`; el.hidden = false; el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
       clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, 3800);
     }
+    // a small receipt after each study round: what you earned and why
+    function cpReceipt(r){
+      let el = $('cpRcpt'); if(!el){ el = document.createElement('div'); el.id = 'cpRcpt'; el.className = 'cp-rcpt'; el.setAttribute('role', 'status'); document.body.appendChild(el);
+        el.addEventListener('click', e => { if(e.target.closest('[data-rcpt-x]')) el.classList.remove('on'); else if(e.target.closest('[data-rcpt-open]')){ el.classList.remove('on'); openCampus(); } });
+        el.addEventListener('mouseenter', () => clearTimeout(el._t)); el.addEventListener('mouseleave', () => { el._t = setTimeout(() => el.classList.remove('on'), 4000); }); }
+      const en = L() === 'en', tme = new Date().toLocaleTimeString(en ? 'en-GB' : 'de-CH', { hour:'2-digit', minute:'2-digit' });
+      el.innerHTML = `<div class="cp-rh"><span class="cp-rk">${COIN(16)}<span>${en ? 'RECEIPT' : 'QUITTUNG'}</span></span><span class="cp-rt2">${tme}</span><button type="button" class="cp-rx" data-rcpt-x aria-label="${en ? 'Close' : 'Schliessen'}">×</button></div>
+        <b class="cp-rtt">${esc(r.title)}</b>${r.s ? `<span class="cp-rs" style="--sc:${scol(r.s)}"><i></i>${esc(r.s.n)}</span>` : ''}
+        <div class="cp-rl">${r.lines.map(([t, v]) => `<div><span>${esc(t)}</span><b>+${fmtB(v)}</b></div>`).join('')}</div>
+        <div class="cp-rtot"><span>${en ? 'Total' : 'Total'}</span><b>${COIN(18)}+${fmtB(r.total)}</b></div>
+        <button type="button" class="cp-rbal" data-rcpt-open>${en ? 'Balance' : 'Kontostand'} <b>${fmtB(cp.b)}</b> Batzen <span aria-hidden="true">→</span></button>`;
+      el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 9000);
+    }
     function cpAdd(n){ cp.b += n; cp.tot += n; }
     // Daily credit, paid on your first visit of the day if you studied yesterday: café bonus (from a 3-day streak) and bank interest.
     // It waits quietly as a small "+N" on the campus button and a note in the campus dialog, nothing pops up.
@@ -9131,14 +9159,18 @@ SOFTWARE.`;
     function cpEarn(min, kind){
       if(!min || min < 1) return 0;
       if(tm && tm.lost){ tm.lost = false; saveTm(); toast('Diese Runde bringt keine Batzen: du hast die Seite verlassen. Die Lernzeit zählt trotzdem.', 'No Batzen for this round: you left the page. Your study time still counts.'); return 0; }
-      const pct = (cpVal('lib') || 0) + (kind === 'exam' || (tm && tm.mode === 'exam') ? (cpVal('sport') || 0) : 0);
+      const en = L() === 'en', lib = cpVal('lib') || 0, isEx = kind === 'exam' || (tm && tm.mode === 'exam'), sport = isEx ? (cpVal('sport') || 0) : 0, pct = lib + sport;
       let n = Math.round(min * (1 + pct / 100)), bonus = 0;
-      if(kind === 'round' && (!isTouch() || (tm && tm.focus))) bonus += 5;
-      if(kind === 'free') bonus += Math.floor(min / 60) * 5;
-      if(kind === 'exam') bonus += 5;
+      const libX = Math.round(min * lib / 100), sportX = n - min - libX, lines = [[en ? `Study time, ${min} min` : `Lernzeit, ${min} Min.`, min]];
+      if(libX) lines.push([en ? `Library level ${cpLv('lib')} (+${lib} %)` : `Bibliothek Stufe ${cpLv('lib')} (+${lib} %)`, libX]);
+      if(sportX) lines.push([en ? `Sports hall (+${sport} %)` : `Sporthalle (+${sport} %)`, sportX]);
+      if(kind === 'round' && (!isTouch() || (tm && tm.focus))){ bonus += 5; lines.push([en ? 'Full round' : 'Ganze Runde', 5]); }
+      if(kind === 'free' && min >= 60){ const b = Math.floor(min / 60) * 5; bonus += b; lines.push([en ? `Free mode, ${Math.floor(min / 60)} h` : `Freier Modus, ${Math.floor(min / 60)} h`, b]); }
+      if(kind === 'exam'){ bonus += 5; lines.push([en ? 'Past exam done' : 'Altklausur geschafft', 5]); }
       const daily = cpDaily();
       cpAdd(n + bonus + daily); saveCp(); trackEvent('campus-earn-' + kind);
-      cpPop(n + bonus + daily, L() === 'en' ? (bonus ? 'incl. bonus' : 'Batzen') : (bonus ? 'mit Bonus' : 'Batzen'));
+      const s = tm && subj(tm.sid);
+      cpReceipt({ title:kind === 'round' ? (en ? 'Round complete' : 'Runde geschafft') : kind === 'exam' ? (en ? 'Past exam done' : 'Altklausur geschafft') : (en ? 'Study time saved' : 'Lernzeit gespeichert'), s, lines, total:n + bonus + daily });
       renderCpBtn(); return n + bonus + daily;
     }
     function cpBreak(){ const v = cpVal('mensa'); if(!v) return; cpAdd(v); saveCp(); cpPop(v, L() === 'en' ? 'canteen: break taken' : 'Mensa: Pause gemacht'); renderCpBtn(); }
