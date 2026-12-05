@@ -1539,6 +1539,8 @@
   .d2-qp.off .d2-ico, .d2-qp.off b{ opacity:.4; }
   .d2-qself{ display:inline-flex; align-items:center; gap:4px; border:0; background:none; padding:0; color:var(--accent); font:inherit; font-size:.74rem; font-weight:700; cursor:pointer; }
   .d2-qself svg{ width:13px; height:13px; }
+  .d2-qp.empty{ border-style:dashed; background:transparent; align-items:center; justify-content:center; cursor:default; min-height:72px; }
+  .d2-qself.big{ flex-direction:column; gap:6px; font-size:.82rem; } .d2-qself.big svg{ width:20px; height:20px; padding:6px; border-radius:50%; background:color-mix(in srgb, var(--accent) 12%, transparent); }
   .d2-qself:hover span{ text-decoration:underline; text-underline-offset:3px; }
   .d2-qp b{ max-width:calc(100% - 4px); }
   .d2-qp:focus{ outline:none; } .d2-qp:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
@@ -2315,7 +2317,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.4.5): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.4.6): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -2735,7 +2737,7 @@
         <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.4.5</p>
+      <p class="credit">Eloori Interactive · v1.4.6</p>
     </div>
   </footer>
 
@@ -5455,7 +5457,7 @@ SOFTWARE.`;
       $('d2ModalTitle').dataset.de = 'Tool auswählen'; $('d2ModalTitle').dataset.en = 'Choose a tool';
       showAdd(false); $('d2PickSearch').value = ''; $('d2Modal').hidden = false; renderPick(); $('d2PickSearch').focus();
     }
-    function quizSet(id){ if(!quiz || qslot < 0 || !quiz.sug) return; quiz.no.add(quiz.sug[qslot]); quiz.sug[qslot] = id; quiz.keep.add(id); trackEvent('quiz-self-pick'); }
+    function quizSet(id){ if(!quiz || qslot < 0 || !quiz.sug) return; if(quiz.sug[qslot]) quiz.no.add(quiz.sug[qslot]); quiz.sug[qslot] = id; if(quiz.slots && quiz.slots[qslot]) quiz.slots[qslot].cur = id; quiz.keep.add(id); trackEvent('quiz-self-pick'); }
     const closePick = () => { $('d2Modal').hidden = true; picking = -1; qslot = -1; };
     $('d2Quick').addEventListener('click', e => { const b = e.target.closest('[data-swap]'); if(!b) return; e.preventDefault(); openPick(+b.dataset.swap); });
     $('d2PickList').addEventListener('click', e => {
@@ -6166,39 +6168,40 @@ SOFTWARE.`;
       { k:'research', ic:'q_research', de:'Recherche und Literatur', en:'Research and literature' },
       { k:'home',     ic:'q_home',     de:'Wohnen', en:'Housing' }
     ];
-    const Q_TOOLS = {
-      core:['Compass','Canvas','myHSG'],
-      assess:['Courses','Studienplan','Prüfungen','Noten'], bach:['Courses','Biddit','Studienplan','Noten'], thesis:['My Thesis','Swisscovery','EndNote','Noten'],
-      out:['Noten','Studienplan'], master:['Courses','Biddit','Prüfungen','Noten'], in:['Courses','Mensa','Unisport','Drucker'],
-      learn:['Courses','StudyGroups','Notion','Ecoreps'], exam:['Prüfungen','Noten','Brian Midterms'], campus:['Mensa','Drucker','Room Booking'],
-      sport:['Unisport','Activ Fitness'], comm:['UniClubs','SHSG Campus App','Club-Übersicht'], career:['Career & Corporate Services','Studyond','Mentoring-Programm'],
-      research:['Swisscovery','Consensus','SciSpace'], home:['Flatfox','Homegate']
-    };
-    let quiz = null;   // { step, phase, needs:[] }
+    // Suggestions come from a short, hand-picked list. Each tile is a slot with backups: deselect a tool and
+    // "New suggestions" brings the next backup of that slot. When a slot has nothing left, the tile stays
+    // empty and invites you to choose yourself. Deselected tools never come back.
+    const Q_SLOTS = [
+      { c:['Compass'], b:100 }, { c:['myHSG'], b:99 }, { c:['Canvas'], b:98 },
+      { c:['Room Booking'], b:60, n:['campus'] },
+      { c:['Drucker'], b:59, n:['campus'] },
+      { c:['Mensa'], b:58, n:['campus'], ph:['in'] },
+      { c:['Ecoreps', 'StudyGroups', 'Retrievo', 'Brian Midterms'], b:56, n:['learn', 'exam'], ph:['assess', 'bach'] },
+      { c:['ready', 'StudyGroups', 'Retrievo', 'Brian Midterms'], b:55, n:['learn', 'exam'], ph:['assess', 'bach'] },
+      { c:['UniClubs'], b:50, n:['comm'], ph:['in'] },
+      { c:['Consensus', 'SciSpace', 'Swisscovery'], b:40, n:['research'], ph:['thesis', 'master'] },
+      { c:['Career & Corporate Services'], b:30, n:['career'], ph:['master'] }
+    ];
+    let quiz = null;   // { step, phase, needs:[], slots, sug, keep, no }
     const isDesktop = () => window.matchMedia('(min-width: 901px)').matches;
+    function slotNext(sl, used){ return sl.c.find(n => TOOLS.has(n) && !quiz.no.has(n) && !used.includes(n)) || null; }
     function quizSuggest(){
-      const out = [], add = n => { if(TOOLS.has(n) && !out.includes(n)) out.push(n); };
-      Q_TOOLS.core.forEach(add);
-      const lists = [Q_TOOLS[quiz.phase] || [], ...quiz.needs.map(k => Q_TOOLS[k] || [])];
-      for(let i = 0; i < 4; i++) lists.forEach(l => { if(l[i]) add(l[i]); });
+      quiz.no = quiz.no || new Set();
+      const score = sl => sl.b + ((sl.n || []).some(k => quiz.needs.includes(k)) ? 30 : 0) + ((sl.ph || []).includes(quiz.phase) ? 20 : 0);
       const own = quick.filter(n => TOOLS.get(n) && TOOLS.get(n).custom);
-      const room = Math.max(0, layout.tiles - Math.min(own.length, 2));
-      const pick = out.slice(0, room);
-      [...QUICK_DEFAULT, ...QUICK_MORE].forEach(n => { if(pick.length < room && TOOLS.has(n) && !pick.includes(n)) pick.push(n); });
-      own.slice(0, layout.tiles - pick.length).forEach(n => pick.push(n));
-      return pick;
-    }
-    // Further candidates for deselected tiles: the rest of the matching lists first, then the usual defaults.
-    function quizMore(){
-      const lists = [Q_TOOLS[quiz.phase] || [], ...quiz.needs.map(k => Q_TOOLS[k] || [])], out = [];
-      const add = n => { if(TOOLS.has(n) && !TOOLS.get(n).custom && !out.includes(n)) out.push(n); };
-      for(let i = 0; i < 6; i++) lists.forEach(l => { if(l[i]) add(l[i]); });
-      [...QUICK_DEFAULT, ...QUICK_MORE, ...TOOLS.keys()].forEach(add);
-      return out.filter(n => !quiz.sug.includes(n) && !quiz.no.has(n));
+      const room = Math.max(3, layout.tiles - Math.min(own.length, 2));
+      const order = Q_SLOTS.map((sl, i) => ({ sl, s:score(sl) - i / 100 })).sort((x, y) => y.s - x.s).slice(0, room).map(x => x.sl);
+      const used = []; quiz.slots = order.map(sl => { const cur = slotNext(sl, used); if(cur) used.push(cur); return { sl, cur }; });
+      return quiz.slots.map(x => x.cur);
     }
     function quizRefill(){
-      const pool = quizMore();
-      quiz.sug = quiz.sug.map(n => { if(quiz.keep.has(n)) return n; quiz.no.add(n); const r = pool.shift(); if(r){ quiz.keep.add(r); return r; } return n; });
+      quiz.slots.forEach((x, i) => {
+        if(!x.cur || quiz.keep.has(x.cur)) return;
+        quiz.no.add(x.cur);
+        const used = quiz.slots.map(y => y.cur).filter(Boolean);
+        x.cur = slotNext(x.sl, used); if(x.cur) quiz.keep.add(x.cur);
+      });
+      quiz.sug = quiz.slots.map(x => x.cur);
     }
     function opt(o, on, multi){ return `<button type="button" class="d2-qopt${on ? ' on' : ''}" ${multi ? `aria-pressed="${on}"` : `role="radio" aria-checked="${on}"`} data-qopt="${o.k}"><span class="d2-ico">${IC[o.ic]}</span><b ${tx(o.de, o.en)}></b>${multi ? '<span class="d2-qcheck" aria-hidden="true"></span>' : ''}</button>`; }
     function renderQuiz(){
@@ -6228,12 +6231,12 @@ SOFTWARE.`;
           </div>
           <div class="d2-qfoot"><span></span><span class="d2-qbtns"><button type="button" class="d2-btn" data-qdone ${tx('Fertig', 'Done')}></button></span></div>`;
       } else {
-        if(!quiz.sug){ quiz.sug = quizSuggest(); quiz.keep = new Set(quiz.sug); quiz.no = new Set(); }
-        const off = quiz.sug.filter(n => !quiz.keep.has(n)).length;
+        if(!quiz.sug){ quiz.no = quiz.no || new Set(); quiz.sug = quizSuggest(); quiz.keep = new Set(quiz.sug.filter(Boolean)); }
+        const off = quiz.sug.filter(n => n && !quiz.keep.has(n)).length, empty = quiz.sug.filter(n => !n).length;
         html = `<p class="d2-qq" ${tx('Dein Vorschlag. Behalte, was du magst:', 'Your suggestion. Keep what you like:')}></p>
-          <div class="d2-qprev">${quiz.sug.map((n, i) => { const it = TOOLS.get(n), on = quiz.keep.has(n);
+          <div class="d2-qprev">${quiz.sug.map((n, i) => { if(!n) return `<div class="d2-qp empty"><button type="button" class="d2-qself big" data-qself="${i}">${IC.plus}<span ${tx('Selbst wählen', 'Choose your own')}></span></button></div>`; const it = TOOLS.get(n), on = quiz.keep.has(n);
             return `<div class="d2-qp${on ? ' on' : ' off'}" role="checkbox" tabindex="0" aria-checked="${on}" data-qp="${i}"><span class="d2-qcheck" aria-hidden="true"></span><span class="d2-ico">${icon(it)}</span><b ${nm(it)}></b>${on ? '' : `<button type="button" class="d2-qself" data-qself="${i}">${IC.plus}<span ${tx('Selbst wählen', 'Choose')}></span></button>`}</div>`; }).join('')}</div>
-          <p class="d2-qnote" ${off ? tx(`${off} abgewählt. Lass dir Neues vorschlagen oder wähle selbst.`, `${off} deselected. Get new suggestions or choose yourself.`) : tx('Tippe eine Kachel an, um sie abzuwählen. Du kannst danach jede Kachel tauschen oder verschieben.', 'Tap a tile to deselect it. You can still swap or move every tile afterwards.')}></p>
+          <p class="d2-qnote" ${!off && empty ? tx('Für leere Kacheln haben wir keinen weiteren Vorschlag. Wähle selbst etwas aus, sonst füllen wir sie mit weiteren Tools.', 'We have no further suggestion for empty tiles. Choose something yourself, otherwise we fill them with other tools.') : off ? tx(`${off} abgewählt. Lass dir Neues vorschlagen oder wähle selbst.`, `${off} deselected. Get new suggestions or choose yourself.`) : tx('Tippe eine Kachel an, um sie abzuwählen. Du kannst danach jede Kachel tauschen oder verschieben.', 'Tap a tile to deselect it. You can still swap or move every tile afterwards.')}></p>
           <div class="d2-qfoot">${skip}<span class="d2-qbtns">${back}${off ? `<button type="button" class="d2-btn ghost" data-qrefill>${IC.swap}<span ${tx('Neue Vorschläge', 'New suggestions')}></span></button>` : ''}<button type="button" class="d2-btn" data-qapply ${tx('Übernehmen', 'Apply')}></button></span></div>`;
       }
       box.innerHTML = html; applyLang(lang);
@@ -6253,11 +6256,13 @@ SOFTWARE.`;
       const self = e.target.closest('[data-qself]');
       if(self){ openQuizPick(+self.dataset.qself); return; }
       const tp = e.target.closest('[data-qp]');
-      if(tp && quiz.step === 3){ const n = quiz.sug[+tp.dataset.qp]; if(quiz.keep.has(n)) quiz.keep.delete(n); else quiz.keep.add(n); renderQuiz(); return; }
+      if(tp && quiz.step === 3){ const n = quiz.sug[+tp.dataset.qp]; if(!n) return; if(quiz.keep.has(n)) quiz.keep.delete(n); else quiz.keep.add(n); renderQuiz(); return; }
       if(e.target.closest('[data-qrefill]')){ quizRefill(); trackEvent('quiz-refill'); renderQuiz(); return; }
       if(e.target.closest('[data-qapply]')){
         if(quiz.sug.some(n => !quiz.keep.has(n))) quizRefill();
-        const sug = quiz.sug.filter(n => quiz.keep.has(n)); quick = sug.concat(quick.filter(n => !sug.includes(n))).slice(0, Math.max(layout.tiles, 8)); fillQuick(); store.set(QUICK_KEY, quick);
+        const sug = quiz.sug.filter(n => n && quiz.keep.has(n)), ok = n => TOOLS.has(n) && !sug.includes(n) && !quiz.no.has(n);
+        quick = sug.concat(quick.filter(n => ok(n) && TOOLS.get(n).custom)); [...Q_SLOTS.flatMap(x => x.c), ...QUICK_DEFAULT, ...QUICK_MORE, ...TOOLS.keys()].forEach(n => { if(quick.length < layout.tiles && ok(n) && !quick.includes(n)) quick.push(n); });
+        quick = quick.slice(0, Math.max(layout.tiles, 8)); fillQuick(); store.set(QUICK_KEY, quick);
         trackEvent('quiz-apply-' + quiz.phase); quiz.step = 4; renderQuick(); renderQuiz();
         return;
       }
