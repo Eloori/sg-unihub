@@ -841,6 +841,12 @@
   .nl-form button:disabled{opacity:.6; cursor:default;}
   .nl-hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0;}
   .nl-msg{flex-basis:100%; margin:0; font-size:.82rem; color:var(--text-2); min-height:1em;}
+  .cfx-on{ background:#059669 !important; border-color:#059669 !important; color:#fff !important; animation:cfxPop .45s cubic-bezier(.3,1.6,.5,1); justify-content:center; }
+  .cfx-on .cfx-tick{ width:16px; height:16px; flex:none; } .cfx-on .cfx-tick path{ stroke-dasharray:24; stroke-dashoffset:24; animation:cfxDraw .35s .08s ease-out forwards; }
+  @keyframes cfxPop{ 0%{ transform:scale(1); } 35%{ transform:scale(.92); } 70%{ transform:scale(1.06); } 100%{ transform:scale(1); } }
+  @keyframes cfxDraw{ to{ stroke-dashoffset:0; } }
+  .cfx-field{ animation:cfxField 1.2s ease-out; } @keyframes cfxField{ 0%{ box-shadow:0 0 0 0 rgba(5,150,105,.55); border-color:#059669; } 100%{ box-shadow:0 0 0 10px rgba(5,150,105,0); } }
+  @media (prefers-reduced-motion:reduce){ .cfx-on, .cfx-field, .cfx-on .cfx-tick path{ animation:none; stroke-dashoffset:0; } }
   .nl-msg.ok{color:#1f7a4d;} .nl-msg.err{color:#b42318;}
   :root[data-theme="dark"] .nl-msg.ok{color:#5fd3a0;}
   .nl-x{all:unset; cursor:pointer; position:absolute; top:.6rem; right:.6rem; width:28px; height:28px; border-radius:8px;
@@ -3835,6 +3841,20 @@
     clearTimeout(copyToastTimer);
     copyToastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
   }
+  // copy feedback: the button turns green with a tick and "Kopiert" for a moment, the copied field flashes
+  window.copiedFx = function(btn, field){
+    try{
+      const en = (document.documentElement.lang || '').startsWith('en');
+      if(btn){
+        if(!btn._cfx){ btn._cfx = btn.innerHTML; btn.style.minWidth = btn.offsetWidth + 'px'; }
+        btn.innerHTML = '<svg class="cfx-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + (en ? 'Copied!' : 'Kopiert!') + '</span>';
+        btn.classList.remove('cfx-on'); void btn.offsetWidth; btn.classList.add('cfx-on');
+        clearTimeout(btn._cfxT); btn._cfxT = setTimeout(() => { btn.classList.remove('cfx-on'); btn.innerHTML = btn._cfx; btn._cfx = null; btn.style.minWidth = ''; }, 1800);
+      }
+      if(field){ field.classList.remove('cfx-field'); void field.offsetWidth; field.classList.add('cfx-field'); try{ field.select(); field.setSelectionRange(0, 0); }catch(e){} }
+      if(navigator.vibrate) navigator.vibrate(12);
+    }catch(e){}
+  };
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-promo-code]');
     if(!el || !navigator.clipboard || !navigator.clipboard.writeText) return;
@@ -6458,7 +6478,7 @@ SOFTWARE.`;
     }));
     $('d2CalApple').addEventListener('click', () => calNote('Wähle im Apple-Dialog bei «Automatisch aktualisieren» «Alle 5 Minuten» oder «Jede Stunde», sonst aktualisiert Apple nur einmal pro Woche.', 'In the Apple dialog, set «Auto-refresh» to «Every 5 minutes» or «Every hour», otherwise Apple only refreshes once a week.'));
     $('d2CalCopy').addEventListener('click', () => { const v = calSub(); if(!v) return; const u = subUrl(v, 'https');
-      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => calNote('Link kopiert. In Outlook: Kalender hinzufügen, Aus dem Internet.', 'Link copied. In Outlook: Add calendar, From the internet.')).catch(() => window.prompt('Link', u)); });
+      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => (window.copiedFx($('d2CalCopy')), calNote('Link kopiert. In Outlook: Kalender hinzufügen, Aus dem Internet.', 'Link copied. In Outlook: Add calendar, From the internet.'))).catch(() => window.prompt('Link', u)); });
     $('d2CalDelete').addEventListener('click', () => {
       const v = calSub(); if(!v) return;
       if(!window.confirm(L() === 'en' ? 'Delete your subscription? Your calendar will stop showing these deadlines. Your deadlines here stay.' : 'Abo löschen? Dein Kalender zeigt diese Fristen dann nicht mehr an. Hier auf sg/unihub bleiben sie erhalten.')) return;
@@ -8444,7 +8464,7 @@ SOFTWARE.`;
         try{ document.execCommand('copy') ? res() : rej(); }catch(e){ rej(e); } ta.remove(); });
     }
     $('d2SyncCopy').addEventListener('click', () => { const b = $('d2SyncCopy');
-      copyText(syncLink()).then(() => { b.classList.add('ok'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('ok'), 2000); })
+      copyText(syncLink()).then(() => window.copiedFx(b))
         .catch(() => syncFail('Kopieren hat nicht geklappt. Scanne stattdessen den QR-Code.', "Copying didn't work. Scan the QR code instead."));
       trackEvent('sync-copy-link'); });
     // scan a sync QR code with the camera (BarcodeDetector where available, else jsQR loaded on demand)
@@ -8761,8 +8781,8 @@ SOFTWARE.`;
     $('lpFrInvClose').addEventListener('click', closeInvite);
     $('lpFrInvModal').addEventListener('click', e => { if(e.target === $('lpFrInvModal')) closeInvite(); });
     $('lpFrCopy').addEventListener('click', async () => {
-      try{ await navigator.clipboard.writeText(frLink()); }catch(e){ $('lpFrLink').select(); try{ document.execCommand('copy'); }catch(x){} }
-      trackEvent('friends-invite-copy'); toast('Link kopiert. Schick ihn deinen Freunden.', 'Link copied. Send it to your friends.');
+      let ok = true; try{ await navigator.clipboard.writeText(frLink()); }catch(e){ $('lpFrLink').select(); try{ ok = document.execCommand('copy'); }catch(x){ ok = false; } }
+      if(ok) window.copiedFx($('lpFrCopy'), $('lpFrLink')); trackEvent('friends-invite-copy');
     });
     $('lpFrShare').addEventListener('click', async () => { try{ await navigator.share({ title:'sg/unihub', text:inviteText(), url:frLink() }); trackEvent('friends-invite-share'); }catch(e){} });
     $('lpFrLink').addEventListener('focus', () => $('lpFrLink').select());

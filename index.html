@@ -841,6 +841,12 @@
   .nl-form button:disabled{opacity:.6; cursor:default;}
   .nl-hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0;}
   .nl-msg{flex-basis:100%; margin:0; font-size:.82rem; color:var(--text-2); min-height:1em;}
+  .cfx-on{ background:#059669 !important; border-color:#059669 !important; color:#fff !important; animation:cfxPop .45s cubic-bezier(.3,1.6,.5,1); justify-content:center; }
+  .cfx-on .cfx-tick{ width:16px; height:16px; flex:none; } .cfx-on .cfx-tick path{ stroke-dasharray:24; stroke-dashoffset:24; animation:cfxDraw .35s .08s ease-out forwards; }
+  @keyframes cfxPop{ 0%{ transform:scale(1); } 35%{ transform:scale(.92); } 70%{ transform:scale(1.06); } 100%{ transform:scale(1); } }
+  @keyframes cfxDraw{ to{ stroke-dashoffset:0; } }
+  .cfx-field{ animation:cfxField 1.2s ease-out; } @keyframes cfxField{ 0%{ box-shadow:0 0 0 0 rgba(5,150,105,.55); border-color:#059669; } 100%{ box-shadow:0 0 0 10px rgba(5,150,105,0); } }
+  @media (prefers-reduced-motion:reduce){ .cfx-on, .cfx-field, .cfx-on .cfx-tick path{ animation:none; stroke-dashoffset:0; } }
   .nl-msg.ok{color:#1f7a4d;} .nl-msg.err{color:#b42318;}
   :root[data-theme="dark"] .nl-msg.ok{color:#5fd3a0;}
   .nl-x{all:unset; cursor:pointer; position:absolute; top:.6rem; right:.6rem; width:28px; height:28px; border-radius:8px;
@@ -2309,7 +2315,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.4.4): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.4.5): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -2729,7 +2735,7 @@
         <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.4.4</p>
+      <p class="credit">Eloori Interactive · v1.4.5</p>
     </div>
   </footer>
 
@@ -3083,6 +3089,20 @@
     clearTimeout(copyToastTimer);
     copyToastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
   }
+  // copy feedback: the button turns green with a tick and "Kopiert" for a moment, the copied field flashes
+  window.copiedFx = function(btn, field){
+    try{
+      const en = (document.documentElement.lang || '').startsWith('en');
+      if(btn){
+        if(!btn._cfx){ btn._cfx = btn.innerHTML; btn.style.minWidth = btn.offsetWidth + 'px'; }
+        btn.innerHTML = '<svg class="cfx-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + (en ? 'Copied!' : 'Kopiert!') + '</span>';
+        btn.classList.remove('cfx-on'); void btn.offsetWidth; btn.classList.add('cfx-on');
+        clearTimeout(btn._cfxT); btn._cfxT = setTimeout(() => { btn.classList.remove('cfx-on'); btn.innerHTML = btn._cfx; btn._cfx = null; btn.style.minWidth = ''; }, 1800);
+      }
+      if(field){ field.classList.remove('cfx-field'); void field.offsetWidth; field.classList.add('cfx-field'); try{ field.select(); field.setSelectionRange(0, 0); }catch(e){} }
+      if(navigator.vibrate) navigator.vibrate(12);
+    }catch(e){}
+  };
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-promo-code]');
     if(!el || !navigator.clipboard || !navigator.clipboard.writeText) return;
@@ -5706,7 +5726,7 @@ SOFTWARE.`;
     }));
     $('d2CalApple').addEventListener('click', () => calNote('Wähle im Apple-Dialog bei «Automatisch aktualisieren» «Alle 5 Minuten» oder «Jede Stunde», sonst aktualisiert Apple nur einmal pro Woche.', 'In the Apple dialog, set «Auto-refresh» to «Every 5 minutes» or «Every hour», otherwise Apple only refreshes once a week.'));
     $('d2CalCopy').addEventListener('click', () => { const v = calSub(); if(!v) return; const u = subUrl(v, 'https');
-      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => calNote('Link kopiert. In Outlook: Kalender hinzufügen, Aus dem Internet.', 'Link copied. In Outlook: Add calendar, From the internet.')).catch(() => window.prompt('Link', u)); });
+      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => (window.copiedFx($('d2CalCopy')), calNote('Link kopiert. In Outlook: Kalender hinzufügen, Aus dem Internet.', 'Link copied. In Outlook: Add calendar, From the internet.'))).catch(() => window.prompt('Link', u)); });
     $('d2CalDelete').addEventListener('click', () => {
       const v = calSub(); if(!v) return;
       if(!window.confirm(L() === 'en' ? 'Delete your subscription? Your calendar will stop showing these deadlines. Your deadlines here stay.' : 'Abo löschen? Dein Kalender zeigt diese Fristen dann nicht mehr an. Hier auf sg/unihub bleiben sie erhalten.')) return;
@@ -6592,7 +6612,7 @@ SOFTWARE.`;
         try{ document.execCommand('copy') ? res() : rej(); }catch(e){ rej(e); } ta.remove(); });
     }
     $('d2SyncCopy').addEventListener('click', () => { const b = $('d2SyncCopy');
-      copyText(syncLink()).then(() => { b.classList.add('ok'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('ok'), 2000); })
+      copyText(syncLink()).then(() => window.copiedFx(b))
         .catch(() => syncFail('Kopieren hat nicht geklappt. Scanne stattdessen den QR-Code.', "Copying didn't work. Scan the QR code instead."));
       trackEvent('sync-copy-link'); });
     // scan a sync QR code with the camera (BarcodeDetector where available, else jsQR loaded on demand)
