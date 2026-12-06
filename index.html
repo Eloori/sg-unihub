@@ -8733,8 +8733,11 @@ SOFTWARE.`;
     // ----- what you share -----
     function streakDays(){
       let fzd = []; try{ fzd = cp.fzd || []; }catch(e){}
-      const t = todayISO(), act = iso => HALVES.some(h => slotDone(iso, h)) || Object.values(((study.log || {})[iso]) || {}).some(m => m > 0) || fzd.includes(iso);
-      let i = act(t) ? 0 : 1, n = 0; while(n < 400 && act(addDays(t, -(i + n)))) n++; return n;
+      // a frozen day keeps the streak alive but does not count as a day
+      const t = todayISO(), real = iso => HALVES.some(h => slotDone(iso, h)) || Object.values(((study.log || {})[iso]) || {}).some(m => m > 0);
+      let i = real(t) ? 0 : 1, n = 0;
+      for(let k = 0; k < 400; k++){ const d = addDays(t, -(i + k)); if(real(d)) n++; else if(!fzd.includes(d)) break; }
+      return n;
     }
     // when you last studied: the exact time if known, else the evening of the last day with a ticked half day or timer minutes
     function lastStudied(){
