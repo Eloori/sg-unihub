@@ -1889,9 +1889,13 @@
   .lp-frw b{ font-size:1rem; font-variant-numeric:tabular-nums; }
   .lp-frdlg{ display:flex; flex-direction:column; gap:16px; max-width:480px; }
   .lp-frdlg.wide{ max-width:1120px; } .lp-frbody{ display:flex; flex-direction:column; gap:16px; flex:none; }
+  @media (min-width:821px){ .lp-frdlg.wide .lp-frplan{ min-height:540px; box-sizing:border-box; } }
   .lp-frdlg.wide .lp-frbody{ display:grid; grid-template-columns:minmax(0, 360px) minmax(0, 1fr); gap:22px; align-items:start; }
   .lp-frplan{ display:flex; flex-direction:column; gap:10px; min-width:0; border:1px solid var(--line); border-radius:16px; padding:14px; background:var(--bg); } .lp-frplan[hidden]{ display:none; }
   .lp-fph{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; } .lp-fph b{ font-size:.95rem; } .lp-fph small{ font-size:.74rem; color:var(--text-2); }
+  .lp-fphr{ display:inline-flex; align-items:center; gap:10px; } .lp-fpnav{ display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--surface); }
+  .lp-fpnav button{ border:0; background:none; width:28px; height:24px; font-size:1.05rem; line-height:1; color:var(--text-2); cursor:pointer; font-family:inherit; } .lp-fpnav button + button{ border-left:1px solid var(--line); } .lp-fpnav button:hover{ color:var(--text); background:var(--bg); }
+  .lp-fpcamp{ border-radius:12px; overflow:hidden; background:linear-gradient(#EEF4FA, #F7FAF3); aspect-ratio:688 / 496; } :root[data-theme="dark"] .lp-fpcamp{ background:#18202B; } .lp-fpcamp svg{ width:100%; height:100%; display:block; font-family:var(--font-body, Manrope, sans-serif); }
   .lp-fpleg{ display:flex; flex-wrap:wrap; gap:5px 12px; } .lp-fpleg span{ display:inline-flex; align-items:center; gap:5px; font-size:.72rem; font-weight:700; color:var(--text-2); } .lp-fpleg i{ width:8px; height:8px; border-radius:50%; background:var(--sc); }
   .lp-fpscroll{ max-height:min(540px, calc(100dvh - 300px)); overflow-y:auto; scrollbar-width:thin; margin-right:-6px; padding-right:6px; }
   .lp-fpg{ display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:4px; }
@@ -2077,8 +2081,9 @@
   .cp-side{ display:flex; flex-direction:column; gap:12px; overflow-y:auto; min-height:0; scrollbar-width:thin; }
   .cp-wallet{ background:#0F1A2B; color:#FFFFFF; border-radius:18px; padding:16px 18px; display:flex; flex-direction:column; gap:12px; }
   .cp-bal{ display:flex; align-items:center; gap:12px; } .cp-bal span{ display:flex; flex-direction:column; } .cp-bal b{ font-family:var(--font-display); font-size:2rem; line-height:1; } .cp-bal small{ color:#9FB2CC; font-size:.8rem; }
-  .cp-stats{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; } .cp-stats > div{ background:#1B2A40; border-radius:11px; padding:8px 10px; display:flex; flex-direction:column; gap:3px; min-width:0; }
-  .cp-stats small{ font-size:.68rem; color:#9FB2CC; } .cp-stats b{ font-size:.9rem; display:flex; align-items:center; gap:4px; white-space:nowrap; } .cp-stats .cp-flame svg{ width:15px; height:15px; } .cp-stats .cp-flame b{ display:none; }
+  .cp-stats{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; } .cp-stats > div, .cp-stats > .cp-fzt{ background:#1B2A40; border-radius:11px; padding:7px 8px; display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .cp-fzt{ border:0; color:inherit; font:inherit; text-align:left; cursor:pointer; position:relative; transition:background .15s; } .cp-fzt:hover{ background:#24385A; } .cp-fzt b{ color:#BAE6FD; } .cp-snow{ width:14px; height:14px; flex:none; } .cp-fzb{ font-size:.62rem; font-weight:800; color:#9FB2CC; display:inline-flex; align-items:center; gap:3px; } .cp-fzt:hover .cp-fzb{ color:#fff; }
+  .cp-stats small{ font-size:.62rem; color:#9FB2CC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .cp-stats b{ font-size:.82rem; display:flex; align-items:center; gap:4px; white-space:nowrap; } .cp-stats .cp-flame svg{ width:15px; height:15px; } .cp-stats .cp-flame b{ display:none; }
   .cp-card{ border:1px solid var(--line); border-radius:18px; padding:12px 16px 6px; display:flex; flex-direction:column; background:var(--surface); }
   .cp-share{ display:inline-grid; place-items:center; width:24px; height:24px; margin-left:6px; border:0; border-radius:50%; background:transparent; color:var(--text-2); cursor:pointer; vertical-align:middle; } .cp-share svg{ width:14px; height:14px; } .cp-share:hover{ background:var(--bg); color:var(--text); }
   .cp-row.sel .cp-share{ background:#E6F7EF; color:#047857; } :root[data-theme="dark"] .cp-row.sel .cp-share{ background:rgba(52,211,153,.16); color:#6EE7B7; }
@@ -2103,7 +2108,7 @@
   .cp-mapwrap{ align-self:start; }
   @media (min-width:901px){ .cp-side{ max-height:calc(100dvh - 190px); } }
   .cp-stats b{ white-space:normal; }
-  @media (max-width:640px){ .cp-row{ grid-template-columns:30px minmax(0, 1fr); row-gap:8px; } .cp-row .d2-btn.cp-buy, .cp-row .cp-lock, .cp-row .cp-max{ grid-column:2; justify-self:start; } .cp-stats{ grid-template-columns:repeat(3, minmax(0, 1fr)); } .cp-bal b{ font-size:1.7rem; } }
+  @media (max-width:640px){ .cp-row{ grid-template-columns:30px minmax(0, 1fr); row-gap:8px; } .cp-row .d2-btn.cp-buy, .cp-row .cp-lock, .cp-row .cp-max{ grid-column:2; justify-self:start; } .cp-stats{ grid-template-columns:repeat(2, minmax(0, 1fr)); } .cp-bal b{ font-size:1.7rem; } }
   
 
   .footer-social{ display:flex; gap:1rem; }
@@ -2894,7 +2899,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.1): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.2): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -3433,7 +3438,7 @@
         <label class="d2-fl"><span data-de="Dein Name" data-en="Your name"></span><input class="d2-input" id="lpFrName" maxlength="24" autocomplete="given-name" data-de-ph="z. B. Elija" data-en-ph="e.g. Alex"></label></div>
       <div class="lp-sec"><b data-de="Profilbild" data-en="Profile picture"></b><div class="lp-frfaces" id="lpFrFaces"></div></div>
       <div class="lp-sec"><b data-de="Farbe" data-en="Colour"></b><div class="lp-frcols" id="lpFrCols"></div></div>
-      <div class="lp-sec"><b data-de="Das sehen deine Freunde" data-en="What your friends see"></b>
+      <div class="lp-sec"><b data-de="Das sehen deine Freunde" data-en="What your friends see"></b><small class="lp-muted lp-block" data-de="Deinen Campus sehen deine Freunde immer. Er zeigt nur Gebäude, keine Lerndaten." data-en="Your friends always see your campus. It only shows buildings, no study data."></small>
         <div class="lp-donerow"><span><span data-de="Lernwoche und Serie" data-en="Study week and streak"></span><small class="lp-muted lp-block" data-de="Erledigte Halbtage, Lernzeit, Tage in Folge" data-en="Half days done, study time, days in a row"></small></span><button type="button" class="d2-switch" role="switch" aria-checked="false" data-frsh="wk" aria-label="Lernwoche"></button></div>
         <div class="lp-donerow"><span><span data-de="Zuletzt gelernt und Lernraum" data-en="Last studied and study room"></span><small class="lp-muted lp-block" data-de="Wann du zuletzt gelernt hast, ob du gerade im Lernraum bist" data-en="When you last studied, whether you are in the study room"></small></span><button type="button" class="d2-switch" role="switch" aria-checked="false" data-frsh="last" aria-label="Zuletzt gelernt"></button></div>
         <div class="lp-donerow"><span><span data-de="Fächer mit Lernzeit" data-en="Subjects with study time"></span><small class="lp-muted lp-block" data-de="Halbtage und Stunden pro Fach" data-en="Half days and hours per subject"></small></span><button type="button" class="d2-switch" role="switch" aria-checked="false" data-frsh="subj" aria-label="Fächer"></button></div>
@@ -3534,7 +3539,7 @@
         <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.5.1</p>
+      <p class="credit">Eloori Interactive · v1.5.2</p>
     </div>
   </footer>
 
@@ -8727,7 +8732,8 @@ SOFTWARE.`;
 
     // ----- what you share -----
     function streakDays(){
-      const t = todayISO(), act = iso => HALVES.some(h => slotDone(iso, h)) || Object.values(((study.log || {})[iso]) || {}).some(m => m > 0);
+      let fzd = []; try{ fzd = cp.fzd || []; }catch(e){}
+      const t = todayISO(), act = iso => HALVES.some(h => slotDone(iso, h)) || Object.values(((study.log || {})[iso]) || {}).some(m => m > 0) || fzd.includes(iso);
       let i = act(t) ? 0 : 1, n = 0; while(n < 400 && act(addDays(t, -(i + n)))) n++; return n;
     }
     // when you last studied: the exact time if known, else the evening of the last day with a ticked half day or timer minutes
@@ -8754,6 +8760,7 @@ SOFTWARE.`;
           days.push(HALVES.map(h => slot(iso, h).map(id => ix.get(id) || '').join('') + (slotDone(iso, h) ? '!' : '')).join('|').replace(/\|+$/, '')); }
         p.pl = { f, e:evOn() ? 1 : 0, s:subs.map(s => ({ n:String(s.n).slice(0, 40), c:s.c || 0, x:s.ex || '' })), d:days };
       }
+      try{ p.cp = { bl:Object.assign({}, cp.bl), dc:Object.assign({}, cp.deco) }; }catch(e){}
       // stay below the size limit: drop links first, then checklists
       if(p.ex && JSON.stringify(p).length > 7600) p.ex.forEach(e => { delete e.l; });
       if(p.ex && JSON.stringify(p).length > 7600) p.ex.forEach(e => { delete e.k; });
@@ -8860,12 +8867,72 @@ SOFTWARE.`;
       if(d && Array.isArray(d.ex) && d.ex.length) html += `<div class="lp-sec"><span class="lp-lab"><span ${tx('Nächste Prüfungen', 'Next exams')}></span></span>${(frExList = d.ex.filter(e => /^\d{4}-\d{2}-\d{2}$/.test(e.d) && e.d >= todayISO())).map((e, i) => { const k = daysTo(e.d), mine = me ? null : study.subjects.find(s => s.n.trim().toLowerCase() === String(e.n).trim().toLowerCase()); return `<div class="lp-frex${me ? '' : ' cp'}"><span class="lp-dot" style="background:${SC[Math.abs(+e.c || 0) % SC.length]}"></span><b>${esc(String(e.n).slice(0, 40))}</b><span>${esc(fmtDay(e.d, { day:'numeric', month:'short' }))}${e.tm ? ' · ' + esc(e.tm) : ''}</span><span class="lp-muted" ${tx(k === 0 ? 'heute' : `in ${k} ${k === 1 ? 'Tag' : 'Tagen'}`, k === 0 ? 'today' : `in ${k} day${k === 1 ? '' : 's'}`)}></span>${me ? '' : `<button type="button" class="lp-frcp" data-frcp="${i}" ${tx(mine ? 'Abgleichen' : 'Übernehmen', mine ? 'Update mine' : 'Copy')}></button>`}</div>`; }).join('')}</div>`;
       if(!html) html = `<p class="lp-muted" ${tx(f && f.lost ? 'Diese Person hat die Verbindung beendet oder ihren Link zurückgesetzt.' : me ? 'Du teilst gerade nichts ausser deinem Namen. Ändere das in den Einstellungen.' : 'Diese Person teilt gerade nichts ausser ihrem Namen.', f && f.lost ? 'This person ended the connection or reset their link.' : me ? 'You share nothing but your name right now. Change it in the settings.' : 'This person shares nothing but their name right now.')}></p>`;
       $('lpFrDet').innerHTML = html;
-      const pl = d && d.pl && Array.isArray(d.pl.d) && Array.isArray(d.pl.s) && /^\d{4}-\d{2}-\d{2}$/.test(d.pl.f) ? d.pl : null;
-      $('lpFrPlan').hidden = !pl; document.querySelector('#lpFrModal .lp-frdlg').classList.toggle('wide', !!pl);
-      if(pl) $('lpFrPlan').innerHTML = frPlanHTML(pl);
+      frPanel.d = d; frPanel.name = name; frPanel.view = 'campus'; renderFrPanel();
       $('lpFrRemove').dataset.de = me ? 'Einstellungen' : 'Aus Freundesliste entfernen'; $('lpFrRemove').dataset.en = me ? 'Settings' : 'Remove from friends';
       $('lpFrModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang);
     }
+    // ----- right panel in the friend view: their campus or their study plan, switched with two small arrows -----
+    const frPanel = { d:null, name:'', view:'campus' };
+    function frCampusOf(d){ const c = d && d.cp; if(!c || typeof c.bl !== 'object') return null;
+      const bl = {}, dc = {}; CPB.forEach(b => { const v = +c.bl[b.id] || 0; if(v > 0) bl[b.id] = Math.min(v, b.p.length); }); if(!bl.hg) bl.hg = 1;
+      DECO.forEach(x => { const v = +(c.dc || {})[x.id] || 0; if(v > 0) dc[x.id] = Math.min(v, x.spots.length); }); return { bl, dc }; }
+    function renderFrPanel(){
+      const d = frPanel.d, el = $('lpFrPlan'), en = L() === 'en';
+      const pl = d && d.pl && Array.isArray(d.pl.d) && Array.isArray(d.pl.s) && /^\d{4}-\d{2}-\d{2}$/.test(d.pl.f) ? d.pl : null, cpd = frCampusOf(d);
+      const views = [cpd && 'campus', pl && 'plan'].filter(Boolean);
+      frWalkStop(); el.hidden = !views.length; document.querySelector('#lpFrModal .lp-frdlg').classList.toggle('wide', !!views.length);
+      if(!views.length) return;
+      if(!views.includes(frPanel.view)) frPanel.view = views[0];
+      const v = frPanel.view, nb = cpd ? Object.keys(cpd.bl).length : 0;
+      const title = v === 'campus' ? tx('Campus', 'Campus') : tx('Lernplan', 'Study plan');
+      const sub = v === 'campus' ? tx(`${nb} ${nb === 1 ? 'Gebäude' : 'Gebäude'}`, `${nb} building${nb === 1 ? '' : 's'}`) : tx(pl.e ? 'pro Tag: Vormittag, Nachmittag, Abend' : 'pro Tag: Vormittag und Nachmittag', pl.e ? 'per day: morning, afternoon, evening' : 'per day: morning and afternoon');
+      const nav = views.length > 1 ? `<span class="lp-fpnav"><button type="button" data-fpv="-1" aria-label="${en ? 'Previous view' : 'Vorherige Ansicht'}">‹</button><button type="button" data-fpv="1" aria-label="${en ? 'Next view' : 'Nächste Ansicht'}">›</button></span>` : '';
+      el.innerHTML = `<div class="lp-fph"><b ${title}></b><span class="lp-fphr"><small ${sub}></small>${nav}</span></div>` + (v === 'campus' ? `<div class="lp-fpcamp"><svg viewBox="56 0 688 496" role="img" aria-label="Campus"></svg></div>` : frPlanHTML(pl));
+      applyLang(lang);
+      if(v === 'campus'){ const r = frCampusSvg(cpd), svg = el.querySelector('svg'); svg.innerHTML = r.svg; frWalkStart(svg, r.order, cpd.bl); }
+    }
+    function frCampusSvg(cpd){
+      const keep = cp; let r;
+      try{ cp = Object.assign({}, keep, { bl:cpd.bl, deco:cpd.dc }); r = campusSvg(); } finally { cp = keep; }
+      const doc = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${r.svg}</svg>`, 'image/svg+xml'), root = doc.documentElement;
+      root.querySelectorAll('.cp-plot, .cp-labels').forEach(n => n.remove());
+      root.querySelectorAll('[data-cp]').forEach(n => { n.removeAttribute('tabindex'); n.removeAttribute('role'); n.removeAttribute('data-cp'); });
+      return { svg:root.innerHTML, order:r.order };
+    }
+    // people walking on the friend's campus (same routes as on your own)
+    const fw = { list:[], raf:0, svg:null, order:[], spots:[], last:0 };
+    function frWalkStop(){ cancelAnimationFrame(fw.raf); fw.raf = 0; fw.list.forEach(w => w.el && w.el.remove()); fw.list = []; }
+    function frWalkStart(svg, order, bl){
+      frWalkStop(); fw.svg = svg; fw.order = order; fw.spots = CPB.filter(b => bl[b.id]).concat(EDGES);
+      const n = Math.min(10, 2 + CPB.filter(b => b.id !== 'hg' && bl[b.id]).length);
+      fw.list = [...Array(n)].map((_, i) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('opacity', '0');
+        g.innerHTML = `<ellipse cx="0" cy="1" rx="5.5" ry="2" fill="rgba(15,26,43,.2)"/><rect x="-4" y="-15" width="8" height="14" rx="4" fill="${WCOL[(i + 3) % WCOL.length]}"/><circle cx="0" cy="-19" r="4.4" fill="${['#F2C9A6', '#C68B5E', '#8D5A3B', '#F5D7B8'][i % 4]}"/>`;
+        return { i, el:g, at:fw.spots[Math.floor(Math.random() * fw.spots.length)], pts:null, seg:0, t:0, wait:Math.random() * 3 }; });
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){ fw.list.forEach(w => frPlace(w, w.at.way[0] || w.at.door, 1)); return; }
+      fw.last = performance.now(); fw.raf = requestAnimationFrame(frStep);
+    }
+    function frPlace(w, p, op){
+      const [sx, sy] = iso(p[0], p[1]), depth = p[0] + p[1];
+      let layer = -1; fw.order.forEach((b, i) => { if(b.x + b.w / 2 + b.y + b.d / 2 < depth) layer = i; });
+      const host = fw.svg.querySelector(`[data-cp-layer="${layer}"]`); if(host && w.el.parentNode !== host) host.appendChild(w.el);
+      w.el.setAttribute('transform', `translate(${sx.toFixed(1)},${sy.toFixed(1)})`); w.el.setAttribute('opacity', op.toFixed(2));
+    }
+    function frStep(ts){
+      const dt = Math.min(.1, (ts - fw.last) / 1000); fw.last = ts;
+      if(!fw.svg || !document.body.contains(fw.svg) || $('lpFrModal').hidden){ frWalkStop(); return; }
+      fw.list.forEach(w => {
+        if(w.wait > 0){ w.wait -= dt; if(w.wait <= 0){ const S = fw.spots.filter(x => x !== w.at), b = S[Math.floor(Math.random() * S.length)] || w.at; w.pts = route(w.at, b); w.to = b; w.seg = 0; w.t = 0; } else { if(w.el.parentNode) w.el.setAttribute('opacity', '0'); return; } }
+        const p0 = w.pts[w.seg], p1 = w.pts[w.seg + 1]; if(!p1){ w.at = w.to; w.wait = 1.5 + Math.random() * 5; return; }
+        const len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) || .01; w.t += dt * 1.1 / len;
+        if(w.t >= 1){ w.seg++; w.t = 0; return; }
+        const p = [p0[0] + (p1[0] - p0[0]) * w.t, p0[1] + (p1[1] - p0[1]) * w.t], first = w.seg === 0, last = w.seg === w.pts.length - 2;
+        frPlace(w, p, first ? Math.min(1, w.t * 3) : last ? Math.min(1, (1 - w.t) * 3) : 1);
+      });
+      fw.raf = requestAnimationFrame(frStep);
+    }
+    $('lpFrPlan').addEventListener('click', e => { const b = e.target.closest('[data-fpv]'); if(!b) return;
+      const d = frPanel.d, views = [frCampusOf(d) && 'campus', d && d.pl && 'plan'].filter(Boolean); if(views.length < 2) return;
+      frPanel.view = views[(views.indexOf(frPanel.view) + (+b.dataset.fpv) + views.length) % views.length]; renderFrPanel(); trackEvent('friends-view-' + frPanel.view); });
     function frPlanHTML(pl){
       const en = L() === 'en', t = todayISO(), loc = en ? 'en-GB' : 'de-CH', hs = pl.e ? HALVES : ['a', 'p'];
       const S = pl.s.map(s => ({ n:String(s.n || '?'), col:SC[Math.abs(+s.c || 0) % SC.length], x:/^\d{4}-\d{2}-\d{2}$/.test(s.x) ? s.x : '' }));
@@ -8884,8 +8951,7 @@ SOFTWARE.`;
         cells += `<div class="lp-fpd${iso < t ? ' past' : ''}${iso === t ? ' today' : ''}">${inner}</div>`;
       }
       const wd = (en ? ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] : ['Mo','Di','Mi','Do','Fr','Sa','So']).map(x => `<span class="lp-fpwd">${x}</span>`).join('');
-      return `<div class="lp-fph"><b ${tx('Lernplan', 'Study plan')}></b><small ${tx(pl.e ? 'pro Tag: Vormittag, Nachmittag, Abend' : 'pro Tag: Vormittag und Nachmittag', pl.e ? 'per day: morning, afternoon, evening' : 'per day: morning and afternoon')}></small></div>
-        <div class="lp-fpleg">${S.map(s => `<span style="--sc:${s.col}"><i></i>${esc(s.n)}</span>`).join('')}</div>
+      return `<div class="lp-fpleg">${S.map(s => `<span style="--sc:${s.col}"><i></i>${esc(s.n)}</span>`).join('')}</div>
         <div class="lp-fpscroll"><div class="lp-fpg">${wd}${cells}</div></div>`;
     }
     // ----- copy a friend's exam into your own subjects -----
@@ -8935,7 +9001,7 @@ SOFTWARE.`;
       toast(`${s.n} ist jetzt in deinen Fächern, mit Prüfung am ${fmtDay(e.d, { day:'numeric', month:'long' })}.`, `${s.n} is now in your subjects, exam on ${fmtDay(e.d, { day:'numeric', month:'long' })}.`);
     }
     $('lpFrDet').addEventListener('click', e => { const b = e.target.closest('[data-frcp]'); if(b) openFrCp(+b.dataset.frcp); });
-    function closeFriend(){ $('lpFrModal').hidden = true; document.body.style.overflow = ''; frOpen = null; }
+    function closeFriend(){ frWalkStop(); $('lpFrModal').hidden = true; document.body.style.overflow = ''; frOpen = null; }
     $('lpFrBody').addEventListener('click', e => { const b = e.target.closest('[data-fr]'); if(b){ openFriend(b.dataset.fr); trackEvent('friends-open'); } });
     $('lpFrClose').addEventListener('click', closeFriend);
     $('lpFrModal').addEventListener('click', e => { if(e.target === $('lpFrModal')) closeFriend(); if(e.target.closest('#lpFrRoom')) closeFriend(); });
@@ -9146,8 +9212,32 @@ SOFTWARE.`;
     function cpAdd(n){ cp.b += n; cp.tot += n; }
     // Daily credit, paid on your first visit of the day if you studied yesterday: café bonus (from a 3-day streak) and bank interest.
     // It waits quietly as a small "+N" on the campus button and a note in the campus dialog, nothing pops up.
+    // ---------- streak freezers: bought for 50 Batzen or earned every 5 streak days, max 2; used automatically on a day without studying ----------
+    const FZ_MAX = 2, FZ_PRICE = 50;
+    const SNOW = '<svg class="cp-snow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5M2.8 9.8l3.6.9-.9 3.6M21.2 9.8l-3.6.9.9 3.6"/></svg>';
+    function cpFreezeUse(){
+      const t = todayISO(), fzd = cp.fzd = cp.fzd || [], act = iso => HALVES.some(h => slotDone(iso, h)) || Object.values(((study.log || {})[iso]) || {}).some(m => m > 0) || fzd.includes(iso);
+      let k = 0; while(k < 30 && !act(addDays(t, -(k + 1)))) k++;
+      if(!k || k > (cp.fz || 0) || !act(addDays(t, -(k + 1)))) return 0;
+      for(let i = 1; i <= k; i++) fzd.push(addDays(t, -i)); cp.fzd = fzd.slice(-60); cp.fz -= k; trackEvent('campus-freeze-used');
+      return k;
+    }
+    function cpFreezeReward(){
+      const st = cpStreak(), m = Math.floor(st / 5) * 5;
+      if(m < (cp.fzMs || 0)) cp.fzMs = m;
+      if(m >= 5 && m > (cp.fzMs || 0)){ cp.fzMs = m; if((cp.fz || 0) < FZ_MAX){ cp.fz = (cp.fz || 0) + 1; saveCp(); return m; } saveCp(); }
+      return 0;
+    }
+    function cpBuyFreeze(){
+      if((cp.fz || 0) >= FZ_MAX){ toast(`Du hast schon ${FZ_MAX} Freezer, mehr geht nicht.`, `You already have ${FZ_MAX} freezers, that's the maximum.`); return; }
+      if(cp.b < FZ_PRICE){ toast(`Ein Freezer kostet ${FZ_PRICE} Batzen. Dir fehlen noch ${fmtB(FZ_PRICE - cp.b)}.`, `A freezer costs ${FZ_PRICE} Batzen. You need ${fmtB(FZ_PRICE - cp.b)} more.`); return; }
+      cp.b -= FZ_PRICE; cp.fz = (cp.fz || 0) + 1; saveCp(); trackEvent('campus-freeze-buy'); renderCampus(); renderCpBtn();
+      toast('Freezer gekauft. Lernst du einen Tag nicht, rettet er automatisch deine Serie.', 'Freezer bought. If you skip a day, it saves your streak automatically.');
+    }
     function cpMorning(){
       const t = todayISO(); if(cp.day === t) return; cp.day = t;
+      const used = cpFreezeUse(); if(used) setTimeout(() => toast(`Serie gerettet: ${used === 1 ? 'ein Freezer wurde' : used + ' Freezer wurden'} eingesetzt.`, `Streak saved: ${used === 1 ? 'one freezer was' : used + ' freezers were'} used.`), 800);
+      const got = cpFreezeReward(); if(got) setTimeout(() => toast(`${got} Tage Serie: ein Freezer geschenkt.`, `${got}-day streak: a free freezer.`), 1600);
       const y = new Date(); y.setHours(0, 0, 0, 0); y.setDate(y.getDate() - 1);
       const studied = Object.values(((study.log || {})[isoOf(y)]) || {}).some(m => m > 0);
       const st = cpStreak(); cp.maxSt = Math.max(cp.maxSt || 0, st);
@@ -9178,6 +9268,7 @@ SOFTWARE.`;
       // running total of this timer session, so the last receipt also shows earlier rounds
       let ses = null; if(tm){ const prev = tm.ses || { m:0, b:0 }; tm.ses = { m:prev.m + min, b:prev.b + total }; saveTm(); if(prev.m) ses = tm.ses; }
       cpReceipt({ ses, title:kind === 'round' ? (en ? 'Round complete' : 'Runde geschafft') : kind === 'exam' ? (en ? 'Past exam done' : 'Altklausur geschafft') : (en ? 'Study time saved' : 'Lernzeit gespeichert'), s, lines, total:n + bonus + daily });
+      try{ const got = cpFreezeReward(); if(got) setTimeout(() => toast(`${got} Tage Serie: ein Freezer geschenkt.`, `${got}-day streak: a free freezer.`), 2500); }catch(e){}
       renderCpBtn(); return n + bonus + daily;
     }
     function cpBreak(){ const v = cpVal('mensa'); if(!v) return; cpAdd(v); saveCp(); cpPop(v, L() === 'en' ? 'canteen: break taken' : 'Mensa: Pause gemacht'); renderCpBtn(); }
@@ -9360,7 +9451,7 @@ SOFTWARE.`;
       $('cpMap').innerHTML = svg;
       $('cpBal').innerHTML = `${COIN(34)}<span><b>${fmtB(cp.b)}</b><small>Batzen</small></span>`;
       const st = cpStreak();
-      $('cpStats').innerHTML = `<div><small ${tx('Fokus heute', 'Focus today')}></small><b>${cpTodayMin()} ${en ? 'min' : 'Min.'}</b></div><div><small ${tx('Serie', 'Streak')}></small><b>${flameHTML('sm')} ${st} ${en ? (st === 1 ? 'day' : 'days') : (st === 1 ? 'Tag' : 'Tage')}</b></div><div title="${en ? 'Paid tomorrow if you study today' : 'Kommt morgen, wenn du heute lernst'}"><small ${tx('Zins morgen', 'Interest tomorrow')}></small><b>${cpLv('bank') ? '+' + cpInterest() : '–'}</b></div>`;
+      $('cpStats').innerHTML = `<div><small ${tx('Fokus heute', 'Focus today')}></small><b>${cpTodayMin()} ${en ? 'min' : 'Min.'}</b></div><div><small ${tx('Serie', 'Streak')}></small><b>${flameHTML('sm')} ${st} ${en ? (st === 1 ? 'day' : 'days') : (st === 1 ? 'Tag' : 'Tage')}</b></div><div title="${en ? 'Paid tomorrow if you study today' : 'Kommt morgen, wenn du heute lernst'}"><small ${tx('Zins morgen', 'Interest tomorrow')}></small><b>${cpLv('bank') ? '+' + cpInterest() : '–'}</b></div><button type="button" class="cp-fzt" data-cp-fz title="${en ? `Saves your streak on a day without studying. ${FZ_PRICE} Batzen, max ${FZ_MAX}. Free every 5 streak days.` : `Rettet deine Serie an einem Tag ohne Lernen. ${FZ_PRICE} Batzen, max. ${FZ_MAX}. Alle 5 Tage Serie gratis.`}"><small>Freezer</small><b>${SNOW}${cp.fz || 0}/${FZ_MAX}</b><span class="cp-fzb">${(cp.fz || 0) >= FZ_MAX ? (en ? 'full' : 'voll') : `+ ${COIN(11)}${FZ_PRICE}`}</span></button>`;
       const ib = cpInbox();
       $('cpInbox').hidden = !ib;
       if(ib){ const nm = { cafe:['Café-Bonus', 'Café bonus'], bank:['Zinsen', 'Interest'] }, sum = ib.items.reduce((a, x) => a + x[1], 0);
@@ -9394,6 +9485,7 @@ SOFTWARE.`;
     }
     $('lpCampusModal').addEventListener('click', e => {
       if(e.target === $('lpCampusModal')){ closeCampus(); return; }
+      if(e.target.closest('[data-cp-fz]')){ cpBuyFreeze(); return; }
       if(e.target.closest('[data-cp-ibok]')){ if(cp.inb){ cp.inb.ok = true; cp.inb.seen = true; saveCp(); } renderCampus(); renderCpBtn(); return; }
       const sh = e.target.closest('[data-cp-share]'); if(sh){ cpShare(sh.dataset.cpShare); return; }
       const b = e.target.closest('[data-cp-buy]'); if(b){ cpBuy(b.dataset.cpBuy); return; }
