@@ -1777,7 +1777,11 @@
   .lp-tm-tw{ position:relative; display:inline-flex; justify-content:flex-end; }
   .lp-tm-skip{ position:absolute; right:-6px; top:50%; transform:translateY(-50%); display:none; white-space:nowrap; border:0; border-radius:10px; background:#34D399; color:#0B1F1C; font:inherit; font-size:.8rem; font-weight:800; padding:8px 12px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.25); }
   .lp-timer.brk .lp-tm-tw:hover .lp-tm-skip, .lp-timer.brk .lp-tm-tw:focus-within .lp-tm-skip, .lp-timer.brk .lp-tm-tw.show .lp-tm-skip{ display:block; }
-  .lp-timer.brk .lp-tm-tw{ cursor:pointer; }
+  .lp-timer.brk .lp-tm-tw{ cursor:pointer; } .lp-tm-brk{ background:#E8EEF6; color:#0F1A2B; } .lp-timer.brk .lp-tm-brk{ display:none !important; }
+  .lp-timer.free:not(.brk):not(.paused) .lp-tm-tw{ cursor:pointer; }
+  .lp-timer.free:not(.brk) .lp-tm-tw:hover .lp-tm-brk, .lp-timer.free:not(.brk) .lp-tm-tw.show .lp-tm-brk{ display:block; } .lp-timer .lp-tm-tw.menu .lp-tm-brk{ display:none !important; }
+  .lp-tm-bm{ position:absolute; right:-8px; bottom:calc(100% + 12px); display:flex; align-items:center; gap:4px; background:#0F1A2B; border:1px solid #2E4566; border-radius:14px; padding:6px 8px; box-shadow:0 12px 28px rgba(0,0,0,.35); white-space:nowrap; } .lp-tm-bm[hidden]{ display:none; }
+  .lp-tm-bm small{ font-size:.72rem; color:#9FB2CC; font-weight:700; padding:0 4px; } .lp-tm-bm button{ border:0; background:#1B2A40; color:#fff; font:inherit; font-size:.82rem; font-weight:800; min-width:34px; height:30px; border-radius:9px; cursor:pointer; } .lp-tm-bm button:hover{ background:#34D399; color:#0B1F1C; }
   @media (hover:hover){ .lp-tm-min{ opacity:0 !important; pointer-events:none; } .lp-timer:hover .lp-tm-min, .lp-timer:focus-within .lp-tm-min{ opacity:.85 !important; pointer-events:auto; } .lp-timer .lp-tm-min:hover{ opacity:1 !important; } }
   .lp-timer.mini{ padding:8px 14px; gap:8px; cursor:pointer; left:auto; }
   .lp-timer.mini > :not(.lp-dot):not(.lp-tm-time):not(.lp-tm-live):not(.lp-tm-tw){ display:none; } .lp-timer.mini .lp-tm-skip{ display:none !important; }
@@ -2899,7 +2903,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.2): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.3): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -3476,7 +3480,7 @@
     <span class="lp-dot"></span>
     <span class="lp-tm-t"><b id="lpTmSub"></b><small id="lpTmPh"></small></span>
     <span class="lp-tm-live" id="lpTmLive" hidden><i class="lp-tm-ld" aria-hidden="true"></i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg><b id="lpTmLiveN"></b></span>
-    <span class="lp-tm-tw"><span class="lp-tm-time" id="lpTmTime"></span><button type="button" class="lp-tm-skip" id="lpTmSkip" data-de="Pause überspringen" data-en="Skip break"></button></span>
+    <span class="lp-tm-tw"><span class="lp-tm-time" id="lpTmTime"></span><button type="button" class="lp-tm-skip" id="lpTmSkip" data-de="Pause überspringen" data-en="Skip break"></button><button type="button" class="lp-tm-skip lp-tm-brk" id="lpTmBrk" data-de="Pause machen" data-en="Take a break"></button><span class="lp-tm-bm" id="lpTmBm" hidden><small data-de="Pause für" data-en="Break for"></small><button type="button" data-brk="5">5</button><button type="button" data-brk="10">10</button><button type="button" data-brk="15">15</button><button type="button" data-brk="20">20</button><button type="button" data-brk="30">30</button><small data-de="Min." data-en="min"></small></span></span>
     <button type="button" class="lp-tmb" id="lpTmPause" aria-label="Pause">&#10073;&#10073;</button>
     <button type="button" class="lp-tmb" id="lpTmHide" aria-pressed="false" data-de-title="Zeit verbergen oder zeigen" data-en-title="Hide or show the time" aria-label="Zeit verbergen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg></button>
     <button type="button" class="lp-tmb" id="lpTmPip" data-de-title="Mini-Fenster über allen Tabs" data-en-title="Mini window above all tabs" aria-label="Mini-Fenster"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z"/></svg></button>
@@ -3539,7 +3543,7 @@
         <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.5.2</p>
+      <p class="credit">Eloori Interactive · v1.5.3</p>
     </div>
   </footer>
 
@@ -8175,7 +8179,7 @@ SOFTWARE.`;
       toast('Du bist schon auf einem anderen Gerät im Lernraum. Beende den Timer dort oder hier mit dem Stopp-Knopf unten rechts.', 'You are already in the study room on another device. Stop it there, or here with the stop button at the bottom right.'); }
 
     const now = () => Date.now();
-    const phaseLen = () => { if(!tm) return 0; if(tm.mode === 'exam') return (subj(tm.sid) || {}).du * 60000 || 0; const m = MODES[tm.mode]; return m ? (tm.phase === 'work' ? m[0] : m[1]) * 60000 : 0; };
+    const phaseLen = () => { if(!tm) return 0; if(tm.mode === 'exam') return (subj(tm.sid) || {}).du * 60000 || 0; if(tm.phase === 'break' && tm.brLen) return tm.brLen; const m = MODES[tm.mode]; return m ? (tm.phase === 'work' ? m[0] : m[1]) * 60000 : 0; };
     const elapsed = () => tm ? ((tm.paused ? tm.pauseAt : now()) - tm.start - tm.pausedMs) : 0;
     const fmtT = ms => { ms = Math.max(0, ms); const s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(x).padStart(2, '0'); };
     function logWork(ms){
@@ -8290,7 +8294,7 @@ SOFTWARE.`;
       if(!tm.paused && len && elapsed() >= len){
         if(tm.mode === 'exam'){ notify('Die Zeit für die Altklausur ist um.', 'Time is up for the past exam.'); const min = logWork(len); try{ cpEarn(min, 'exam'); }catch(e){} finishExam(min); return; }
         if(tm.phase === 'work'){ const mw = logWork(len); try{ cpEarn(mw, 'round'); }catch(e){} tm.lost = false; tm.phase = 'break'; notify(`Pause: ${MODES[tm.mode][1]} Minuten. Steh kurz auf.`, `Break: ${MODES[tm.mode][1]} minutes. Stand up for a moment.`); }
-        else { tm.phase = 'work'; try{ cpBreak(); }catch(e){} notify('Pause vorbei. Weiter geht es.', 'Break is over. Back to it.'); }
+        else { tm.phase = 'work'; delete tm.brLen; try{ cpBreak(); }catch(e){} notify('Pause vorbei. Weiter geht es.', 'Break is over. Back to it.'); }
         tm.start = now(); tm.pausedMs = 0; saveTm(); armEnd(); try{ cpTimerPush(); }catch(e){}
       }
       if(now() - beatAt > 60000 && !document.hidden){ beatAt = now(); room('beat'); }
@@ -8305,7 +8309,7 @@ SOFTWARE.`;
       if(!tm) return ['', ''];
       if(tm.paused) return ['Pausiert', 'Paused'];
       if(tm.mode === 'exam') return ['Altklausur', 'Past exam'];
-      if(tm.mode === 'free') return ['Lernzeit', 'Study time'];
+      if(tm.mode === 'free') return tm.phase === 'break' ? ['Pause', 'Break'] : ['Lernzeit', 'Study time'];
       return tm.phase === 'work' ? ['Lernen', 'Studying'] : ['Pause', 'Break'];
     }
     function renderRoomBtns(){
@@ -8318,7 +8322,7 @@ SOFTWARE.`;
       if(!tm){ el.hidden = true; document.title = baseTitle; if(pip){ try{ pip.close(); }catch(e){} } closeVp(); renderFz(); return; }
       const s = subj(tm.sid) || { n:'?', c:0 }, pl = phaseLabel(), t = timeLabel();
       el.hidden = false; el.style.setProperty('--sc', scol(s));
-      el.classList.toggle('brk', tm.phase === 'break'); el.classList.toggle('hid', !!tm.hide); el.classList.toggle('mini', !!tm.mini);
+      el.classList.toggle('brk', tm.phase === 'break'); el.classList.toggle('free', tm.mode === 'free'); el.classList.toggle('hid', !!tm.hide); el.classList.toggle('mini', !!tm.mini);
       $('lpTmSub').textContent = s.n; $('lpTmPh').dataset.de = pl[0]; $('lpTmPh').dataset.en = pl[1]; $('lpTmPh').textContent = L() === 'en' ? pl[1] : pl[0];
       $('lpTmTime').textContent = tm.hide ? '' : t;
       $('lpTmPause').classList.toggle('on', tm.paused); $('lpTmPause').setAttribute('aria-label', tm.paused ? 'Weiter' : 'Pause');
@@ -8344,7 +8348,18 @@ SOFTWARE.`;
     // skip the rest of a break: hover the time (touch: tap it), then the button
     function skipBreak(){ if(!tm || tm.phase !== 'break') return; tm.phase = 'work'; tm.start = now(); tm.pausedMs = 0; tm.paused = false; tm.lost = false; saveTm(); armEnd(); try{ cpTimerPush(); cpWake(); }catch(e){} renderTimer(); trackEvent('room-skip-break'); }
     $('lpTmSkip').addEventListener('click', e => { e.stopPropagation(); skipBreak(); });
-    document.querySelector('#lpTimer .lp-tm-tw').addEventListener('click', e => { if(!tm || tm.phase !== 'break' || tm.mini || e.target.closest('#lpTmSkip')) return; const w = e.currentTarget; w.classList.add('show'); clearTimeout(w._t); w._t = setTimeout(() => w.classList.remove('show'), 3500); });
+    // free mode: take a break of your own length (the time you studied so far is counted first)
+    function closeBrkMenu(){ $('lpTmBm').hidden = true; const w = document.querySelector('#lpTimer .lp-tm-tw'); if(w) w.classList.remove('menu', 'show'); }
+    function freeBreak(min){
+      if(!tm || tm.mode !== 'free' || tm.phase !== 'work') return;
+      if(tm.paused){ tm.pausedMs += now() - tm.pauseAt; tm.paused = false; }
+      const m = logWork(elapsed()); try{ cpEarn(m, 'free'); }catch(e){}
+      tm.phase = 'break'; tm.brLen = min * 60000; tm.start = now(); tm.pausedMs = 0; saveTm(); armEnd(); try{ cpTimerPush(); }catch(e){} closeBrkMenu(); renderTimer(); renderStudy(); trackEvent('room-free-break-' + min);
+    }
+    $('lpTmBrk').addEventListener('click', e => { e.stopPropagation(); const w = e.currentTarget.parentNode; w.classList.add('menu'); $('lpTmBm').hidden = false; });
+    $('lpTmBm').addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-brk]'); if(b) freeBreak(+b.dataset.brk); });
+    document.addEventListener('click', e => { if(!$('lpTmBm').hidden && !e.target.closest('#lpTmBm, #lpTmBrk')) closeBrkMenu(); });
+    document.querySelector('#lpTimer .lp-tm-tw').addEventListener('click', e => { if(!tm || !(tm.phase === 'break' || tm.mode === 'free') || tm.mini || e.target.closest('#lpTmSkip, #lpTmBrk, #lpTmBm')) return; const w = e.currentTarget; w.classList.add('show'); clearTimeout(w._t); w._t = setTimeout(() => w.classList.remove('show'), 3500); });
     $('lpTmHide').addEventListener('click', toggleHide);
     $('lpTmStop').addEventListener('click', stopTimer);
     // minimize: the bar shrinks to a small chip with the time; a tap on the chip brings it back
@@ -9263,7 +9278,7 @@ SOFTWARE.`;
       if(libX) lines.push([en ? `Library level ${cpLv('lib')} (+${lib} %)` : `Bibliothek Stufe ${cpLv('lib')} (+${lib} %)`, libX]);
       if(sportX) lines.push([en ? `Sports hall (+${sport} %)` : `Sporthalle (+${sport} %)`, sportX]);
       if(kind === 'round' && (!isTouch() || (tm && tm.focus))){ bonus += 5; lines.push([en ? 'Full round' : 'Ganze Runde', 5]); }
-      if(kind === 'free' && min >= 60){ const b = Math.floor(min / 60) * 5; bonus += b; lines.push([en ? `Free mode, ${Math.floor(min / 60)} h` : `Freier Modus, ${Math.floor(min / 60)} h`, b]); }
+      if(kind === 'free'){ const before = (tm && tm.fm) || 0, hrs = Math.floor((before + min) / 60) - Math.floor(before / 60); if(tm) tm.fm = before + min; if(hrs > 0){ const b = hrs * 5; bonus += b; lines.push([en ? `Free mode, hour ${Math.floor((before + min) / 60)}` : `Freier Modus, Stunde ${Math.floor((before + min) / 60)}`, b]); } }
       if(kind === 'exam'){ bonus += 5; lines.push([en ? 'Past exam done' : 'Altklausur geschafft', 5]); }
       const daily = cpDaily();
       cpAdd(n + bonus + daily); saveCp(); trackEvent('campus-earn-' + kind);
