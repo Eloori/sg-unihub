@@ -1802,7 +1802,8 @@
   .fz-todo{ position:absolute; right:28px; top:50%; transform:translateY(-50%); width:300px; max-height:62vh; display:flex; flex-direction:column; gap:10px; background:#0A0A0A; border:1px solid #1F1F1F; border-radius:18px; padding:16px; color:#D1D5DB; box-sizing:border-box; transition:opacity .8s; text-align:left; user-select:text; -webkit-user-select:text; } .fz-todo[hidden]{ display:none; }
   .fz.dim .fz-todo{ opacity:.35; } .fz.dim .fz-todo:hover, .fz.dim .fz-todo:focus-within{ opacity:1; }
   .fz-th{ display:flex; align-items:center; justify-content:space-between; gap:10px; } .fz-th b{ font-size:.95rem; color:#F3F4F6; } .fz-th span{ display:inline-flex; align-items:center; gap:6px; font-size:.74rem; font-weight:700; color:#9CA3AF; min-width:0; } .fz-th span i{ width:8px; height:8px; border-radius:50%; background:var(--sc); flex:none; }
-  .fz-tl{ display:flex; flex-direction:column; gap:2px; overflow-y:auto; min-height:0; scrollbar-width:thin; margin-right:-6px; padding-right:6px; }
+  .fz-tdone{ align-self:flex-start; border:0; background:none; color:#6B7280; font:inherit; font-size:.76rem; font-weight:700; padding:8px 4px 4px; cursor:pointer; } .fz-tdone:hover{ color:#D1D5DB; }
+  .fz-tl{ display:flex; flex-direction:column; gap:2px; overflow-y:auto; max-height:280px; min-height:0; scrollbar-width:thin; margin-right:-6px; padding-right:6px; }
   .fz-tl label{ display:flex; align-items:flex-start; gap:10px; padding:7px 4px; border-radius:9px; cursor:pointer; font-size:.86rem; line-height:1.35; } .fz-tl label:hover{ background:#141414; }
   .fz-tl input{ appearance:none; -webkit-appearance:none; width:17px; height:17px; border-radius:5px; border:1.5px solid #4B5563; margin:1px 0 0; flex:none; cursor:pointer; display:grid; place-items:center; } .fz-tl input:checked{ background:#34D399; border-color:#34D399; } .fz-tl input:checked::after{ content:''; width:4px; height:8px; border:solid #0B1F1C; border-width:0 2px 2px 0; transform:rotate(45deg) translate(-1px, -1px); }
   .fz-tl label.done span{ color:#6B7280; text-decoration:line-through; } .fz-tl p{ margin:4px 4px; font-size:.8rem; color:#6B7280; }
@@ -2920,7 +2921,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.5): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.6): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -3564,7 +3565,7 @@
         <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.5.5</p>
+      <p class="credit">Eloori Interactive · v1.5.6</p>
     </div>
   </footer>
 
@@ -8414,12 +8415,15 @@ SOFTWARE.`;
     // to-dos of the subject you study, next to the big clock (tick off, add new)
     function renderFzTodos(){
       const s = tm && subj(tm.sid), box = $('fzTodo'); if(!box) return; box.hidden = !s; if(!s) return;
-      const en = L() === 'en', list = s.todos || [], open = list.filter(x => !x.d), done = list.filter(x => x.d).slice(-4);
+      const en = L() === 'en', list = s.todos || [], open = list.filter(x => !x.d), done = list.filter(x => x.d).reverse();
+      const row = x => `<label class="${x.d ? 'done' : ''}"><input type="checkbox" data-fzt="${esc(x.id)}"${x.d ? ' checked' : ''}><span>${esc(x.t)}</span></label>`;
       box.style.setProperty('--sc', scol(s)); $('fzTodoS').innerHTML = `<i></i>${esc(s.n)}`;
-      $('fzTodoL').innerHTML = (open.length || done.length) ? [...open, ...done].map(x => `<label class="${x.d ? 'done' : ''}"><input type="checkbox" data-fzt="${esc(x.id)}"${x.d ? ' checked' : ''}><span>${esc(x.t)}</span></label>`).join('')
-        : `<p>${en ? 'No to-dos for this subject yet.' : 'Noch keine ToDos für dieses Fach.'}</p>`;
+      $('fzTodoL').innerHTML = (open.length ? open.map(row).join('') : `<p>${done.length ? (en ? 'All done for this subject.' : 'Alles erledigt für dieses Fach.') : (en ? 'No to-dos for this subject yet.' : 'Noch keine ToDos für dieses Fach.')}</p>`)
+        + (done.length ? `<button type="button" class="fz-tdone" data-fzdone>${fzShowDone ? '▾' : '▸'} ${done.length} ${en ? 'done' : 'erledigt'}</button>${fzShowDone ? done.map(row).join('') : ''}` : '');
       applyLang(lang);
     }
+    let fzShowDone = false;
+    $('fzTodoL').addEventListener('click', e => { if(e.target.closest('[data-fzdone]')){ fzShowDone = !fzShowDone; renderFzTodos(); } });
     $('fzTodoL').addEventListener('change', e => { const c = e.target.closest('[data-fzt]'), s = tm && subj(tm.sid); if(!c || !s) return; const x = (s.todos || []).find(t => String(t.id) === c.dataset.fzt); if(x){ x.d = c.checked; saveStudy(); setTimeout(() => { renderFzTodos(); renderStudy(); }, 350); } });
     $('fzTodoF').addEventListener('submit', e => { e.preventDefault(); const v = $('fzTodoIn').value.trim(), s = tm && subj(tm.sid); if(!v || !s) return; s.todos = s.todos || []; if(s.todos.length < 60) s.todos.push({ id:'t' + Date.now().toString(36), t:v.slice(0, 120), d:false }); $('fzTodoIn').value = ''; saveStudy(); renderFzTodos(); renderStudy(); trackEvent('room-fz-todo-add'); });
     $('fzTodo').addEventListener('keydown', e => e.stopPropagation());

@@ -1802,7 +1802,8 @@
   .fz-todo{ position:absolute; right:28px; top:50%; transform:translateY(-50%); width:300px; max-height:62vh; display:flex; flex-direction:column; gap:10px; background:#0A0A0A; border:1px solid #1F1F1F; border-radius:18px; padding:16px; color:#D1D5DB; box-sizing:border-box; transition:opacity .8s; text-align:left; user-select:text; -webkit-user-select:text; } .fz-todo[hidden]{ display:none; }
   .fz.dim .fz-todo{ opacity:.35; } .fz.dim .fz-todo:hover, .fz.dim .fz-todo:focus-within{ opacity:1; }
   .fz-th{ display:flex; align-items:center; justify-content:space-between; gap:10px; } .fz-th b{ font-size:.95rem; color:#F3F4F6; } .fz-th span{ display:inline-flex; align-items:center; gap:6px; font-size:.74rem; font-weight:700; color:#9CA3AF; min-width:0; } .fz-th span i{ width:8px; height:8px; border-radius:50%; background:var(--sc); flex:none; }
-  .fz-tl{ display:flex; flex-direction:column; gap:2px; overflow-y:auto; min-height:0; scrollbar-width:thin; margin-right:-6px; padding-right:6px; }
+  .fz-tdone{ align-self:flex-start; border:0; background:none; color:#6B7280; font:inherit; font-size:.76rem; font-weight:700; padding:8px 4px 4px; cursor:pointer; } .fz-tdone:hover{ color:#D1D5DB; }
+  .fz-tl{ display:flex; flex-direction:column; gap:2px; overflow-y:auto; max-height:280px; min-height:0; scrollbar-width:thin; margin-right:-6px; padding-right:6px; }
   .fz-tl label{ display:flex; align-items:flex-start; gap:10px; padding:7px 4px; border-radius:9px; cursor:pointer; font-size:.86rem; line-height:1.35; } .fz-tl label:hover{ background:#141414; }
   .fz-tl input{ appearance:none; -webkit-appearance:none; width:17px; height:17px; border-radius:5px; border:1.5px solid #4B5563; margin:1px 0 0; flex:none; cursor:pointer; display:grid; place-items:center; } .fz-tl input:checked{ background:#34D399; border-color:#34D399; } .fz-tl input:checked::after{ content:''; width:4px; height:8px; border:solid #0B1F1C; border-width:0 2px 2px 0; transform:rotate(45deg) translate(-1px, -1px); }
   .fz-tl label.done span{ color:#6B7280; text-decoration:line-through; } .fz-tl p{ margin:4px 4px; font-size:.8rem; color:#6B7280; }
@@ -8414,12 +8415,15 @@ SOFTWARE.`;
     // to-dos of the subject you study, next to the big clock (tick off, add new)
     function renderFzTodos(){
       const s = tm && subj(tm.sid), box = $('fzTodo'); if(!box) return; box.hidden = !s; if(!s) return;
-      const en = L() === 'en', list = s.todos || [], open = list.filter(x => !x.d), done = list.filter(x => x.d).slice(-4);
+      const en = L() === 'en', list = s.todos || [], open = list.filter(x => !x.d), done = list.filter(x => x.d).reverse();
+      const row = x => `<label class="${x.d ? 'done' : ''}"><input type="checkbox" data-fzt="${esc(x.id)}"${x.d ? ' checked' : ''}><span>${esc(x.t)}</span></label>`;
       box.style.setProperty('--sc', scol(s)); $('fzTodoS').innerHTML = `<i></i>${esc(s.n)}`;
-      $('fzTodoL').innerHTML = (open.length || done.length) ? [...open, ...done].map(x => `<label class="${x.d ? 'done' : ''}"><input type="checkbox" data-fzt="${esc(x.id)}"${x.d ? ' checked' : ''}><span>${esc(x.t)}</span></label>`).join('')
-        : `<p>${en ? 'No to-dos for this subject yet.' : 'Noch keine ToDos für dieses Fach.'}</p>`;
+      $('fzTodoL').innerHTML = (open.length ? open.map(row).join('') : `<p>${done.length ? (en ? 'All done for this subject.' : 'Alles erledigt für dieses Fach.') : (en ? 'No to-dos for this subject yet.' : 'Noch keine ToDos für dieses Fach.')}</p>`)
+        + (done.length ? `<button type="button" class="fz-tdone" data-fzdone>${fzShowDone ? '▾' : '▸'} ${done.length} ${en ? 'done' : 'erledigt'}</button>${fzShowDone ? done.map(row).join('') : ''}` : '');
       applyLang(lang);
     }
+    let fzShowDone = false;
+    $('fzTodoL').addEventListener('click', e => { if(e.target.closest('[data-fzdone]')){ fzShowDone = !fzShowDone; renderFzTodos(); } });
     $('fzTodoL').addEventListener('change', e => { const c = e.target.closest('[data-fzt]'), s = tm && subj(tm.sid); if(!c || !s) return; const x = (s.todos || []).find(t => String(t.id) === c.dataset.fzt); if(x){ x.d = c.checked; saveStudy(); setTimeout(() => { renderFzTodos(); renderStudy(); }, 350); } });
     $('fzTodoF').addEventListener('submit', e => { e.preventDefault(); const v = $('fzTodoIn').value.trim(), s = tm && subj(tm.sid); if(!v || !s) return; s.todos = s.todos || []; if(s.todos.length < 60) s.todos.push({ id:'t' + Date.now().toString(36), t:v.slice(0, 120), d:false }); $('fzTodoIn').value = ''; saveStudy(); renderFzTodos(); renderStudy(); trackEvent('room-fz-todo-add'); });
     $('fzTodo').addEventListener('keydown', e => e.stopPropagation());
