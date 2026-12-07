@@ -9312,6 +9312,8 @@ SOFTWARE.`;
     // ---------- focus mode on phones: keep the screen on, leaving the page for more than 10 s costs the round ----------
     async function cpWake(){ try{ if(tm && tm.focus && !tm.paused && 'wakeLock' in navigator && !wake && !document.hidden){ wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } }catch(e){ wake = null; } }
     function cpUnwake(){ try{ if(wake) wake.release(); }catch(e){} wake = null; }
+    // only the time away during the study phase counts: leaving the page when the round has ended (break) is fine
+    function awayInWork(){ if(!tm || !tm.awayAt) return 0; const len = phaseLen(), end = len ? tm.start + tm.pausedMs + len : Infinity; return Math.max(0, Math.min(Date.now(), end) - tm.awayAt); }
     let awayW = null, swReg = null;
     try{ if('serviceWorker' in navigator) navigator.serviceWorker.getRegistration().then(r => { swReg = r || null; }); }catch(e){}
     document.addEventListener('visibilitychange', () => {
@@ -9323,11 +9325,11 @@ SOFTWARE.`;
         try{ if(!awayW){ awayW = new Worker(URL.createObjectURL(new Blob(["let t;onmessage=e=>{clearTimeout(t);if(e.data>=0)t=setTimeout(()=>postMessage(1),e.data)}"], { type:'text/javascript' }))); awayW.onmessage = () => { if(document.hidden && tm && tm.awayAt) notify('Du bist noch im Lernraum. Komm in ein paar Sekunden zurück, sonst verfällt diese Runde.', 'You are still in the study room. Come back within a few seconds or this round is lost.'); }; } awayW.postMessage(2500); }catch(e){}
       } else {
         try{ if(awayW) awayW.postMessage(-1); }catch(e){}
-        if(tm.awayAt && Date.now() - tm.awayAt > 10000 && !tm.lost){ tm.lost = true; toast('Du warst länger als 10 Sekunden weg. Diese Runde bringt keine Batzen.', 'You were away for more than 10 seconds. This round earns no Batzen.'); }
+        if(tm.awayAt && awayInWork() > 10000 && !tm.lost){ tm.lost = true; toast('Du warst länger als 10 Sekunden weg. Diese Runde bringt keine Batzen.', 'You were away for more than 10 seconds. This round earns no Batzen.'); }
         tm.awayAt = 0; saveTm(); cpWake();
       }
     });
-    if(tm && tm.awayAt && Date.now() - tm.awayAt > 10000){ tm.lost = true; tm.awayAt = 0; saveTm(); }
+    if(tm && tm.awayAt && awayInWork() > 10000){ tm.lost = true; tm.awayAt = 0; saveTm(); }
 
     // ---------- the end of a phase also arrives as a push (phone locked, tab asleep) ----------
     async function cpTimerPush(){
