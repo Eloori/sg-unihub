@@ -2065,6 +2065,7 @@
   .cp-rl{ margin:12px 0 0; padding:10px 0; border-top:1.5px dashed #D9D2BE; border-bottom:1.5px dashed #D9D2BE; display:flex; flex-direction:column; gap:6px; }
   .cp-rl div, .cp-rtot{ display:flex; justify-content:space-between; gap:12px; align-items:baseline; font-size:.82rem; } .cp-rl span{ color:#3F4652; } .cp-rl b, .cp-rtot b{ font-family:var(--font-mono, ui-monospace, monospace); font-variant-numeric:tabular-nums; }
   .cp-rtot{ padding-top:10px; font-size:1rem; font-weight:800; } .cp-rtot b{ display:inline-flex; align-items:center; gap:6px; color:#047857; font-size:1.1rem; }
+  .cp-rf{ display:block; font-family:var(--font-mono, ui-monospace, monospace); font-size:.68rem; color:#8A8F98; margin-top:3px; }
   .cp-rses{ display:flex; justify-content:space-between; gap:12px; margin-top:6px; font-size:.76rem; color:#5B6472; } .cp-rses b{ font-family:var(--font-mono, ui-monospace, monospace); color:#101828; }
   .cp-rbal{ display:block; width:100%; margin-top:8px; border:0; background:none; padding:0; text-align:left; font:inherit; font-size:.74rem; color:#5B6472; cursor:pointer; } .cp-rbal b{ color:#101828; } .cp-rbal:hover span{ color:#047857; }
   @media (max-width:560px){ .cp-rcpt{ right:12px; left:12px; width:auto; bottom:148px; } }
@@ -8273,7 +8274,7 @@ SOFTWARE.`;
       audioInit();
       if(rmSel.notify && 'Notification' in window && Notification.permission === 'default'){ try{ Notification.requestPermission(); }catch(e){} }
       study.prefs = Object.assign({}, study.prefs || {}, { tm:rmSel.mode === 'exam' ? (study.prefs && study.prefs.tm) || 'p50' : rmSel.mode, tn:rmSel.notify, fm:rmSel.focus }); saveStudy();
-      tm = { sid:rmSel.sid, mode:rmSel.mode, phase:'work', start:now(), paused:false, pauseAt:0, pausedMs:0, hide:false, notify:rmSel.notify, focus:matchMedia('(pointer: coarse)').matches && rmSel.focus, rid:Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 8) };
+      tm = { sid:rmSel.sid, mode:rmSel.mode, phase:'work', s0:now(), start:now(), paused:false, pauseAt:0, pausedMs:0, hide:false, notify:rmSel.notify, focus:matchMedia('(pointer: coarse)').matches && rmSel.focus, rid:Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 8) };
       saveTm(); closeRoom(); trackEvent('room-start-' + tm.mode); startTick(); room('beat');
     });
 
@@ -8338,6 +8339,7 @@ SOFTWARE.`;
       if(tm.mode === 'exam'){ const min = logWork(elapsed()); try{ cpEarn(min, 'part'); }catch(e){} finishExam(min); return; }
       const min = tm.phase === 'work' ? logWork(elapsed()) : 0, sid = tm.sid;
       try{ cpEarn(min, tm.mode === 'free' ? 'free' : 'part'); }catch(e){}
+      try{ cpSessionReceipt(false); }catch(e){}
       room('leave'); tm = null; try{ cpUnwake(); cpTimerPush(); }catch(e){} saveTm(); clearInterval(tmTick); armEnd(); renderTimer(); renderStudy(); if(typeof scheduleFr === 'function') scheduleFr(1500);
       const t = todayISO(), h = ['a','p'].find(x => slot(t, x).includes(sid) && !slotDone(t, x)), s = subj(sid);
       const total = ((study.log || {})[t] || {})[sid] || 0;
@@ -8458,7 +8460,7 @@ SOFTWARE.`;
     // ---------- past-exam mode: self-check at the end ----------
     let exDone = null;
     function finishExam(min){
-      const s = subj(tm.sid); exDone = { sid:tm.sid, min, r:0 };
+      const s = subj(tm.sid); exDone = { sid:tm.sid, min, r:0 }; try{ cpSessionReceipt(true); }catch(e){}
       room('leave'); tm = null; saveTm(); clearInterval(tmTick); renderTimer(); try{ cpUnwake(); cpTimerPush(); }catch(e){}
       notify('Zeit ist um. Wie lief die Altklausur?', "Time's up. How did the past exam go?");
       $('lpExT').dataset.de = `Altklausur ${s ? s.n : ''}: wie lief es?`; $('lpExT').dataset.en = `Past exam ${s ? s.n : ''}: how did it go?`;
@@ -9219,10 +9221,10 @@ SOFTWARE.`;
         el.addEventListener('mouseenter', () => clearTimeout(el._t)); el.addEventListener('mouseleave', () => { el._t = setTimeout(() => el.classList.remove('on'), 4000); }); }
       const en = L() === 'en', tme = new Date().toLocaleTimeString(en ? 'en-GB' : 'de-CH', { hour:'2-digit', minute:'2-digit' });
       el.innerHTML = `<div class="cp-rh"><span class="cp-rk">${COIN(16)}<span>${en ? 'RECEIPT' : 'QUITTUNG'}</span></span><span class="cp-rt2">${tme}</span><button type="button" class="cp-rx" data-rcpt-x aria-label="${en ? 'Close' : 'Schliessen'}">×</button></div>
-        <b class="cp-rtt">${esc(r.title)}</b>${r.s ? `<span class="cp-rs" style="--sc:${scol(r.s)}"><i></i>${esc(r.s.n)}</span>` : ''}
+        <b class="cp-rtt">${esc(r.title)}</b>${r.s ? `<span class="cp-rs" style="--sc:${scol(r.s)}"><i></i>${esc(r.s.n)}</span>` : ''}${r.facts ? `<span class="cp-rf">${esc(r.facts)}</span>` : ''}
         <div class="cp-rl">${r.lines.map(([t, v]) => `<div><span>${esc(t)}</span><b>+${fmtB(v)}</b></div>`).join('')}</div>
         <div class="cp-rtot"><span>${en ? 'Total' : 'Total'}</span><b>${COIN(18)}+${fmtB(r.total)}</b></div>
-        ${r.ses ? `<div class="cp-rses"><span>${en ? `This session, ${r.ses.m} min in total` : `Diese Sitzung, total ${r.ses.m} Min.`}</span><b>+${fmtB(r.ses.b)}</b></div>` : ''}
+        ${r.lost ? `<div class="cp-rses"><span>${en ? `${r.lost} round${r.lost === 1 ? '' : 's'} without Batzen (left the page)` : `${r.lost} ${r.lost === 1 ? 'Runde' : 'Runden'} ohne Batzen (Seite verlassen)`}</span><b>0</b></div>` : ''}
         <button type="button" class="cp-rbal" data-rcpt-open>${en ? 'Balance' : 'Kontostand'} <b>${fmtB(cp.b)}</b> Batzen <span aria-hidden="true">→</span></button>`;
       const show = () => { el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 9000); };
       if(document.hidden){ const w = () => { if(document.hidden) return; document.removeEventListener('visibilitychange', w); show(); }; document.addEventListener('visibilitychange', w); } else show();
@@ -9271,7 +9273,7 @@ SOFTWARE.`;
     // kind: round (a full study phase), free (stopwatch), exam (past exam done), part (stopped early)
     function cpEarn(min, kind){
       if(!min || min < 1) return 0;
-      if(tm && tm.lost){ tm.lost = false; saveTm(); toast('Diese Runde bringt keine Batzen: du hast die Seite verlassen. Die Lernzeit zählt trotzdem.', 'No Batzen for this round: you left the page. Your study time still counts.'); return 0; }
+      if(tm && tm.lost){ tm.lost = false; cpRc().lost++; saveTm(); toast('Diese Runde bringt keine Batzen: du hast die Seite verlassen. Die Lernzeit zählt trotzdem.', 'No Batzen for this round: you left the page. Your study time still counts.'); return 0; }
       const en = L() === 'en', lib = cpVal('lib') || 0, isEx = kind === 'exam' || (tm && tm.mode === 'exam'), sport = isEx ? (cpVal('sport') || 0) : 0, pct = lib + sport;
       let n = Math.round(min * (1 + pct / 100)), bonus = 0;
       const libX = Math.round(min * lib / 100), sportX = n - min - libX, lines = [[en ? `Study time, ${min} min` : `Lernzeit, ${min} Min.`, min]];
@@ -9282,14 +9284,30 @@ SOFTWARE.`;
       if(kind === 'exam'){ bonus += 5; lines.push([en ? 'Past exam done' : 'Altklausur geschafft', 5]); }
       const daily = cpDaily();
       cpAdd(n + bonus + daily); saveCp(); trackEvent('campus-earn-' + kind);
-      const s = tm && subj(tm.sid), total = n + bonus + daily;
-      // running total of this timer session, so the last receipt also shows earlier rounds
-      let ses = null; if(tm){ const prev = tm.ses || { m:0, b:0 }; tm.ses = { m:prev.m + min, b:prev.b + total }; saveTm(); if(prev.m) ses = tm.ses; }
-      cpReceipt({ ses, title:kind === 'round' ? (en ? 'Round complete' : 'Runde geschafft') : kind === 'exam' ? (en ? 'Past exam done' : 'Altklausur geschafft') : (en ? 'Study time saved' : 'Lernzeit gespeichert'), s, lines, total:n + bonus + daily });
+      const total = n + bonus + daily;
+      // everything is credited right away, but the receipt comes once, when you stop: collect this session's parts
+      if(tm){ const rc = cpRc(); rc.min += min; rc.lib += libX; rc.sport += sportX; rc.total += total;
+        if(kind === 'round'){ rc.r++; if(bonus) rc.rb += bonus; } else if(kind === 'free') rc.fb += bonus; else if(kind === 'exam') rc.eb += bonus; saveTm(); }
+      else cpReceipt({ title:en ? 'Study time saved' : 'Lernzeit gespeichert', lines, total });
       try{ const got = cpFreezeReward(); if(got) setTimeout(() => toast(`${got} Tage Serie: ein Freezer geschenkt.`, `${got}-day streak: a free freezer.`), 2500); }catch(e){}
       renderCpBtn(); return n + bonus + daily;
     }
-    function cpBreak(){ const v = cpVal('mensa'); if(!v) return; cpAdd(v); saveCp(); cpPop(v, L() === 'en' ? 'canteen: break taken' : 'Mensa: Pause gemacht'); renderCpBtn(); }
+    function cpBreak(){ const rc = tm ? cpRc() : null; if(rc) rc.bk++; const v = cpVal('mensa'); if(!v){ if(tm) saveTm(); return; } cpAdd(v); saveCp(); if(rc){ rc.mb += v; rc.total += v; saveTm(); } else cpPop(v, L() === 'en' ? 'canteen: break taken' : 'Mensa: Pause gemacht'); renderCpBtn(); }
+    const cpRc = () => (tm.rc = Object.assign({ min:0, lib:0, sport:0, r:0, rb:0, fb:0, eb:0, bk:0, mb:0, lost:0, total:0 }, tm.rc || {}));
+    // the session receipt: shown when you stop the timer (or a past exam ends)
+    function cpSessionReceipt(exam){
+      if(!tm || !tm.rc || !(tm.rc.min || tm.rc.total)) return; const rc = tm.rc, en = L() === 'en', s = subj(tm.sid), L2 = [];
+      L2.push([en ? `Study time, ${fmtMin(rc.min)}` : `Lernzeit, ${fmtMin(rc.min).replace('min', 'Min.')}`, rc.min]);
+      if(rc.lib) L2.push([en ? `Library level ${cpLv('lib')} (+${cpVal('lib')} %)` : `Bibliothek Stufe ${cpLv('lib')} (+${cpVal('lib')} %)`, rc.lib]);
+      if(rc.sport) L2.push([en ? `Sports hall (+${cpVal('sport')} %)` : `Sporthalle (+${cpVal('sport')} %)`, rc.sport]);
+      if(rc.rb) L2.push([en ? `Full rounds, ${rc.rb / 5} × 5` : `Ganze Runden, ${rc.rb / 5} × 5`, rc.rb]);
+      if(rc.fb) L2.push([en ? `Free mode, ${rc.fb / 5} h × 5` : `Freier Modus, ${rc.fb / 5} h × 5`, rc.fb]);
+      if(rc.eb) L2.push([en ? 'Past exam done' : 'Altklausur geschafft', rc.eb]);
+      if(rc.mb) L2.push([en ? `Canteen, ${rc.bk} break${rc.bk === 1 ? '' : 's'} taken` : `Mensa, ${rc.bk} ${rc.bk === 1 ? 'Pause' : 'Pausen'} eingehalten`, rc.mb]);
+      const t0 = tm.s0 ? new Date(tm.s0) : null, hm = d => d.toLocaleTimeString(en ? 'en-GB' : 'de-CH', { hour:'2-digit', minute:'2-digit' });
+      const facts = [t0 ? `${hm(t0)} ${en ? 'to' : 'bis'} ${hm(new Date())}` : '', rc.r ? (en ? `${rc.r} round${rc.r === 1 ? '' : 's'}` : `${rc.r} ${rc.r === 1 ? 'Runde' : 'Runden'}`) : '', rc.bk ? (en ? `${rc.bk} break${rc.bk === 1 ? '' : 's'}` : `${rc.bk} ${rc.bk === 1 ? 'Pause' : 'Pausen'}`) : ''].filter(Boolean).join(' · ');
+      cpReceipt({ title:exam ? (en ? 'Past exam done' : 'Altklausur geschafft') : (en ? 'Session complete' : 'Lernsitzung beendet'), s, lines:L2, total:rc.total, facts, lost:rc.lost });
+    }
 
     // ---------- focus mode on phones: keep the screen on, leaving the page for more than 10 s costs the round ----------
     async function cpWake(){ try{ if(tm && tm.focus && !tm.paused && 'wakeLock' in navigator && !wake && !document.hidden){ wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } }catch(e){ wake = null; } }
