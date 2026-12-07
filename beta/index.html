@@ -1907,7 +1907,7 @@
   .lp-frrk{ width:14px; flex:none; font-size:.74rem; font-weight:800; color:var(--text-2); text-align:center; }
   .lp-frt{ flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.2; } .lp-frt b{ font-size:.9rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .lp-frt small{ font-size:.75rem; color:var(--text-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .lp-frt small.on{ color:#047857; font-weight:700; }
-  .lp-frw b{ font-size:1rem; font-variant-numeric:tabular-nums; }
+  .lp-frw{ flex:none; min-width:2.4em; text-align:right; white-space:nowrap; padding-left:6px; } .lp-frw b{ font-size:1rem; font-variant-numeric:tabular-nums; }
   .lp-frdlg{ display:flex; flex-direction:column; gap:16px; max-width:480px; }
   .lp-frdlg.wide{ max-width:1120px; } .lp-frbody{ display:flex; flex-direction:column; gap:16px; flex:none; }
   @media (min-width:821px){ .lp-frdlg.wide .lp-frplan{ min-height:540px; box-sizing:border-box; } }
@@ -7372,6 +7372,7 @@ SOFTWARE.`;
       const from = ex.length ? ex[0].ex : HSG_EXAMS.from, to = ex.length ? ex[ex.length - 1].ex : HSG_EXAMS.to;
       return t >= addDays(from, -42) && t <= to;
     }
+    const normU = u => String(u || '').trim().toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/[\/?#]+$/, '');
     const linkChip = l => `<a class="lp-link" href="${esc(l.u)}" target="_blank" rel="noopener" data-goatcounter-click="study-link">${esc(l.t)} <span aria-hidden="true">↗</span></a>`;
     const chipHtml = id => { const s = subj(id); return s ? `<button type="button" class="lp-chip lp-chipb" data-lp-subj="${s.id}" style="--sc:${scol(s)}" title="${esc(s.n)}">${esc(s.n)}</button>` : ''; };
 
@@ -7401,7 +7402,10 @@ SOFTWARE.`;
           ${ids.length ? `<button type="button" class="lp-check${done ? ' on' : ''}" data-lp-done="${t}|${h}" aria-pressed="${done}" ${tx(done ? 'Erledigt' : 'Abhaken', done ? 'Done' : 'Mark done')}></button>` : ''}
           <button type="button" class="lp-mini" data-lp-slot="${t}|${h}" ${tx(ids.length ? 'Tauschen' : 'Planen', ids.length ? 'Swap' : 'Plan')}></button></div>`; };
       const ids = [...new Set(HALVES.flatMap(h => slot(t, h)))];
-      const links = ids.flatMap(id => (subj(id).links || []).slice(0, 3)).slice(0, 5);
+      const seenU = new Set(), lk = [];
+      ids.forEach(id => { const s = subj(id); (s.links || []).slice(0, 3).forEach(l => { const k = normU(l.u); if(!seenU.has(k)){ seenU.add(k); lk.push({ l, s }); } }); });
+      const tcount = {}; lk.forEach(x => { const k = x.l.t.trim().toLowerCase(); tcount[k] = (tcount[k] || 0) + 1; });
+      const links = lk.slice(0, 5).map(x => tcount[x.l.t.trim().toLowerCase()] > 1 ? { t:`${x.l.t} · ${x.s.n}`, u:x.l.u } : x.l);
       const tIds = ids;
       const todos = tIds.flatMap(id => (subj(id).todos || []).filter(x => !x.d).map(x => ({ x, s:subj(id) })));
       el.innerHTML = `<div class="lp-card">
@@ -8002,6 +8006,8 @@ SOFTWARE.`;
       let u = $('lpSLinkU').value.trim(), t = $('lpSLinkT').value.trim();
       if(!u) return; if(!/^https?:\/\//i.test(u)) u = 'https://' + u;
       try{ const x = new URL(u); if(!t) t = x.hostname.replace(/^www\./, ''); }catch(er){ lpErr('Das ist kein gültiger Link.', "That isn't a valid link."); return; }
+      const clash = [{ n:lpS.n || '', links:lpS.links }, ...study.subjects.filter(x => x.id !== lpS.id)].map(x => ({ n:x.n, l:(x.links || []).find(l => l.t.trim().toLowerCase() === t.trim().toLowerCase() && normU(l.u) !== normU(u)) })).find(x => x.l);
+      if(clash){ lpErr(`Es gibt schon einen Link namens "${clash.l.t}" mit einer anderen Adresse${clash.n ? ` (bei ${clash.n})` : ''}. Gib diesem einen anderen Namen, zum Beispiel "${(t + ' ' + (lpS.n || '').split(' ')[0]).trim()}".`, `There is already a link called "${clash.l.t}" with another address${clash.n ? ` (in ${clash.n})` : ''}. Give this one another name, for example "${(t + ' ' + (lpS.n || '').split(' ')[0]).trim()}".`); $('lpSLinkT').focus(); return; }
       if(lpS.links.length < 12) lpS.links.push({ t:t.slice(0, 30), u }); $('lpSLinkU').value = ''; $('lpSLinkT').value = ''; $('lpSErr').hidden = true; renderSubjForm();
     });
     $('lpSLinkU').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('lpSLinkAdd').click(); } });
@@ -8823,7 +8829,7 @@ SOFTWARE.`;
     }
     function myProfile(){
       const sh = fr.me.sh || {}, p = { v:1, n:fr.me.name, c:fr.me.c, a:avFace(fr.me) };
-      if(sh.wk){ const w = weekStats(0), t = todayISO(); p.wk = { d:w.done, p:w.plan, m:w.min }; p.st = streakDays();
+      if(sh.wk){ const w = weekStats(0), t = todayISO(), mon = mondayOf(t); let em = 0; for(let i = 0; i < 7; i++) em += dayStudy(addDays(mon, i)).m; p.wk = { d:w.done, p:w.plan, m:w.min, h:Math.round(em / 6) / 10 }; p.st = streakDays();
         p.hm = [...Array(28)].map((_, i) => heatLvl(dayStudy(addDays(t, i - 27)).m)); }
       if(sh.last){ p.last = lastStudied(); p.live = tm && !tm.paused ? Date.now() + 6 * 60000 : 0; }
       if(sh.subj) p.sj = study.subjects.slice(0, 12).map(s => ({ n:s.n, c:s.c || 0, h:progress(s.id).done, m:Object.values(study.log || {}).reduce((a, d) => a + (d[s.id] || 0), 0) }));
@@ -8910,16 +8916,17 @@ SOFTWARE.`;
         applyLang(lang); return;
       }
       const me = myProfile(), rows = [{ id:'me', d:me, me:true }].concat(fr.list.map(f => ({ id:f.id, d:frData[f.id], f })));
-      const score = r => r.d && r.d.wk ? r.d.wk.d : -1;
+      const score = r => !(r.d && r.d.wk) ? -1 : r.d.wk.h != null ? +r.d.wk.h || 0 : r.d.wk.m ? r.d.wk.m / 60 : (+r.d.wk.d || 0) * 1.5;
+      const fmtH = x => { const v = (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, ''); return L() === 'en' ? v : v.replace('.', ','); };
       rows.sort((a, b) => score(b) - score(a) || (a.me ? -1 : b.me ? 1 : 0));
       const live = fr.list.filter(f => isLive(frData[f.id])).length;
       el.innerHTML = (live ? `<div class="lp-frlive"><i class="lp-tm-ld"></i><span ${tx(`${live} ${live === 1 ? 'Freund lernt' : 'Freunde lernen'} gerade`, `${live} friend${live === 1 ? ' is' : 's are'} studying right now`)}></span></div>` : '')
-        + `<div class="lp-frlab"><span ${tx('Diese Woche', 'This week')}></span><span ${tx('Halbtage', 'Half days')}></span></div>`
+        + `<div class="lp-frlab"><span ${tx('Diese Woche', 'This week')}></span><span ${tx('Stunden', 'Hours')}></span></div>`
         + rows.map((r, i) => { const d = r.d, st = r.me ? (tm ? ['du lernst gerade', 'you are studying'] : agoText(lastStudied())) : frStatus(d, r.f);
           const n = r.me ? (L() === 'en' ? 'You' : 'Du') : (d && d.n) || (r.f && r.f.n) || '?';
           return `<button type="button" class="lp-fr${r.me ? ' me' : ''}${r.f && r.f.lost ? ' lost' : ''}" data-fr="${r.id}"><span class="lp-frrk">${score(r) >= 0 ? i + 1 : ''}</span>${av({ n:r.me ? fr.me.name : n, c:r.me ? fr.me.c : d && d.c, a:r.me ? fr.me.a : d && d.a }, r.me ? !!tm : isLive(d))}
             <span class="lp-frt"><b>${esc(n)}</b><small class="${(r.me ? tm : isLive(d)) ? 'on' : ''}" ${tx(st[0], st[1])}></small></span>
-            <span class="lp-frw">${d && d.wk ? `<b>${+d.wk.d || 0}</b>` : '<b class="lp-muted">·</b>'}</span></button>`; }).join('');
+            <span class="lp-frw">${d && d.wk ? `<b>${fmtH(score(r))}</b>` : '<b class="lp-muted">·</b>'}</span></button>`; }).join('');
       applyLang(lang);
     }
 
