@@ -1772,12 +1772,13 @@
   .lp-tm-min, .fz-min{ border:0; padding:0; cursor:pointer; display:grid; place-items:center; }
   .lp-tm-min::before, .fz-min::before{ content:''; width:9px; height:2px; border-radius:1px; background:currentColor; }
   .lp-tm-min{ position:absolute; top:-6px; left:-6px; width:18px; height:18px; border-radius:50%; background:#2E4566; color:#C9D6E6; box-shadow:0 0 0 2px #0F1A2B; opacity:.85; transition:opacity .15s, background .15s; }
+  .lp-tm-max{ left:16px; } .lp-tm-max::after{ content:''; position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); width:2px; height:9px; border-radius:1px; background:currentColor; } .lp-timer.mini .lp-tm-max{ display:none; }
   .lp-tm-min:hover{ background:#3B5A80; color:#fff; opacity:1; }
   .lp-tmr{ opacity:.92; padding:10px 16px; } .lp-tmr .lp-tm-t small{ color:#9FB2CC; } .lp-tmr.flash{ transform:scale(1.06); }
   .lp-tm-tw{ position:relative; display:inline-flex; justify-content:flex-end; }
   .lp-tm-skip{ position:absolute; right:-6px; top:50%; transform:translateY(-50%); display:none; white-space:nowrap; border:0; border-radius:10px; background:#34D399; color:#0B1F1C; font:inherit; font-size:.8rem; font-weight:800; padding:8px 12px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.25); }
   .lp-timer.brk .lp-tm-tw:hover .lp-tm-skip, .lp-timer.brk .lp-tm-tw:focus-within .lp-tm-skip, .lp-timer.brk .lp-tm-tw.show .lp-tm-skip{ display:block; }
-  .lp-timer.brk .lp-tm-tw{ cursor:pointer; } .lp-tm-brk{ background:#E8EEF6; color:#0F1A2B; } .lp-timer.brk .lp-tm-brk{ display:none !important; }
+  .lp-timer.brk .lp-tm-tw{ cursor:pointer; } .lp-tm-brk{ right:0; background:#1B2A40; color:#BFD4EA; font-size:.66rem; font-weight:700; padding:4px 7px; letter-spacing:.01em; border-radius:8px; box-shadow:none; border:1px solid #2E4566; } .lp-tm-brk:hover{ color:#fff; border-color:#3B5A80; } .lp-timer.brk .lp-tm-brk{ display:none !important; }
   .lp-timer.free:not(.brk):not(.paused) .lp-tm-tw{ cursor:pointer; }
   .lp-timer.free:not(.brk) .lp-tm-tw:hover .lp-tm-brk, .lp-timer.free:not(.brk) .lp-tm-tw.show .lp-tm-brk{ display:block; } .lp-timer .lp-tm-tw.menu .lp-tm-brk{ display:none !important; }
   .lp-tm-bm{ position:absolute; right:-8px; bottom:calc(100% + 12px); display:flex; align-items:center; gap:4px; background:#0F1A2B; border:1px solid #2E4566; border-radius:14px; padding:6px 8px; box-shadow:0 12px 28px rgba(0,0,0,.35); white-space:nowrap; } .lp-tm-bm[hidden]{ display:none; }
@@ -1798,6 +1799,9 @@
   .fz-time.sm{ font-size:1.2rem; color:#6B7280; }
   .fz-hint{ font-size:.8rem; line-height:1.4; color:#4B5563; max-width:290px; margin:0 auto; }
   .fz-btns{ position:absolute; bottom:max(32px, env(safe-area-inset-bottom)); display:flex; gap:20px; transition:opacity .8s; }
+  .fz-top{ position:absolute; top:max(18px, env(safe-area-inset-top)); right:20px; display:flex; align-items:center; gap:14px; transition:opacity .8s; } .fz-clock{ font-family:var(--font-mono, ui-monospace, monospace); font-size:1rem; color:#6B7280; font-variant-numeric:tabular-nums; } .fz-live[hidden]{ display:none; } .fz.dim .fz-top{ opacity:.35; }
+  .fz-bm{ position:absolute; bottom:calc(max(32px, env(safe-area-inset-bottom)) + 76px); display:flex; align-items:center; gap:6px; color:#9CA3AF; font-size:.8rem; font-weight:700; } .fz-bm[hidden]{ display:none; } .fz-bm button{ border:1px solid #262626; background:#111; color:#E5E7EB; font:inherit; min-width:40px; height:36px; border-radius:10px; cursor:pointer; } .fz-bm button:hover{ border-color:#34D399; color:#34D399; }
+  .fz-btns .fz-txt{ width:auto; border-radius:29px; padding:0 20px; font-size:.85rem; font-weight:700; white-space:nowrap; } .fz-btns [hidden]{ display:none; } .fz.dim .fz-bm{ opacity:0; }
   .fz-btns button{ width:58px; height:58px; border-radius:50%; border:1px solid #262626; background:#111; color:#D1D5DB; font-size:1rem; display:grid; place-items:center; cursor:pointer; padding:0; }
   .fz.dim .fz-c{ opacity:.3; } .fz.dim .fz-btns, .fz.dim .fz-min{ opacity:0; pointer-events:none; }
   body.fz-on{ overflow:hidden; } body.fz-on *:not(.fz):not(.fz *){ animation-play-state:paused !important; }
@@ -1850,7 +1854,7 @@
   @media (max-width:760px){ .lp-rv-grid{ grid-template-columns:1fr; } .lp-rv-top{ grid-template-columns:repeat(2, minmax(0, 1fr)); } }
   .lp-rv-subs, .lp-rv-heat{ display:flex; flex-direction:column; gap:10px; min-width:0; }
   .lp-rv-r{ display:grid; grid-template-columns:minmax(80px, 140px) 1fr 34px; align-items:center; gap:10px; font-size:.86rem; font-weight:600; } .lp-rv-r b{ text-align:right; font-size:.86rem; } .lp-rv-r .lp-bar{ height:8px; } .lp-rv-r span:first-child{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .lp-heat{ display:flex; gap:4px; overflow-x:auto; padding-bottom:2px; } .lp-heat-w{ display:flex; flex-direction:column; gap:4px; }
+  .lp-heat{ display:flex; gap:4px; overflow-x:auto; padding:4px 4px 4px 3px; margin:-4px -4px -2px -3px; } .lp-heat-w{ display:flex; flex-direction:column; gap:4px; }
   .lp-heat i, .lp-heat-l i{ width:16px; height:16px; border-radius:4px; background:var(--line); display:block; flex:none; }
   .lp-heat i.h1, .lp-heat-l i.h1{ background:color-mix(in srgb, #10B981 35%, var(--surface)); } .lp-heat i.h2, .lp-heat-l i.h2{ background:color-mix(in srgb, #10B981 65%, var(--surface)); } .lp-heat i.h3, .lp-heat-l i.h3{ background:#10B981; }
   .lp-heat i.fut.h0{ background:var(--bg); border:1px dashed var(--line); box-sizing:border-box; }
@@ -2904,7 +2908,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.3): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.4): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -3477,7 +3481,7 @@
     </div>
   </div>
   <div class="lp-timer" id="lpTimer" hidden role="status">
-    <button type="button" class="lp-tm-min" id="lpTmMin" aria-label="Minimieren" data-de-title="Verkleinern" data-en-title="Minimize"></button>
+    <button type="button" class="lp-tm-min" id="lpTmMin" aria-label="Minimieren" data-de-title="Verkleinern" data-en-title="Minimize"></button><button type="button" class="lp-tm-min lp-tm-max" id="lpTmMax" aria-label="Vollbild" data-de-title="Vollbild: nur die Zeit" data-en-title="Full screen: just the time"></button>
     <span class="lp-dot"></span>
     <span class="lp-tm-t"><b id="lpTmSub"></b><small id="lpTmPh"></small></span>
     <span class="lp-tm-live" id="lpTmLive" hidden><i class="lp-tm-ld" aria-hidden="true"></i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg><b id="lpTmLiveN"></b></span>
@@ -3490,8 +3494,10 @@
   <div class="lp-timer lp-tmr" id="lpTmRemote" hidden role="status"><span class="lp-dot"></span><span class="lp-tm-t"><b id="lpTmrSub"></b><small data-de="Auf deinem anderen Gerät" data-en="On your other device"></small></span><span class="lp-tm-time" id="lpTmrTime"></span><button type="button" class="lp-tmb" id="lpTmrEnd" data-de-title="Dort beenden" data-en-title="Stop it there" aria-label="Dort beenden">&#9632;</button></div>
   <div class="fz" id="fzOv" hidden role="dialog" aria-modal="true" aria-label="Fokus">
     <button type="button" class="fz-min" id="fzMin" aria-label="Verkleinern" data-de-title="Verkleinern" data-en-title="Minimize"></button>
+    <div class="fz-top"><span class="lp-tm-live fz-live" id="fzLive" hidden></span><span class="fz-clock" id="fzClock"></span></div>
     <div class="fz-c"><div class="fz-sub"><span class="lp-dot"></span><b id="fzSub"></b></div><div class="fz-ph" id="fzPh"></div><div class="fz-time" id="fzTime"></div><div class="fz-hint" id="fzHint"></div></div>
-    <div class="fz-btns"><button type="button" id="fzPause" aria-label="Pause">&#10073;&#10073;</button><button type="button" id="fzStop" aria-label="Beenden">&#9632;</button></div>
+    <div class="fz-bm" id="fzBm" hidden><span data-de="Pause für" data-en="Break for"></span><button type="button" data-fzbrk="5">5</button><button type="button" data-fzbrk="10">10</button><button type="button" data-fzbrk="15">15</button><button type="button" data-fzbrk="20">20</button><button type="button" data-fzbrk="30">30</button><span data-de="Min." data-en="min"></span></div>
+    <div class="fz-btns"><button type="button" id="fzPause" aria-label="Pause">&#10073;&#10073;</button><button type="button" id="fzHide" aria-label="Zeit verbergen" data-de-title="Zeit verbergen oder zeigen" data-en-title="Hide or show the time"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" width="20" height="20"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg></button><button type="button" class="fz-txt" id="fzBrk" data-de="Pause machen" data-en="Take a break" hidden></button><button type="button" class="fz-txt" id="fzSkip" data-de="Pause überspringen" data-en="Skip break" hidden></button><button type="button" id="fzStop" aria-label="Beenden">&#9632;</button></div>
   </div>
   <div class="lp-toast" id="lpToast" hidden role="status"></div>
   <div class="cp-pop" id="cpPop" hidden role="status"></div>
@@ -3544,7 +3550,7 @@
         <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.5.3</p>
+      <p class="credit">Eloori Interactive · v1.5.4</p>
     </div>
   </footer>
 
@@ -8295,8 +8301,10 @@ SOFTWARE.`;
       if(!tm.paused && len && elapsed() >= len){
         if(tm.mode === 'exam'){ notify('Die Zeit für die Altklausur ist um.', 'Time is up for the past exam.'); const min = logWork(len); try{ cpEarn(min, 'exam'); }catch(e){} finishExam(min); return; }
         if(tm.phase === 'work'){ const mw = logWork(len); try{ cpEarn(mw, 'round'); }catch(e){} tm.lost = false; tm.phase = 'break'; notify(`Pause: ${MODES[tm.mode][1]} Minuten. Steh kurz auf.`, `Break: ${MODES[tm.mode][1]} minutes. Stand up for a moment.`); }
-        else { tm.phase = 'work'; delete tm.brLen; try{ cpBreak(); }catch(e){} notify('Pause vorbei. Weiter geht es.', 'Break is over. Back to it.'); }
-        tm.start = now(); tm.pausedMs = 0; saveTm(); armEnd(); try{ cpTimerPush(); }catch(e){}
+        else { tm.phase = 'work'; delete tm.brLen; tm.wait = true; try{ cpBreak(); }catch(e){} notify('Pause vorbei. Starte die nächste Runde, wenn du bereit bist.', 'Break is over. Start the next round when you are ready.'); }
+        tm.start = now(); tm.pausedMs = 0;
+        if(tm.wait){ delete tm.wait; tm.paused = true; tm.pauseAt = now(); try{ cpUnwake(); }catch(e){} }
+        saveTm(); armEnd(); try{ cpTimerPush(); }catch(e){}
       }
       if(now() - beatAt > 60000 && !document.hidden){ beatAt = now(); room('beat'); }
       if(now() - actAt > 4 * 60000) saveAct();
@@ -8304,7 +8312,7 @@ SOFTWARE.`;
     }
     function timeLabel(){
       const len = phaseLen(), e = elapsed();
-      return len ? fmtT(len - e) : fmtT(e);
+      return len ? fmtT(len - e) : fmtT(e + (tm.mode === 'free' ? tm.fmMs || 0 : 0));
     }
     function phaseLabel(){
       if(!tm) return ['', ''];
@@ -8355,7 +8363,7 @@ SOFTWARE.`;
     function freeBreak(min){
       if(!tm || tm.mode !== 'free' || tm.phase !== 'work') return;
       if(tm.paused){ tm.pausedMs += now() - tm.pauseAt; tm.paused = false; }
-      const m = logWork(elapsed()); try{ cpEarn(m, 'free'); }catch(e){}
+      tm.fmMs = (tm.fmMs || 0) + elapsed(); const m = logWork(elapsed()); try{ cpEarn(m, 'free'); }catch(e){}
       tm.phase = 'break'; tm.brLen = min * 60000; tm.start = now(); tm.pausedMs = 0; saveTm(); armEnd(); try{ cpTimerPush(); }catch(e){} closeBrkMenu(); renderTimer(); renderStudy(); trackEvent('room-free-break-' + min);
     }
     $('lpTmBrk').addEventListener('click', e => { e.stopPropagation(); const w = e.currentTarget.parentNode; w.classList.add('menu'); $('lpTmBm').hidden = false; });
@@ -8373,7 +8381,7 @@ SOFTWARE.`;
     // ---------- focus screen on phones: black, large countdown, dims itself after a while ----------
     function fzWake(){ $('fzOv').classList.remove('dim'); clearTimeout(fzDimT); fzDimT = setTimeout(() => $('fzOv').classList.add('dim'), 20000); }
     function renderFz(){
-      const o = $('fzOv'), on = !!(tm && tm.focus && !tm.fzMin);
+      const o = $('fzOv'), on = !!(tm && ((tm.focus && !tm.fzMin) || tm.big));
       if(o.hidden === on){ o.hidden = !on; document.body.classList.toggle('fz-on', on); if(on) fzWake(); else clearTimeout(fzDimT); }
       if(!on) return;
       const s = subj(tm.sid) || { n:'?', c:0 }, pl = phaseLabel(), en = L() === 'en';
@@ -8382,11 +8390,25 @@ SOFTWARE.`;
       const t = $('fzTime'); t.classList.toggle('sm', !!tm.hide); t.textContent = tm.hide ? (en ? 'Time hidden' : 'Zeit verborgen') : timeLabel();
       $('fzHint').textContent = tm.phase === 'break' ? (en ? 'Break. You may leave the page now.' : 'Pause. Du darfst die Seite jetzt verlassen.') : (en ? 'Stay on this page. Leave it for more than 10 seconds and this round earns no Batzen.' : 'Bleib auf dieser Seite. Verlässt du sie länger als 10 Sekunden, bringt die Runde keine Batzen.');
       $('fzPause').innerHTML = tm.paused ? '&#9654;' : '&#10073;&#10073;';
+      if(tm.big && !tm.focus) $('fzHint').textContent = tm.paused && tm.phase === 'work' ? (en ? 'Paused. Press play when you are ready.' : 'Pausiert. Drück auf Play, wenn du bereit bist.') : '';
+      $('fzClock').textContent = new Date().toLocaleTimeString(en ? 'en-GB' : 'de-CH', { hour:'2-digit', minute:'2-digit' });
+      const lv = $('fzLive'), n = roomN != null ? Math.max(1, roomN) : null; lv.hidden = n == null; if(n != null) lv.innerHTML = `<i class="lp-tm-ld" aria-hidden="true"></i><b>${n}</b> <span>${en ? 'studying' : 'lernen gerade'}</span>`;
+      $('fzBrk').hidden = !(tm.mode === 'free' && tm.phase === 'work'); $('fzSkip').hidden = tm.phase !== 'break'; if(tm.phase !== 'work' || tm.mode !== 'free') $('fzBm').hidden = true;
+      $('fzBrk').textContent = en ? 'Take a break' : 'Pause machen'; $('fzSkip').textContent = en ? 'Skip break' : 'Pause überspringen';
     }
+    function bigOn(){ if(!tm) return; tm.big = true; tm.fzMin = false; tm.mini = false; saveTm(); renderTimer(); fzWake(); try{ const r = document.documentElement.requestFullscreen; if(r && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); }catch(e){} trackEvent('room-fullscreen'); }
+    function bigOff(){ if(tm && tm.big){ tm.big = false; saveTm(); renderTimer(); } try{ if(document.fullscreenElement) document.exitFullscreen().catch(() => {}); }catch(e){} }
+    $('lpTmMax').addEventListener('click', e => { e.stopPropagation(); bigOn(); });
+    document.addEventListener('fullscreenchange', () => { if(!document.fullscreenElement && tm && tm.big) bigOff(); });
+    $('fzHide').addEventListener('click', () => { toggleHide(); fzWake(); });
+    $('fzBrk').addEventListener('click', () => { $('fzBm').hidden = !$('fzBm').hidden; fzWake(); });
+    $('fzBm').addEventListener('click', e => { const b = e.target.closest('[data-fzbrk]'); if(b){ $('fzBm').hidden = true; freeBreak(+b.dataset.fzbrk); } });
+    $('fzSkip').addEventListener('click', () => { skipBreak(); fzWake(); });
+    $('fzOv').addEventListener('mousemove', () => { if(tm && tm.big && $('fzOv').classList.contains('dim')) fzWake(); });
     $('fzOv').addEventListener('pointerdown', fzWake, true);
-    $('fzMin').addEventListener('click', () => { if(!tm) return; tm.fzMin = true; saveTm(); renderTimer(); });
+    $('fzMin').addEventListener('click', () => { if(!tm) return; if(tm.big) bigOff(); if(tm.focus){ tm.fzMin = true; saveTm(); renderTimer(); } });
     $('fzPause').addEventListener('click', togglePause);
-    $('fzStop').addEventListener('click', stopTimer);
+    $('fzStop').addEventListener('click', () => { try{ if(document.fullscreenElement) document.exitFullscreen().catch(() => {}); }catch(e){} stopTimer(); });
     window.addEventListener('pagehide', () => { if(tm) room('leave'); });
 
     // ---------- mini window (Document Picture-in-Picture, Chrome and Edge) ----------
