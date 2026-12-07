@@ -1622,6 +1622,8 @@
   .lp-check.on{ background:#DDF1E6; border-color:#B7E1C8; color:#047857; }
   :root[data-theme="dark"] .lp-check.on{ background:#173A2A; border-color:#24573E; color:#7EE2B0; }
   .lp-mini{ color:var(--accent); }
+  .lp-tdlist{ display:flex; flex-direction:column; gap:var(--tdgap, 10px); max-height:252px; overflow-y:auto; scrollbar-width:none; overscroll-behavior:contain; } .lp-tdlist::-webkit-scrollbar{ display:none; }
+  .lp-tdlist.more{ -webkit-mask:linear-gradient(#000 82%, transparent); mask:linear-gradient(#000 82%, transparent); padding-bottom:18px; }
   .lp-links{ display:flex; gap:6px; flex-wrap:wrap; }
   .lp-count{ display:flex; align-items:baseline; gap:8px; } .lp-count b{ font-family:var(--font-display); font-size:2.6rem; line-height:1; }
   .lp-count span{ color:var(--text-2); font-size:.9rem; }
@@ -7418,7 +7420,7 @@ SOFTWARE.`;
           : `<span class="lp-lab" ${tx('Nächste Prüfung', 'Next exam')}></span><p class="lp-muted" ${tx('Trag bei deinen Fächern das Prüfungsdatum ein.', 'Add the exam date to your subjects.')}></p>`}
           <button type="button" class="d2-btn lp-roombtn lp-roomcard" data-room data-goatcounter-click="room-open-card"><span class="lp-pulse" aria-hidden="true"></span><span ${tx('Lernraum beitreten', 'Join study room')}></span></button><small class="lp-live" data-live hidden></small></div>
         <div class="lp-col lp-sep lp-todocol"><span class="lp-lab" ${tx('ToDos für heute', 'To-dos for today')}></span>
-          ${todos.length ? todos.slice(0, 4).map(({ x, s }) => `<label class="lp-todo"><input type="checkbox" data-lp-todo="${s.id}|${x.id}"><span style="--sc:${scol(s)}">${esc(x.t)}</span></label>`).join('') + (todos.length > 4 ? `<small class="lp-muted" ${tx(`und ${todos.length - 4} weitere`, `and ${todos.length - 4} more`)}></small>` : '')
+          ${todos.length ? `<div class="lp-tdlist${todos.length > 5 ? ' more' : ''}">${todos.map(({ x, s }) => `<label class="lp-todo"><input type="checkbox" data-lp-todo="${s.id}|${x.id}"><span style="--sc:${scol(s)}">${esc(x.t)}</span></label>`).join('')}</div>`
             : `<p class="lp-muted" ${tx(ids.length ? 'Keine offenen ToDos für die Fächer von heute.' : 'Heute ist nichts geplant.', ids.length ? "No open to-dos for today's subjects." : 'Nothing planned today.')}></p>`}
           <button type="button" class="lp-streakd" id="lpStreakDash" data-cp-flame aria-label="Campus"></button></div></div>`;
     }
@@ -8033,10 +8035,11 @@ SOFTWARE.`;
     // ---------- subject factsheet: everything at a glance, to-dos editable right here ----------
     let lpF = null, lpBackToFact = null;
     function openFact(id){
-      const s = subj(id); if(!s) return; lpF = id;
+      const s = subj(id); if(!s) return; lpF = id; lpFShowDone = false;
       $('lpFT').innerHTML = `<span class="lp-dot" style="--sc:${scol(s)}"></span>${esc(s.n)}`;
       renderFact(); $('lpFactModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang);
     }
+    let lpFShowDone = false;
     function renderFact(){
       const s = subj(lpF); if(!s) return;
       const p = progress(s.id), lmin = Object.values(study.log || {}).reduce((a, d) => a + (d[s.id] || 0), 0), px = s.px || [];
@@ -8057,7 +8060,9 @@ SOFTWARE.`;
       $('lpFNext').innerHTML = nx.map(([iso, h]) => `<span class="lp-chip" style="--sc:${scol(s)}">${esc(iso === t ? (L() === 'en' ? 'Today' : 'Heute') : fmtDay(iso))} · ${esc(L() === 'en' ? HN[h][1] : HN[h][0])}</span>`).join('');
       $('lpFLinkSec').hidden = !(s.links || []).length; $('lpFLinks').innerHTML = (s.links || []).map(linkChip).join('');
       const td = s.todos || [], open = td.filter(x => !x.d), done = td.filter(x => x.d);
-      $('lpFTodos').innerHTML = [...open, ...done].map(x => `<div class="lp-trow${x.d ? ' done' : ''}"><label><input type="checkbox" data-f-tchk="${x.id}"${x.d ? ' checked' : ''}><span>${esc(x.t)}</span></label><button type="button" data-f-tdel="${x.id}" aria-label="Löschen">×</button></div>`).join('');
+      const frow = x => `<div class="lp-trow${x.d ? ' done' : ''}"><label><input type="checkbox" data-f-tchk="${x.id}"${x.d ? ' checked' : ''}><span>${esc(x.t)}</span></label><button type="button" data-f-tdel="${x.id}" aria-label="Löschen">×</button></div>`;
+      $('lpFTodos').innerHTML = open.map(frow).join('') + (lpFShowDone ? done.map(frow).join('') : '')
+        + (done.length ? `<div class="d2-todo-done"><button type="button" data-f-showdone ${lpFShowDone ? tx(`Erledigte ausblenden (${done.length})`, `Hide completed (${done.length})`) : tx(`${done.length} erledigt, anzeigen`, `${done.length} completed, show`)}></button>${lpFShowDone ? `<button type="button" data-f-cleardone ${tx('Erledigte löschen', 'Delete completed')}></button>` : ''}</div>` : '');
       $('lpFChkSec').hidden = !(s.chk || []).length; $('lpFChk').innerHTML = (s.chk || []).map(c => `<span class="lp-tag lp-tag-ro">${esc(c)}</span>`).join('');
       $('lpFNotesSec').hidden = !s.notes; $('lpFNotes').textContent = s.notes || '';
       applyLang(lang);
@@ -8067,6 +8072,10 @@ SOFTWARE.`;
     $('lpFactModal').addEventListener('click', e => {
       if(e.target === $('lpFactModal')){ closeFact(); return; }
       const d = e.target.closest('[data-f-tdel]'); if(d){ const s = subj(lpF); s.todos = (s.todos || []).filter(x => x.id !== d.dataset.fTdel); saveStudy(); renderFact(); renderStudyCard(); renderSubjects(); applyLang(lang); }
+    });
+    $('lpFTodos').addEventListener('click', e => {
+      if(e.target.closest('[data-f-showdone]')){ lpFShowDone = !lpFShowDone; renderFact(); applyLang(lang); return; }
+      if(e.target.closest('[data-f-cleardone]')){ const s = subj(lpF); if(s){ s.todos = (s.todos || []).filter(x => !x.d); saveStudy(); lpFShowDone = false; renderFact(); renderStudy(); applyLang(lang); } }
     });
     $('lpFTodos').addEventListener('change', e => { const c = e.target.closest('[data-f-tchk]'); if(!c) return; const s = subj(lpF), x = (s.todos || []).find(t => t.id === c.dataset.fTchk); if(x){ x.d = c.checked; saveStudy(); setTimeout(() => { if(lpF){ renderFact(); renderStudyCard(); renderSubjects(); applyLang(lang); } }, 250); } });
     $('lpFTodoAdd').addEventListener('click', () => { const v = $('lpFTodoIn').value.trim(), s = subj(lpF); if(!v || !s) return; s.todos = s.todos || []; if(s.todos.length < 60) s.todos.push({ id:'t' + Date.now().toString(36), t:v.slice(0, 120), d:false });
