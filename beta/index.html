@@ -1799,6 +1799,15 @@
   .fz-time.sm{ font-size:1.2rem; color:#6B7280; }
   .fz-hint{ font-size:.8rem; line-height:1.4; color:#4B5563; max-width:290px; margin:0 auto; }
   .fz-btns{ position:absolute; bottom:max(32px, env(safe-area-inset-bottom)); display:flex; gap:20px; transition:opacity .8s; }
+  .fz-todo{ position:absolute; right:28px; top:50%; transform:translateY(-50%); width:300px; max-height:62vh; display:flex; flex-direction:column; gap:10px; background:#0A0A0A; border:1px solid #1F1F1F; border-radius:18px; padding:16px; color:#D1D5DB; box-sizing:border-box; transition:opacity .8s; text-align:left; user-select:text; -webkit-user-select:text; } .fz-todo[hidden]{ display:none; }
+  .fz.dim .fz-todo{ opacity:.35; } .fz.dim .fz-todo:hover, .fz.dim .fz-todo:focus-within{ opacity:1; }
+  .fz-th{ display:flex; align-items:center; justify-content:space-between; gap:10px; } .fz-th b{ font-size:.95rem; color:#F3F4F6; } .fz-th span{ display:inline-flex; align-items:center; gap:6px; font-size:.74rem; font-weight:700; color:#9CA3AF; min-width:0; } .fz-th span i{ width:8px; height:8px; border-radius:50%; background:var(--sc); flex:none; }
+  .fz-tl{ display:flex; flex-direction:column; gap:2px; overflow-y:auto; min-height:0; scrollbar-width:thin; margin-right:-6px; padding-right:6px; }
+  .fz-tl label{ display:flex; align-items:flex-start; gap:10px; padding:7px 4px; border-radius:9px; cursor:pointer; font-size:.86rem; line-height:1.35; } .fz-tl label:hover{ background:#141414; }
+  .fz-tl input{ appearance:none; -webkit-appearance:none; width:17px; height:17px; border-radius:5px; border:1.5px solid #4B5563; margin:1px 0 0; flex:none; cursor:pointer; display:grid; place-items:center; } .fz-tl input:checked{ background:#34D399; border-color:#34D399; } .fz-tl input:checked::after{ content:''; width:4px; height:8px; border:solid #0B1F1C; border-width:0 2px 2px 0; transform:rotate(45deg) translate(-1px, -1px); }
+  .fz-tl label.done span{ color:#6B7280; text-decoration:line-through; } .fz-tl p{ margin:4px 4px; font-size:.8rem; color:#6B7280; }
+  .fz-ta{ display:flex; gap:6px; } .fz-ta input{ flex:1; min-width:0; background:#111; border:1px solid #262626; border-radius:10px; color:#F3F4F6; font:inherit; font-size:.84rem; padding:8px 10px; outline:none; } .fz-ta input:focus{ border-color:#34D399; } .fz-ta button{ width:36px; border:1px solid #262626; background:#111; color:#E5E7EB; border-radius:10px; font-size:1.1rem; cursor:pointer; } .fz-ta button:hover{ border-color:#34D399; color:#34D399; }
+  @media (max-width:1000px), (pointer:coarse){ .fz-todo{ display:none !important; } }
   .fz-fs{ position:absolute; right:20px; bottom:max(20px, env(safe-area-inset-bottom)); width:40px; height:40px; border-radius:12px; border:1px solid #262626; background:#111; color:#9CA3AF; display:grid; place-items:center; cursor:pointer; padding:0; transition:opacity .8s, color .15s; } .fz-fs:hover{ color:#fff; border-color:#404040; } .fz.dim .fz-fs{ opacity:0; pointer-events:none; }
   .fz-fs .fz-fs-out{ display:none; } .is-fs .fz-fs .fz-fs-in{ display:none; } .is-fs .fz-fs .fz-fs-out{ display:inline; }
   @media (pointer:coarse){ .fz-fs{ display:none; } }
@@ -3501,6 +3510,7 @@
     <div class="fz-c"><div class="fz-sub"><span class="lp-dot"></span><b id="fzSub"></b></div><div class="fz-ph" id="fzPh"></div><div class="fz-time" id="fzTime"></div><div class="fz-hint" id="fzHint"></div></div>
     <div class="fz-bm" id="fzBm" hidden><span data-de="Pause für" data-en="Break for"></span><button type="button" data-fzbrk="5">5</button><button type="button" data-fzbrk="10">10</button><button type="button" data-fzbrk="15">15</button><button type="button" data-fzbrk="20">20</button><button type="button" data-fzbrk="30">30</button><span data-de="Min." data-en="min"></span></div>
     <div class="fz-btns"><button type="button" id="fzPause" aria-label="Pause">&#10073;&#10073;</button><button type="button" id="fzHide" aria-label="Zeit verbergen" data-de-title="Zeit verbergen oder zeigen" data-en-title="Hide or show the time"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" width="20" height="20"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg></button><button type="button" class="fz-txt" id="fzBrk" data-de="Pause machen" data-en="Take a break" hidden></button><button type="button" class="fz-txt" id="fzSkip" data-de="Pause überspringen" data-en="Skip break" hidden></button><button type="button" id="fzStop" aria-label="Beenden">&#9632;</button></div>
+    <aside class="fz-todo" id="fzTodo" hidden><div class="fz-th"><b data-de="ToDos" data-en="To-dos"></b><span id="fzTodoS"></span></div><div class="fz-tl" id="fzTodoL"></div><form class="fz-ta" id="fzTodoF" autocomplete="off"><input id="fzTodoIn" maxlength="120" data-de-ph="Neues ToDo" data-en-ph="New to-do"><button type="submit" aria-label="Hinzufügen">+</button></form></aside>
     <button type="button" class="fz-fs" id="fzFs" aria-label="Vollbild" data-de-title="Ganzer Bildschirm" data-en-title="Full screen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="fz-fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fz-fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
   </div>
   <div class="lp-toast" id="lpToast" hidden role="status"></div>
@@ -8386,7 +8396,8 @@ SOFTWARE.`;
     function fzWake(){ $('fzOv').classList.remove('dim'); clearTimeout(fzDimT); fzDimT = setTimeout(() => $('fzOv').classList.add('dim'), 20000); }
     function renderFz(){
       const o = $('fzOv'), on = !!(tm && ((tm.focus && !tm.fzMin) || tm.big));
-      if(o.hidden === on){ o.hidden = !on; document.body.classList.toggle('fz-on', on); if(on) fzWake(); else clearTimeout(fzDimT); }
+      if(o.hidden === on){ o.hidden = !on; document.body.classList.toggle('fz-on', on); if(on){ fzWake(); o._sid = null; } else clearTimeout(fzDimT); }
+      if(on && o._sid !== tm.sid){ o._sid = tm.sid; renderFzTodos(); }
       if(!on) return;
       const s = subj(tm.sid) || { n:'?', c:0 }, pl = phaseLabel(), en = L() === 'en';
       o.style.setProperty('--sc', scol(s)); o.classList.toggle('brk', tm.phase === 'break');
@@ -8400,6 +8411,18 @@ SOFTWARE.`;
       $('fzBrk').hidden = !(tm.mode === 'free' && tm.phase === 'work'); $('fzSkip').hidden = tm.phase !== 'break'; if(tm.phase !== 'work' || tm.mode !== 'free') $('fzBm').hidden = true;
       $('fzBrk').textContent = en ? 'Take a break' : 'Pause machen'; $('fzSkip').textContent = en ? 'Skip break' : 'Pause überspringen';
     }
+    // to-dos of the subject you study, next to the big clock (tick off, add new)
+    function renderFzTodos(){
+      const s = tm && subj(tm.sid), box = $('fzTodo'); if(!box) return; box.hidden = !s; if(!s) return;
+      const en = L() === 'en', list = s.todos || [], open = list.filter(x => !x.d), done = list.filter(x => x.d).slice(-4);
+      box.style.setProperty('--sc', scol(s)); $('fzTodoS').innerHTML = `<i></i>${esc(s.n)}`;
+      $('fzTodoL').innerHTML = (open.length || done.length) ? [...open, ...done].map(x => `<label class="${x.d ? 'done' : ''}"><input type="checkbox" data-fzt="${esc(x.id)}"${x.d ? ' checked' : ''}><span>${esc(x.t)}</span></label>`).join('')
+        : `<p>${en ? 'No to-dos for this subject yet.' : 'Noch keine ToDos für dieses Fach.'}</p>`;
+      applyLang(lang);
+    }
+    $('fzTodoL').addEventListener('change', e => { const c = e.target.closest('[data-fzt]'), s = tm && subj(tm.sid); if(!c || !s) return; const x = (s.todos || []).find(t => String(t.id) === c.dataset.fzt); if(x){ x.d = c.checked; saveStudy(); setTimeout(() => { renderFzTodos(); renderStudy(); }, 350); } });
+    $('fzTodoF').addEventListener('submit', e => { e.preventDefault(); const v = $('fzTodoIn').value.trim(), s = tm && subj(tm.sid); if(!v || !s) return; s.todos = s.todos || []; if(s.todos.length < 60) s.todos.push({ id:'t' + Date.now().toString(36), t:v.slice(0, 120), d:false }); $('fzTodoIn').value = ''; saveStudy(); renderFzTodos(); renderStudy(); trackEvent('room-fz-todo-add'); });
+    $('fzTodo').addEventListener('keydown', e => e.stopPropagation());
     function bigOn(){ if(!tm) return; tm.big = true; tm.fzMin = false; tm.mini = false; saveTm(); renderTimer(); fzWake(); trackEvent('room-big'); }
     // second step: the whole screen (browser full screen), from the corner button
     function fsToggle(){ try{ const d = document, el = d.documentElement; if(d.fullscreenElement || d.webkitFullscreenElement){ (d.exitFullscreen || d.webkitExitFullscreen).call(d); } else { const r = el.requestFullscreen || el.webkitRequestFullscreen; if(r){ const p = r.call(el); if(p && p.catch) p.catch(() => {}); trackEvent('room-fullscreen'); } } }catch(e){} fzWake(); }
