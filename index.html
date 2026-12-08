@@ -3390,7 +3390,7 @@
   <div class="d2-modal" id="lpPlanModal" hidden>
     <div class="d2-dialog lp-subjdlg" role="dialog" aria-modal="true" aria-labelledby="lpPlanT">
       <div class="lp-dh"><h3 class="d2-h sm" id="lpPlanT" data-de="Plan vorschlagen" data-en="Suggest a plan"></h3><button type="button" class="ctrl-btn" id="lpPlanClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div>
-      <p class="lp-muted" data-de="Alles optional. Jedes Fach startet sofort und kommt regelmässig wieder dran, damit nichts in Vergessenheit gerät. Gegen die Prüfung hin öfter, am Tag davor nur noch dieses Fach. Abgehakte Halbtage bleiben immer." data-en="All optional. Every subject starts right away and comes back regularly, so nothing fades. More often as the exam gets closer, and the day before it only that subject. Ticked-off half days always stay."></p>
+      <p class="lp-muted" data-de="Alles optional. Jedes Fach startet sofort und kommt regelmässig wieder dran, damit nichts in Vergessenheit gerät. Anfangs ganze Halbtage pro Fach, gegen die Prüfungen hin teilen sich manchmal zwei Fächer einen Halbtag, am Tag davor nur noch dieses Fach. Abgehakte Halbtage bleiben immer." data-en="All optional. Every subject starts right away and comes back regularly, so nothing fades. Whole half days per subject at first, closer to the exams two subjects sometimes share a half day, and the day before an exam only that subject. Ticked-off half days always stay."></p>
       <div class="lp-sec"><b data-de="Bestehender Plan" data-en="Existing plan"></b>
         <div class="d2-seg" id="lpPMode"><button type="button" data-pm="repl" data-de="Vorschläge neu verteilen" data-en="Redo suggestions"></button><button type="button" data-pm="fill" data-de="Nur leere Halbtage füllen" data-en="Only fill empty half days"></button><button type="button" data-pm="all" data-de="Alles ab heute neu planen" data-en="Replan everything from today"></button></div>
         <small class="lp-muted" id="lpPModeHint"></small></div>
@@ -8164,13 +8164,23 @@ SOFTWARE.`;
             const G = Math.max(2, dl <= 14 ? Math.ceil(GAP[wi(id)] / 2) : GAP[wi(id)]), gp = gapOf(id, iso);
             const v = need[id] / nSum - got[id] / gSum + (gp >= G ? 0.35 + 0.1 * Math.min(6, gp - G) + (gp >= G + (dl <= 14 ? 2 : 3) ? 1.2 : 0) : 0) + (dl <= 6 ? (7 - dl) * 0.12 : 0) + (dl === 1 ? 10 : 0);
             if(v > bv){ bv = v; best = id; } }); return best; };
-        let am = null; const nowH = new Date().getHours();
+        let am = null, dbl = 0; const nowH = new Date().getHours(), dMin = Math.min(...elig.map(e => dd2(iso, e.ex)));
+        // far from the exams a half day belongs to one subject. Within 3 weeks of an exam a second subject that is due
+        // for repetition can share it: at most one shared half day a day, two in the last week, never the day before an exam.
+        const second = id => { if(dMin > 21 || dbl >= (dMin <= 7 ? 2 : 1) || elig.some(e => e.s.id === id && dd2(iso, e.ex) <= 1)) return null;
+          let best = null, bg = 0;
+          elig.forEach(e => { const x = e.s.id, dl = dd2(iso, e.ex); if(x === id || dl <= 1) return;
+            const G = Math.max(2, dl <= 14 ? Math.ceil(GAP[wi(x)] / 2) : GAP[wi(x)]), gp = gapOf(x, iso);
+            if(gp >= G && gp > bg){ best = x; bg = gp; } });
+          return best; };
         HALVES.forEach((h, hi) => {
           if(!pr.av[wd][hi] || pr.free.includes(iso + '|' + h) || (examDay && h === 'a') || (iso === t && (h === 'a' || (h === 'p' && nowH >= 17) || nowH >= 21))) return;
           if(slot(iso, h).length){ am = slot(iso, h)[0]; slot(iso, h).forEach(x => { if(x in got) seen[x] = iso; }); return; }
           const id = am && elig.some(e => e.s.id === am) && (pr.r === 'day' || elig.find(e => e.s.id === am && dd2(iso, e.ex) === 1)) ? am : pick(am && pr.r === 'half' ? am : null);
           if(!id) return; am = id;
-          const d = study.plan[iso] = study.plan[iso] || {}; d[h] = [id]; d[h + 'd'] = false; d[h + 's'] = 1; got[id] += 1; seen[id] = iso; made.push(iso + '|' + h);
+          const d = study.plan[iso] = study.plan[iso] || {}, id2 = second(id);
+          d[h] = id2 ? [id, id2] : [id]; d[h + 'd'] = false; d[h + 's'] = 1; seen[id] = iso; made.push(iso + '|' + h);
+          if(id2){ got[id] += 0.5; got[id2] += 0.5; seen[id2] = iso; dbl++; } else got[id] += 1;
         });
         // mornings are often the most focused time: don't always give them to the same subject.
         // Keep the order for two days, then switch (or earlier once a subject has had 2 more mornings than the other).
