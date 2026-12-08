@@ -2143,6 +2143,45 @@
   .footer-social a{ display:inline-flex; align-items:center; gap:.35rem; color:var(--text-2); text-decoration:none; }
   .footer-social a:hover{ color:var(--accent); }
   .footer-social svg{ width:17px; height:17px; }
+  /* ---------- phone layout: study plan page + dashboard study card ---------- */
+  @media (max-width:700px){
+    .lp-aside{ flex:1 1 100%; max-width:none; }
+    .lp-head{ gap:14px; }
+    .lp-actions{ display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:8px; width:100%; }
+    .lp-actions .d2-btn{ min-height:42px; font-size:.86rem; padding:0 10px; white-space:nowrap; min-width:0; }
+    .lp-actions .d2-btn svg, .lp-actions .lp-pulse{ flex:none; }
+    .lp-actions #lpPlanBtn{ grid-row:1; grid-column:1 / 4; }
+    .lp-actions #lpExamLink{ grid-row:1; grid-column:4 / 7; }
+    .lp-actions:has(#lpPlanBtn[hidden]) #lpExamLink{ grid-column:1 / -1; }
+    #lpExamLink span{ font-size:0; } #lpExamLink span::before{ content:"Prüfungen HSG"; font-size:.86rem; } html[lang="en"] #lpExamLink span::before{ content:"HSG exams"; }
+    .lp-actions .lp-roombtn{ grid-row:2; grid-column:1 / 4; }
+    .lp-actions .cp-open{ grid-row:2; grid-column:4 / 6; padding:0 8px; gap:6px; }
+    .lp-actions .lp-bellbtn{ grid-row:2; grid-column:6; width:auto; }
+    .lp-actions .lp-planbtn svg{ width:16px; height:16px; }
+    .lp-calcard, .lp-review{ padding:16px; }
+    .lp-review .lp-calr{ width:100%; flex-wrap:nowrap; gap:8px; } .lp-review .lp-calr .d2-seg{ flex:1; display:flex; } .lp-review .lp-calr .d2-seg button{ flex:1; }
+    #lpRevShare{ flex:none; width:42px; padding:0; } #lpRevShare span{ display:none; }
+    .lp-rv-top{ grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; } .lp-rv-top .lp-fact{ padding:9px 10px; } .lp-rv-top .lp-fact small{ font-size:.64rem; line-height:1.25; } .lp-rv-top .lp-fact b{ font-size:.95rem; }
+    .lp-day{ padding:6px; } .lp-dn{ width:40px; }
+    .lp-tlcard{ padding:14px 16px 12px; } .lp-tl-h{ font-size:.64rem; white-space:nowrap; }
+  }
+  @media (max-width:560px){
+    #d2Study{ padding:16px; }
+    .lp-card{ gap:14px; } .lp-sep{ padding-top:12px; }
+    .lp-today, .lp-today.done{ flex-wrap:nowrap; gap:8px; padding:6px 6px 6px 10px; min-height:46px; }
+    .lp-half{ width:auto; flex:0 0 64px; font-size:.62rem; }
+    .lp-today-s{ flex:1 1 auto; min-width:0; flex-wrap:nowrap; overflow:hidden; } .lp-today-s .lp-chip{ min-width:0; }
+    .lp-today .lp-check, .lp-today .lp-mini{ width:34px; min-height:34px; height:34px; padding:0; font-size:0; display:grid; place-items:center; border-radius:10px; }
+    .lp-today .lp-check::before{ content:""; width:14px; height:8px; border:solid currentColor; border-width:0 0 2.5px 2.5px; transform:translateY(-2px) rotate(-45deg); opacity:.35; }
+    .lp-today .lp-check.on::before{ opacity:1; }
+    .lp-today .lp-mini::before{ content:"⇄"; font-size:1rem; font-weight:700; line-height:1; }
+    .lp-sep:not(.lp-todocol){ display:grid; grid-template-columns:auto minmax(0, 1fr); column-gap:14px; row-gap:4px; align-items:center; }
+    .lp-sep:not(.lp-todocol) > .lp-lab, .lp-sep:not(.lp-todocol) > .d2-btn, .lp-sep:not(.lp-todocol) > .lp-live, .lp-sep:not(.lp-todocol) > p, .lp-sep:not(.lp-todocol) > .lp-exc{ grid-column:1 / -1; }
+    .lp-sep:not(.lp-todocol) > .lp-count{ grid-row:2 / 4; } .lp-count b{ font-size:2.1rem; }
+    .lp-sep:not(.lp-todocol) > small{ margin-top:0; font-size:.78rem; }
+    .lp-roomcard{ align-self:stretch; width:100%; margin-top:6px; }
+    .lp-todocol{ position:relative; } .lp-streakd{ position:absolute; top:6px; right:0; margin:0; padding:4px 6px; }
+  }
 </style>
 </head>
 <body>
