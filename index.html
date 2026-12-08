@@ -2201,6 +2201,24 @@
     .lp-frdlg .lp-rv-top .lp-fact{ flex-direction:row; align-items:baseline; justify-content:space-between; gap:10px; padding:9px 12px; }
     .lp-frdlg .lp-rv-top .lp-fact small{ font-size:.66rem; } .lp-frdlg .lp-rv-top .lp-fact b{ font-size:.95rem; text-align:right; }
   }
+  @media (max-width:700px){
+    .lp-slot{ height:auto; min-height:36px; flex-direction:column; gap:2px; padding:0; }
+    .lp-slot span{ flex:1 1 auto; min-height:17px; font-size:.7rem; padding:2px 7px; }
+    .lp-slot span:only-child{ min-height:36px; font-size:.74rem; }
+    .lp-slot:not(.empty) span + span{ border-top:0; }
+    .lp-day{ align-items:stretch; } .lp-dn{ align-self:center; }
+  }
+  @media (max-width:560px){
+    .lp-wrow{ display:grid; grid-template-columns:minmax(0, 1fr); gap:6px; padding:10px 0; border-top:1px solid var(--line); } .lp-wrow:first-child{ border-top:0; padding-top:0; }
+    .lp-wrow > span{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:block; } .lp-wrow > span .lp-dot{ display:inline-block; vertical-align:middle; margin-right:8px; }
+    .lp-wrow .d2-seg{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); } .lp-wlist{ gap:0; }
+    .lp-today-s{ flex-direction:column; align-items:flex-start; gap:4px; } .lp-today-s .lp-then{ display:none; }
+    .lp-today-s .lp-chip{ font-size:.84rem; padding:2px 8px; }
+    .lp-links{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin-right:-16px; padding-right:16px; mask:linear-gradient(90deg, #000 85%, transparent); }
+    .lp-links::-webkit-scrollbar{ display:none; } .lp-links > *{ flex:none; }
+    .lp-foot > span:first-child:empty{ display:none; } .lp-foot-r{ flex:1; } .lp-foot-r .d2-btn{ flex:1; white-space:nowrap; font-size:.9rem; padding:0 10px; }
+    .lp-freerow{ flex-wrap:wrap; } .lp-freerow .d2-input{ flex:1 1 100%; } .lp-freerow .d2-seg{ flex:1; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); } .lp-freerow .d2-btn{ font-size:.86rem; }
+  }
 </style>
 </head>
 <body>
@@ -2987,7 +3005,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.12): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.13): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -3631,7 +3649,7 @@
         <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.5.12</p>
+      <p class="credit">Eloori Interactive · v1.5.13</p>
     </div>
   </footer>
 

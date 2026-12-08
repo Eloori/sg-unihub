@@ -2201,6 +2201,24 @@
     .lp-frdlg .lp-rv-top .lp-fact{ flex-direction:row; align-items:baseline; justify-content:space-between; gap:10px; padding:9px 12px; }
     .lp-frdlg .lp-rv-top .lp-fact small{ font-size:.66rem; } .lp-frdlg .lp-rv-top .lp-fact b{ font-size:.95rem; text-align:right; }
   }
+  @media (max-width:700px){
+    .lp-slot{ height:auto; min-height:36px; flex-direction:column; gap:2px; padding:0; }
+    .lp-slot span{ flex:1 1 auto; min-height:17px; font-size:.7rem; padding:2px 7px; }
+    .lp-slot span:only-child{ min-height:36px; font-size:.74rem; }
+    .lp-slot:not(.empty) span + span{ border-top:0; }
+    .lp-day{ align-items:stretch; } .lp-dn{ align-self:center; }
+  }
+  @media (max-width:560px){
+    .lp-wrow{ display:grid; grid-template-columns:minmax(0, 1fr); gap:6px; padding:10px 0; border-top:1px solid var(--line); } .lp-wrow:first-child{ border-top:0; padding-top:0; }
+    .lp-wrow > span{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:block; } .lp-wrow > span .lp-dot{ display:inline-block; vertical-align:middle; margin-right:8px; }
+    .lp-wrow .d2-seg{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); } .lp-wlist{ gap:0; }
+    .lp-today-s{ flex-direction:column; align-items:flex-start; gap:4px; } .lp-today-s .lp-then{ display:none; }
+    .lp-today-s .lp-chip{ font-size:.84rem; padding:2px 8px; }
+    .lp-links{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin-right:-16px; padding-right:16px; mask:linear-gradient(90deg, #000 85%, transparent); }
+    .lp-links::-webkit-scrollbar{ display:none; } .lp-links > *{ flex:none; }
+    .lp-foot > span:first-child:empty{ display:none; } .lp-foot-r{ flex:1; } .lp-foot-r .d2-btn{ flex:1; white-space:nowrap; font-size:.9rem; padding:0 10px; }
+    .lp-freerow{ flex-wrap:wrap; } .lp-freerow .d2-input{ flex:1 1 100%; } .lp-freerow .d2-seg{ flex:1; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); } .lp-freerow .d2-btn{ font-size:.86rem; }
+  }
 </style>
 </head>
 <body>
