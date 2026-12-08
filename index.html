@@ -2929,7 +2929,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.10): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.11): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -3573,7 +3573,7 @@
         <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.5.10</p>
+      <p class="credit">Eloori Interactive · v1.5.11</p>
     </div>
   </footer>
 
@@ -8140,7 +8140,7 @@ SOFTWARE.`;
       // Built on what works for exam prep: start every subject early, come back to each one regularly
       // (spaced repetition, so nothing goes untouched for long), mix subjects instead of blocking them,
       // ramp up towards each exam and give the last day before it to that subject alone.
-      const t = todayISO(), WF = [0.6, 1, 1.6], RAMP = [21, 28, 35], GAP = [7, 5, 4], ex = exams().filter(e => e.ex > t);
+      const t = todayISO(), WF = [0.6, 1, 1.6], RAMP = [21, 28, 35], GAP = [7, 5, 4], NEAR = 17, ex = exams().filter(e => e.ex > t);
       if(!ex.length) return [];
       const last = ex[ex.length - 1].ex, made = [], need = {}, got = {}, morn = {}, seen = {}; let runS = null, runN = 0;
       const dd2 = (a, b) => daysTo(b) - daysTo(a), wi = id => pr.w[id] == null ? 1 : pr.w[id];
@@ -8152,33 +8152,39 @@ SOFTWARE.`;
       for(let iso = t; iso < last; iso = addDays(iso, 1)){
         const wd = (new Date(iso + 'T12:00').getDay() + 6) % 7;
         if(pr.free.includes(iso)) continue;
-        const examDay = ex.some(e => e.ex === iso);
-        const elig = ex.filter(e => e.ex > iso && (!examDay || dd2(iso, e.ex) <= 3));   // on an exam day only the next exam right after it
+        const examDay = ex.some(e => e.ex === iso), elig = ex.filter(e => e.ex > iso);
+        // in the last two weeks before its exam no subject rests more than 3 days in a row
+        const urgent = e => dd2(iso, e.ex) <= NEAR && gapOf(e.s.id, iso) >= 4;
+        const prim = examDay ? elig.filter(e => dd2(iso, e.ex) <= 3 || urgent(e)) : elig;   // on an exam day only the next exam and what can't wait
         if(!elig.length) continue;
         // demand per subject: steady from today, rising over the last 3 to 5 weeks (earlier for subjects marked "more")
         elig.forEach(e => { const id = e.s.id, dl = dd2(iso, e.ex), R = RAMP[wi(id)]; need[id] += WF[wi(id)] * (1 + 2 * Math.max(0, (R - dl) / R)); });
         const pick = excl => { let best = null, bv = -1e9;
           const nSum = Math.max(1, Object.values(need).reduce((a, b) => a + b, 0)), gSum = Math.max(1, Object.values(got).reduce((a, b) => a + b, 0) + 1);
-          elig.forEach(e => { const id = e.s.id; if(excl && excl === id && elig.length > 1) return; const dl = dd2(iso, e.ex);
-            // spaced repetition: once a subject has rested longer than its gap (shorter close to the exam), it moves up
-            const G = Math.max(2, dl <= 14 ? Math.ceil(GAP[wi(id)] / 2) : GAP[wi(id)]), gp = gapOf(id, iso);
-            const v = need[id] / nSum - got[id] / gSum + (gp >= G ? 0.35 + 0.1 * Math.min(6, gp - G) + (gp >= G + (dl <= 14 ? 2 : 3) ? 1.2 : 0) : 0) + (dl <= 6 ? (7 - dl) * 0.12 : 0) + (dl === 1 ? 10 : 0);
+          prim.forEach(e => { const id = e.s.id; if(excl && excl === id && prim.length > 1) return; const dl = dd2(iso, e.ex);
+            // spaced repetition: once a subject has rested longer than its gap (3 days in the last two weeks), it moves up
+            const G = dl <= NEAR ? 3 : GAP[wi(id)], gp = gapOf(id, iso);
+            const v = need[id] / nSum - got[id] / gSum + (gp >= G ? 0.35 + 0.1 * Math.min(6, gp - G) + (dl <= NEAR ? (gp >= 4 ? 3 : 0) : (gp >= G + 3 ? 1.2 : 0)) : 0) + (dl <= 6 ? (7 - dl) * 0.12 : 0) + (dl === 1 ? 10 : 0);
             if(v > bv){ bv = v; best = id; } }); return best; };
         let am = null, dbl = 0; const nowH = new Date().getHours(), dMin = Math.min(...elig.map(e => dd2(iso, e.ex)));
         // far from the exams a half day belongs to one subject. Within 3 weeks of an exam a second subject that is due
-        // for repetition can share it: at most one shared half day a day, two in the last week, never the day before an exam.
-        const second = id => { if(dMin > 21 || dbl >= (dMin <= 7 ? 2 : 1) || elig.some(e => e.s.id === id && dd2(iso, e.ex) <= 1)) return null;
+        // for repetition can share it: at most one shared half day a day, two in the last week. The day before an exam
+        // stays with that subject, except a subject that can't wait any longer joins in the afternoon or evening.
+        const second = (id, h) => { const before = elig.some(e => e.s.id === id && dd2(iso, e.ex) <= 1);
+          const ur = elig.filter(e => e.s.id !== id && dd2(iso, e.ex) > 1 && urgent(e) && seen[e.s.id] !== iso).sort((a, b) => gapOf(b.s.id, iso) - gapOf(a.s.id, iso))[0];
+          if(ur && !(before && h === 'a')) return ur.s.id;
+          if(dMin > 21 || dbl >= (dMin <= 7 ? 2 : 1) || before) return null;
           let best = null, bg = 0;
-          elig.forEach(e => { const x = e.s.id, dl = dd2(iso, e.ex); if(x === id || dl <= 1) return;
-            const G = Math.max(2, dl <= 14 ? Math.ceil(GAP[wi(x)] / 2) : GAP[wi(x)]), gp = gapOf(x, iso);
+          elig.forEach(e => { const x = e.s.id, dl = dd2(iso, e.ex); if(x === id || dl <= 1 || seen[x] === iso) return;
+            const G = dl <= NEAR ? 3 : GAP[wi(x)], gp = gapOf(x, iso);
             if(gp >= G && gp > bg){ best = x; bg = gp; } });
           return best; };
         HALVES.forEach((h, hi) => {
           if(!pr.av[wd][hi] || pr.free.includes(iso + '|' + h) || (examDay && h === 'a') || (iso === t && (h === 'a' || (h === 'p' && nowH >= 17) || nowH >= 21))) return;
           if(slot(iso, h).length){ am = slot(iso, h)[0]; slot(iso, h).forEach(x => { if(x in got) seen[x] = iso; }); return; }
-          const id = am && elig.some(e => e.s.id === am) && (pr.r === 'day' || elig.find(e => e.s.id === am && dd2(iso, e.ex) === 1)) ? am : pick(am && pr.r === 'half' ? am : null);
+          const id = am && prim.some(e => e.s.id === am) && (pr.r === 'day' || elig.find(e => e.s.id === am && dd2(iso, e.ex) === 1)) ? am : pick(am && pr.r === 'half' ? am : null);
           if(!id) return; am = id;
-          const d = study.plan[iso] = study.plan[iso] || {}, id2 = second(id);
+          const d = study.plan[iso] = study.plan[iso] || {}, id2 = second(id, h);
           d[h] = id2 ? [id, id2] : [id]; d[h + 'd'] = false; d[h + 's'] = 1; seen[id] = iso; made.push(iso + '|' + h);
           if(id2){ got[id] += 0.5; got[id2] += 0.5; seen[id2] = iso; dbl++; } else got[id] += 1;
         });
