@@ -1073,7 +1073,9 @@
     gap:1rem; flex-wrap:wrap;
   }
   footer .credit{font-family:var(--font-mono); font-size:.72rem;}
-  .footer-right{ display:flex; flex-direction:column; align-items:flex-end; gap:.5rem; }
+  .footer-right{ display:flex; flex-direction:column; align-items:flex-end; gap:.5rem; margin-left:auto; max-width:100%; }
+  footer > p:first-child{ flex:1 1 300px; margin:0; } .footer-right .footer-legal{ justify-content:flex-end; }
+  @media (max-width:640px){ footer > p:first-child{ flex:none; } .footer-right{ margin-left:0; align-items:flex-start; } .footer-right .footer-legal{ justify-content:flex-start; } }
   /* flex-wrap so the four links (Kontakt, email, Impressum, Datenschutz)
      drop to a second line on narrow phones instead of forcing the row
      wider than the viewport. */
