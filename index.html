@@ -2219,6 +2219,14 @@
     .lp-foot > span:first-child:empty{ display:none; } .lp-foot-r{ flex:1; } .lp-foot-r .d2-btn{ flex:1; white-space:nowrap; font-size:.9rem; padding:0 10px; }
     .lp-freerow{ flex-wrap:wrap; } .lp-freerow .d2-input{ flex:1 1 100%; } .lp-freerow .d2-seg{ flex:1; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); } .lp-freerow .d2-btn{ font-size:.86rem; }
   }
+  .lp-textlink{ border:0; background:none; padding:0; font:inherit; font-size:.8rem; font-weight:700; color:var(--accent); cursor:pointer; text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset:3px; text-transform:none; letter-spacing:0; }
+  .lp-textlink:hover{ text-decoration-color:var(--accent); } .lp-empty .lp-textlink{ align-self:flex-start; font-size:.88rem; }
+  .lp-impdlg{ max-width:520px; } .lp-implist{ display:flex; flex-direction:column; gap:8px; }
+  .lp-improw{ display:grid; grid-template-columns:auto auto minmax(0, 1fr); align-items:center; gap:10px; border:1px solid var(--line); border-radius:12px; padding:8px 10px; cursor:pointer; }
+  .lp-improw input[type=checkbox]{ width:18px; height:18px; accent-color:var(--accent); margin:0; } .lp-improw .lp-dot{ background:var(--sc); }
+  .lp-improw.off{ opacity:.5; } .lp-impn{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .lp-impn .d2-input{ min-height:34px; padding:4px 8px; font-size:.9rem; font-weight:700; background:transparent; border-color:transparent; } .lp-impn .d2-input:hover, .lp-impn .d2-input:focus{ border-color:var(--line); background:var(--surface); }
+  .lp-impn small{ font-size:.74rem; color:var(--text-2); padding-left:9px; }
 </style>
 </head>
 <body>
@@ -2749,6 +2757,7 @@
           </ol>
           <p class="lp-muted" data-de="Die Prüfungsdaten stehen nicht im Compass-Kalender. Du findest sie in der Prüfungsübersicht der HSG und trägst sie hier einmal ein. Alles bleibt in deinem Browser." data-en="Exam dates are not in the Compass calendar. You find them in the HSG exam overview and enter them here once. Everything stays in your browser."></p>
           <button type="button" class="d2-btn" data-lp-add data-de="Erstes Fach hinzufügen" data-en="Add your first subject"></button>
+          <button type="button" class="lp-textlink" data-lp-cmp data-goatcounter-click="study-import-empty" data-de="Oder Fächer aus deinem Compass-Kalender übernehmen" data-en="Or take your subjects from your Compass calendar"></button>
         </div>
 
         <div id="lpMain" hidden>
@@ -2756,7 +2765,7 @@
           <div class="d2-card lp-tlcard" id="lpTimeline" hidden></div>
           <div class="lp-grid">
             <aside class="lp-aside">
-              <div class="lp-lab"><span data-de="Fächer" data-en="Subjects"></span><small data-de="Antippen für Details" data-en="Tap for details"></small></div>
+              <div class="lp-lab"><span data-de="Fächer" data-en="Subjects"></span><small id="lpSubHint"><span data-de="Antippen für Details" data-en="Tap for details"></span></small></div>
               <div id="lpSubjects" class="lp-subjects"></div>
               <button type="button" class="lp-addsubj" data-lp-add data-de="+ Fach mit Prüfungsdatum" data-en="+ Subject with exam date"></button>
             </aside>
@@ -3005,7 +3014,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.14): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.15): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -3463,6 +3472,14 @@
         <span class="lp-foot-r"><button type="button" class="d2-btn ghost" id="lpSCancel" data-de="Abbrechen" data-en="Cancel"></button><button type="button" class="d2-btn" id="lpSSave" data-de="Speichern" data-en="Save"></button></span></div>
     </div>
   </div>
+  <div class="d2-modal" id="lpImpModal" hidden>
+    <div class="d2-dialog lp-subjdlg lp-impdlg" role="dialog" aria-modal="true" aria-labelledby="lpImpT">
+      <div class="lp-dh"><h3 class="d2-h sm" id="lpImpT" data-de="Fächer aus Compass" data-en="Subjects from Compass"></h3><button type="button" class="ctrl-btn" id="lpImpClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div>
+      <p class="lp-muted" data-de="Aus deinem Stundenplan erkannt. Übungen und Vorlesungen desselben Kurses sind zusammengefasst. Wähle ab, was du nicht brauchst, und pass Namen an. Prüfungsdatum, Raum und Sitzplatz ergänzt du später im Fach." data-en="Found in your timetable. Exercises and lectures of the same course are combined. Untick what you don't need and adjust names. Add exam date, room and seat later in the subject."></p>
+      <div class="lp-implist" id="lpImpList"></div>
+      <div class="lp-foot"><span></span><span class="lp-foot-r"><button type="button" class="d2-btn ghost" id="lpImpCancel" data-de="Abbrechen" data-en="Cancel"></button><button type="button" class="d2-btn" id="lpImpGo" data-de="Fächer anlegen" data-en="Add subjects"></button></span></div>
+    </div>
+  </div>
   <div class="d2-modal" id="lpPlanModal" hidden>
     <div class="d2-dialog lp-subjdlg" role="dialog" aria-modal="true" aria-labelledby="lpPlanT">
       <div class="lp-dh"><h3 class="d2-h sm" id="lpPlanT" data-de="Plan vorschlagen" data-en="Suggest a plan"></h3><button type="button" class="ctrl-btn" id="lpPlanClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div>
@@ -3649,7 +3666,7 @@
         <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.5.14</p>
+      <p class="credit">Eloori Interactive · v1.5.15</p>
     </div>
   </footer>
 
@@ -6715,7 +6732,7 @@ SOFTWARE.`;
       const bad = (de, en) => { err.dataset.de = de; err.dataset.en = en; err.hidden = false; applyLang(lang); };
       if(!/^https:\/\/integration\.unisg\.ch\/handler\/CalendarFeeds\/\S+$/.test(u)) return bad('Das ist kein Compass-Kalenderlink. Er beginnt mit https://integration.unisg.ch/handler/CalendarFeeds/', "That isn't a Compass calendar link. It starts with https://integration.unisg.ch/handler/CalendarFeeds/");
       $('d2CmpGo').disabled = true; err.hidden = true;
-      loadCompass(u, true).then(() => { store.set(CMP_KEY, u); $('d2CmpUrl').value = ''; trackEvent('compass-connected'); renderCal(); renderNext(); if(quiz) renderQuiz(); applyLang(lang); })
+      loadCompass(u, true).then(() => { store.set(CMP_KEY, u); $('d2CmpUrl').value = ''; trackEvent('compass-connected'); renderCal(); renderNext(); if(quiz) renderQuiz(); applyLang(lang); if(typeof lpCmpPending !== 'undefined' && lpCmpPending){ lpCmpPending = false; closeCal(); cmpImport(); } else if(typeof renderCmpHint === 'function') renderCmpHint(); })
         .catch(() => bad('Der Kalender konnte nicht geladen werden. Prüfe den Link und versuche es nochmals.', "The calendar couldn't be loaded. Check the link and try again."))
         .finally(() => { $('d2CmpGo').disabled = false; });
     });
@@ -7980,7 +7997,7 @@ SOFTWARE.`;
       $('lpSub').dataset.en = n ? `${n} subject${n === 1 ? '' : 's'}${ne ? (daysTo(ne.ex) === 0 ? ' · exam today' : ` · ${daysTo(ne.ex)} day${daysTo(ne.ex) === 1 ? '' : 's'} to the next exam`) : ''}` : 'Plan your study phase in half days: morning and afternoon, no clock times.';
       $('lpPlanBtn').hidden = !exams().some(e => e.ex > todayISO());
       const fc = $('lpFriends'); if(fc){ const dest = n ? document.querySelector('#lpMain .lp-aside') : $('lpEmpty'); if(n){ if(fc.parentNode !== dest) dest.appendChild(fc); } else if(fc.previousElementSibling !== dest) dest.after(fc); }
-      renderTodayBar(); renderMiss(); renderTimeline(); renderSubjects(); renderCalendar(); renderReview(); renderRoomBtns(); if(typeof renderFriends === 'function') try{ renderFriends(); }catch(e){} applyLang(lang); requestAnimationFrame(fitAside);
+      renderTodayBar(); renderMiss(); renderTimeline(); renderSubjects(); renderCmpHint(); renderCalendar(); renderReview(); renderRoomBtns(); if(typeof renderFriends === 'function') try{ renderFriends(); }catch(e){} applyLang(lang); requestAnimationFrame(fitAside);
     }
     // on wide screens the left column is exactly as tall as the calendar; the subject list scrolls inside it
     function fitAside(){
@@ -8117,6 +8134,61 @@ SOFTWARE.`;
       Object.keys(study.plan).forEach(iso => { const d = study.plan[iso]; HALVES.forEach(x => { d[x] = (d[x] || []).filter(y => y !== id); if(!d[x].length) d[x + 'd'] = false; }); if(!HALVES.some(x => d[x].length)) delete study.plan[iso]; });
       saveStudy(); closeSubject(); renderStudy();
     });
+    // ---------- subjects from the Compass calendar: course names from the timetable, exam details only if the feed has them ----------
+    const CMP_TW = 'vorlesung|vorlesungen|übung|übungen|uebung|uebungen|lecture|lectures|exercise|exercises|tutorial|tutorials|tutorium|kolloquium|colloquium|seminar|workshop|plenum|plenary|coaching|selbststudium|kontaktstudium|fragestunde|lab|labor|session|online|hybrid|prüfung|pruefung|exam|examination|klausur|midterm|mid-term|zentrale|dezentrale|gruppe\\s*\\d+|group\\s*\\d+|teil\\s*\\d+|part\\s*\\d+';
+    const CMP_TRE = new RegExp('(^|[\\s,.;/–-])(' + CMP_TW + ')(?=$|[\\s,.;/–-])', 'gi');
+    function cmpName(t){
+      const s = String(t || '').replace(/\s*[\(\[][^\)\]]*[\)\]]/g, ' ');
+      const parts = s.split(/\s+[-–|]\s+|:\s*|\s+\/\s+/).map(p => p.replace(/^[\d.,\s]+(?=\D)/, '').replace(CMP_TRE, '$1').replace(/\s{2,}/g, ' ').replace(/^[\s,.;:–-]+|[\s,.;:–-]+$/g, '').trim())
+        .filter(p => p.length >= 3 && /[a-zäöüéàè]{3}/i.test(p));
+      return (parts[0] || '').slice(0, 40);
+    }
+    const cmpKey = n => String(n).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+    const cmpSame = (a, b) => a && b && (a === b || (Math.min(a.length, b.length) >= 5 && (a.startsWith(b) || b.startsWith(a))));
+    function cmpCourses(){
+      const c = store.get(CMPC_KEY, null), ev = c && Array.isArray(c.ev) ? c.ev : [], out = [], t = todayISO();
+      const find = k => out.find(x => cmpSame(x.k, k));
+      ev.filter(e => !e.exam).forEach(e => { const n = cmpName(e.t), k = cmpKey(n); if(!n || k.length < 3) return;
+        const o = find(k); if(!o) out.push({ n, k }); else if(k.length < o.k.length){ o.n = n; o.k = k; } });
+      ev.filter(e => e.exam).forEach(e => { const n = cmpName(e.t), k = cmpKey(n); if(!n || k.length < 3) return;
+        const st = new Date(e.s), iso = isoOf(st); if(iso < t) return;
+        let o = find(k); if(!o){ o = { n, k }; out.push(o); }
+        if(!o.ex || iso < o.ex){ o.ex = iso; o.tm = e.allDay ? '' : st.toTimeString().slice(0, 5); o.te = e.allDay || !e.e || e.e === e.s ? '' : new Date(e.e).toTimeString().slice(0, 5); o.rm = e.loc || ''; } });
+      return out.filter(o => !study.subjects.some(s => cmpSame(cmpKey(s.n), o.k))).sort((a, b) => (a.ex || '9') < (b.ex || '9') ? -1 : (a.ex || '9') > (b.ex || '9') ? 1 : a.n.localeCompare(b.n));
+    }
+    let lpImp = null, lpCmpPending = false;
+    function cmpImport(){
+      if(!cmpUrl()){ lpCmpPending = true; trackEvent('study-import-connect'); const m = $('d2CalModal'); if(m.parentElement.closest('[hidden]')) document.body.appendChild(m); openCal('compass'); return; }
+      lpImp = null; renderImp(); $('lpImpModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang);
+      loadCompass(cmpUrl(), true).catch(() => null).then(() => { lpImp = cmpCourses().map(o => Object.assign({ on:true }, o)); renderImp(); applyLang(lang); });
+    }
+    function renderImp(){
+      const L2 = $('lpImpList'), go = $('lpImpGo');
+      if(!lpImp){ L2.innerHTML = `<p class="lp-muted" ${tx('Compass-Kalender wird geladen …', 'Loading your Compass calendar …')}></p>`; go.disabled = true; return; }
+      if(!lpImp.length){ L2.innerHTML = `<p class="lp-muted" ${tx(study.subjects.length ? 'Alle Kurse aus deinem Compass-Kalender sind schon als Fächer da.' : 'In deinem Compass-Kalender der nächsten Wochen wurden keine Kurse gefunden.', study.subjects.length ? 'All courses from your Compass calendar are already subjects.' : 'No courses were found in your Compass calendar for the coming weeks.')}></p>`; go.disabled = true; go.dataset.de = 'Fächer anlegen'; go.dataset.en = 'Add subjects'; return; }
+      L2.innerHTML = lpImp.map((o, i) => `<label class="lp-improw${o.on ? '' : ' off'}"><input type="checkbox" data-imp-on="${i}" ${o.on ? 'checked' : ''}><span class="lp-dot" style="--sc:${SC[(study.subjects.length + lpImp.slice(0, i).filter(x => x.on).length) % SC.length]}"></span>
+        <span class="lp-impn"><input class="d2-input" data-imp-n="${i}" value="${esc(o.n)}" maxlength="40" autocomplete="off" spellcheck="false">
+        <small ${o.ex ? tx(`Prüfung erkannt: ${fmtDay(o.ex, { weekday:'short', day:'numeric', month:'short' })}${o.tm ? ', ' + o.tm : ''}`, `Exam found: ${new Date(o.ex + 'T12:00').toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' })}${o.tm ? ', ' + o.tm : ''}`) : tx('Prüfungsdatum trägst du später ein', 'Add the exam date later')}></small></span></label>`).join('');
+      const n = lpImp.filter(o => o.on && o.n.trim()).length; go.disabled = !n;
+      go.dataset.de = n === 1 ? '1 Fach anlegen' : `${n} Fächer anlegen`; go.dataset.en = n === 1 ? 'Add 1 subject' : `Add ${n} subjects`;
+    }
+    function closeImp(){ $('lpImpModal').hidden = true; document.body.style.overflow = ''; lpImp = null; }
+    $('lpImpList').addEventListener('change', e => { const c = e.target.closest('[data-imp-on]'); if(c && lpImp){ lpImp[+c.dataset.impOn].on = c.checked; renderImp(); applyLang(lang); } });
+    $('lpImpList').addEventListener('input', e => { const c = e.target.closest('[data-imp-n]'); if(c && lpImp){ lpImp[+c.dataset.impN].n = c.value; const n = lpImp.filter(o => o.on && o.n.trim()).length; $('lpImpGo').disabled = !n; } });
+    $('lpImpGo').addEventListener('click', () => {
+      if(!lpImp) return; let k = 0;
+      lpImp.filter(o => o.on && o.n.trim()).forEach(o => { study.subjects.push({ id:'s' + Date.now().toString(36) + (k++), n:o.n.trim().slice(0, 40), c:study.subjects.length % SC.length, ex:o.ex || '', tm:o.tm || '', te:o.te || '', du:'', rm:o.rm || '', seat:'', chk:['Legi','Taschenrechner'], links:[], w:1, todos:[], notes:'' }); });
+      saveStudy(); trackEvent('study-subject-import'); closeImp(); renderStudy();
+    });
+    $('lpImpClose').addEventListener('click', closeImp); $('lpImpCancel').addEventListener('click', closeImp);
+    $('lpImpModal').addEventListener('click', e => { if(e.target === $('lpImpModal')) closeImp(); });
+    document.addEventListener('click', e => { if(e.target.closest('[data-lp-cmp]')){ e.preventDefault(); cmpImport(); } });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('lpImpModal').hidden) closeImp(); });
+    function renderCmpHint(){
+      const h = $('lpSubHint'); if(!h) return;
+      const show = !cmpUrl() || cmpCourses().length > 0;
+      h.innerHTML = show ? `<button type="button" class="lp-textlink" data-lp-cmp ${tx('+ aus Compass-Kalender', '+ from Compass calendar')}></button>` : `<span ${tx('Antippen für Details', 'Tap for details')}></span>`;
+    }
     $('lpSClose').addEventListener('click', closeSubjectKeep); $('lpSCancel').addEventListener('click', closeSubject);
     document.addEventListener('keydown', e => { if(e.key !== 'Escape') return; if(!$('lpSlotModal').hidden) closeSlot(); else if(!$('lpSubjModal').hidden) closeSubjectKeep(); else if(!$('lpPlanModal').hidden) closePlan(); else if(!$('lpFactModal').hidden) closeFact(); });
 
