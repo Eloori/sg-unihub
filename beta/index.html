@@ -8139,9 +8139,10 @@ SOFTWARE.`;
     const CMP_TRE = new RegExp('(^|[\\s,.;/–-])(' + CMP_TW + ')(?=$|[\\s,.;/–-])', 'gi');
     function cmpName(t){
       const s = String(t || '').replace(/\s*[\(\[][^\)\]]*[\)\]]/g, ' ');
+      // keep every descriptive part ("Methoden: Statistik" stays one course), drop codes and lecture or exercise labels
       const parts = s.split(/\s+[-–|]\s+|:\s*|\s+\/\s+/).map(p => p.replace(/^[\d.,\s]+(?=\D)/, '').replace(CMP_TRE, '$1').replace(/\s{2,}/g, ' ').replace(/^[\s,.;:–-]+|[\s,.;:–-]+$/g, '').trim())
         .filter(p => p.length >= 3 && /[a-zäöüéàè]{3}/i.test(p));
-      return (parts[0] || '').slice(0, 40);
+      return parts.reduce((a, p) => !a ? p : a + (/\s/.test(a) ? ': ' : '-') + p, '').slice(0, 40);
     }
     const cmpKey = n => String(n).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
     const cmpSame = (a, b) => a && b && (a === b || (Math.min(a.length, b.length) >= 5 && (a.startsWith(b) || b.startsWith(a))));
