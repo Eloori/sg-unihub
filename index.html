@@ -1323,6 +1323,10 @@
   :root[data-theme="dark"] .d2-row.mine .d2-date{ background:#2E2347; } :root[data-theme="dark"] .d2-row.mine .d2-date small, :root[data-theme="dark"] .d2-row.mine .d2-date b{ color:#C9B0FA; }
   .d2-chip.mine{ background:#F1EAFD; color:#5B2FB0; } :root[data-theme="dark"] .d2-chip.mine{ background:#2E2347; color:#C9B0FA; }
   .d2-row.mine{ position:relative; }
+  .d2-row.mine.lnk{ cursor:pointer; }
+  .d2-rt a.d2-dlt{ display:flex; align-items:center; gap:4px; font-size:.85rem; font-weight:700; color:inherit; }
+  .d2-rt a.d2-dlt svg{ width:11px; height:11px; flex:none; opacity:.45; transition:opacity .15s, transform .15s; }
+  .d2-row.mine.lnk:hover a.d2-dlt{ color:var(--accent); } .d2-row.mine.lnk:hover a.d2-dlt svg{ opacity:1; transform:translate(1px,-1px); }
   .d2-row .d2-dldel{ opacity:0; transition:opacity .15s; } .d2-row.mine:hover .d2-dldel, .d2-dldel:focus-visible{ opacity:1; }
   @media (hover:none){ .d2-row .d2-dldel{ opacity:1; } }
   .d2-nextfoot{ margin-top:auto; display:flex; justify-content:space-between; gap:10px; border-top:1px solid var(--line); }
@@ -1514,7 +1518,7 @@
   .d2-compact .d2-row{ padding:5px 0; }
   .d2-compact .d2-date{ width:34px; height:34px; border-radius:9px; }
   .d2-compact .d2-date b{ font-size:.92rem; }
-  .d2-compact .d2-rt b{ font-size:.8rem; }
+  .d2-compact .d2-rt b, .d2-compact .d2-rt a.d2-dlt{ font-size:.8rem; }
   .d2-compact .d2-chip{ padding:4px 8px; font-size:.68rem; }
   .d2-compact .d2-weekly{ padding:8px 12px; }
   .d2-compact .d2-witem{ padding:6px 9px; }
@@ -2389,6 +2393,8 @@
               <small class="d2-datehint" id="d2DlHint"></small></div>
             <label class="d2-fl"><span data-de="Uhrzeit (optional)" data-en="Time (optional)"></span><input class="d2-input lp-time" id="d2DlTime" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="09:15"></label>
           </div>
+          <label class="d2-fl"><span data-de="Link (optional)" data-en="Link (optional)"></span>
+            <input class="d2-input" id="d2DlUrl" type="url" inputmode="url" maxlength="500" autocomplete="off" spellcheck="false" data-de-ph="z. B. Abgabeseite auf Canvas" data-en-ph="e.g. submission page on Canvas"></label>
           <div class="d2-fl"><span data-de="Art" data-en="Type"></span>
             <div class="d2-seg" id="d2DlKind">
               <button type="button" data-kind="exam" data-de="Prüfung" data-en="Exam"></button>
@@ -2923,7 +2929,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.8): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.9): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -3567,7 +3573,7 @@
         <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.5.8</p>
+      <p class="credit">Eloori Interactive · v1.5.9</p>
     </div>
   </footer>
 
@@ -6447,6 +6453,7 @@ SOFTWARE.`;
 
     // ---------- Coming up ----------
     let deadlines = (store.get(DL_KEY, []) || []).filter(x => x && x.id && x.t && /^\d{4}-\d{2}-\d{2}$/.test(x.d || ''));
+    const dlUrl = v => { v = String(v || '').trim(); if(!v) return ''; if(!/^[a-z][a-z0-9+.-]*:/i.test(v)) v = 'https://' + v.replace(/^\/+/, ''); try{ const u = new URL(v); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.href : null; }catch(e){ return null; } };
     let nextFilter = 'all';
     const KIND = { exam:['Prüfung','Exam'], due:['Abgabe','Submission'], reg:['Anmeldung','Registration'], other:['Eigene Frist','Own deadline'] };
     function renderNext(){
@@ -6481,8 +6488,9 @@ SOFTWARE.`;
         }
         if(o.m){
           const n = days(o.st), k = KIND[o.m.k] || KIND.other;
-          return `<div class="d2-row mine"><div class="d2-date"><small>${o.st.toLocaleDateString(loc, { month:'short' }).replace('.', '')}</small><b>${o.st.getDate()}</b></div>
-            <div class="d2-rt"><b>${esc(o.m.t)}</b><span>${esc(en ? k[1] : k[0])}${o.m.tm ? ' · ' + esc(o.m.tm) : ''}</span></div>
+          const u = o.m.u && dlUrl(o.m.u);
+          return `<div class="d2-row mine${u ? ' lnk' : ''}"${u ? ` data-dlu="${esc(u)}"` : ''}><div class="d2-date"><small>${o.st.toLocaleDateString(loc, { month:'short' }).replace('.', '')}</small><b>${o.st.getDate()}</b></div>
+            <div class="d2-rt">${u ? `<a class="d2-dlt" href="${esc(u)}" target="_blank" rel="noopener">${esc(o.m.t)}<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>` : `<b>${esc(o.m.t)}</b>`}<span>${esc(en ? k[1] : k[0])}${o.m.tm ? ' · ' + esc(o.m.tm) : ''}</span></div>
             <span class="d2-chip mine">${chipTxt(false, n)}</span>
             <button type="button" class="d2-x d2-dldel" data-dldel="${esc(o.m.id)}" data-de-title="Frist löschen" data-en-title="Delete deadline">${IC.close}</button></div>`;
         }
@@ -6500,7 +6508,8 @@ SOFTWARE.`;
     }
     $('d2NextFilter').addEventListener('click', e => { const b = e.target.closest('[data-nf]'); if(!b) return; nextFilter = b.dataset.nf; renderNext(); applyLang(lang); });
     $('d2Next').addEventListener('click', e => {
-      const b = e.target.closest('[data-dldel]'); if(!b) return;
+      const b = e.target.closest('[data-dldel]');
+      if(!b){ const r = e.target.closest('[data-dlu]'); if(r && !e.target.closest('a')) window.open(r.dataset.dlu, '_blank', 'noopener'); return; }
       const m = deadlines.find(x => x.id === b.dataset.dldel);
       if(m && !confirmDel(m)) return;
       deadlines = deadlines.filter(x => x.id !== b.dataset.dldel); store.set(DL_KEY, deadlines); syncSub(); renderNext(); applyLang(lang);
@@ -6645,7 +6654,7 @@ SOFTWARE.`;
       const k = KIND[m.k] || KIND.other, lines = ['BEGIN:VEVENT', `UID:${m.id}@sgunihub.ch`, `DTSTAMP:${icsDate(new Date())}`];
       if(m.tm){ const st = new Date(m.d + 'T' + m.tm); lines.push(`DTSTART:${icsDate(st)}`, `DTEND:${icsDate(new Date(st.getTime() + 3600000))}`); }
       else lines.push(`DTSTART;VALUE=DATE:${ymd(m.d)}`, `DTEND;VALUE=DATE:${nextDay(m.d)}`);
-      lines.push(`SUMMARY:${icsEsc(m.t)}`, `DESCRIPTION:${icsEsc(k[0] + ' · eingetragen auf sgunihub.ch')}`,
+      lines.push(`SUMMARY:${icsEsc(m.t)}`, `DESCRIPTION:${icsEsc(k[0] + ' · eingetragen auf sgunihub.ch' + (m.u ? '\n' + m.u : ''))}`, ...(m.u ? [`URL:${m.u}`] : []),
         'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(m.t)}`, 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT');
       return lines;
     }
@@ -6657,11 +6666,11 @@ SOFTWARE.`;
     function googleUrl(m){
       const k = KIND[m.k] || KIND.other;
       const dates = m.tm ? (() => { const st = new Date(m.d + 'T' + m.tm); return icsDate(st) + '/' + icsDate(new Date(st.getTime() + 3600000)); })() : ymd(m.d) + '/' + nextDay(m.d);
-      return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(m.t) + '&dates=' + dates + '&details=' + encodeURIComponent(k[0] + ' · sgunihub.ch');
+      return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(m.t) + '&dates=' + dates + '&details=' + encodeURIComponent(k[0] + ' · sgunihub.ch' + (m.u ? '\n' + m.u : ''));
     }
     let dlKind = 'due';
     function openDl(){
-      $('d2DlName').value = ''; $('d2DlDate').value = ''; $('d2DlTime').value = ''; dlHint(); dlKind = 'due'; $('d2DlErr').hidden = true;
+      $('d2DlName').value = ''; $('d2DlDate').value = ''; $('d2DlTime').value = ''; $('d2DlUrl').value = ''; dlHint(); dlKind = 'due'; $('d2DlErr').hidden = true;
       $('d2DlKind').querySelectorAll('[data-kind]').forEach(b => b.classList.toggle('on', b.dataset.kind === dlKind));
       const sub = calSub(); $('d2DlForm').querySelector('.d2-safe').classList.toggle('subbed', !!sub);
       $('d2DlModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang); $('d2DlName').focus();
@@ -6714,19 +6723,20 @@ SOFTWARE.`;
     $('d2DlNative').addEventListener('change', () => { const v = $('d2DlNative').value; if(/^\d{4}-\d{2}-\d{2}$/.test(v)){ $('d2DlDate').value = fmtDl(v); $('d2DlErr').hidden = true; dlHint(); } });
     function closeDl(){ $('d2DlModal').hidden = true; document.body.style.overflow = ''; }
     function readDl(){
-      const t = $('d2DlName').value.trim(), pd = parseDl($('d2DlDate').value), tm = parseTm($('d2DlTime').value) || '', d = pd.iso;
+      const t = $('d2DlName').value.trim(), pd = parseDl($('d2DlDate').value), tm = parseTm($('d2DlTime').value) || '', d = pd.iso, u = dlUrl($('d2DlUrl').value);
       if(d) $('d2DlDate').value = fmtDl(d);
       const err = !t ? ['Bitte gib an, was ansteht.', 'Please say what is due.'] : pd.err === 'empty' ? ['Bitte gib ein Datum ein, z. B. 06.12.2026.', 'Please enter a date, e.g. 06.12.2026.']
-        : pd.err === 'bad' ? ['Dieses Datum gibt es nicht. Format: TT.MM.JJJJ', "That date doesn't exist. Format: DD.MM.YYYY"] : pd.err === 'past' ? ['Das Datum liegt in der Vergangenheit.', 'That date is in the past.'] : null;
+        : pd.err === 'bad' ? ['Dieses Datum gibt es nicht. Format: TT.MM.JJJJ', "That date doesn't exist. Format: DD.MM.YYYY"] : pd.err === 'past' ? ['Das Datum liegt in der Vergangenheit.', 'That date is in the past.']
+        : u === null ? ['Dieser Link sieht nicht gültig aus, z. B. https://canvas.unisg.ch', "That link doesn't look valid, e.g. https://canvas.unisg.ch"] : null;
       if(err){ const el = $('d2DlErr'); el.dataset.de = err[0]; el.dataset.en = err[1]; el.hidden = false; applyLang(lang); return null; }
-      return { id:'dl' + Date.now().toString(36), t:t.slice(0, 60), d, tm:/^\d{2}:\d{2}$/.test(tm) ? tm : '', k:dlKind };
+      const m = { id:'dl' + Date.now().toString(36), t:t.slice(0, 60), d, tm:/^\d{2}:\d{2}$/.test(tm) ? tm : '', k:dlKind }; if(u) m.u = u; return m;
     }
     function saveDl(m){ deadlines.push(m); store.set(DL_KEY, deadlines); syncSub(); trackEvent('deadline-added'); closeDl(); renderNext(); applyLang(lang); }
     $('d2AddDl').addEventListener('click', openDl);
     $('d2DlClose').addEventListener('click', closeDl); $('d2DlCancel').addEventListener('click', closeDl);
     $('d2DlModal').addEventListener('click', e => { if(e.target === $('d2DlModal')) closeDl(); });
     $('d2DlKind').addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if(!b) return; dlKind = b.dataset.kind; $('d2DlKind').querySelectorAll('[data-kind]').forEach(x => x.classList.toggle('on', x === b)); });
-    ['d2DlName','d2DlDate'].forEach(id => $(id).addEventListener('input', () => { $('d2DlErr').hidden = true; }));
+    ['d2DlName','d2DlDate','d2DlUrl'].forEach(id => $(id).addEventListener('input', () => { $('d2DlErr').hidden = true; }));
     $('d2DlForm').addEventListener('submit', e => { e.preventDefault(); const m = readDl(); if(m) saveDl(m); });
     $('d2DlIcs').addEventListener('click', () => { const m = readDl(); if(!m) return; downloadIcs([m], 'sgunihub-frist.ics'); saveDl(m); });
     $('d2DlGoogle').addEventListener('click', () => { const m = readDl(); if(!m) return; window.open(googleUrl(m), '_blank', 'noopener'); saveDl(m); });
