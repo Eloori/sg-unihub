@@ -1641,7 +1641,10 @@
   .lp-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
   .lp-head .page-sub{ margin:0; }
   .lp-actions{ display:flex; gap:10px; flex-wrap:wrap; } .lp-actions .d2-btn{ gap:6px; }
-  .lp-empty{ gap:12px; max-width:760px; } .lp-empty .d2-btn{ align-self:flex-start; }
+  .lp-empty{ gap:12px; } .lp-empty .d2-btn{ align-self:flex-start; }
+  @media (min-width:900px){ .lp-empty .lp-steps{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; padding:0; list-style:none; counter-reset:lps; margin:4px 0 6px; }
+    .lp-empty .lp-steps li{ counter-increment:lps; background:var(--bg); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; }
+    .lp-empty .lp-steps li::before{ content:counter(lps); width:26px; height:26px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-weight:800; font-size:.82rem; display:grid; place-items:center; } }
   .lp-steps{ margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:.92rem; line-height:1.5; }
   .lp-tlcard{ padding:16px 22px 14px; }
   .lp-tl-h{ display:flex; justify-content:space-between; font-size:.72rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--text-2); gap:10px; }
