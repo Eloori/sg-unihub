@@ -2247,10 +2247,10 @@
   .d2-gmore{ display:flex; flex-direction:column; gap:6px; border-top:1px solid var(--line); padding-top:10px; }
   #d2GuideMore{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; }
   .d2-gm{ display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:12px; padding:8px 10px; text-decoration:none; color:var(--text); min-width:0; transition:border-color .15s; } .d2-gm:hover{ border-color:var(--accent); }
-  .d2-gme{ font-size:1.15rem; line-height:1; flex:none; width:26px; text-align:center; }
+  .d2-gme{ flex:none; width:30px; height:30px; border-radius:9px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center; } .d2-gme svg{ width:16px; height:16px; }
   .d2-witem.guide{ background:var(--accent-soft); border-color:color-mix(in srgb, var(--accent) 30%, transparent); }
   .d2-flash{ animation:d2flash 2.2s ease; } @keyframes d2flash{ 0%, 60%{ box-shadow:0 0 0 3px var(--accent); } 100%{ box-shadow:0 0 0 0 transparent; } }
-  @media (max-width:560px){ .d2-guidedlg{ padding:14px 14px 16px; } .d2-gstep{ padding:6px 10px; gap:9px; } .d2-gtx b{ font-size:.84rem; } .d2-gtx small{ font-size:.71rem; white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; } .d2-gprogrow .d2-ghint{ display:none; } .d2-gm{ padding:7px 8px; gap:7px; } .d2-gme{ width:20px; font-size:1rem; } }
+  @media (max-width:560px){ .d2-guidedlg{ padding:14px 14px 16px; } .d2-gstep{ padding:6px 10px; gap:9px; } .d2-gtx b{ font-size:.84rem; } .d2-gtx small{ font-size:.71rem; white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; } .d2-gprogrow .d2-ghint{ display:none; } .d2-gm{ padding:7px 8px; gap:8px; } .d2-gme{ width:26px; height:26px; } .d2-gme svg{ width:14px; height:14px; } }
 </style>
 </head>
 <body>
@@ -7118,8 +7118,8 @@ SOFTWARE.`;
       { k:'nl', t:['News of the Week abonnieren', 'Subscribe to News of the Week'], d:['Jeden Montag 3 Minuten: Fristen, Tipps, Jobs.', 'Every Monday, 3 minutes: deadlines, tips, jobs.'],
         done:() => { try{ return !!localStorage.getItem('sgunihub-nl-subscribed'); }catch(e){ return false; } }, go:() => { const b = $('nlOpen'); if(b) b.click(); } }
     ];
-    const GUIDE_MORE = [['🎓', 'Bachelorarbeit', "Bachelor's thesis", 'Vom Thema bis zur Abgabe', 'From topic to hand-in', '#bachelorarbeit'], ['🧭', 'Welcher Master?', 'Which Master?', 'Alle HSG-Master im Vergleich', 'All HSG Masters compared', '#masters'],
-      ['🗺️', 'Alle Angebote', 'Everything', 'Nach Studienphase sortiert', 'Sorted by study phase', '#journey'], ['🏠', 'Ankommen', 'Arriving', 'Wohnen und erste Schritte', 'Housing and first steps', 'arriving.html']];
+    const GUIDE_MORE = [[IC.q_thesis, 'Bachelorarbeit', "Bachelor's thesis", 'Vom Thema bis zur Abgabe', 'From topic to hand-in', '#bachelorarbeit'], [IC.q_master, 'Welcher Master?', 'Which Master?', 'Alle HSG-Master im Vergleich', 'All HSG Masters compared', '#masters'],
+      [IC.path, 'Alle Angebote', 'Everything', 'Nach Studienphase sortiert', 'Sorted by study phase', '#journey'], [IC.house, 'Ankommen', 'Arriving', 'Wohnen und erste Schritte', 'Housing and first steps', 'arriving.html']];
     const guideOpen = () => { try{ return GUIDE.filter(g => g.k !== 'nl' && !g.done()).length; }catch(e){ return 0; } };
     function guideItem(){
       const n = GUIDE.length - 1, done = n - guideOpen();
