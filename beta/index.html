@@ -2245,10 +2245,12 @@
   .d2-gtx{ display:flex; flex-direction:column; gap:1px; min-width:0; } .d2-gtx b{ font-size:.86rem; line-height:1.25; } .d2-gtx small{ font-size:.74rem; color:var(--text-2); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .d2-garr{ color:var(--text-2); transition:transform .15s, color .15s; } .d2-garr svg{ width:15px; height:15px; display:block; }
   .d2-gmore{ display:flex; flex-direction:column; gap:6px; border-top:1px solid var(--line); padding-top:10px; }
-  #d2GuideMore{ display:flex; flex-wrap:wrap; gap:5px; } #d2GuideMore a{ font-size:.74rem; font-weight:700; color:var(--accent); text-decoration:none; border:1px solid var(--line); border-radius:99px; padding:4px 10px; } #d2GuideMore a:hover{ border-color:var(--accent); }
+  #d2GuideMore{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; }
+  .d2-gm{ display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:12px; padding:8px 10px; text-decoration:none; color:var(--text); min-width:0; transition:border-color .15s; } .d2-gm:hover{ border-color:var(--accent); }
+  .d2-gme{ font-size:1.15rem; line-height:1; flex:none; width:26px; text-align:center; }
   .d2-witem.guide{ background:var(--accent-soft); border-color:color-mix(in srgb, var(--accent) 30%, transparent); }
   .d2-flash{ animation:d2flash 2.2s ease; } @keyframes d2flash{ 0%, 60%{ box-shadow:0 0 0 3px var(--accent); } 100%{ box-shadow:0 0 0 0 transparent; } }
-  @media (max-width:560px){ .d2-guidedlg{ padding:14px 14px 16px; } .d2-gstep{ padding:6px 10px; gap:9px; } .d2-gtx b{ font-size:.84rem; } .d2-gtx small{ font-size:.71rem; white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; } .d2-gprogrow .d2-ghint{ display:none; } #d2GuideMore a{ font-size:.69rem; padding:3px 8px; } }
+  @media (max-width:560px){ .d2-guidedlg{ padding:14px 14px 16px; } .d2-gstep{ padding:6px 10px; gap:9px; } .d2-gtx b{ font-size:.84rem; } .d2-gtx small{ font-size:.71rem; white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; } .d2-gprogrow .d2-ghint{ display:none; } .d2-gm{ padding:7px 8px; gap:7px; } .d2-gme{ width:20px; font-size:1rem; } }
 </style>
 </head>
 <body>
@@ -6689,7 +6691,7 @@ SOFTWARE.`;
       const t = (crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)));
       $('d2CalCreate').disabled = true;
       fetch(FN + 'cal', { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ t, deadlines:deadlines.map(({ id, t, d, tm, k }) => ({ id, t, d, tm, k })) }) })
-        .then(r => { if(!r.ok) throw 0; store.set(SUB_KEY, { t, hsg }); renderCal(); calNote('Fertig. Klicke jetzt auf Apple / Outlook oder Google, um das Abo in deinem Kalender hinzuzufügen.', 'Done. Now click Apple / Outlook or Google to add the subscription to your calendar.'); })
+        .then(r => { if(!r.ok) throw 0; store.set(SUB_KEY, { t, hsg }); gFlag('abo'); renderCal(); calNote('Fertig. Klicke jetzt auf Apple / Outlook oder Google, um das Abo in deinem Kalender hinzuzufügen.', 'Done. Now click Apple / Outlook or Google to add the subscription to your calendar.'); })
         .catch(() => calNote('Das Abo konnte gerade nicht erstellt werden. Bitte versuche es später nochmals.', "The subscription couldn't be created right now. Please try again later."))
         .finally(() => { $('d2CalCreate').disabled = false; });
     });
@@ -6768,7 +6770,7 @@ SOFTWARE.`;
       const bad = (de, en) => { err.dataset.de = de; err.dataset.en = en; err.hidden = false; applyLang(lang); };
       if(!/^https:\/\/integration\.unisg\.ch\/handler\/CalendarFeeds\/\S+$/.test(u)) return bad('Das ist kein Compass-Kalenderlink. Er beginnt mit https://integration.unisg.ch/handler/CalendarFeeds/', "That isn't a Compass calendar link. It starts with https://integration.unisg.ch/handler/CalendarFeeds/");
       $('d2CmpGo').disabled = true; err.hidden = true;
-      loadCompass(u, true).then(() => { store.set(CMP_KEY, u); $('d2CmpUrl').value = ''; trackEvent('compass-connected'); renderCal(); renderNext(); if(quiz) renderQuiz(); applyLang(lang); if(typeof lpCmpPending !== 'undefined' && lpCmpPending){ lpCmpPending = false; closeCal(); cmpImport(); } else if(typeof renderCmpHint === 'function') renderCmpHint(); })
+      loadCompass(u, true).then(() => { store.set(CMP_KEY, u); gFlag('compass'); $('d2CmpUrl').value = ''; trackEvent('compass-connected'); renderCal(); renderNext(); if(quiz) renderQuiz(); applyLang(lang); if(typeof lpCmpPending !== 'undefined' && lpCmpPending){ lpCmpPending = false; closeCal(); cmpImport(); } else if(typeof renderCmpHint === 'function') renderCmpHint(); })
         .catch(() => bad('Der Kalender konnte nicht geladen werden. Prüfe den Link und versuche es nochmals.', "The calendar couldn't be loaded. Check the link and try again."))
         .finally(() => { $('d2CmpGo').disabled = false; });
     });
@@ -6863,7 +6865,7 @@ SOFTWARE.`;
       if(err){ const el = $('d2DlErr'); el.dataset.de = err[0]; el.dataset.en = err[1]; el.hidden = false; applyLang(lang); return null; }
       const m = { id:'dl' + Date.now().toString(36), t:t.slice(0, 60), d, tm:/^\d{2}:\d{2}$/.test(tm) ? tm : '', k:dlKind }; if(u) m.u = u; return m;
     }
-    function saveDl(m){ deadlines.push(m); store.set(DL_KEY, deadlines); syncSub(); trackEvent('deadline-added'); closeDl(); renderNext(); applyLang(lang); }
+    function saveDl(m){ gFlag('dl'); deadlines.push(m); store.set(DL_KEY, deadlines); syncSub(); trackEvent('deadline-added'); closeDl(); renderNext(); applyLang(lang); }
     $('d2AddDl').addEventListener('click', openDl);
     $('d2DlClose').addEventListener('click', closeDl); $('d2DlCancel').addEventListener('click', closeDl);
     $('d2DlModal').addEventListener('click', e => { if(e.target === $('d2DlModal')) closeDl(); });
@@ -7092,27 +7094,32 @@ SOFTWARE.`;
     $('d2WeeklyNl').addEventListener('click', () => { if(WEEK && WEEK.url) window.open(WEEK.url, '_blank', 'noopener'); else { const b = document.getElementById('nlOpen'); if(b) b.click(); } });
     // ---------- "sg/unihub einrichten": a guide in the weekly rotation, every step jumps right to where it's done ----------
     const GUIDE_SAFARI = (() => { const ua = navigator.userAgent; const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); return ios ? 'ios' : /Safari\//.test(ua) && !/Chrome|Chromium|Edg\/|OPR\/|Firefox\//.test(ua) ? 'safari' : ''; })();
+    // things done once stay done for the guide, even if the deadline or subject was deleted later
+    function gHas(k){ try{ return !!JSON.parse(localStorage.getItem('sgunihub-guide-v1') || '{}')[k]; }catch(e){ return false; } }
+    function gFlag(k){ try{ const o = JSON.parse(localStorage.getItem('sgunihub-guide-v1') || '{}'); if(!o[k]){ o[k] = 1; localStorage.setItem('sgunihub-guide-v1', JSON.stringify(o)); } }catch(e){} }
+    if(SGU_NEWTAB) gFlag('ext');
     const guideJump = (sel, block) => { const el = document.querySelector(sel); if(!el) return; el.scrollIntoView({ behavior:'smooth', block:block || 'center' }); el.classList.remove('d2-flash'); void el.offsetWidth; el.classList.add('d2-flash'); setTimeout(() => el.classList.remove('d2-flash'), 2200); };
     const GUIDE = [
       { k:'quick', t:['Schnellzugriff zusammenstellen', 'Set up quick access'], d:['Ein Quiz wählt deine Tools, der Rest unter "Anpassen".', 'A quiz picks your tools, the rest under "Customise".'],
-        done:() => !!layout.quizDone, go:() => { if(!layout.quizDone && matchMedia('(min-width: 901px)').matches){ startQuiz(); applyLang(lang); guideJump('#d2Quick'); } else $('d2CustBtn').click(); } },
+        done:() => !!layout.quizDone || gHas('quick'), go:() => { if(!layout.quizDone && matchMedia('(min-width: 901px)').matches){ startQuiz(); applyLang(lang); guideJump('#d2Quick'); } else $('d2CustBtn').click(); } },
       { k:'compass', t:['Compass-Stundenplan verbinden', 'Connect your Compass timetable'], d:['Nächster Kurs aufs Dashboard, Fächer in den Lernplan.', 'Next class on the dashboard, subjects into your plan.'],
-        done:() => !!cmpUrl(), go:() => openCal('compass') },
+        done:() => !!cmpUrl() || gHas('compass'), go:() => openCal('compass') },
       { k:'abo', t:['Fristen in deinen Kalender', 'Deadlines in your calendar'], d:['HSG- und eigene Fristen in Apple, Google oder Outlook.', 'HSG and own deadlines in Apple, Google or Outlook.'],
-        done:() => !!calSub(), go:() => openCal() },
+        done:() => !!calSub() || gHas('abo'), go:() => openCal() },
       { k:'dl', t:['Eigene Fristen eintragen', 'Add your own deadlines'], d:['Abgaben und Prüfungen unter "Demnächst", mit Link.', 'Submissions and exams under "Coming up", with link.'],
-        done:() => deadlines.length > 0, go:() => openDl() },
+        done:() => deadlines.length > 0 || gHas('dl'), go:() => openDl() },
       { k:'lp', t:['Lernplan für die Prüfungsphase', 'Study plan for the exam phase'], d:['Fächer aus Compass, Plan vorschlagen, Lernraum.', 'Subjects from Compass, suggested plan, study room.'],
-        done:() => study.subjects.length > 0, go:() => { location.hash = '#lernplan'; } },
+        done:() => study.subjects.length > 0 || gHas('lp'), go:() => { location.hash = '#lernplan'; } },
       { k:'sync', t:['Auf allen Geräten gleich', 'The same on all your devices'], d:['Laptop, iPad und Handy verbinden, verschlüsselt.', 'Connect laptop, iPad and phone, encrypted.'],
-        done:() => !!(sy && sy.st), go:() => openSync() },
+        done:() => !!(sy && sy.st) || gHas('sync'), go:() => openSync() },
       { k:'start', t:GUIDE_SAFARI === 'ios' ? ['Auf den Home-Bildschirm', 'Add to your home screen'] : GUIDE_SAFARI ? ['Als Startseite in Safari', 'Set as Safari homepage'] : ['Browser-Erweiterung installieren', 'Install the browser extension'],
         d:GUIDE_SAFARI === 'ios' ? ['Öffnet sich wie eine App, ohne App Store.', 'Opens like an app, no App Store.'] : GUIDE_SAFARI ? ['Safari startet mit sg/unihub, drei kurze Schritte.', 'Safari starts with sg/unihub, three short steps.'] : ['sg/unihub als erster Tab beim Browserstart.', 'sg/unihub as the first tab when your browser starts.'],
-        done:() => SGU_NEWTAB || store.get('sgunihub-safari-hint-v1', false) === true, go:() => guideJump('#d2Always') },
+        done:() => SGU_NEWTAB || gHas('ext') || store.get('sgunihub-safari-hint-v1', false) === true, go:() => guideJump('#d2Always') },
       { k:'nl', t:['News of the Week abonnieren', 'Subscribe to News of the Week'], d:['Jeden Montag 3 Minuten: Fristen, Tipps, Jobs.', 'Every Monday, 3 minutes: deadlines, tips, jobs.'],
-        done:() => false, go:() => { const b = $('nlOpen'); if(b) b.click(); } }
+        done:() => { try{ return !!localStorage.getItem('sgunihub-nl-subscribed'); }catch(e){ return false; } }, go:() => { const b = $('nlOpen'); if(b) b.click(); } }
     ];
-    const GUIDE_MORE = [['Wegweiser Bachelorarbeit', "Bachelor's thesis guide", '#bachelorarbeit'], ['Welcher Master passt zu dir?', 'Which Master fits you?', '#masters'], ['Alle Angebote nach Studienphase', 'Everything by study phase', '#journey'], ['Ankommen in St.Gallen', 'Arriving in St.Gallen', 'arriving.html']];
+    const GUIDE_MORE = [['🎓', 'Bachelorarbeit', "Bachelor's thesis", 'Vom Thema bis zur Abgabe', 'From topic to hand-in', '#bachelorarbeit'], ['🧭', 'Welcher Master?', 'Which Master?', 'Alle HSG-Master im Vergleich', 'All HSG Masters compared', '#masters'],
+      ['🗺️', 'Alle Angebote', 'Everything', 'Nach Studienphase sortiert', 'Sorted by study phase', '#journey'], ['🏠', 'Ankommen', 'Arriving', 'Wohnen und erste Schritte', 'Housing and first steps', 'arriving.html']];
     const guideOpen = () => { try{ return GUIDE.filter(g => g.k !== 'nl' && !g.done()).length; }catch(e){ return 0; } };
     function guideItem(){
       const n = GUIDE.length - 1, done = n - guideOpen();
@@ -7123,7 +7130,7 @@ SOFTWARE.`;
       $('d2GuideProg').innerHTML = `<small class="d2-ghint" ${tx('Antippen führt direkt dorthin', 'Tap a step to go right there')}></small><span class="d2-gprog"><i style="width:${Math.round(done / n * 100)}%"></i></span><small ${tx(`${done} von ${n} erledigt`, `${done} of ${n} done`)}></small>`;
       $('d2GuideList').innerHTML = GUIDE.map((g, i) => { const ok = g.done();
         return `<button type="button" class="d2-gstep${ok ? ' ok' : ''}" data-guide-go="${i}"><span class="d2-gnum">${ok ? IC.check : i + 1}</span><span class="d2-gtx"><b ${tx(g.t[0], g.t[1])}></b><small ${tx(g.d[0], g.d[1])}></small></span><span class="d2-garr">${IC.arrow}</span></button>`; }).join('');
-      $('d2GuideMore').innerHTML = GUIDE_MORE.map(m => `<a href="${m[2]}"${m[2].startsWith('#') ? '' : ' target="_blank" rel="noopener"'} data-guide-link data-goatcounter-click="guide-${slug(m[1])}" ${tx(m[0], m[1])}></a>`).join('');
+      $('d2GuideMore').innerHTML = GUIDE_MORE.map(m => `<a class="d2-gm" href="${m[5]}"${m[5].startsWith('#') ? '' : ' target="_blank" rel="noopener"'} data-guide-link data-goatcounter-click="guide-${slug(m[2])}"><span class="d2-gme" aria-hidden="true">${m[0]}</span><span class="d2-gtx"><b ${tx(m[1], m[2])}></b><small ${tx(m[3], m[4])}></small></span></a>`).join('');
     }
     function openGuide(){ renderGuide(); $('d2GuideModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang); trackEvent('guide-open'); }
     function closeGuide(){ $('d2GuideModal').hidden = true; document.body.style.overflow = ''; }
@@ -7263,7 +7270,7 @@ SOFTWARE.`;
       box.innerHTML = html; applyLang(lang);
     }
     function startQuiz(){ quiz = { step:1, phase:'', needs:[] }; renderQuiz(); trackEvent('quiz-start'); }
-    function endQuiz(applied){ quiz = null; layout.quizDone = true; saveLayout(); renderQuiz(); if(applied) renderQuick(); applyLang(lang); }
+    function endQuiz(applied){ gFlag('quick'); quiz = null; layout.quizDone = true; saveLayout(); renderQuiz(); if(applied) renderQuick(); applyLang(lang); }
     $('d2Quiz').addEventListener('keydown', e => { if((e.key === ' ' || e.key === 'Enter') && e.target.matches('[data-qp]')){ e.preventDefault(); e.target.click(); } });
     $('d2Quiz').addEventListener('click', e => {
       if(!quiz) return;
@@ -8208,7 +8215,7 @@ SOFTWARE.`;
       if(err){ lpErr(err === 'past' ? 'Das Prüfungsdatum liegt in der Vergangenheit.' : 'Prüfungsdatum ungültig. Format: TT.MM.JJJJ', err === 'past' ? 'The exam date is in the past.' : 'Invalid exam date. Format: DD.MM.YYYY'); $('lpSEx').focus(); return; }
       const isNew = lpS.isNew; delete lpS.isNew;
       const i = study.subjects.findIndex(s => s.id === lpS.id); if(i >= 0) study.subjects[i] = lpS; else study.subjects.push(lpS);
-      saveStudy(); trackEvent(isNew ? 'study-subject-add' : 'study-subject-edit'); closeSubject(); renderStudy();
+      if(isNew) gFlag('lp'); saveStudy(); trackEvent(isNew ? 'study-subject-add' : 'study-subject-edit'); closeSubject(); renderStudy();
     });
     $('lpSDel').addEventListener('click', () => {
       if(!window.confirm(L() === 'en' ? `Delete ${lpS.n}? It is also removed from the calendar.` : `${lpS.n} löschen? Das Fach wird auch aus dem Kalender entfernt.`)) return;
@@ -8273,7 +8280,7 @@ SOFTWARE.`;
     $('lpImpGo').addEventListener('click', () => {
       if(!lpImp) return; let k = 0;
       lpImp.filter(o => o.on && o.n.trim()).forEach(o => { study.subjects.push({ id:'s' + Date.now().toString(36) + (k++), n:o.n.trim().slice(0, 40), c:study.subjects.length % SC.length, ex:o.ex || '', tm:o.tm || '', te:o.te || '', du:'', rm:o.rm || '', seat:'', chk:['Legi','Taschenrechner'], links:[], w:1, todos:[], notes:'' }); });
-      saveStudy(); trackEvent('study-subject-import'); closeImp(); renderStudy();
+      gFlag('lp'); saveStudy(); trackEvent('study-subject-import'); closeImp(); renderStudy();
     });
     $('lpImpClose').addEventListener('click', closeImp); $('lpImpCancel').addEventListener('click', closeImp);
     $('lpImpModal').addEventListener('click', e => { if(e.target === $('lpImpModal')) closeImp(); });
@@ -8984,7 +8991,7 @@ SOFTWARE.`;
     const syncFail = (de, en) => { const el = $('d2SyncErr'); el.dataset.de = de; el.dataset.en = en; el.hidden = false; applyLang(lang); };
     $('d2SyncStart').addEventListener('click', async () => {
       const b = $('d2SyncStart'); b.disabled = true;
-      sy.st = { s:b64u(crypto.getRandomValues(new Uint8Array(32))), v:0, at:0 }; sy.cred = null;
+      sy.st = { s:b64u(crypto.getRandomValues(new Uint8Array(32))), v:0, at:0 }; sy.cred = null; gFlag('sync');
       try{ await push(); if(sy.err) throw new Error('push'); trackEvent('sync-start'); }
       catch(e){ sy.st = null; try{ localStorage.removeItem(SYNC_KEY); }catch(x){} syncFail('Die Synchronisierung konnte nicht gestartet werden. Versuche es später nochmals.', "Sync couldn't be started. Please try again later."); }
       finally{ b.disabled = false; renderSync(); }
