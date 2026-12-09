@@ -7072,7 +7072,9 @@ SOFTWARE.`;
       if(!ok && !open.length && !gi) return;
       $('d2WeeklyKw').textContent = (L() === 'en' ? 'Week ' : 'KW ') + (ok ? WEEK.kw : isoWeek(now));
       const icon = { frist:IC.clock, news:IC.news, tipp:IC.bulb, umfrage:IC.pen, guide:IC.sparkle };
-      const all = (ok ? WEEK.items.filter(it => (!it.until || now <= new Date(it.until + 'T23:59')) && (!it.from || now >= new Date(it.from + 'T00:00'))) : []).concat(gi ? [gi] : []);
+      // the setup guide comes first, the survey last
+      const wk = ok ? WEEK.items.filter(it => (!it.until || now <= new Date(it.until + 'T23:59')) && (!it.from || now >= new Date(it.from + 'T00:00'))) : [];
+      const all = (gi ? [gi] : []).concat(wk.filter(it => it.kind !== 'umfrage'), wk.filter(it => it.kind === 'umfrage'));
       // up to 4 boxes in total (your to-do takes one); if there is more news, it rotates every few seconds
       const slots = open.length ? 3 : 4, show = all.length <= slots ? all : Array.from({ length:slots }, (_, i) => all[(wIdx + i) % all.length]);
       const items = show.map(it => {
