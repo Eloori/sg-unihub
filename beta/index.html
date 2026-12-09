@@ -2232,6 +2232,22 @@
   .lp-improw.off{ opacity:.5; } .lp-impn{ display:flex; flex-direction:column; gap:2px; min-width:0; }
   .lp-impn .d2-input{ min-height:34px; padding:4px 8px; font-size:.9rem; font-weight:700; background:transparent; border-color:transparent; } .lp-impn .d2-input:hover, .lp-impn .d2-input:focus{ border-color:var(--line); background:var(--surface); }
   .lp-impn small{ font-size:.74rem; color:var(--text-2); padding-left:9px; }
+  .d2-guidedlg{ max-width:620px; max-height:88vh; overflow:auto; gap:14px; }
+  .d2-gprogrow{ display:flex; align-items:center; gap:10px; } .d2-gprogrow small{ font-size:.78rem; font-weight:700; color:var(--text-2); white-space:nowrap; }
+  .d2-gprog{ flex:1; height:6px; border-radius:99px; background:var(--line); overflow:hidden; } .d2-gprog i{ display:block; height:100%; background:#10B981; border-radius:99px; transition:width .3s; }
+  .d2-glist{ display:flex; flex-direction:column; gap:8px; }
+  .d2-gstep{ display:grid; grid-template-columns:32px minmax(0, 1fr) 18px; align-items:center; gap:14px; text-align:left; background:var(--bg); border:1px solid transparent; border-radius:14px; padding:12px 14px; font:inherit; color:var(--text); cursor:pointer; transition:border-color .15s, transform .15s; }
+  .d2-gstep:hover{ border-color:var(--accent); } .d2-gstep:hover .d2-garr{ transform:translateX(2px); color:var(--accent); }
+  .d2-gnum{ width:32px; height:32px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-weight:800; font-size:.86rem; display:grid; place-items:center; }
+  .d2-gnum svg{ width:16px; height:16px; } .d2-gstep.ok .d2-gnum{ background:#D1FAE5; color:#047857; } :root[data-theme="dark"] .d2-gstep.ok .d2-gnum{ background:rgba(16,185,129,.18); color:#6EE7B7; }
+  .d2-gstep.ok .d2-gtx b{ color:var(--text-2); }
+  .d2-gtx{ display:flex; flex-direction:column; gap:2px; min-width:0; } .d2-gtx b{ font-size:.92rem; } .d2-gtx small{ font-size:.8rem; color:var(--text-2); line-height:1.4; }
+  .d2-garr{ color:var(--text-2); transition:transform .15s, color .15s; } .d2-garr svg{ width:18px; height:18px; display:block; }
+  .d2-gmore{ display:flex; flex-direction:column; gap:8px; border-top:1px solid var(--line); padding-top:12px; }
+  #d2GuideMore{ display:flex; flex-wrap:wrap; gap:6px; } #d2GuideMore a{ font-size:.82rem; font-weight:700; color:var(--accent); text-decoration:none; border:1px solid var(--line); border-radius:99px; padding:6px 12px; } #d2GuideMore a:hover{ border-color:var(--accent); }
+  .d2-witem.guide{ background:var(--accent-soft); border-color:color-mix(in srgb, var(--accent) 30%, transparent); }
+  .d2-flash{ animation:d2flash 2.2s ease; } @keyframes d2flash{ 0%, 60%{ box-shadow:0 0 0 3px var(--accent); } 100%{ box-shadow:0 0 0 0 transparent; } }
+  @media (max-width:560px){ .d2-gstep{ gap:10px; padding:10px 12px; grid-template-columns:28px minmax(0, 1fr) 16px; } .d2-gnum{ width:28px; height:28px; } }
 </style>
 </head>
 <body>
@@ -3475,6 +3491,15 @@
       <p class="d2-adderr" id="lpSErr" hidden></p>
       <div class="lp-foot"><button type="button" class="d2-qskip lp-del" id="lpSDel" data-de="Fach löschen" data-en="Delete subject"></button>
         <span class="lp-foot-r"><button type="button" class="d2-btn ghost" id="lpSCancel" data-de="Abbrechen" data-en="Cancel"></button><button type="button" class="d2-btn" id="lpSSave" data-de="Speichern" data-en="Save"></button></span></div>
+    </div>
+  </div>
+  <div class="d2-modal" id="d2GuideModal" hidden>
+    <div class="d2-dialog d2-guidedlg" role="dialog" aria-modal="true" aria-labelledby="d2GuideT">
+      <div class="lp-dh"><h3 class="d2-h" id="d2GuideT" data-de="So holst du alles aus sg/unihub" data-en="Get the most out of sg/unihub"></h3><button type="button" class="ctrl-btn" id="d2GuideClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div>
+      <p class="lp-muted" data-de="Tippe einen Schritt an, und du landest direkt dort, wo du ihn erledigst. Alles bleibt in deinem Browser." data-en="Tap a step and you land right where you do it. Everything stays in your browser."></p>
+      <div class="d2-gprogrow" id="d2GuideProg"></div>
+      <div class="d2-glist" id="d2GuideList"></div>
+      <div class="d2-gmore"><span class="lp-lab" data-de="Gut zu wissen" data-en="Good to know"></span><div id="d2GuideMore"></div></div>
     </div>
   </div>
   <div class="d2-modal" id="lpImpModal" hidden>
@@ -7039,17 +7064,19 @@ SOFTWARE.`;
       const el = $('d2Weekly'), now = new Date();
       const ok = WEEK && Array.isArray(WEEK.items) && WEEK.items.length && new Date(WEEK.from + 'T00:00') <= now && now <= new Date(WEEK.to + 'T23:59');
       const open = layout.hidden['card-todos'] || layout.hidden.three ? [] : todos.filter(t => !t.done);
-      el.dataset.empty = ok || open.length ? '' : '1';
+      let gi = null; try{ gi = guideOpen() ? guideItem() : null; }catch(e){}
+      el.dataset.empty = ok || open.length || gi ? '' : '1';
       applyLayout();
-      if(!ok && !open.length) return;
+      if(!ok && !open.length && !gi) return;
       $('d2WeeklyKw').textContent = (L() === 'en' ? 'Week ' : 'KW ') + (ok ? WEEK.kw : isoWeek(now));
-      const icon = { frist:IC.clock, news:IC.news, tipp:IC.bulb, umfrage:IC.pen };
-      const all = ok ? WEEK.items.filter(it => (!it.until || now <= new Date(it.until + 'T23:59')) && (!it.from || now >= new Date(it.from + 'T00:00'))) : [];
+      const icon = { frist:IC.clock, news:IC.news, tipp:IC.bulb, umfrage:IC.pen, guide:IC.sparkle };
+      const all = (ok ? WEEK.items.filter(it => (!it.until || now <= new Date(it.until + 'T23:59')) && (!it.from || now >= new Date(it.from + 'T00:00'))) : []).concat(gi ? [gi] : []);
       // up to 4 boxes in total (your to-do takes one); if there is more news, it rotates every few seconds
       const slots = open.length ? 3 : 4, show = all.length <= slots ? all : Array.from({ length:slots }, (_, i) => all[(wIdx + i) % all.length]);
       const items = show.map(it => {
         const en = L() === 'en', inner = `<span class="d2-wi">${icon[it.kind] || IC.news}</span><span><b ${tx(it.t, it.te)} data-de-title="${escDesc(it.t)}" data-en-title="${escDesc(it.te || it.t)}">${esc(en ? it.te || it.t : it.t)}</b><small ${tx(it.s || '', it.se || it.s || '')}>${esc(en ? it.se || it.s || '' : it.s || '')}</small></span>`;
-        const cls = `d2-witem d2-wrot${it.kind === 'frist' ? ' warn' : it.kind === 'umfrage' ? ' poll' : ''}`;
+        const cls = `d2-witem d2-wrot${it.kind === 'frist' ? ' warn' : it.kind === 'umfrage' ? ' poll' : it.guide ? ' guide' : ''}`;
+        if(it.guide) return `<button type="button" class="${cls}" data-guide-open>${inner}</button>`;
         return it.u ? `<a class="${cls}" href="${esc(it.u)}"${/^https?:/.test(it.u) ? ' target="_blank" rel="noopener"' : ''} data-goatcounter-click="weekly-${slug(it.t)}">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
       });
       if(open.length){
@@ -7061,8 +7088,52 @@ SOFTWARE.`;
       clearTimeout(wRot); if(all.length > slots) wRot = setTimeout(() => { wIdx++; if(!document.hidden) renderWeekly(); else wRot = 0; }, 7000);
     }
     document.addEventListener('visibilitychange', () => { if(!document.hidden && !wRot && WEEK) renderWeekly(); });
-    $('d2WeeklyItems').addEventListener('click', e => { if(!e.target.closest('[data-weektodo]')) return; const c = document.querySelector('[data-card="todos"]'); if(c){ c.scrollIntoView({ behavior:'smooth', block:'center' }); setTimeout(() => $('d2TodoInput').focus({ preventScroll:true }), 400); } });
+    $('d2WeeklyItems').addEventListener('click', e => { if(e.target.closest('[data-guide-open]')){ openGuide(); return; } if(!e.target.closest('[data-weektodo]')) return; const c = document.querySelector('[data-card="todos"]'); if(c){ c.scrollIntoView({ behavior:'smooth', block:'center' }); setTimeout(() => $('d2TodoInput').focus({ preventScroll:true }), 400); } });
     $('d2WeeklyNl').addEventListener('click', () => { if(WEEK && WEEK.url) window.open(WEEK.url, '_blank', 'noopener'); else { const b = document.getElementById('nlOpen'); if(b) b.click(); } });
+    // ---------- "sg/unihub einrichten": a guide in the weekly rotation, every step jumps right to where it's done ----------
+    const GUIDE_SAFARI = (() => { const ua = navigator.userAgent; const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); return ios ? 'ios' : /Safari\//.test(ua) && !/Chrome|Chromium|Edg\/|OPR\/|Firefox\//.test(ua) ? 'safari' : ''; })();
+    const guideJump = (sel, block) => { const el = document.querySelector(sel); if(!el) return; el.scrollIntoView({ behavior:'smooth', block:block || 'center' }); el.classList.remove('d2-flash'); void el.offsetWidth; el.classList.add('d2-flash'); setTimeout(() => el.classList.remove('d2-flash'), 2200); };
+    const GUIDE = [
+      { k:'quick', t:['Schnellzugriff zusammenstellen', 'Set up quick access'], d:['Ein kurzes Quiz wählt die Tools, die du wirklich brauchst. Bereiche, Reihenfolge und Farbe passt du danach unter "Anpassen" an.', 'A short quiz picks the tools you actually need. Sections, order and colour can then be changed under "Customise".'],
+        done:() => !!layout.quizDone, go:() => { if(!layout.quizDone && matchMedia('(min-width: 901px)').matches){ startQuiz(); applyLang(lang); guideJump('#d2Quick'); } else $('d2CustBtn').click(); } },
+      { k:'compass', t:['Compass-Stundenplan verbinden', 'Connect your Compass timetable'], d:['Dein nächster Kurs erscheint auf dem Dashboard, und deine Fächer übernimmst du mit einem Klick in den Lernplan.', 'Your next class shows on the dashboard, and your subjects go into the study plan with one click.'],
+        done:() => !!cmpUrl(), go:() => openCal('compass') },
+      { k:'abo', t:['Fristen in deinen Kalender', 'Deadlines in your calendar'], d:['Die HSG-Fristen und deine eigenen als Abo in Apple, Google oder Outlook. Neue Fristen kommen automatisch dazu.', 'HSG deadlines and your own as a subscription in Apple, Google or Outlook. New ones are added automatically.'],
+        done:() => !!calSub(), go:() => openCal() },
+      { k:'dl', t:['Eigene Fristen eintragen', 'Add your own deadlines'], d:['Abgaben, Prüfungen und Anmeldungen stehen dann unter "Demnächst", auf Wunsch mit Link zur Abgabeseite.', 'Submissions, exams and registrations then show under "Coming up", with a link to the submission page if you like.'],
+        done:() => deadlines.length > 0, go:() => openDl() },
+      { k:'lp', t:['Lernplan für die Prüfungsphase', 'Study plan for the exam phase'], d:['Fächer aus Compass übernehmen, einen Plan vorschlagen lassen und mit Freunden im Lernraum lernen.', 'Take your subjects from Compass, get a suggested plan and study with friends in the study room.'],
+        done:() => study.subjects.length > 0, go:() => { location.hash = '#lernplan'; } },
+      { k:'sync', t:['Auf allen Geräten gleich', 'The same on all your devices'], d:['Laptop, iPad und Handy verbinden. Alles wird verschlüsselt abgeglichen, niemand sonst kann es lesen.', 'Connect laptop, iPad and phone. Everything syncs encrypted, nobody else can read it.'],
+        done:() => !!(sy && sy.st), go:() => openSync() },
+      { k:'start', t:GUIDE_SAFARI === 'ios' ? ['Auf den Home-Bildschirm', 'Add to your home screen'] : GUIDE_SAFARI ? ['Als Startseite in Safari', 'Set as Safari homepage'] : ['Browser-Erweiterung installieren', 'Install the browser extension'],
+        d:GUIDE_SAFARI === 'ios' ? ['sg/unihub öffnet sich dann wie eine App, ganz ohne App Store.', 'sg/unihub then opens like an app, no App Store needed.'] : GUIDE_SAFARI ? ['Safari öffnet sg/unihub dann beim Start. Die Anleitung hat drei kurze Schritte.', 'Safari then opens sg/unihub when it starts. The how-to has three short steps.'] : ['sg/unihub öffnet sich als erster Tab, wenn du den Browser startest. Neue Tabs bleiben normal.', 'sg/unihub opens as the first tab when your browser starts. New tabs stay as they are.'],
+        done:() => SGU_NEWTAB || store.get('sgunihub-safari-hint-v1', false) === true, go:() => guideJump('#d2Always') },
+      { k:'nl', t:['News of the Week abonnieren', 'Subscribe to News of the Week'], d:['Jeden Montag drei Minuten: Fristen, Lerntipps, Jobs und ein bisschen Humor.', 'Every Monday, three minutes: deadlines, study tips, jobs and a bit of humour.'],
+        done:() => false, go:() => { const b = $('nlOpen'); if(b) b.click(); } }
+    ];
+    const GUIDE_MORE = [['Wegweiser Bachelorarbeit', "Bachelor's thesis guide", '#bachelorarbeit'], ['Welcher Master passt zu dir?', 'Which Master fits you?', '#masters'], ['Alle Angebote nach Studienphase', 'Everything by study phase', '#journey'], ['Ankommen in St.Gallen', 'Arriving in St.Gallen', 'arriving.html']];
+    const guideOpen = () => { try{ return GUIDE.filter(g => g.k !== 'nl' && !g.done()).length; }catch(e){ return 0; } };
+    function guideItem(){
+      const n = GUIDE.length - 1, done = n - guideOpen();
+      return { kind:'guide', guide:true, t:'sg/unihub einrichten', te:'Set up sg/unihub', s:done ? `${done} von ${n} Schritten erledigt` : `Alles, was hier geht, in ${n} Schritten`, se:done ? `${done} of ${n} steps done` : `Everything you can do here, in ${n} steps` };
+    }
+    function renderGuide(){
+      const n = GUIDE.length - 1, done = n - guideOpen();
+      $('d2GuideProg').innerHTML = `<span class="d2-gprog"><i style="width:${Math.round(done / n * 100)}%"></i></span><small ${tx(`${done} von ${n} erledigt`, `${done} of ${n} done`)}></small>`;
+      $('d2GuideList').innerHTML = GUIDE.map((g, i) => { const ok = g.done();
+        return `<button type="button" class="d2-gstep${ok ? ' ok' : ''}" data-guide-go="${i}"><span class="d2-gnum">${ok ? IC.check : i + 1}</span><span class="d2-gtx"><b ${tx(g.t[0], g.t[1])}></b><small ${tx(g.d[0], g.d[1])}></small></span><span class="d2-garr">${IC.arrow}</span></button>`; }).join('');
+      $('d2GuideMore').innerHTML = GUIDE_MORE.map(m => `<a href="${m[2]}"${m[2].startsWith('#') ? '' : ' target="_blank" rel="noopener"'} data-guide-link data-goatcounter-click="guide-${slug(m[1])}" ${tx(m[0], m[1])}></a>`).join('');
+    }
+    function openGuide(){ renderGuide(); $('d2GuideModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang); trackEvent('guide-open'); }
+    function closeGuide(){ $('d2GuideModal').hidden = true; document.body.style.overflow = ''; }
+    $('d2GuideModal').addEventListener('click', e => {
+      if(e.target === $('d2GuideModal') || e.target.closest('#d2GuideClose')){ closeGuide(); return; }
+      const s = e.target.closest('[data-guide-go]');
+      if(s){ const g = GUIDE[+s.dataset.guideGo]; closeGuide(); trackEvent('guide-' + g.k); setTimeout(() => g.go(), 60); return; }
+      if(e.target.closest('[data-guide-link]')) closeGuide();
+    });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('d2GuideModal').hidden) closeGuide(); });
     fetch('woche.json', { cache:'no-cache' }).then(r => r.ok ? r.json() : null).then(d => { if(d){ if(d.next && new Date(d.next.from + 'T00:00') <= new Date()) d = d.next; WEEK = d; renderWeekly(); applyLang(lang); } }).catch(() => {});
 
     // ---------- Layout: order, visibility, accent, density ----------
