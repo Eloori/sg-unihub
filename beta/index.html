@@ -8264,7 +8264,7 @@ SOFTWARE.`;
     function cmpImport(){
       if(!cmpUrl()){ lpCmpPending = true; trackEvent('study-import-connect'); const m = $('d2CalModal'); if(m.parentElement.closest('[hidden]')) document.body.appendChild(m); openCal('compass'); return; }
       lpImp = null; renderImp(); $('lpImpModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang);
-      loadCompass(cmpUrl(), true).catch(() => null).then(() => { lpImp = cmpCourses().map(o => Object.assign({ on:true }, o)); renderImp(); applyLang(lang); });
+      loadCompass(cmpUrl(), true).catch(() => { trackEvent('study-import-loadfail'); return null; }).then(() => { lpImp = cmpCourses().map(o => Object.assign({ on:true }, o)); trackEvent(lpImp.length ? 'study-import-shown' : 'study-import-none'); renderImp(); applyLang(lang); });
     }
     function renderImp(){
       const L2 = $('lpImpList'), go = $('lpImpGo');
@@ -8284,7 +8284,8 @@ SOFTWARE.`;
       lpImp.filter(o => o.on && o.n.trim()).forEach(o => { study.subjects.push({ id:'s' + Date.now().toString(36) + (k++), n:o.n.trim().slice(0, 40), c:study.subjects.length % SC.length, ex:o.ex || '', tm:o.tm || '', te:o.te || '', du:'', rm:o.rm || '', seat:'', chk:['Legi','Taschenrechner'], links:[], w:1, todos:[], notes:'' }); });
       gFlag('lp'); saveStudy(); trackEvent('study-subject-import'); closeImp(); renderStudy();
     });
-    $('lpImpClose').addEventListener('click', closeImp); $('lpImpCancel').addEventListener('click', closeImp);
+    const cancelImp = () => { if(lpImp && lpImp.length) trackEvent('study-import-cancel'); closeImp(); };
+    $('lpImpClose').addEventListener('click', cancelImp); $('lpImpCancel').addEventListener('click', cancelImp);
     $('lpImpModal').addEventListener('click', e => { if(e.target === $('lpImpModal')) closeImp(); });
     document.addEventListener('click', e => { if(e.target.closest('[data-lp-cmp]')){ e.preventDefault(); cmpImport(); } });
     document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('lpImpModal').hidden) closeImp(); });
