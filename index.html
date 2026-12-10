@@ -8268,12 +8268,16 @@ SOFTWARE.`;
     function cmpKnown(t){ const k = cmpKey(t); if(k.length < 6) return '';
       const hit = CMP_KNOWN.find(c => { const i = k.indexOf(c.k); if(i < 0) return false; return !(/[ivx]$/.test(c.k) && /^[ivx]/.test(k.slice(i + c.k.length))); });
       return hit ? hit.n.replace(/^Methoden: Statistik$/, 'Methoden-Statistik') : ''; }
-    const cmpSame = (a, b) => a && b && (a === b || (Math.min(a.length, b.length) >= 5 && (a.startsWith(b) || b.startsWith(a))));
+    // same course if one name contains the other ("Privatrecht" in "Einführung ins Privatrecht"), but never I vs II vs III
+    const cmpSame = (a, b) => { if(!a || !b) return false; if(a === b) return true;
+      const [sh, lo] = a.length < b.length ? [a, b] : [b, a], i = lo.indexOf(sh);
+      if(sh.length < 5 || i < 0 || (i > 0 && sh.length < 8)) return false;
+      return !(/[ivx]$/.test(sh) && /^[ivx]/.test(lo.slice(i + sh.length))); };
     function cmpCourses(){
       const c = store.get(CMPC_KEY, null), ev = c && Array.isArray(c.ev) ? c.ev : [], out = [], t = todayISO();
       const find = k => out.find(x => cmpSame(x.k, k));
       ev.filter(e => !e.exam).forEach(e => { const n = cmpName(e.t), k = cmpKey(n); if(!n || k.length < 3) return;
-        const o = find(k); if(!o) out.push({ n, k }); else if(k.length < o.k.length){ o.n = n; o.k = k; } });
+        const o = find(k); if(!o) out.push({ n, k }); else if(o.k.startsWith(k) ? k.length < o.k.length : k.length > o.k.length && !k.startsWith(o.k)){ o.n = n; o.k = k; } });
       ev.filter(e => e.exam).forEach(e => { const n = cmpName(e.t), k = cmpKey(n); if(!n || k.length < 3) return;
         const st = new Date(e.s), iso = isoOf(st); if(iso < t) return;
         let o = find(k); if(!o){ o = { n, k }; out.push(o); }
