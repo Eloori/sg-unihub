@@ -2257,6 +2257,7 @@
   .fz-tday{ display:block; font-size:.66rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; opacity:.6; margin:6px 0 2px; } .fz-tday:first-child{ margin-top:0; }
   .fz-tl span[data-fze]{ cursor:text; border-radius:4px; } .fz-tl span[data-fze]:hover{ text-decoration:underline; text-decoration-color:#4B5563; text-underline-offset:3px; }
   .fz-tl input.fz-edit{ appearance:auto; -webkit-appearance:auto; width:100%; height:auto; border:1px solid #4B5563; border-radius:6px; background:#0B0B0B; color:#F3F4F6; font:inherit; padding:2px 6px; margin:-3px 0; display:block; cursor:text; }
+  .lp-rv-r{ grid-template-columns:minmax(80px, 140px) 1fr minmax(34px, auto); } .lp-rv-r b{ white-space:nowrap; text-align:right; }
 </style>
 </head>
 <body>
@@ -3044,7 +3045,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.26): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.27): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -3707,7 +3708,7 @@
         <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.5.26</p>
+      <p class="credit">Eloori Interactive · v1.5.27</p>
     </div>
   </footer>
 
@@ -7915,13 +7916,18 @@ SOFTWARE.`;
     // ---------- review: week summary, heatmap of the study phase, story ----------
     let revWk = 0;
     const mondayOf = iso => addDays(iso, -((new Date(iso + 'T12:00').getDay() + 6) % 7));
+    // study time per subject on one day: timer minutes, or 90 min per ticked half day if that is more (same rule as the heatmap)
+    function subjMinOn(iso, sid){ const lg = (((study.log || {})[iso]) || {})[sid] || 0; let h = 0;
+      HALVES.forEach(x => { const ids = slot(iso, x); if(ids.includes(sid) && slotDone(iso, x)) h += 1 / ids.length; }); return Math.max(lg, Math.round(h * 90)); }
+    const fmtHrs = m => { const h = Math.round(m / 6) / 10; return (L() === 'en' ? String(h) : String(h).replace('.', ',')) + ' h'; };
     function weekStats(off){
       const mon = addDays(mondayOf(todayISO()), -7 * off), days = [...Array(7)].map((_, i) => addDays(mon, i));
       const per = {}; let done = 0, plan = 0, min = 0, px = 0;
       days.forEach(iso => { HALVES.forEach(h => { const ids = slot(iso, h); if(!ids.length) return; plan++; if(slotDone(iso, h)){ done++; ids.forEach(id => { per[id] = (per[id] || 0) + 1 / ids.length; }); } });
         const lg = (study.log || {})[iso] || {}; Object.values(lg).forEach(m => { min += m; }); });
       study.subjects.forEach(s => (s.px || []).forEach(x => { if(days.includes(x.d)) px++; }));
-      return { mon, sun:days[6], per, done, plan, min, px };
+      const perMin = {}; study.subjects.forEach(s => { const m = days.reduce((a, iso) => a + subjMinOn(iso, s.id), 0); if(m) perMin[s.id] = m; });
+      return { mon, sun:days[6], per, perMin, done, plan, min, px };
     }
     // heatmap level from study time: timer minutes, or 90 min per ticked half day if that is more (for days without timer)
     function dayStudy(iso){ const t = Object.values(((study.log || {})[iso]) || {}).reduce((a, b) => a + b, 0), h = HALVES.filter(x => slotDone(iso, x)).length; return { t, h, m:Math.max(t, h * 90) }; }
@@ -7939,15 +7945,15 @@ SOFTWARE.`;
       const el = $('lpReview'); if(!el) return;
       const any = Object.keys(study.plan).length || Object.keys(study.log || {}).length; el.hidden = !any; if(!any) return;
       $('lpRevWk').querySelectorAll('[data-wk]').forEach(b => b.classList.toggle('on', +b.dataset.wk === revWk));
-      const w = weekStats(revWk), mx = Math.max(1, ...Object.values(w.per));
-      const rows = study.subjects.filter(s => w.per[s.id]).sort((a, b) => w.per[b.id] - w.per[a.id]).map(s => `<div class="lp-rv-r" style="--sc:${scol(s)}"><span>${esc(s.n)}</span><span class="lp-bar"><i style="width:${Math.round(w.per[s.id] / mx * 100)}%"></i></span><b>${Math.round(w.per[s.id] * 10) / 10}</b></div>`).join('');
+      const w = weekStats(revWk), mx = Math.max(1, ...Object.values(w.perMin));
+      const rows = study.subjects.filter(s => w.perMin[s.id]).sort((a, b) => w.perMin[b.id] - w.perMin[a.id]).map(s => `<div class="lp-rv-r" style="--sc:${scol(s)}"><span>${esc(s.n)}</span><span class="lp-bar"><i style="width:${Math.round(w.perMin[s.id] / mx * 100)}%"></i></span><b>${fmtHrs(w.perMin[s.id])}</b></div>`).join('');
       const hm = heat();
       $('lpRevBody').innerHTML = `<div class="lp-rv-top">
           <div class="lp-fact"><small ${tx('Halbtage erledigt', 'Half days done')}></small><b>${w.done} <span class="lp-of" ${tx(`von ${w.plan}`, `of ${w.plan}`)}></span></b></div>
           <div class="lp-fact"><small ${tx('Lernzeit mit Timer', 'Time with timer')}></small><b>${fmtMin(w.min)}</b></div>
           <div class="lp-fact"><small ${tx('Altklausuren', 'Past exams')}></small><b>${w.px}</b></div></div>
-        <div class="lp-rv-grid"><div class="lp-rv-subs"><span class="lp-lab"><span>${esc(fmtDay(w.mon, { day:'numeric', month:'short' }))}${L() === 'en' ? ' to ' : ' bis '}${esc(fmtDay(w.sun, { day:'numeric', month:'short' }))}</span><small ${tx('Halbtage pro Fach', 'Half days per subject')}></small></span>${rows || `<p class="lp-muted" ${tx('In dieser Woche noch nichts abgehakt.', 'Nothing ticked off this week yet.')}></p>`}</div>
-          <div class="lp-rv-heat"><span class="lp-lab"><span ${tx('Lernphase', 'Study phase')}></span><small ${tx('abgehakte Halbtage pro Tag', 'ticked-off half days per day')}></small></span>
+        <div class="lp-rv-grid"><div class="lp-rv-subs"><span class="lp-lab"><span>${esc(fmtDay(w.mon, { day:'numeric', month:'short' }))}${L() === 'en' ? ' to ' : ' bis '}${esc(fmtDay(w.sun, { day:'numeric', month:'short' }))}</span><small ${tx('Stunden pro Fach', 'Hours per subject')}></small></span>${rows || `<p class="lp-muted" ${tx('In dieser Woche noch nichts abgehakt.', 'Nothing ticked off this week yet.')}></p>`}</div>
+          <div class="lp-rv-heat"><span class="lp-lab"><span ${tx('Lernphase', 'Study phase')}></span><small ${tx('Lernzeit pro Tag', 'Study time per day')}></small></span>
             <div class="lp-heat">${hm.map(wk => `<div class="lp-heat-w">${wk.map(c => `<i class="h${Math.min(3, c.n)}${c.ex ? ' ex' : ''}${c.fut ? ' fut' : ''}${c.iso === todayISO() ? ' now' : ''}" title="${esc(fmtDay(c.iso))}: ${esc([c.t ? fmtMin(c.t) + (L() === 'en' ? ' with timer' : ' mit Timer') : '', c.h ? c.h + (L() === 'en' ? ' half day' + (c.h > 1 ? 's' : '') + ' done' : (c.h > 1 ? ' Halbtage' : ' Halbtag') + ' erledigt') : ''].filter(Boolean).join(', ') || '–')}"></i>`).join('')}</div>`).join('')}</div>
             <div class="lp-heat-l" ${tx('Farbe nach Lernzeit: unter 2 h, 2 bis 5 h, ab 5 h', 'Colour by study time: under 2 h, 2 to 5 h, 5 h and more').replace(/data-(de|en)=/g, 'data-$1-title=')}><span ${tx('weniger', 'less')}></span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><span ${tx('mehr', 'more')}></span><i class="ex"></i><span ${tx('Prüfung', 'Exam')}></span></div></div></div>`;
       applyLang(lang);
@@ -9187,7 +9193,7 @@ SOFTWARE.`;
       if(sh.wk){ const w = weekStats(0), t = todayISO(), mon = mondayOf(t); let em = 0; for(let i = 0; i < 7; i++) em += dayStudy(addDays(mon, i)).m; p.wk = { d:w.done, p:w.plan, m:w.min, h:Math.round(em / 6) / 10 }; p.st = streakDays();
         p.hm = [...Array(28)].map((_, i) => heatLvl(dayStudy(addDays(t, i - 27)).m)); }
       if(sh.last){ p.last = lastStudied(); p.live = tm && !tm.paused ? Date.now() + 6 * 60000 : 0; }
-      if(sh.subj) p.sj = study.subjects.slice(0, 12).map(s => ({ n:s.n, c:s.c || 0, h:progress(s.id).done, m:Object.values(study.log || {}).reduce((a, d) => a + (d[s.id] || 0), 0) }));
+      if(sh.subj){ const isos = [...new Set(Object.keys(study.plan).concat(Object.keys(study.log || {})))]; p.sj = study.subjects.slice(0, 12).map(s => ({ n:s.n, c:s.c || 0, h:progress(s.id).done, m:isos.reduce((a, iso) => a + subjMinOn(iso, s.id), 0) })); }
       if(sh.ex || sh.exd) p.ex = exams().filter(e => e.ex >= todayISO()).slice(0, 8).map(e => { const s = e.s, o = { n:e.s.n, d:e.ex, c:s.c || 0 };
         if(sh.exd) Object.assign(o, { tm:s.tm || '', te:s.te || '', du:s.du || '', w:s.w == null ? 1 : s.w, rm:String(s.rm || '').slice(0, 60), st:String(s.seat || '').slice(0, 20),
           k:(s.chk || []).slice(0, 12).map(x => String(x).slice(0, 40)), l:(s.links || []).slice(0, 4).map(l => ({ t:String(l.t || '').slice(0, 40), u:String(l.u || '').slice(0, 200) })).filter(l => /^https?:\/\//.test(l.u)) });
@@ -9302,8 +9308,8 @@ SOFTWARE.`;
           <div class="lp-fact"><small ${tx('Serie', 'Streak')}></small><b>${+d.st || 0} <span class="lp-of" ${tx(+d.st === 1 ? 'Tag' : 'Tage', +d.st === 1 ? 'day' : 'days')}></span></b></div></div>`;
         if(Array.isArray(d.hm)) html += `<div class="lp-sec"><span class="lp-lab"><span ${tx('Letzte 4 Wochen', 'Last 4 weeks')}></span></span><div class="lp-heat lp-frheat">${[0, 1, 2, 3].map(w => `<div class="lp-heat-w">${d.hm.slice(w * 7, w * 7 + 7).map(n => `<i class="h${Math.min(3, Math.max(0, +n || 0))}"></i>`).join('')}</div>`).join('')}</div></div>`;
       }
-      if(d && Array.isArray(d.sj) && d.sj.length){ const mx = Math.max(1, ...d.sj.map(s => +s.h || 0));
-        html += `<div class="lp-sec"><span class="lp-lab"><span ${tx('Fächer', 'Subjects')}></span><small ${tx('Halbtage gelernt', 'half days studied')}></small></span>${d.sj.map(s => `<div class="lp-rv-r" style="--sc:${SC[Math.abs(+s.c || 0) % SC.length]}"><span>${esc(String(s.n).slice(0, 40))}</span><span class="lp-bar"><i style="width:${Math.round((+s.h || 0) / mx * 100)}%"></i></span><b>${+s.h || 0}</b></div>`).join('')}</div>`; }
+      if(d && Array.isArray(d.sj) && d.sj.length){ const sm = s => Math.max(+s.m || 0, (+s.h || 0) * 90), mx = Math.max(1, ...d.sj.map(sm));
+        html += `<div class="lp-sec"><span class="lp-lab"><span ${tx('Fächer', 'Subjects')}></span><small ${tx('Stunden gelernt', 'hours studied')}></small></span>${d.sj.slice().sort((a, b) => sm(b) - sm(a)).map(s => `<div class="lp-rv-r" style="--sc:${SC[Math.abs(+s.c || 0) % SC.length]}"><span>${esc(String(s.n).slice(0, 40))}</span><span class="lp-bar"><i style="width:${Math.round(sm(s) / mx * 100)}%"></i></span><b>${fmtHrs(sm(s))}</b></div>`).join('')}</div>`; }
       if(d && Array.isArray(d.ex) && d.ex.length) html += `<div class="lp-sec"><span class="lp-lab"><span ${tx('Nächste Prüfungen', 'Next exams')}></span></span>${(frExList = d.ex.filter(e => /^\d{4}-\d{2}-\d{2}$/.test(e.d) && e.d >= todayISO())).map((e, i) => { const k = daysTo(e.d), mine = me ? null : study.subjects.find(s => s.n.trim().toLowerCase() === String(e.n).trim().toLowerCase()); return `<div class="lp-frex${me ? '' : ' cp'}"><span class="lp-dot" style="background:${SC[Math.abs(+e.c || 0) % SC.length]}"></span><b>${esc(String(e.n).slice(0, 40))}</b><span>${esc(fmtDay(e.d, { day:'numeric', month:'short' }))}${e.tm ? ' · ' + esc(e.tm) : ''}</span><span class="lp-muted" ${tx(k === 0 ? 'heute' : `in ${k} ${k === 1 ? 'Tag' : 'Tagen'}`, k === 0 ? 'today' : `in ${k} day${k === 1 ? '' : 's'}`)}></span>${me ? '' : `<button type="button" class="lp-frcp" data-frcp="${i}" ${tx(mine ? 'Abgleichen' : 'Übernehmen', mine ? 'Update mine' : 'Copy')}></button>`}</div>`; }).join('')}</div>`;
       if(!html) html = `<p class="lp-muted" ${tx(f && f.lost ? 'Diese Person hat die Verbindung beendet oder ihren Link zurückgesetzt.' : me ? 'Du teilst gerade nichts ausser deinem Namen. Ändere das in den Einstellungen.' : 'Diese Person teilt gerade nichts ausser ihrem Namen.', f && f.lost ? 'This person ended the connection or reset their link.' : me ? 'You share nothing but your name right now. Change it in the settings.' : 'This person shares nothing but their name right now.')}></p>`;
       $('lpFrDet').innerHTML = html;
