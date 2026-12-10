@@ -2251,6 +2251,10 @@
   .d2-witem.guide{ background:var(--accent-soft); border-color:color-mix(in srgb, var(--accent) 30%, transparent); }
   .d2-flash{ animation:d2flash 2.2s ease; } @keyframes d2flash{ 0%, 60%{ box-shadow:0 0 0 3px var(--accent); } 100%{ box-shadow:0 0 0 0 transparent; } }
   @media (max-width:560px){ .d2-guidedlg{ padding:14px 14px 16px; } .d2-gstep{ padding:6px 10px; gap:9px; } .d2-gtx b{ font-size:.84rem; } .d2-gtx small{ font-size:.71rem; white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; } .d2-gprogrow .d2-ghint{ display:none; } .d2-gm{ padding:7px 8px; gap:8px; } .d2-gme{ width:26px; height:26px; } .d2-gme svg{ width:14px; height:14px; } }
+  .lp-tdot{ display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent); margin-left:4px; vertical-align:middle; }
+  .lp-daytd .lp-todos{ max-height:180px; overflow-y:auto; } .lp-daytd > small{ margin-top:-4px; font-size:.76rem; }
+  .lp-todo.day span{ font-weight:700; }
+  .fz-tday{ display:block; font-size:.66rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; opacity:.6; margin:6px 0 2px; } .fz-tday:first-child{ margin-top:0; }
 </style>
 </head>
 <body>
@@ -3455,6 +3459,9 @@
       <p class="lp-muted" data-de="Ein Fach oder zwei nacheinander, zum Beispiel zuerst Makro, dann Statistik." data-en="One subject or two in a row, for example macro first, then statistics."></p>
       <div class="lp-picks" id="lpSlotSubs"></div>
       <div class="lp-donerow"><span data-de="Erledigt" data-en="Done"></span><button type="button" class="d2-switch" role="switch" aria-checked="false" id="lpSlotDone" aria-label="Erledigt"></button></div>
+      <div class="lp-sec lp-daytd"><b data-de="ToDos für diesen Tag" data-en="To-dos for this day"></b><small class="lp-muted" data-de="Erscheinen nur an diesem Tag auf dem Dashboard und im Lernraum." data-en="Only show on this day, on the dashboard and in the study room."></small>
+        <div class="lp-todos" id="lpSlotTd"></div>
+        <div class="lp-addrow"><input class="d2-input" id="lpSlotTdIn" maxlength="120" autocomplete="off" data-de-ph="z. B. Altklausur 2024 rechnen" data-en-ph="e.g. do the 2024 past exam"><button type="button" class="d2-btn ghost" id="lpSlotTdAdd" data-de="Hinzufügen" data-en="Add"></button></div></div>
       <div class="lp-foot"><button type="button" class="d2-qskip" id="lpSlotClear" data-de="Halbtag leeren" data-en="Clear half day"></button><button type="button" class="d2-btn" id="lpSlotSave" data-de="Speichern" data-en="Save"></button></div>
     </div>
   </div>
@@ -3590,7 +3597,7 @@
       <div class="lp-dh"><h3 class="d2-h sm" id="lpFrSetT"></h3><button type="button" class="ctrl-btn" id="lpFrSetClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div>
       <p class="lp-muted lp-pushintro" id="lpFrSetIntro" data-de="So erscheinst du bei deinen Freunden. Du bestimmst, was sie sehen." data-en="This is how your friends see you. You decide what they see."></p>
       <div class="lp-frme"><span class="lp-av lg" id="lpFrSetAv"></span>
-        <label class="d2-fl"><span data-de="Dein Name" data-en="Your name"></span><input class="d2-input" id="lpFrName" maxlength="24" autocomplete="given-name" data-de-ph="z. B. Elija" data-en-ph="e.g. Alex"></label></div>
+        <label class="d2-fl"><span data-de="Dein Name" data-en="Your name"></span><input class="d2-input" id="lpFrName" maxlength="24" autocomplete="given-name" data-de-ph="z. B. Maximilian" data-en-ph="e.g. Maximilian"></label></div>
       <div class="lp-sec"><b data-de="Profilbild" data-en="Profile picture"></b><div class="lp-frfaces" id="lpFrFaces"></div></div>
       <div class="lp-sec"><b data-de="Farbe" data-en="Colour"></b><div class="lp-frcols" id="lpFrCols"></div></div>
       <div class="lp-sec"><b data-de="Das sehen deine Freunde" data-en="What your friends see"></b><small class="lp-muted lp-block" data-de="Deinen Campus sehen deine Freunde immer. Er zeigt nur Gebäude, keine Lerndaten." data-en="Your friends always see your campus. It only shows buildings, no study data."></small>
@@ -7606,7 +7613,7 @@ SOFTWARE.`;
       const tcount = {}; lk.forEach(x => { const k = x.l.t.trim().toLowerCase(); tcount[k] = (tcount[k] || 0) + 1; });
       const links = lk.slice(0, 5).map(x => tcount[x.l.t.trim().toLowerCase()] > 1 ? { t:`${x.l.t} · ${x.s.n}`, u:x.l.u } : x.l);
       const tIds = ids;
-      const todos = tIds.flatMap(id => (subj(id).todos || []).filter(x => !x.d).map(x => ({ x, s:subj(id) })));
+      const todos = dtd(t).filter(x => !x.d).map(x => ({ x, s:null })).concat(tIds.flatMap(id => (subj(id).todos || []).filter(x => !x.d).map(x => ({ x, s:subj(id) }))));
       el.innerHTML = `<div class="lp-card">
         <div class="lp-col"><div class="lp-hrow"><h2 class="d2-h" ${tx('Lernplan heute', 'Study plan today')}></h2><a href="#lernplan" data-view-link="lernplan" class="lp-more" ${tx('Ganzer Plan →', 'Full plan →')}></a></div>
           ${HALVES.filter(h => h !== 'e' || evOn()).map(h => row(h, HN[h])).join('')}
@@ -7617,7 +7624,7 @@ SOFTWARE.`;
           : `<span class="lp-lab" ${tx('Nächste Prüfung', 'Next exam')}></span><p class="lp-muted" ${tx('Trag bei deinen Fächern das Prüfungsdatum ein.', 'Add the exam date to your subjects.')}></p>`}
           <button type="button" class="d2-btn lp-roombtn lp-roomcard" data-room data-goatcounter-click="room-open-card"><span class="lp-pulse" aria-hidden="true"></span><span ${tx('Lernraum beitreten', 'Join study room')}></span></button><small class="lp-live" data-live hidden></small></div>
         <div class="lp-col lp-sep lp-todocol"><span class="lp-lab" ${tx('ToDos für heute', 'To-dos for today')}></span>
-          ${todos.length ? `<div class="lp-tdlist${todos.length > 5 ? ' more' : ''}">${todos.map(({ x, s }) => `<label class="lp-todo"><input type="checkbox" data-lp-todo="${s.id}|${x.id}"><span style="--sc:${scol(s)}">${esc(x.t)}</span></label>`).join('')}</div>`
+          ${todos.length ? `<div class="lp-tdlist${todos.length > 5 ? ' more' : ''}">${todos.map(({ x, s }) => s ? `<label class="lp-todo"><input type="checkbox" data-lp-todo="${s.id}|${x.id}"><span style="--sc:${scol(s)}">${esc(x.t)}</span></label>` : `<label class="lp-todo day"><input type="checkbox" data-lp-dtd="${t}|${esc(x.id)}"><span style="--sc:var(--accent)">${esc(x.t)}</span></label>`).join('')}</div>`
             : `<p class="lp-muted" ${tx(ids.length ? 'Keine offenen ToDos für die Fächer von heute.' : 'Heute ist nichts geplant.', ids.length ? "No open to-dos for today's subjects." : 'Nothing planned today.')}></p>`}
           <button type="button" class="lp-streakd" id="lpStreakDash" data-cp-flame aria-label="Campus"></button></div></div>`;
     }
@@ -7667,7 +7674,7 @@ SOFTWARE.`;
           const ex = (exBy[iso] || []).map(s => `<span class="lp-ex" style="--sc:${scol(s)}">${esc(L() === 'en' ? 'Exam ' : 'Prüfung ')}${esc(s.n)}</span>`).join('');
           const half = h => { const ids = slot(iso, h), done = slotDone(iso, h);
             return `<button type="button" class="lp-slot${ids.length ? '' : ' empty'}${done ? ' done' : ''}" data-hl="${L() === 'en' ? HN[h][3] : HN[h][2]}" data-lp-slot="${iso}|${h}" aria-label="${esc(fmtDay(iso))} ${L() === 'en' ? HN[h][1] : HN[h][0]}">${ids.map(id => { const s = subj(id); return s ? `<span style="--sc:${scol(s)}">${done ? '✓ ' : ''}${esc(s.n)}</span>` : ''; }).join('')}</button>`; };
-          html += `<div class="${cls}"><span class="lp-dn"><span class="lp-wd">${esc(x.toLocaleDateString(L() === 'en' ? 'en-GB' : 'de-CH', { weekday:'short' }))}</span>${x.getDate()}${iso === t ? `<em ${tx('heute', 'today')}></em>` : ''}</span>${ex}${halves().map(half).join('')}</div>`;
+          html += `<div class="${cls}"><span class="lp-dn"><span class="lp-wd">${esc(x.toLocaleDateString(L() === 'en' ? 'en-GB' : 'de-CH', { weekday:'short' }))}</span>${x.getDate()}${iso === t ? `<em ${tx('heute', 'today')}></em>` : ''}${dtd(iso).some(y => !y.d) ? `<i class="lp-tdot" title="${dtd(iso).filter(y => !y.d).length} ToDo"></i>` : ''}</span>${ex}${halves().map(half).join('')}</div>`;
         }
         html += '</div>';
       }
@@ -8117,7 +8124,14 @@ SOFTWARE.`;
       $('lpSlotT').dataset.en = `${new Date(iso + 'T12:00').toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long' })} · ${HN[h][1]}`;
       renderSlot(); $('lpSlotModal').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang);
     }
+    // to-dos tied to one day (study.dtd[iso]); they show only on that day, on the dashboard and in the study room
+    const dtd = iso => ((study.dtd || {})[iso] || []);
+    function setDtd(iso, list){ study.dtd = study.dtd || {}; if(list.length) study.dtd[iso] = list; else delete study.dtd[iso]; saveStudy(); }
+    function renderSlotTd(){
+      $('lpSlotTd').innerHTML = dtd(lpPick.iso).map(x => `<div class="lp-trow${x.d ? ' done' : ''}"><label><input type="checkbox" data-sl-tchk="${esc(x.id)}"${x.d ? ' checked' : ''}><span>${esc(x.t)}</span></label><button type="button" data-sl-tdel="${esc(x.id)}" aria-label="Löschen">×</button></div>`).join('');
+    }
     function renderSlot(){
+      renderSlotTd();
       $('lpSlotSubs').innerHTML = study.subjects.map(s => { const i = lpPick.ids.indexOf(s.id);
         return `<button type="button" class="lp-pick${i >= 0 ? ' on' : ''}" data-lp-pick="${s.id}" style="--sc:${scol(s)}" aria-pressed="${i >= 0}"><span class="lp-dot"></span>${esc(s.n)}${i >= 0 && lpPick.ids.length > 1 ? `<small>${i + 1}</small>` : ''}</button>`; }).join('');
       const d = $('lpSlotDone'); d.classList.toggle('on', lpPick.done); d.setAttribute('aria-checked', lpPick.done); d.disabled = !lpPick.ids.length;
@@ -8129,6 +8143,12 @@ SOFTWARE.`;
     $('lpSlotClear').addEventListener('click', () => { setSlot(lpPick.iso, lpPick.h, [], false); closeSlot(); renderStudy(); });
     $('lpSlotSave').addEventListener('click', () => { setSlot(lpPick.iso, lpPick.h, lpPick.ids, lpPick.done); trackEvent('study-slot'); closeSlot(); renderStudy(); });
     $('lpSlotClose').addEventListener('click', closeSlot);
+    const slotTdAdd = () => { const v = $('lpSlotTdIn').value.trim(); if(!v || !lpPick) return; const l = dtd(lpPick.iso).slice(); if(l.length < 30) l.push({ id:'d' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t:v.slice(0, 120), d:false });
+      setDtd(lpPick.iso, l); $('lpSlotTdIn').value = ''; trackEvent('study-daytodo-add'); renderSlotTd(); renderStudy(); applyLang(lang); $('lpSlotTdIn').focus(); };
+    $('lpSlotTdAdd').addEventListener('click', slotTdAdd);
+    $('lpSlotTdIn').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); slotTdAdd(); } });
+    $('lpSlotTd').addEventListener('click', e => { const b = e.target.closest('[data-sl-tdel]'); if(!b || !lpPick) return; setDtd(lpPick.iso, dtd(lpPick.iso).filter(x => x.id !== b.dataset.slTdel)); renderSlotTd(); renderStudy(); });
+    $('lpSlotTd').addEventListener('change', e => { const c = e.target.closest('[data-sl-tchk]'); if(!c || !lpPick) return; const l = dtd(lpPick.iso).map(x => x.id === c.dataset.slTchk ? Object.assign({}, x, { d:c.checked }) : x); setDtd(lpPick.iso, l); renderSlotTd(); renderStudy(); });
     $('lpSlotModal').addEventListener('click', e => { if(e.target === $('lpSlotModal')) closeSlot(); });
 
     // ---------- subject: create, configure, to-dos, notes ----------
@@ -8722,16 +8742,18 @@ SOFTWARE.`;
     // to-dos of the subject you study, next to the big clock (tick off, add new)
     function renderFzTodos(){
       const s = tm && subj(tm.sid), box = $('fzTodo'); if(!box) return; box.hidden = !s; if(!s) return;
-      const en = L() === 'en', list = s.todos || [], open = list.filter(x => !x.d), done = list.filter(x => x.d).reverse();
-      const row = x => `<label class="${x.d ? 'done' : ''}"><input type="checkbox" data-fzt="${esc(x.id)}"${x.d ? ' checked' : ''}><span>${esc(x.t)}</span></label>`;
+      const en = L() === 'en', today = todayISO(), day = dtd(today).map(x => Object.assign({ day:1 }, x)), list = s.todos || [], open = list.filter(x => !x.d), done = list.filter(x => x.d).reverse().concat(day.filter(x => x.d));
+      const row = x => x.day ? `<label class="day${x.d ? ' done' : ''}"><input type="checkbox" data-fzd="${esc(x.id)}"${x.d ? ' checked' : ''}><span>${esc(x.t)}</span></label>` : `<label class="${x.d ? 'done' : ''}"><input type="checkbox" data-fzt="${esc(x.id)}"${x.d ? ' checked' : ''}><span>${esc(x.t)}</span></label>`;
+      const dayOpen = day.filter(x => !x.d);
       box.style.setProperty('--sc', scol(s)); $('fzTodoS').innerHTML = `<i></i>${esc(s.n)}`;
-      $('fzTodoL').innerHTML = (open.length ? open.map(row).join('') : `<p>${done.length ? (en ? 'All done for this subject.' : 'Alles erledigt für dieses Fach.') : (en ? 'No to-dos for this subject yet.' : 'Noch keine ToDos für dieses Fach.')}</p>`)
+      $('fzTodoL').innerHTML = (dayOpen.length ? `<small class="fz-tday">${en ? 'Today' : 'Heute'}</small>${dayOpen.map(row).join('')}${open.length ? `<small class="fz-tday">${esc(s.n)}</small>` : ''}` : '') + (open.length ? open.map(row).join('') : dayOpen.length ? '' : `<p>${done.length ? (en ? 'All done for this subject.' : 'Alles erledigt für dieses Fach.') : (en ? 'No to-dos for this subject yet.' : 'Noch keine ToDos für dieses Fach.')}</p>`)
         + (done.length ? `<button type="button" class="fz-tdone" data-fzdone>${fzShowDone ? '▾' : '▸'} ${done.length} ${en ? 'done' : 'erledigt'}</button>${fzShowDone ? done.map(row).join('') : ''}` : '');
       applyLang(lang);
     }
     let fzShowDone = false;
     $('fzTodoL').addEventListener('click', e => { if(e.target.closest('[data-fzdone]')){ fzShowDone = !fzShowDone; renderFzTodos(); } });
-    $('fzTodoL').addEventListener('change', e => { const c = e.target.closest('[data-fzt]'), s = tm && subj(tm.sid); if(!c || !s) return; const x = (s.todos || []).find(t => String(t.id) === c.dataset.fzt); if(x){ x.d = c.checked; saveStudy(); setTimeout(() => { renderFzTodos(); renderStudy(); }, 350); } });
+    $('fzTodoL').addEventListener('change', e => { const dz = e.target.closest('[data-fzd]'); if(dz){ const iso = todayISO(); setDtd(iso, dtd(iso).map(x => { const y = Object.assign({}, x); delete y.day; if(y.id === dz.dataset.fzd) y.d = dz.checked; return y; })); setTimeout(() => { renderFzTodos(); renderStudy(); }, 350); return; }
+      const c = e.target.closest('[data-fzt]'), s = tm && subj(tm.sid); if(!c || !s) return; const x = (s.todos || []).find(t => String(t.id) === c.dataset.fzt); if(x){ x.d = c.checked; saveStudy(); setTimeout(() => { renderFzTodos(); renderStudy(); }, 350); } });
     $('fzTodoF').addEventListener('submit', e => { e.preventDefault(); const v = $('fzTodoIn').value.trim(), s = tm && subj(tm.sid); if(!v || !s) return; s.todos = s.todos || []; if(s.todos.length < 60) s.todos.push({ id:'t' + Date.now().toString(36), t:v.slice(0, 120), d:false }); $('fzTodoIn').value = ''; saveStudy(); renderFzTodos(); renderStudy(); trackEvent('room-fz-todo-add'); });
     $('fzTodo').addEventListener('keydown', e => e.stopPropagation());
     function bigOn(){ if(!tm) return; tm.big = true; tm.fzMin = false; tm.mini = false; saveTm(); renderTimer(); fzWake(); trackEvent('room-big'); }
@@ -8854,6 +8876,7 @@ SOFTWARE.`;
       if(e.target.closest('[data-lp-add]')){ openSubject(null); return; }
     });
     document.addEventListener('change', e => {
+      const dc = e.target.closest('[data-lp-dtd]'); if(dc){ const [iso, id] = dc.dataset.lpDtd.split('|'); setDtd(iso, dtd(iso).map(x => x.id === id ? Object.assign({}, x, { d:dc.checked }) : x)); setTimeout(renderStudy, 350); return; }
       const c = e.target.closest('[data-lp-todo]'); if(!c) return;
       const [sid, tid] = c.dataset.lpTodo.split('|'), s = subj(sid), x = s && (s.todos || []).find(t => t.id === tid);
       if(x){ x.d = c.checked; saveStudy(); setTimeout(renderStudy, 350); }
