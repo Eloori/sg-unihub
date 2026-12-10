@@ -2255,6 +2255,8 @@
   .lp-daytd .lp-todos{ max-height:180px; overflow-y:auto; } .lp-daytd > small{ margin-top:-4px; font-size:.76rem; }
   .lp-todo.day span{ font-weight:700; }
   .fz-tday{ display:block; font-size:.66rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; opacity:.6; margin:6px 0 2px; } .fz-tday:first-child{ margin-top:0; }
+  .fz-tl span[data-fze]{ cursor:text; border-radius:4px; } .fz-tl span[data-fze]:hover{ text-decoration:underline; text-decoration-color:#4B5563; text-underline-offset:3px; }
+  .fz-tl input.fz-edit{ appearance:auto; -webkit-appearance:auto; width:100%; height:auto; border:1px solid #4B5563; border-radius:6px; background:#0B0B0B; color:#F3F4F6; font:inherit; padding:2px 6px; margin:-3px 0; display:block; cursor:text; }
 </style>
 </head>
 <body>
@@ -2802,7 +2804,7 @@
               <div class="lp-miss" id="lpMiss" hidden></div>
               <div class="lp-note" id="lpNote" hidden><span id="lpNoteT"></span><span class="lp-note-b"><button type="button" class="d2-qskip" id="lpUndo2" data-de="Rückgängig" data-en="Undo"></button><button type="button" class="d2-btn" id="lpAccept" data-de="Übernehmen" data-en="Keep"></button></span></div>
               <div class="lp-cal" id="lpCal"></div>
-              <p class="lp-muted lp-legend" data-de="Halbtag antippen: ein oder zwei Fächer wählen und erledigt abhaken. Pläne ändern sich, du kannst jederzeit umstellen." data-en="Tap a half day: pick one or two subjects and tick it off when done. Plans change, you can switch any time."></p>
+              <p class="lp-muted lp-legend" data-de="Halbtag antippen: ein oder zwei Fächer wählen, ToDos für den Tag eintragen und erledigt abhaken. Ziehen (am Handy gedrückt halten) verschiebt ihn auf einen anderen Halbtag oder Tag." data-en="Tap a half day: pick one or two subjects, add to-dos for the day and tick it off. Drag it (on a phone: press and hold) to move it to another half day or day."></p>
             </section>
           </div>
           <section class="d2-card lp-review" id="lpReview" hidden>
@@ -7765,7 +7767,7 @@ SOFTWARE.`;
       finally{ if(b) b.disabled = false; }
     }
     $('lpPdf') && $('lpPdf').addEventListener('click', exportPlanPdf);
-    // ---------- drag a subject to another half day of the same day (mouse: drag, touch: hold, then drag) ----------
+    // ---------- drag a half day onto any other half day, also on another day; both swap (mouse: drag, touch: hold, then drag) ----------
     (function(){
       const cal = $('lpCal'); if(!cal) return;
       let st = null, swallow = false;
@@ -7775,12 +7777,12 @@ SOFTWARE.`;
         st.el.classList.add('lp-dragsrc'); cal.classList.add('lp-dragging');
         g.className = st.el.className + ' lp-ghost'; g.removeAttribute('data-lp-slot'); g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
         st.dx = st.x - r.left; st.dy = st.y - r.top; document.body.appendChild(g); st.g = g; move(st.x, st.y);
-        cal.querySelectorAll(`[data-lp-slot^="${st.iso}|"]`).forEach(s => { if(s !== st.el) s.classList.add('lp-droppable'); });
+        cal.querySelectorAll('[data-lp-slot]').forEach(s => { if(s !== st.el && !s.closest('.lp-day.past:not(.today)')) s.classList.add('lp-droppable'); });
         if(navigator.vibrate && st.touch) try{ navigator.vibrate(12); }catch(e){}
       }
       function move(x, y){
         st.g.style.transform = `translate(${x - st.dx}px, ${y - st.dy}px)`;
-        const t = slotAt(x, y), ok = t && t !== st.el && t.dataset.lpSlot.split('|')[0] === st.iso ? t : null;
+        const t = slotAt(x, y), ok = t && t !== st.el && t.classList.contains('lp-droppable') ? t : null;
         if(ok !== st.over){ if(st.over) st.over.classList.remove('lp-dropover'); st.over = ok; if(ok) ok.classList.add('lp-dropover'); }
       }
       function end(drop){
@@ -7790,9 +7792,10 @@ SOFTWARE.`;
           st.g.remove(); st.el.classList.remove('lp-dragsrc'); cal.classList.remove('lp-dragging');
           cal.querySelectorAll('.lp-droppable, .lp-dropover').forEach(s => s.classList.remove('lp-droppable', 'lp-dropover'));
           if(drop && st.over){
-            const h2 = st.over.dataset.lpSlot.split('|')[1], h1 = st.h, d = study.plan[st.iso] = study.plan[st.iso] || {};
-            ['', 'd', 's'].forEach(k => { const a = d[h1 + k], b = d[h2 + k]; if(b === undefined) delete d[h1 + k]; else d[h1 + k] = b; if(a === undefined) delete d[h2 + k]; else d[h2 + k] = a; });
-            saveStudy(); trackEvent('study-drag'); renderStudy();
+            const [iso2, h2] = st.over.dataset.lpSlot.split('|'), h1 = st.h, d1 = study.plan[st.iso] = study.plan[st.iso] || {}, d2 = study.plan[iso2] = study.plan[iso2] || {};
+            ['', 'd', 's'].forEach(k => { const a = d1[h1 + k], b = d2[h2 + k]; if(b === undefined) delete d1[h1 + k]; else d1[h1 + k] = b; if(a === undefined) delete d2[h2 + k]; else d2[h2 + k] = a; });
+            [st.iso, iso2].forEach(i => { const d = study.plan[i]; if(d && !HALVES.some(h => (d[h] || []).length)) delete study.plan[i]; });
+            saveStudy(); trackEvent(iso2 === st.iso ? 'study-drag' : 'study-drag-day'); renderStudy();
           }
         }
         document.removeEventListener('pointermove', onMove); document.removeEventListener('pointerup', onUp); document.removeEventListener('pointercancel', onCancel);
@@ -8749,7 +8752,7 @@ SOFTWARE.`;
     function renderFzTodos(){
       const s = tm && subj(tm.sid), box = $('fzTodo'); if(!box) return; box.hidden = !s; if(!s) return;
       const en = L() === 'en', today = todayISO(), day = dtd(today).map(x => Object.assign({ day:1 }, x)), list = s.todos || [], open = list.filter(x => !x.d), done = list.filter(x => x.d).reverse().concat(day.filter(x => x.d));
-      const row = x => x.day ? `<label class="day${x.d ? ' done' : ''}"><input type="checkbox" data-fzd="${esc(x.id)}"${x.d ? ' checked' : ''}><span>${esc(x.t)}</span></label>` : `<label class="${x.d ? 'done' : ''}"><input type="checkbox" data-fzt="${esc(x.id)}"${x.d ? ' checked' : ''}><span>${esc(x.t)}</span></label>`;
+      const row = x => `<label class="${x.day ? 'day' : ''}${x.d ? ' done' : ''}"><input type="checkbox" ${x.day ? 'data-fzd' : 'data-fzt'}="${esc(x.id)}"${x.d ? ' checked' : ''}><span data-fze="${x.day ? 'd' : 't'}|${esc(x.id)}" title="${en ? 'Click to edit' : 'Klicken zum Bearbeiten'}">${esc(x.t)}</span></label>`;
       const dayOpen = day.filter(x => !x.d);
       box.style.setProperty('--sc', scol(s)); $('fzTodoS').innerHTML = `<i></i>${esc(s.n)}`;
       $('fzTodoL').innerHTML = (dayOpen.length ? `<small class="fz-tday">${en ? 'Today' : 'Heute'}</small>${dayOpen.map(row).join('')}${open.length ? `<small class="fz-tday">${esc(s.n)}</small>` : ''}` : '') + (open.length ? open.map(row).join('') : dayOpen.length ? '' : `<p>${done.length ? (en ? 'All done for this subject.' : 'Alles erledigt für dieses Fach.') : (en ? 'No to-dos for this subject yet.' : 'Noch keine ToDos für dieses Fach.')}</p>`)
@@ -8757,7 +8760,23 @@ SOFTWARE.`;
       applyLang(lang);
     }
     let fzShowDone = false;
-    $('fzTodoL').addEventListener('click', e => { if(e.target.closest('[data-fzdone]')){ fzShowDone = !fzShowDone; renderFzTodos(); } });
+    $('fzTodoL').addEventListener('click', e => { if(e.target.closest('[data-fzdone]')){ fzShowDone = !fzShowDone; renderFzTodos(); return; }
+      // click on the text: edit it in place (Enter saves, Esc cancels, empty deletes)
+      const sp = e.target.closest('[data-fze]'); if(!sp || sp.querySelector('input')) return; e.preventDefault();
+      const [kind, id] = sp.dataset.fze.split('|'), old = sp.textContent, inp = document.createElement('input');
+      inp.className = 'fz-edit'; inp.value = old; inp.maxLength = 120; sp.textContent = ''; sp.appendChild(inp); inp.focus(); inp.select();
+      let gone = false;
+      const done = save => { if(gone) return; gone = true; const v = inp.value.trim();
+        if(save && v !== old){
+          if(kind === 'd'){ const iso = todayISO(); setDtd(iso, v ? dtd(iso).map(x => x.id === id ? Object.assign({}, x, { t:v.slice(0, 120) }) : x) : dtd(iso).filter(x => x.id !== id)); }
+          else { const s = tm && subj(tm.sid); if(s){ s.todos = v ? (s.todos || []).map(x => String(x.id) === id ? Object.assign({}, x, { t:v.slice(0, 120) }) : x) : (s.todos || []).filter(x => String(x.id) !== id); saveStudy(); } }
+          trackEvent('room-todo-edit'); renderStudy();
+        }
+        renderFzTodos(); };
+      inp.addEventListener('keydown', k => { k.stopPropagation(); if(k.key === 'Enter'){ k.preventDefault(); done(true); } else if(k.key === 'Escape'){ k.preventDefault(); done(false); } });
+      inp.addEventListener('blur', () => done(true));
+      inp.addEventListener('click', k => { k.preventDefault(); k.stopPropagation(); });
+    });
     $('fzTodoL').addEventListener('change', e => { const dz = e.target.closest('[data-fzd]'); if(dz){ const iso = todayISO(); setDtd(iso, dtd(iso).map(x => { const y = Object.assign({}, x); delete y.day; if(y.id === dz.dataset.fzd) y.d = dz.checked; return y; })); setTimeout(() => { renderFzTodos(); renderStudy(); }, 350); return; }
       const c = e.target.closest('[data-fzt]'), s = tm && subj(tm.sid); if(!c || !s) return; const x = (s.todos || []).find(t => String(t.id) === c.dataset.fzt); if(x){ x.d = c.checked; saveStudy(); setTimeout(() => { renderFzTodos(); renderStudy(); }, 350); } });
     $('fzTodoF').addEventListener('submit', e => { e.preventDefault(); const v = $('fzTodoIn').value.trim(), s = tm && subj(tm.sid); if(!v || !s) return; s.todos = s.todos || []; if(s.todos.length < 60) s.todos.push({ id:'t' + Date.now().toString(36), t:v.slice(0, 120), d:false }); $('fzTodoIn').value = ''; saveStudy(); renderFzTodos(); renderStudy(); trackEvent('room-fz-todo-add'); });
