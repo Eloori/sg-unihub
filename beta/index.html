@@ -7085,14 +7085,15 @@ SOFTWARE.`;
       const icon = { frist:IC.clock, news:IC.news, tipp:IC.bulb, umfrage:IC.pen, guide:IC.sparkle };
       // the setup guide comes first, the survey last
       const wk = ok ? WEEK.items.filter(it => (!it.until || now <= new Date(it.until + 'T23:59')) && (!it.from || now >= new Date(it.from + 'T00:00'))) : [];
-      const all = (gi ? [gi] : []).concat(wk.filter(it => it.kind !== 'umfrage'), wk.filter(it => it.kind === 'umfrage'));
+      const pollSeen = it => { try{ return !!localStorage.getItem('sgunihub-poll-' + slug(it.u || it.t)); }catch(e){ return false; } };   // a survey you opened once doesn't come back
+      const all = (gi ? [gi] : []).concat(wk.filter(it => it.kind !== 'umfrage'), wk.filter(it => it.kind === 'umfrage' && !pollSeen(it)));
       // up to 4 boxes in total (your to-do takes one); if there is more news, it rotates every few seconds
       const slots = open.length ? 3 : 4, show = all.length <= slots ? all : Array.from({ length:slots }, (_, i) => all[(wIdx + i) % all.length]);
       const items = show.map(it => {
         const en = L() === 'en', inner = `<span class="d2-wi">${icon[it.kind] || IC.news}</span><span><b ${tx(it.t, it.te)} data-de-title="${escDesc(it.t)}" data-en-title="${escDesc(it.te || it.t)}">${esc(en ? it.te || it.t : it.t)}</b><small ${tx(it.s || '', it.se || it.s || '')}>${esc(en ? it.se || it.s || '' : it.s || '')}</small></span>`;
         const cls = `d2-witem d2-wrot${it.kind === 'frist' ? ' warn' : it.kind === 'umfrage' ? ' poll' : it.guide ? ' guide' : ''}`;
         if(it.guide) return `<button type="button" class="${cls}" data-guide-open>${inner}</button>`;
-        return it.u ? `<a class="${cls}" href="${esc(it.u)}"${/^https?:/.test(it.u) ? ' target="_blank" rel="noopener"' : ''} data-goatcounter-click="weekly-${slug(it.t)}">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
+        return it.u ? `<a class="${cls}" href="${esc(it.u)}"${it.kind === 'umfrage' ? ` data-poll="${esc(slug(it.u))}"` : ''}${/^https?:/.test(it.u) ? ' target="_blank" rel="noopener"' : ''} data-goatcounter-click="weekly-${slug(it.t)}">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
       });
       if(open.length){
         const more = open.length - 1;
@@ -7103,7 +7104,7 @@ SOFTWARE.`;
       clearTimeout(wRot); if(all.length > slots) wRot = setTimeout(() => { wIdx++; if(!document.hidden) renderWeekly(); else wRot = 0; }, 7000);
     }
     document.addEventListener('visibilitychange', () => { if(!document.hidden && !wRot && WEEK) renderWeekly(); });
-    $('d2WeeklyItems').addEventListener('click', e => { if(e.target.closest('[data-guide-open]')){ openGuide(); return; } if(!e.target.closest('[data-weektodo]')) return; const c = document.querySelector('[data-card="todos"]'); if(c){ c.scrollIntoView({ behavior:'smooth', block:'center' }); setTimeout(() => $('d2TodoInput').focus({ preventScroll:true }), 400); } });
+    $('d2WeeklyItems').addEventListener('click', e => { const pl = e.target.closest('[data-poll]'); if(pl){ try{ localStorage.setItem('sgunihub-poll-' + pl.dataset.poll, '1'); }catch(x){} setTimeout(renderWeekly, 500); return; } if(e.target.closest('[data-guide-open]')){ openGuide(); return; } if(!e.target.closest('[data-weektodo]')) return; const c = document.querySelector('[data-card="todos"]'); if(c){ c.scrollIntoView({ behavior:'smooth', block:'center' }); setTimeout(() => $('d2TodoInput').focus({ preventScroll:true }), 400); } });
     $('d2WeeklyNl').addEventListener('click', () => { if(WEEK && WEEK.url) window.open(WEEK.url, '_blank', 'noopener'); else { const b = document.getElementById('nlOpen'); if(b) b.click(); } });
     // ---------- "sg/unihub einrichten": a guide in the weekly rotation, every step jumps right to where it's done ----------
     const GUIDE_SAFARI = (() => { const ua = navigator.userAgent; const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); return ios ? 'ios' : /Safari\//.test(ua) && !/Chrome|Chromium|Edg\/|OPR\/|Firefox\//.test(ua) ? 'safari' : ''; })();
