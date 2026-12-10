@@ -9602,7 +9602,7 @@ SOFTWARE.`;
       { id:'park', n:['Park', 'Park'], x:7, y:7, w:2, d:2, park:true, p:[50, 120], need:1,
         eff:lv => [lv > 1 ? 'Teich und Brunnen, mehr Leute im Park' : 'Bäume und ein Teich', lv > 1 ? 'Pond and fountain, more people in the park' : 'Trees and a pond'], door:[7.6, 7.6], way:[[6.5, 6.5]], line:'r6' },
       { id:'bank', n:['Bank', 'Bank'], x:7, y:3, w:2, d:2, h:[34, 46, 58], c:'#D9D2C3', roof:'#5B6B7F', p:[120, 300, 600], need:2,
-        val:[[1, 10], [1.5, 15], [2, 20]], eff:v => [`${v[0]} % Zins pro Lerntag, höchstens ${v[1]}`, `${v[0]} % interest per study day, at most ${v[1]}`], door:[8, 5.05], way:[[8, 5.6], [6.5, 6.5]], line:'r6' },
+        val:[[1, 10], [1.5, 15], [2, 20]], eff:v => [`${v[0]} % Zins pro Lerntag, höchstens ${v[1]} Batzen pro Tag`, `${v[0]} % interest per study day, at most ${v[1]} Batzen a day`], door:[8, 5.05], way:[[8, 5.6], [6.5, 6.5]], line:'r6' },
       { id:'sport', n:['Sporthalle', 'Sports hall'], x:3, y:7, w:3, d:2, h:[26, 34, 42], c:'#B9C9E8', p:[200, 400, 800], need:2,
         val:[10, 15, 20], eff:v => [`+${v} % im Altklausur-Modus`, `+${v} % in past-exam mode`], door:[4.5, 6.95], way:[[4.5, 6.5]], line:'r6' },
       { id:'dorm', n:['Wohnheim', 'Dorm'], x:0, y:7, w:2, d:2, h:[44, 62, 80], c:'#E7C9C3', roof:'#9C4A3C', p:[260, 500, 900], need:3, streak:7,
