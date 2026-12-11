@@ -5562,7 +5562,11 @@
     box.classList.add('revealed');
   }
   function revealBoxes(animate){
-    const boxes = Array.from(document.querySelectorAll('.category-box'));
+    // Legal pages are one tall box: show them at once, no scroll reveal.
+    const all = Array.from(document.querySelectorAll('.category-box'));
+    const still = all.filter(b => b.closest('#view-datenschutz, #view-impressum'));
+    still.forEach(b => b.classList.add('revealed'));
+    const boxes = all.filter(b => !still.includes(b));
     if(animate && 'IntersectionObserver' in window){
       const io = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
