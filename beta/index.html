@@ -2056,7 +2056,7 @@
   .d2-calrt span{ display:flex; flex-direction:column; gap:2px; } .d2-calrt b{ font-size:.86rem; } .d2-calrt small{ font-size:.74rem; color:var(--text-2); line-height:1.4; } .d2-calrt .d2-switch{ flex-shrink:0; }
   /* Meine Woche: slim weekly card (routines, courses, study half days) */
   .wk{ gap:10px; padding:14px 16px; } .wk[hidden]{ display:none; }
-  .wk-head{ display:flex; align-items:center; gap:10px; } .wk-head .d2-h{ margin:0; } .wk-kw{ font-size:.74rem; font-weight:700; color:var(--text-2); } .wk-sp{ flex:1; }
+  .wk-head{ display:flex; align-items:center; gap:10px; } .wk-head .d2-h{ margin:0; } .wk-kw{ font-size:.74rem; font-weight:700; color:var(--text-2); display:flex; align-items:baseline; gap:5px; white-space:nowrap; } .wk-kw small{ font-size:.68rem; font-weight:600; color:var(--accent); } .wk-nav{ display:flex; align-items:center; gap:2px; } .wk-nav button{ width:26px; height:26px; border:0; border-radius:8px; background:transparent; color:var(--text); font:inherit; font-size:1.15rem; line-height:1; cursor:pointer; padding:0 0 2px; } .wk-nav button:hover{ background:color-mix(in srgb, var(--text) 7%, transparent); } .wk-nav button:disabled{ opacity:.3; cursor:default; background:transparent; } .wk-sp{ flex:1; }
   .wk-info{ width:26px; height:26px; border:1px solid var(--line); border-radius:50%; background:transparent; color:var(--text-2); display:grid; place-items:center; cursor:pointer; padding:0; } .wk-info svg{ width:14px; height:14px; }
   .wk .wk-add{ padding:6px 12px; min-height:0; height:32px; font-size:.8rem; } #wkDel[hidden]{ display:none; }
   .wk-empty{ margin:0; font-size:.82rem; color:var(--text-2); }
@@ -2071,7 +2071,8 @@
   .wk-sub{ display:block; width:100%; text-align:left; border:0; font:inherit; color:var(--text); margin-top:3px; border-radius:5px; padding:2px 5px; box-sizing:border-box; }
   .wk-free{ font-size:.66rem; color:var(--text-2); padding:2px; }
   .wk-more{ border:0; background:transparent; color:var(--accent); font:inherit; font-size:.66rem; font-weight:700; padding:2px; text-align:left; cursor:pointer; }
-  .wk-m{ display:none; }
+  .wk-m{ display:none; } .wk-head .d2-h{ white-space:nowrap; } .wk-addt{ margin-left:4px; }
+  @media (max-width:480px){ .wk-head{ gap:6px; } .wk-head .d2-h{ font-size:1.05rem; } .wk-kw small{ display:none; } .wk-addt{ display:none; } .wk .wk-add{ width:36px; padding:0; justify-content:center; font-size:1.05rem; } }
   @media (max-width:700px){
     .wk-grid{ display:none; } .wk-m{ display:flex; flex-direction:column; gap:8px; }
     .wk-pills{ display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:4px; }
@@ -2105,7 +2106,7 @@
   .wk-srow{ display:grid; grid-template-columns:22px 30px 1fr; align-items:center; column-gap:8px; padding:5px 9px; border:1px solid var(--line); border-radius:10px; }
   .wk-srow.on{ border-color:transparent; background:color-mix(in srgb, #C2570C 12%, transparent); }
   .wk-srow input[type=checkbox]{ width:18px; height:18px; margin:0; accent-color:#C2570C; } .wk-srow > b{ font-size:.84rem; }
-  .wk-st{ display:flex; align-items:center; gap:5px; font-size:.76rem; font-weight:700; } .wk-st input{ height:30px; padding:0 4px; border:1px solid var(--line); border-radius:7px; background:var(--surface); color:var(--text); font:inherit; font-size:.8rem; font-weight:700; width:104px; box-sizing:border-box; } .wk-st > span{ font-family:var(--font-body); } @media (max-width:420px){ .wk-st input{ width:86px; } .wk-srow{ column-gap:6px; padding:5px 7px; } }
+  .wk-st{ display:flex; align-items:center; gap:5px; font-size:.76rem; font-weight:700; } .wk-st input{ height:30px; padding:0 4px; border:1px solid var(--line); border-radius:7px; background:var(--surface); color:var(--text); font:inherit; font-size:.85rem; font-weight:700; width:64px; text-align:center; box-sizing:border-box; } .wk-st > span{ font-family:var(--font-body); } @media (max-width:420px){ .wk-st input{ width:60px; } .wk-srow{ column-gap:6px; padding:5px 7px; } }
   .wk-srow small{ grid-column:3; font-size:.7rem; color:var(--text-2); font-weight:600; }
   .wk-facts{ display:flex; flex-direction:column; gap:8px; } .wk-facts > div{ display:flex; gap:12px; padding:9px 11px; border-radius:12px; background:color-mix(in srgb, var(--accent) 6%, transparent); }
   .wk-facts b{ flex-shrink:0; width:42px; font-family:var(--font-display); font-size:1.25rem; color:var(--accent); } .wk-facts span{ font-size:.84rem; line-height:1.45; }
@@ -3606,7 +3607,7 @@
       <div class="wk-pane" id="wkFix">
         <div class="d2-fl"><span data-de="An welchen Tagen? Jede Woche" data-en="Which days? Every week"></span><div class="wk-dsel" id="wkDays"></div></div>
         <div class="wk-row"><span data-de="Ganztägig" data-en="All day"></span><button type="button" class="d2-switch" role="switch" aria-checked="false" id="wkAll" data-de-title="Ganztägig" data-en-title="All day"></button></div>
-        <div class="wk-times" id="wkTimes"><label class="d2-fl"><span data-de="Von" data-en="From"></span><input class="d2-input" type="time" id="wkA" step="300"></label><label class="d2-fl"><span data-de="Bis" data-en="To"></span><input class="d2-input" type="time" id="wkB" step="300"></label></div>
+        <div class="wk-times" id="wkTimes"><label class="d2-fl"><span data-de="Von" data-en="From"></span><input class="d2-input wk-time" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="07:00" id="wkA"></label><label class="d2-fl"><span data-de="Bis" data-en="To"></span><input class="d2-input wk-time" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="08:00" id="wkB"></label></div>
         <p class="lp-muted wk-tip" data-de="Tipp: Fester Tag, feste Zeit, fester Ort. So wird es schneller zur Gewohnheit. Eine Routine darf auch in einem Lern-Halbtag liegen." data-en="Tip: fixed day, fixed time, fixed place. That turns it into a habit faster. A routine may also sit inside a study half day."></p>
       </div>
       <div class="wk-pane" id="wkSug" hidden>
@@ -9087,8 +9088,8 @@ SOFTWARE.`;
     const hm = d => d.getHours() * 60 + d.getMinutes();
     const span = (a, b) => [`${a} bis ${b}`, `${a} to ${b}`];
     const rid = () => 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    const wkDays = () => { const t = new Date(); t.setHours(12, 0, 0, 0); t.setDate(t.getDate() - ((t.getDay() + 6) % 7)); const s = isoOf(t); return [0, 1, 2, 3, 4, 5, 6].map(i => addDays(s, i)); };
-    let wkSel = null, wkOpen = false, wkSelDay = null;
+    const wkDays = () => { const t = new Date(); t.setHours(12, 0, 0, 0); t.setDate(t.getDate() - ((t.getDay() + 6) % 7)); const s = addDays(isoOf(t), 7 * wkOff); return [0, 1, 2, 3, 4, 5, 6].map(i => addDays(s, i)); };
+    let wkSel = null, wkOpen = false, wkSelDay = null, wkOff = 0;
     function wkCourses(iso){
       let ev = []; try{ ev = cmpEvents(); }catch(e){}
       return ev.filter(o => !o.c.allDay && isoOf(o.st) === iso).map(o => { let n = o.c.t; try{ n = cmpName(o.c.t) || o.c.t; }catch(e){} return { s:hm(o.st), e:hm(o.en2), n, exam:o.c.exam }; });
@@ -9121,9 +9122,9 @@ SOFTWARE.`;
       if(wkSelDay !== t){ wkSelDay = t; wkSel = ti >= 0 ? ti : 0; }
       const all = days.map((iso, i) => wkItems(iso, i)), n = all.reduce((a, x) => a + x.length, 0), MAX = 4;
       const more = k => k > 0 ? `<button type="button" class="wk-more" data-wk-more ${tx(`+${k} weitere`, `+${k} more`)}></button>` : wkOpen ? `<button type="button" class="wk-more" data-wk-more ${tx('weniger', 'less')}></button>` : '';
-      const head = `<div class="wk-head"><h2 class="d2-h sm" ${tx('Meine Woche', 'My week')}></h2><span class="wk-kw">${L() === 'en' ? 'Week' : 'KW'} ${isoWeek(new Date())}</span>
+      const head = `<div class="wk-head"><h2 class="d2-h sm" ${tx('Meine Woche', 'My week')}></h2><span class="wk-nav"><button type="button" data-wk-nav="-1"${wkOff <= 0 ? ' disabled' : ''} data-de-title="Vorherige Woche" data-en-title="Previous week">&#8249;</button><span class="wk-kw">${L() === 'en' ? 'Week' : 'KW'} ${isoWeek(new Date(days[0] + 'T12:00'))}${wkOff === 1 ? `<small ${tx('nächste Woche', 'next week')}></small>` : wkOff > 1 ? `<small ${tx(`in ${wkOff} Wochen`, `in ${wkOff} weeks`)}></small>` : ''}</span><button type="button" data-wk-nav="1"${wkOff >= 8 ? ' disabled' : ''} data-de-title="Nächste Woche" data-en-title="Next week">&#8250;</button></span>
         <button type="button" class="wk-info" data-wk-info data-goatcounter-click="week-info" data-de-title="Was die Forschung zu Routinen sagt" data-en-title="What research says about routines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/></svg></button>
-        <span class="wk-sp"></span><button type="button" class="d2-btn wk-add" data-wk-add ${tx('+ Routine', '+ Routine')}></button></div>`;
+        <span class="wk-sp"></span><button type="button" class="d2-btn wk-add" data-wk-add data-de-title="Routine hinzufügen" data-en-title="Add routine">+<span class="wk-addt"> Routine</span></button></div>`;
       if(!n){ el.innerHTML = head + `<p class="wk-empty" ${tx('Trag hier deine Routinen ein, zum Beispiel Gym oder Training. Kurse aus Compass und dein Lernplan erscheinen automatisch.', 'Add your routines here, for example gym or training. Courses from Compass and your study plan show up automatically.')}></p>`; return; }
       const big = all.some(x => x.length > MAX);
       const col = (iso, i) => { const it = all[i], vis = wkOpen ? it : it.slice(0, MAX);
@@ -9135,8 +9136,9 @@ SOFTWARE.`;
       if(wkOpen && big) el.querySelector('.wk-grid').insertAdjacentHTML('afterend', `<div class="wk-gless">${more(0)}</div>`);
     }
     $('d2Week').addEventListener('click', e => {
-      const b = e.target.closest('[data-wk-more],[data-wk-day],[data-wk-r],[data-wk-add],[data-wk-info]'); if(!b) return;
-      if(b.dataset.wkDay != null){ wkSel = +b.dataset.wkDay; renderWeek(); applyLang(lang); }
+      const b = e.target.closest('[data-wk-nav],[data-wk-more],[data-wk-day],[data-wk-r],[data-wk-add],[data-wk-info]'); if(!b || b.disabled) return;
+      if(b.dataset.wkNav != null){ wkOff = Math.max(0, Math.min(8, wkOff + +b.dataset.wkNav)); wkOpen = false; const ti = wkDays().indexOf(todayISO()); wkSel = ti >= 0 ? ti : 0; renderWeek(); applyLang(lang); trackEvent('week-nav'); }
+      else if(b.dataset.wkDay != null){ wkSel = +b.dataset.wkDay; renderWeek(); applyLang(lang); }
       else if(b.hasAttribute('data-wk-more')){ wkOpen = !wkOpen; renderWeek(); applyLang(lang); }
       else if(b.dataset.wkR){ openWk(b.dataset.wkR); }
       else if(b.hasAttribute('data-wk-add')){ openWk(null); }
@@ -9225,7 +9227,7 @@ SOFTWARE.`;
       const k = wkSugs.filter(x => x.on).length;
       $('wkSugT').dataset.de = wkSugs.length ? `${wkSugs.length} Vorschläge, ${k} ausgewählt` : 'Keine freien Zeiten gefunden'; $('wkSugT').dataset.en = wkSugs.length ? `${wkSugs.length} suggestions, ${k} selected` : 'No free times found';
       $('wkSugL').innerHTML = wkSugs.length ? wkSugs.map((x, i) => `<div class="wk-srow${x.on ? ' on' : ''}"><input type="checkbox" data-wks="${i}"${x.on ? ' checked' : ''} aria-label="${esc(WD[x.di][L() === 'en' ? 1 : 0])}"><b ${tx(WD[x.di][0], WD[x.di][1])}></b>
-        <span class="wk-st"><input type="time" step="300" value="${x.a}" data-wks-a="${i}" data-de-title="Start" data-en-title="Start"><span ${tx('bis', 'to')}></span><input type="time" step="300" value="${x.b}" data-wks-b="${i}" data-de-title="Ende" data-en-title="End"></span>
+        <span class="wk-st"><input class="wk-time" type="text" inputmode="numeric" maxlength="5" autocomplete="off" value="${x.a}" data-wks-a="${i}" data-de-title="Start" data-en-title="Start"><span ${tx('bis', 'to')}></span><input class="wk-time" type="text" inputmode="numeric" maxlength="5" autocomplete="off" value="${x.b}" data-wks-b="${i}" data-de-title="Ende" data-en-title="End"></span>
         <small ${tx(x.why[0], x.why[1])}></small></div>`).join('') : `<p class="lp-muted" ${tx('Wähl eine andere Tageszeit oder eine kürzere Dauer.', 'Pick another time of day or a shorter duration.')}></p>`;
     }
     $('wkModal').addEventListener('click', e => {
@@ -9240,6 +9242,23 @@ SOFTWARE.`;
       const du = e.target.closest('[data-wkdur]'); if(du){ wkDurN = +du.dataset.wkdur; wkSugs = []; renderWk(); return; }
       const pf = e.target.closest('[data-wkpref]'); if(pf){ const p = pf.dataset.wkpref; if(wkPrefS.has(p)){ if(wkPrefS.size > 1) wkPrefS.delete(p); } else wkPrefS.add(p); wkSugs = []; renderWk(); }
     });
+    // time fields: digits only, 24h, the colon is added after the hour ("2030" becomes 20:30)
+    function wkTimeIn(el, del){
+      let d = el.value.replace(/\D/g, '').slice(0, 4);
+      if(d.length === 1 && +d > 2) d = '0' + d;
+      if(d.length >= 2 && +d.slice(0, 2) > 23) d = '23' + d.slice(2);
+      if(d.length >= 3 && +d[2] > 5) d = d.slice(0, 2) + '5' + d.slice(3);
+      el.value = d.length > 2 || (d.length === 2 && !del) ? d.slice(0, 2) + ':' + d.slice(2) : d;
+    }
+    function wkTimeOut(el){
+      const d = el.value.replace(/\D/g, ''); if(!d) return;
+      const h = d.length <= 2 ? +d : +d.slice(0, 2), m = d.length <= 2 ? 0 : d.length === 3 ? +d[2] * 10 : +d.slice(2, 4);
+      const v = tstr(Math.min(23, h) * 60 + Math.min(59, m)); if(v !== el.value){ el.value = v; el.dispatchEvent(new Event('change', { bubbles:true })); }
+    }
+    $('wkModal').addEventListener('input', e => { const el = e.target; if(!el.classList || !el.classList.contains('wk-time')) return;
+      wkTimeIn(el, (e.inputType || '').startsWith('delete'));
+      if(/^\d{2}:\d{2}$/.test(el.value)){ if(el.dataset.wksA != null) wkSugs[+el.dataset.wksA].a = el.value; if(el.dataset.wksB != null) wkSugs[+el.dataset.wksB].b = el.value; } });
+    $('wkModal').addEventListener('focusout', e => { if(e.target.classList && e.target.classList.contains('wk-time')) wkTimeOut(e.target); });
     $('wkModal').addEventListener('change', e => {
       const c = e.target.closest('[data-wks]'); if(c){ wkSugs[+c.dataset.wks].on = c.checked; renderWk(); return; }
       const a = e.target.closest('[data-wks-a]'); if(a){ wkSugs[+a.dataset.wksA].a = a.value; return; }
@@ -9252,6 +9271,7 @@ SOFTWARE.`;
     $('wkName').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('wkGo').click(); } });
     function wkRemember(n){ rt.t = [n].concat(rt.t.filter(x => x.toLowerCase() !== n.toLowerCase())).slice(0, 10); }
     $('wkGo').addEventListener('click', () => {
+      $('wkModal').querySelectorAll('.wk-time').forEach(wkTimeOut);
       const n = $('wkName').value.trim().replace(/\s+/g, ' ').slice(0, 30);
       if(!n) return wkErr('Gib zuerst ein, was du machen willst, zum Beispiel Gym.', 'First enter what you want to do, for example gym.');
       if(wkTab === 'sug'){
