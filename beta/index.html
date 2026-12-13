@@ -2070,6 +2070,7 @@
   .wk-it b, .wk-sub b{ display:block; font-size:.7rem; font-weight:700; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .wk-sub{ display:block; width:100%; text-align:left; border:0; font:inherit; color:var(--text); margin-top:3px; border-radius:5px; padding:2px 5px; box-sizing:border-box; }
   .wk-free{ font-size:.66rem; color:var(--text-2); padding:2px; }
+  .wk-it[data-wk-s]{ cursor:grab; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; } .wk-dragging{ cursor:grabbing; } .wk-dragging .wk-day, .wk-dragging .wk-pills button{ transition:background .12s; }
   .wk-more{ border:0; background:transparent; color:var(--accent); font:inherit; font-size:.66rem; font-weight:700; padding:2px; text-align:left; cursor:pointer; }
   .wk-m{ display:none; } .wk-head .d2-h{ white-space:nowrap; } .wk-addt{ margin-left:4px; }
   @media (max-width:480px){ .wk-head{ gap:6px; } .wk-head .d2-h{ font-size:1.05rem; } .wk-kw small{ display:none; } .wk-addt{ display:none; } .wk .wk-add{ width:36px; padding:0; justify-content:center; font-size:1.05rem; } }
@@ -9104,7 +9105,7 @@ SOFTWARE.`;
         const subs = rts.filter(r => !r.all && !used.has(r.id) && tmin(r.a) < b && tmin(r.b) > a);
         subs.forEach(r => used.add(r.id));
         const nm = ss.map(x => x.n).join(' / ');
-        items.push({ k:'s', s:a, t:[HN[h][0], HN[h][1]], l:[`Lernen: ${nm}`, `Study: ${nm}`], c:scol(ss[0]), subs });
+        items.push({ k:'s', s:a, t:[HN[h][0], HN[h][1]], l:[`Lernen: ${nm}`, `Study: ${nm}`], c:scol(ss[0]), subs, slot:iso + '|' + h, past:iso < todayISO() });
       });
       rts.filter(r => !r.all && !used.has(r.id)).forEach(r => items.push({ k:'r', s:tmin(r.a), t:span(r.a, r.b), l:r.n, id:r.id }));
       return items.sort((x, y) => x.s - y.s);
@@ -9114,7 +9115,7 @@ SOFTWARE.`;
       const head = `<small ${tx(x.t[0], x.t[1])}></small>${wkLab(x.l)}`;
       if(x.k === 'r') return `<button type="button" class="wk-it r" data-wk-r="${esc(x.id)}">${head}</button>`;
       const subs = (x.subs || []).map(r => `<button type="button" class="wk-sub" data-wk-r="${esc(r.id)}"><small ${tx(...span(r.a, r.b))}></small><b>${esc(r.n)}</b></button>`).join('');
-      return `<div class="wk-it ${x.k}"${x.c ? ` style="--c:${x.c}"` : ''}>${head}${subs}</div>`;
+      return `<div class="wk-it ${x.k}"${x.c ? ` style="--c:${x.c}"` : ''}${x.slot && !x.past ? ` data-wk-s="${x.slot}" data-de-title="Ziehen, um den Halbtag zu verschieben" data-en-title="Drag to move this half day"` : ''}>${head}${subs}</div>`;
     }
     function renderWeek(){
       const el = $('d2Week'); if(!el) return;
@@ -9128,10 +9129,10 @@ SOFTWARE.`;
       if(!n){ el.innerHTML = head + `<p class="wk-empty" ${tx('Trag hier deine Routinen ein, zum Beispiel Gym oder Training. Kurse aus Compass und dein Lernplan erscheinen automatisch.', 'Add your routines here, for example gym or training. Courses from Compass and your study plan show up automatically.')}></p>`; return; }
       const big = all.some(x => x.length > MAX);
       const col = (iso, i) => { const it = all[i], vis = wkOpen ? it : it.slice(0, MAX);
-        return `<div class="wk-day${iso === t ? ' today' : ''}"><div class="wk-dh"><b ${tx(WD[i][0], WD[i][1])}></b><span>${+iso.slice(8)}.</span></div>${vis.map(wkItH).join('') || `<span class="wk-free" ${tx('frei', 'free')}></span>`}${it.length > vis.length ? more(it.length - vis.length) : ''}</div>`; };
+        return `<div class="wk-day${iso === t ? ' today' : ''}" data-wk-iso="${iso}"><div class="wk-dh"><b ${tx(WD[i][0], WD[i][1])}></b><span>${+iso.slice(8)}.</span></div>${vis.map(wkItH).join('') || `<span class="wk-free" ${tx('frei', 'free')}></span>`}${it.length > vis.length ? more(it.length - vis.length) : ''}</div>`; };
       const s = wkSel, it = all[s], vis = wkOpen ? it : it.slice(0, MAX);
       el.innerHTML = head + `<div class="wk-grid">${days.map(col).join('')}</div>
-        <div class="wk-m"><div class="wk-pills" role="tablist" data-de-title="Wochentag" data-en-title="Day">${days.map((iso, i) => `<button type="button" role="tab" aria-selected="${i === s}" class="${i === s ? 'on' : ''}${iso === t ? ' td' : ''}" data-wk-day="${i}"><small ${tx(WD[i][0], WD[i][1])}></small><b>${+iso.slice(8)}</b></button>`).join('')}</div>
+        <div class="wk-m"><div class="wk-pills" role="tablist" data-de-title="Wochentag" data-en-title="Day">${days.map((iso, i) => `<button type="button" role="tab" aria-selected="${i === s}" class="${i === s ? 'on' : ''}${iso === t ? ' td' : ''}" data-wk-day="${i}" data-wk-iso="${iso}"><small ${tx(WD[i][0], WD[i][1])}></small><b>${+iso.slice(8)}</b></button>`).join('')}</div>
         <div class="wk-list">${vis.map(wkItH).join('') || `<span class="wk-free" ${tx('Nichts eingetragen. Ein freier Tag.', 'Nothing planned. A free day.')}></span>`}${it.length > vis.length ? more(it.length - vis.length) : (wkOpen && it.length > MAX ? more(0) : '')}</div></div>`;
       if(wkOpen && big) el.querySelector('.wk-grid').insertAdjacentHTML('afterend', `<div class="wk-gless">${more(0)}</div>`);
     }
@@ -9144,10 +9145,62 @@ SOFTWARE.`;
       else if(b.hasAttribute('data-wk-add')){ openWk(null); }
       else if(b.hasAttribute('data-wk-info')){ $('wkInfo').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang); }
     });
+    // drag a study half day onto another day (same half) or onto another half day (swap); also onto a day button on phones
+    (function(){
+      const box = $('d2Week'); let st = null, swallow = false;
+      const tgtAt = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest('#d2Week [data-wk-s], #d2Week [data-wk-iso]'); };
+      const tgtSlot = el => { if(!el) return null; if(el.dataset.wkS) return el.dataset.wkS.split('|'); const iso = el.dataset.wkIso; return iso && iso >= todayISO() ? [iso, st.h] : null; };
+      function begin(){
+        st.on = true; wkDragged = true; const r = st.el.getBoundingClientRect(), g = st.el.cloneNode(true);
+        st.el.classList.add('lp-dragsrc'); box.classList.add('wk-dragging');
+        g.className = st.el.className + ' lp-ghost'; g.removeAttribute('data-wk-s'); g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
+        st.dx = st.x - r.left; st.dy = st.y - r.top; document.body.appendChild(g); st.g = g; move(st.x, st.y);
+        if(navigator.vibrate && st.touch) try{ navigator.vibrate(12); }catch(e){}
+      }
+      function move(x, y){
+        st.g.style.transform = `translate(${x - st.dx}px, ${y - st.dy}px)`;
+        let t = tgtAt(x, y); const ts = tgtSlot(t);
+        if(!ts || (ts[0] === st.iso && ts[1] === st.h)) t = null;
+        if(t !== st.over){ if(st.over) st.over.classList.remove('lp-dropover'); st.over = t; if(t) t.classList.add('lp-dropover'); }
+      }
+      function end(drop){
+        clearTimeout(st.hold);
+        if(st.on){
+          swallow = true; setTimeout(() => { swallow = false; wkDragged = false; }, 400);
+          st.g.remove(); st.el.classList.remove('lp-dragsrc'); box.classList.remove('wk-dragging');
+          const ts = drop && st.over ? tgtSlot(st.over) : null; if(st.over) st.over.classList.remove('lp-dropover');
+          if(ts){
+            const [iso2, h2] = ts, h1 = st.h, d1 = study.plan[st.iso] = study.plan[st.iso] || {}, d2 = study.plan[iso2] = study.plan[iso2] || {};
+            ['', 'd', 's'].forEach(k => { const a = d1[h1 + k], b = d2[h2 + k]; if(b === undefined) delete d1[h1 + k]; else d1[h1 + k] = b; if(a === undefined) delete d2[h2 + k]; else d2[h2 + k] = a; });
+            [st.iso, iso2].forEach(i => { const d = study.plan[i]; if(d && !HALVES.some(h => (d[h] || []).length)) delete study.plan[i]; });
+            const ni = wkDays().indexOf(iso2); if(ni >= 0) wkSel = ni;
+            saveStudy(); trackEvent('week-drag-study'); renderStudy(); applyLang(lang);
+          }
+        }
+        document.removeEventListener('pointermove', onMove); document.removeEventListener('pointerup', onUp); document.removeEventListener('pointercancel', onCancel);
+        st = null;
+      }
+      function onMove(e){ if(!st || e.pointerId !== st.id) return;
+        if(!st.on){ const far = Math.hypot(e.clientX - st.x, e.clientY - st.y) > (st.touch ? 10 : 6);
+          if(far){ if(st.touch){ end(false); return; } begin(); } else return; }
+        e.preventDefault(); move(e.clientX, e.clientY); }
+      const onUp = e => { if(st && e.pointerId === st.id) end(true); };
+      const onCancel = e => { if(st && e.pointerId === st.id) end(false); };
+      box.addEventListener('pointerdown', e => {
+        const el = e.target.closest('[data-wk-s]'); if(!el || e.target.closest('[data-wk-r]') || e.button > 0 || st) return;
+        const [iso, h] = el.dataset.wkS.split('|');
+        st = { el, iso, h, id:e.pointerId, x:e.clientX, y:e.clientY, touch:e.pointerType !== 'mouse', on:false, over:null };
+        if(st.touch) st.hold = setTimeout(() => { if(st && !st.on) begin(); }, 350);
+        document.addEventListener('pointermove', onMove, { passive:false }); document.addEventListener('pointerup', onUp); document.addEventListener('pointercancel', onCancel);
+      });
+      box.addEventListener('touchmove', e => { if(st && st.on) e.preventDefault(); }, { passive:false });
+      box.addEventListener('contextmenu', e => { if(st) e.preventDefault(); });
+      box.addEventListener('click', e => { if(swallow){ e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
+    })();
     // swipe between days on phones
-    let wkTx = null;
+    let wkTx = null, wkDragged = false;
     $('d2Week').addEventListener('touchstart', e => { const l = e.target.closest('.wk-list'); wkTx = l && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive:true });
-    $('d2Week').addEventListener('touchend', e => { if(!wkTx) return; const p = e.changedTouches[0], dx = p.clientX - wkTx[0], dy = p.clientY - wkTx[1]; wkTx = null;
+    $('d2Week').addEventListener('touchend', e => { if(!wkTx || wkDragged) return; const p = e.changedTouches[0], dx = p.clientX - wkTx[0], dy = p.clientY - wkTx[1]; wkTx = null;
       if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5){ const n = Math.max(0, Math.min(6, wkSel + (dx < 0 ? 1 : -1))); if(n !== wkSel){ wkSel = n; renderWeek(); applyLang(lang); } } }, { passive:true });
 
     // ----- add / edit dialog -----
