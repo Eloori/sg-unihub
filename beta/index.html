@@ -7335,7 +7335,7 @@ SOFTWARE.`;
       root.querySelectorAll('[data-block]').forEach(el => {
         const b = el.dataset.block;
         el.hidden = b === 'study' ? !studyShown() : (!!layout.hidden[b] || (b === 'weekly' && el.dataset.empty !== ''));
-        if(b === 'study') document.querySelectorAll('[data-nav-study]').forEach(a => { a.hidden = !studyShown(); });
+        if(b === 'study'){ let nav = studyShown() || layout.hidden.study === true; try{ nav = nav || study.subjects.length > 0; }catch(e){} document.querySelectorAll('[data-nav-study]').forEach(a => { a.hidden = !nav; }); }   // hiding the card in Customize keeps the tab
       });
       const row = $('d2Row3'); let n = 0;
       row.querySelectorAll('[data-card]').forEach(c => { const off = !!layout.hidden['card-' + c.dataset.card]; c.hidden = off; if(!off) n++; });
