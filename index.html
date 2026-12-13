@@ -6480,10 +6480,12 @@ SOFTWARE.`;
                     set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
     // v1.4 personalisation: layout, name, accent, tile count, density. Browser only.
     const LAYOUT_KEY = 'sgunihub-layout-v1', DL_KEY = 'sgunihub-deadlines-v1';
-    const BLOCKS = ['weekly','study','week','top','three','tools','deals','always','more'];
+    const BLOCKS = ['weekly','top','week','study','tools','three','deals','always','more'];
     const LAYOUT_DEFAULT = { name:'', order:BLOCKS.slice(), hidden:{}, accent:'', tiles:8, compact:false };
     let layout = Object.assign({}, LAYOUT_DEFAULT, store.get(LAYOUT_KEY, {}));
-    layout.order = (layout.order || []).filter(b => BLOCKS.includes(b)); if(layout.order.length && !layout.order.includes('study')) layout.order.splice(layout.order.indexOf('weekly') + 1, 0, 'study'); if(layout.order.length && !layout.order.includes('week')) layout.order.splice(layout.order.indexOf('study') + 1, 0, 'week'); BLOCKS.forEach(b => { if(!layout.order.includes(b)) layout.order.push(b); });
+    layout.order = (layout.order || []).filter(b => BLOCKS.includes(b)); if(layout.order.length && !layout.order.includes('study')) layout.order.splice(layout.order.indexOf('weekly') + 1, 0, 'study'); if(layout.order.length && !layout.order.includes('week')) layout.order.splice(layout.order.indexOf('study') + 1, 0, 'week');
+    // anyone still on the old default order gets the new one (custom orders stay as they are)
+    if(layout.order.join() === 'weekly,study,week,top,three,tools,deals,always,more') layout.order = BLOCKS.slice(); BLOCKS.forEach(b => { if(!layout.order.includes(b)) layout.order.push(b); });
     layout.hidden = layout.hidden || {}; layout.name = String(layout.name || '').slice(0, 12); layout.tiles = layout.tiles === 12 ? 12 : 8;
     const saveLayout = () => store.set(LAYOUT_KEY, layout);
 
@@ -7327,9 +7329,7 @@ SOFTWARE.`;
     function applyLayout(){
       const root = document.querySelector('.d2'), greet = root.querySelector('.d2-greet');
       let after = greet;
-      // On phones the default order puts "All tools" right after quick access and coming up.
-      const isDefault = layout.order.join() === BLOCKS.join();
-      const order = isDefault && !window.matchMedia('(min-width: 901px)').matches ? ['weekly','study','week','top','tools','three','deals','always','more'] : layout.order;
+      const order = layout.order;
       // only move a block when it is out of place: moving it would blur a field the user is typing in
       order.forEach(b => { const el = root.querySelector(`[data-block="${b}"]`); if(el){ if(after.nextElementSibling !== el) after.after(el); after = el; } });
       root.querySelectorAll('[data-block]').forEach(el => {
