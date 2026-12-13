@@ -1121,6 +1121,14 @@
   @media (max-width:900px){ .d2-nav, .d2-search{ display:none !important; } }
 
   .d2{ display:flex; flex-direction:column; gap:20px; }
+  .d2-fold{ display:none; }
+  @media (max-width:700px){
+    .d2-fold:not([hidden]){ display:flex; align-items:center; gap:10px; width:100%; text-align:left; border:1px solid var(--line); border-radius:16px; background:var(--surface); color:var(--text); font:inherit; padding:14px 16px; cursor:pointer; }
+    .d2-fold-t{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; } .d2-fold-t b{ font-family:var(--font-display); font-size:1.05rem; font-weight:600; } .d2-fold-t small{ font-size:.78rem; color:var(--text-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .d2-fold-t small:empty{ display:none; }
+    .d2-fold svg{ width:18px; height:18px; flex-shrink:0; color:var(--text-2); transition:transform .2s; }
+    .d2-fold.open{ border:0; background:transparent; padding:2px 4px; margin-bottom:-12px; } .d2-fold.open .d2-fold-t b{ font:700 .68rem var(--font-mono, monospace); letter-spacing:.06em; text-transform:uppercase; color:var(--text-2); } .d2-fold.open svg{ transform:rotate(180deg); width:15px; height:15px; }
+    [data-block].d2-folded{ display:none !important; }
+  }
   .d2-greet{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px; }
   .d2-greet p{ margin:0 0 2px; font-size:.88rem; color:var(--text-2); }
   .d2-greet .d2-hello{ margin:0; font-family:var(--font-display); font-size:2.2rem; font-weight:600; line-height:1.15; }
@@ -7331,7 +7339,8 @@ SOFTWARE.`;
       let after = greet;
       const order = layout.order;
       // only move a block when it is out of place: moving it would blur a field the user is typing in
-      order.forEach(b => { const el = root.querySelector(`[data-block="${b}"]`); if(el){ if(after.nextElementSibling !== el) after.after(el); after = el; } });
+      order.forEach(b => { const el = root.querySelector(`[data-block="${b}"]`); if(!el) return; let fb = null; try{ fb = foldBtn(b, root); }catch(e){}
+        [fb, el].forEach(x => { if(!x) return; if(after.nextElementSibling !== x) after.after(x); after = x; }); });
       root.querySelectorAll('[data-block]').forEach(el => {
         const b = el.dataset.block;
         el.hidden = b === 'study' ? !studyShown() : (!!layout.hidden[b] || (b === 'weekly' && el.dataset.empty !== ''));
@@ -7341,6 +7350,40 @@ SOFTWARE.`;
       row.querySelectorAll('[data-card]').forEach(c => { const off = !!layout.hidden['card-' + c.dataset.card]; c.hidden = off; if(!off) n++; });
       row.style.setProperty('--n', n || 1); if(!n) row.hidden = true;
       root.classList.toggle('d2-compact', !!layout.compact);
+      try{ foldSync(root); }catch(e){}
+    }
+    // ---------- phones: lower blocks fold into a chapter line (open state is remembered per block) ----------
+    function foldBtn(b, root){
+      if(!['study','tools','three','deals','always','more'].includes(b)) return null;
+      const m = foldBtn.m = foldBtn.m || {};
+      if(!m[b]){ const x = document.createElement('button'); x.type = 'button'; x.className = 'd2-fold'; x.dataset.fold = b;
+        x.innerHTML = '<span class="d2-fold-t"><b></b><small></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+        x.addEventListener('click', () => { const st = store.get('sgunihub-fold-v1', {}) || {}, open = !foldOpen(b); st[b] = open; store.set('sgunihub-fold-v1', st); trackEvent('fold-' + b + (open ? '-open' : '-close')); applyLayout(); });
+        root.appendChild(x); m[b] = x; }
+      return m[b];
+    }
+    function foldOpen(b){
+      const st = store.get('sgunihub-fold-v1', {}) || {}; if(typeof st[b] === 'boolean') return st[b];
+      if(b === 'study'){ try{ return studyActive(); }catch(e){ return true; } }
+      return false;
+    }
+    function foldSum(b){
+      const en = L() === 'en';
+      try{
+        if(b === 'study'){ const t = todayISO(), n = [...new Set(HALVES.flatMap(h => slot(t, h)))].map(id => (subj(id) || {}).n).filter(Boolean); return n.length ? (en ? 'Today: ' : 'Heute: ') + n.join(', ') : (en ? 'Nothing planned today' : 'Heute nichts geplant'); }
+        if(b === 'three'){ const o = todos.filter(x => !x.done).length; return o ? (en ? `${o} open to-do${o > 1 ? 's' : ''}` : `${o} offene${o > 1 ? '' : 's'} ToDo${o > 1 ? 's' : ''}`) : (en ? 'Events and jobs' : 'Events und Stellen'); }
+        if(b === 'tools'){ const n = document.querySelectorAll('#tools .d2-tool').length; return n ? `${n} Tools` : ''; }
+        if(b === 'deals'){ const n = document.querySelectorAll('#deals .d2-tool, #deals a[href]').length; return n ? (en ? `${n} deals` : `${n} Deals`) : ''; }
+        if(b === 'always') return en ? 'Extension, app and sync' : 'Erweiterung, App und Sync';
+        if(b === 'more') return en ? 'Guides and more' : 'Guides und mehr';
+      }catch(e){}
+      return '';
+    }
+    function foldSync(root){
+      const m = foldBtn.m || {};
+      Object.keys(m).forEach(b => { const x = m[b], el = root.querySelector(`[data-block="${b}"]`); if(!el) return;
+        const open = foldOpen(b); x.hidden = el.hidden; el.classList.toggle('d2-folded', !open); x.classList.toggle('open', open); x.setAttribute('aria-expanded', open);
+        x.querySelector('b').textContent = BLOCK_NAMES[b][L() === 'en' ? 1 : 0]; x.querySelector('small').textContent = open ? '' : foldSum(b); });
     }
     $('d2Weekly').dataset.empty = '1';
 
