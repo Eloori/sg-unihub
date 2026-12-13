@@ -2099,13 +2099,13 @@
   .wk-times{ display:grid; grid-template-columns:1fr 1fr; gap:10px; } .wk-times.off{ opacity:.45; pointer-events:none; }
   .wk-tip{ font-size:.78rem; }
   .wk-step{ display:flex; align-items:center; gap:6px; } .wk-step button{ width:36px; height:36px; border:1px solid var(--line); border-radius:9px; background:transparent; color:var(--accent); font:inherit; font-size:1.1rem; font-weight:800; cursor:pointer; } .wk-step b{ min-width:30px; text-align:center; }
-  .wk-chips{ display:flex; flex-wrap:wrap; gap:5px; }
+  .wk-chips{ display:flex; flex-wrap:wrap; gap:5px; justify-content:flex-end; } .wk-durin{ display:flex; align-items:center; gap:4px; height:30px; padding:0 8px 0 3px; border:1px solid var(--line); border-radius:15px; font-size:.78rem; font-weight:700; } .wk-durin.on{ border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); } .wk-durin input{ width:44px; height:24px; border:0; background:transparent; color:var(--text); font:inherit; text-align:right; padding:0; -moz-appearance:textfield; } .wk-durin input::-webkit-inner-spin-button, .wk-durin input::-webkit-outer-spin-button{ -webkit-appearance:none; margin:0; } .wk-durin input:focus{ outline:none; }
   .wk-sh{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; border-top:1px solid var(--line); padding-top:10px; font-size:.86rem; } .wk-sh small{ color:var(--text-2); font-size:.74rem; font-weight:600; }
   .wk-sl{ display:flex; flex-direction:column; gap:5px; }
   .wk-srow{ display:grid; grid-template-columns:22px 30px 1fr; align-items:center; column-gap:8px; padding:5px 9px; border:1px solid var(--line); border-radius:10px; }
   .wk-srow.on{ border-color:transparent; background:color-mix(in srgb, #C2570C 12%, transparent); }
   .wk-srow input[type=checkbox]{ width:18px; height:18px; margin:0; accent-color:#C2570C; } .wk-srow > b{ font-size:.84rem; }
-  .wk-st{ display:flex; align-items:center; gap:5px; font-size:.76rem; font-weight:700; } .wk-st input{ height:30px; padding:0 4px; border:1px solid var(--line); border-radius:7px; background:var(--surface); color:var(--text); font:inherit; font-size:.8rem; font-weight:700; width:104px; box-sizing:border-box; } .wk-st > span{ font-family:var(--font-body); }
+  .wk-st{ display:flex; align-items:center; gap:5px; font-size:.76rem; font-weight:700; } .wk-st input{ height:30px; padding:0 4px; border:1px solid var(--line); border-radius:7px; background:var(--surface); color:var(--text); font:inherit; font-size:.8rem; font-weight:700; width:104px; box-sizing:border-box; } .wk-st > span{ font-family:var(--font-body); } @media (max-width:420px){ .wk-st input{ width:86px; } .wk-srow{ column-gap:6px; padding:5px 7px; } }
   .wk-srow small{ grid-column:3; font-size:.7rem; color:var(--text-2); font-weight:600; }
   .wk-facts{ display:flex; flex-direction:column; gap:8px; } .wk-facts > div{ display:flex; gap:12px; padding:9px 11px; border-radius:12px; background:color-mix(in srgb, var(--accent) 6%, transparent); }
   .wk-facts b{ flex-shrink:0; width:42px; font-family:var(--font-display); font-size:1.25rem; color:var(--accent); } .wk-facts span{ font-size:.84rem; line-height:1.45; }
@@ -3126,7 +3126,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.32): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.33): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -3611,7 +3611,7 @@
       </div>
       <div class="wk-pane" id="wkSug" hidden>
         <div class="wk-row"><span data-de="Wie oft pro Woche?" data-en="How often per week?"></span><span class="wk-step"><button type="button" data-wkcnt="-1" data-de-title="Weniger" data-en-title="Fewer">&minus;</button><b id="wkCnt"></b><button type="button" data-wkcnt="1" data-de-title="Mehr" data-en-title="More">+</button></span></div>
-        <div class="wk-row"><span data-de="Dauer" data-en="Duration"></span><span class="wk-chips" id="wkDur"><button type="button" data-wkdur="30">30 min</button><button type="button" data-wkdur="45">45 min</button><button type="button" data-wkdur="60">60 min</button><button type="button" data-wkdur="90">90 min</button></span></div>
+        <div class="wk-row"><span data-de="Dauer" data-en="Duration"></span><span class="wk-chips" id="wkDur"><button type="button" data-wkdur="30">30 min</button><button type="button" data-wkdur="45">45 min</button><button type="button" data-wkdur="60">60 min</button><button type="button" data-wkdur="90">90 min</button><label class="wk-durin"><input type="number" id="wkDurIn" inputmode="numeric" min="5" max="480" step="5" data-de-title="Eigene Dauer in Minuten" data-en-title="Own duration in minutes"><span>min</span></label></span></div>
         <div class="wk-row"><span data-de="Am liebsten" data-en="Preferably"></span><span class="wk-chips" id="wkPref"><button type="button" data-wkpref="m" data-de="Morgens" data-en="Mornings"></button><button type="button" data-wkpref="d" data-de="Mittags" data-en="Midday"></button><button type="button" data-wkpref="v" data-de="Abends" data-en="Evenings"></button></span></div>
         <div class="wk-sh"><b id="wkSugT"></b><small data-de="Zeiten antippen zum Ändern" data-en="Tap a time to change it"></small></div>
         <div class="wk-sl" id="wkSugL"></div>
@@ -3838,7 +3838,7 @@
         <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.5.32</p>
+      <p class="credit">Eloori Interactive · v1.5.33</p>
     </div>
   </footer>
 
@@ -9175,7 +9175,7 @@ SOFTWARE.`;
       $('wkDays').innerHTML = WD.map((d, i) => `<button type="button" aria-pressed="${wkDsel.has(i)}" class="${wkDsel.has(i) ? 'on' : ''}" data-wkd="${i}" ${tx(d[0], d[1])}></button>`).join('');
       $('wkAll').classList.toggle('on', wkAllOn); $('wkAll').setAttribute('aria-checked', wkAllOn); $('wkTimes').classList.toggle('off', wkAllOn);
       $('wkCnt').textContent = wkCntN + 'x';
-      $('wkDur').querySelectorAll('[data-wkdur]').forEach(b => b.classList.toggle('on', +b.dataset.wkdur === wkDurN));
+      const preset = [30, 45, 60, 90].includes(wkDurN); $('wkDur').querySelectorAll('[data-wkdur]').forEach(b => b.classList.toggle('on', +b.dataset.wkdur === wkDurN)); $('wkDurIn').closest('.wk-durin').classList.toggle('on', !preset); if(document.activeElement !== $('wkDurIn')) $('wkDurIn').value = preset ? '' : wkDurN; $('wkDurIn').placeholder = preset ? (L() === 'en' ? 'other' : 'eigene') : '';
       $('wkPref').querySelectorAll('[data-wkpref]').forEach(b => b.classList.toggle('on', wkPrefS.has(b.dataset.wkpref)));
       if(wkTab === 'sug') renderSugs();
       const go = $('wkGo');
@@ -9246,6 +9246,9 @@ SOFTWARE.`;
       const b = e.target.closest('[data-wks-b]'); if(b){ wkSugs[+b.dataset.wksB].b = b.value; }
     });
     $('wkName').addEventListener('input', () => { if(wkTab === 'sug'){ wkSugs = []; const ni = $('wkName'); clearTimeout(ni._t); ni._t = setTimeout(renderWk, 400); } const nm = $('wkName').value.trim().toLowerCase(); $('wkTpl').querySelectorAll('[data-wk-tpl]').forEach(b => b.classList.toggle('on', b.dataset.wkTpl.toLowerCase() === nm)); });
+    // own duration: digits only, 5 to 480 minutes
+    $('wkDurIn').addEventListener('input', () => { const el = $('wkDurIn'), v = el.value.replace(/\D/g, '').slice(0, 3); if(el.value !== v) el.value = v; const n = +v; if(n >= 5 && n <= 480 && n !== wkDurN){ wkDurN = n; wkSugs = []; clearTimeout(el._t); el._t = setTimeout(renderWk, 350); } });
+    $('wkDurIn').addEventListener('blur', () => renderWk());
     $('wkName').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('wkGo').click(); } });
     function wkRemember(n){ rt.t = [n].concat(rt.t.filter(x => x.toLowerCase() !== n.toLowerCase())).slice(0, 10); }
     $('wkGo').addEventListener('click', () => {
