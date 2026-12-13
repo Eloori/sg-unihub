@@ -7222,7 +7222,8 @@ SOFTWARE.`;
       // On phones the default order puts "All tools" right after quick access and coming up.
       const isDefault = layout.order.join() === BLOCKS.join();
       const order = isDefault && !window.matchMedia('(min-width: 901px)').matches ? ['weekly','study','top','tools','three','deals','always','more'] : layout.order;
-      order.forEach(b => { const el = root.querySelector(`[data-block="${b}"]`); if(el){ after.after(el); after = el; } });
+      // only move a block when it is out of place: moving it would blur a field the user is typing in
+      order.forEach(b => { const el = root.querySelector(`[data-block="${b}"]`); if(el){ if(after.nextElementSibling !== el) after.after(el); after = el; } });
       root.querySelectorAll('[data-block]').forEach(el => {
         const b = el.dataset.block;
         el.hidden = b === 'study' ? !studyShown() : (!!layout.hidden[b] || (b === 'weekly' && el.dataset.empty !== ''));
