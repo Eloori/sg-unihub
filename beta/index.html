@@ -2065,7 +2065,7 @@
   .wk-day.today{ border-color:var(--accent); background:color-mix(in srgb, var(--accent) 5%, transparent); }
   .wk-dh{ display:flex; align-items:baseline; gap:4px; font-size:.72rem; padding:0 2px 1px; } .wk-dh span{ color:var(--text-2); font-weight:600; }
   .wk-it{ display:block; width:100%; text-align:left; border:0; font:inherit; color:var(--text); border-radius:6px; padding:3px 6px; min-width:0; box-sizing:border-box; background:color-mix(in srgb, var(--c, #64748B) 13%, transparent); }
-  .wk-it.k{ --c:var(--accent); } .wk-it.f{ --c:#BE123C; background:var(--surface); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, #BE123C 50%, transparent); } .wk-it.r, .wk-sub{ --c:#C2570C; background:var(--surface); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, #C2570C 55%, transparent); } button.wk-it, .wk-sub{ cursor:pointer; } button.wk-it:hover, .wk-sub:hover{ background:color-mix(in srgb, var(--c) 22%, transparent); }
+  .wk-it.k{ --c:var(--accent); } .wk-it.x{ --c:#B42318; background:var(--c); color:#fff; } .wk-it.x small{ color:rgba(255,255,255,.85); } .wk-it.f{ --c:#BE123C; background:var(--surface); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, #BE123C 50%, transparent); } .wk-it.r, .wk-sub{ --c:#C2570C; background:var(--surface); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, #C2570C 55%, transparent); } button.wk-it, .wk-sub{ cursor:pointer; } button.wk-it:hover, .wk-sub:hover{ background:color-mix(in srgb, var(--c) 22%, transparent); }
   .wk-it small, .wk-sub small{ display:block; font-size:.6rem; font-weight:700; color:color-mix(in srgb, var(--c) 70%, var(--text)); line-height:1.3; }
   .wk-it b, .wk-sub b{ display:block; font-size:.7rem; font-weight:700; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .wk-sub{ display:block; width:100%; text-align:left; border:0; font:inherit; color:var(--text); margin-top:3px; border-radius:5px; padding:2px 5px; box-sizing:border-box; }
@@ -9107,7 +9107,10 @@ SOFTWARE.`;
     function wkItems(iso, di){
       const rts = rt.r.filter(r => r.d === di), items = [], used = new Set();
       rts.filter(r => r.all).forEach(r => items.push({ k:'r', s:-1, t:['Ganztägig', 'All day'], l:r.n, id:r.id }));
-      wkCourses(iso).forEach(c => items.push({ k:'k', s:c.s, t:span(tstr(c.s), tstr(c.e)), l:c.n }));
+      // exams from the study plan (subject colour, filled); Compass exam entries are skipped on such a day to avoid doubles
+      const exs = study.subjects.filter(x => x.ex === iso);
+      exs.forEach(x => items.push({ k:'x', s:x.tm ? tmin(x.tm) : -0.4, c:scol(x), t:x.tm ? [`${x.tm}${x.te ? ' bis ' + x.te : ''} Prüfung${x.rm ? ', ' + x.rm : ''}`, `${x.tm}${x.te ? ' to ' + x.te : ''} Exam${x.rm ? ', ' + x.rm : ''}`] : ['Prüfung', 'Exam'], l:x.n }));
+      wkCourses(iso).filter(c => !(c.exam && exs.length)).forEach(c => items.push(c.exam ? { k:'x', s:c.s, t:[`${tstr(c.s)} bis ${tstr(c.e)} Prüfung`, `${tstr(c.s)} to ${tstr(c.e)} Exam`], l:c.n } : { k:'k', s:c.s, t:span(tstr(c.s), tstr(c.e)), l:c.n }));
       wkDeadlines(iso).forEach(x => items.push(x));
       HALVES.forEach(h => {
         const ids = slot(iso, h); if(!ids.length) return;
