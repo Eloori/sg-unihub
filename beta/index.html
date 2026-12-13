@@ -2065,7 +2065,7 @@
   .wk-day.today{ border-color:var(--accent); background:color-mix(in srgb, var(--accent) 5%, transparent); }
   .wk-dh{ display:flex; align-items:baseline; gap:4px; font-size:.72rem; padding:0 2px 1px; } .wk-dh span{ color:var(--text-2); font-weight:600; }
   .wk-it{ display:block; width:100%; text-align:left; border:0; font:inherit; color:var(--text); border-radius:6px; padding:3px 6px; min-width:0; box-sizing:border-box; background:color-mix(in srgb, var(--c, #64748B) 13%, transparent); }
-  .wk-it.k{ --c:var(--accent); } .wk-it.r, .wk-sub{ --c:#C2570C; background:var(--surface); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, #C2570C 55%, transparent); } button.wk-it, .wk-sub{ cursor:pointer; } button.wk-it:hover, .wk-sub:hover{ background:color-mix(in srgb, var(--c) 22%, transparent); }
+  .wk-it.k{ --c:var(--accent); } .wk-it.f{ --c:#BE123C; background:var(--surface); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, #BE123C 50%, transparent); } .wk-it.r, .wk-sub{ --c:#C2570C; background:var(--surface); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, #C2570C 55%, transparent); } button.wk-it, .wk-sub{ cursor:pointer; } button.wk-it:hover, .wk-sub:hover{ background:color-mix(in srgb, var(--c) 22%, transparent); }
   .wk-it small, .wk-sub small{ display:block; font-size:.6rem; font-weight:700; color:color-mix(in srgb, var(--c) 70%, var(--text)); line-height:1.3; }
   .wk-it b, .wk-sub b{ display:block; font-size:.7rem; font-weight:700; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .wk-sub{ display:block; width:100%; text-align:left; border:0; font:inherit; color:var(--text); margin-top:3px; border-radius:5px; padding:2px 5px; box-sizing:border-box; }
@@ -6744,6 +6744,7 @@ SOFTWARE.`;
     let nextFilter = 'all';
     const KIND = { exam:['Prüfung','Exam'], due:['Abgabe','Submission'], reg:['Anmeldung','Registration'], other:['Eigene Frist','Own deadline'] };
     function renderNext(){
+      try{ renderWeek(); }catch(e){}
       const now = new Date(), en = L() === 'en', loc = en ? 'en-GB' : 'de-CH';
       const dm = d => d.toLocaleDateString(loc, { day:'numeric', month:'long' });
       const hsg = TERMINE.filter(x => x.h).map(x => {
@@ -6895,7 +6896,7 @@ SOFTWARE.`;
         else if(name === 'DTEND'){ const r = toDate(k, v); if(r) ev.e = r.d.getTime(); }
       }
       const now = Date.now(), until = now + 60 * DAY;
-      return out.filter(e => !/^General-Event/i.test(e.uid || '') && (e.e || e.s) >= now - DAY && e.s <= until)
+      return out.filter(e => !/^General-Event/i.test(e.uid || '') && (e.e || e.s) >= now - 14 * DAY && e.s <= until)
         .map(e => ({ s:e.s, e:e.e || e.s, t:e.t, loc:e.loc || '', allDay:!!e.allDay, exam:/prüfung|exam|klausur/i.test(e.t) }))
         .sort((a, b) => a.s - b.s).slice(0, 300);
     }
@@ -9095,10 +9096,19 @@ SOFTWARE.`;
       let ev = []; try{ ev = cmpEvents(); }catch(e){}
       return ev.filter(o => !o.c.allDay && isoOf(o.st) === iso).map(o => { let n = o.c.t; try{ n = cmpName(o.c.t) || o.c.t; }catch(e){} return { s:hm(o.st), e:hm(o.en2), n, exam:o.c.exam }; });
     }
+    function wkDeadlines(iso){
+      const out = [];
+      try{ deadlines.filter(m => m.d === iso).forEach(m => { const k = KIND[m.k] || KIND.other;
+        out.push({ k:'f', s:m.tm ? tmin(m.tm) : -0.5, t:m.tm ? [`${m.tm} ${k[0]}`, `${m.tm} ${k[1]}`] : k, l:m.t }); }); }catch(e){}
+      try{ TERMINE.filter(x => x.h && (x.e || x.s) === iso).forEach(x => { const tm = x.e ? x.et : x.st;
+        out.push({ k:'f', s:tm ? tmin(tm) : -0.5, t:x.e ? (tm ? [`HSG-Frist bis ${tm}`, `HSG deadline ${tm}`] : ['HSG-Frist', 'HSG deadline']) : (tm ? [`${tm} HSG`, `${tm} HSG`] : ['HSG', 'HSG']), l:[x.t, x.te || x.t] }); }); }catch(e){}
+      return out;
+    }
     function wkItems(iso, di){
       const rts = rt.r.filter(r => r.d === di), items = [], used = new Set();
       rts.filter(r => r.all).forEach(r => items.push({ k:'r', s:-1, t:['Ganztägig', 'All day'], l:r.n, id:r.id }));
       wkCourses(iso).forEach(c => items.push({ k:'k', s:c.s, t:span(tstr(c.s), tstr(c.e)), l:c.n }));
+      wkDeadlines(iso).forEach(x => items.push(x));
       HALVES.forEach(h => {
         const ids = slot(iso, h); if(!ids.length) return;
         const [a, b] = HW[h], ss = ids.map(subj).filter(Boolean); if(!ss.length) return;
