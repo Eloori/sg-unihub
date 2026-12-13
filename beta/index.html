@@ -2070,7 +2070,7 @@
   .wk-it b, .wk-sub b{ display:block; font-size:.7rem; font-weight:700; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .wk-sub{ display:block; width:100%; text-align:left; border:0; font:inherit; color:var(--text); margin-top:3px; border-radius:5px; padding:2px 5px; box-sizing:border-box; }
   .wk-free{ font-size:.66rem; color:var(--text-2); padding:2px; }
-  .wk-it[data-wk-s]{ cursor:grab; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; } .wk-dragging{ cursor:grabbing; } .wk-dragging .wk-day, .wk-dragging .wk-pills button{ transition:background .12s; }
+  .wk-it[data-wk-s], .wk-it.r, .wk-sub{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; } .wk-it[data-wk-s]{ cursor:grab; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; } .wk-dragging{ cursor:grabbing; } .wk-dragging .wk-day, .wk-dragging .wk-pills button{ transition:background .12s; }
   .wk-more{ border:0; background:transparent; color:var(--accent); font:inherit; font-size:.66rem; font-weight:700; padding:2px; text-align:left; cursor:pointer; }
   .wk-m{ display:none; } .wk-head .d2-h{ white-space:nowrap; } .wk-addt{ margin-left:4px; }
   @media (max-width:480px){ .wk-head{ gap:6px; } .wk-head .d2-h{ font-size:1.05rem; } .wk-kw small{ display:none; } .wk-addt{ display:none; } .wk .wk-add{ width:36px; padding:0; justify-content:center; font-size:1.05rem; } }
@@ -9145,22 +9145,25 @@ SOFTWARE.`;
       else if(b.hasAttribute('data-wk-add')){ openWk(null); }
       else if(b.hasAttribute('data-wk-info')){ $('wkInfo').hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang); }
     });
-    // drag a study half day onto another day (same half) or onto another half day (swap); also onto a day button on phones
+    // drag a study half day onto another day (same half) or onto another half day (swap); also onto a day button on phones.
+    // Own routines move the same way to another weekday (same time, every week)
     (function(){
       const box = $('d2Week'); let st = null, swallow = false;
-      const tgtAt = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest('#d2Week [data-wk-s], #d2Week [data-wk-iso]'); };
-      const tgtSlot = el => { if(!el) return null; if(el.dataset.wkS) return el.dataset.wkS.split('|'); const iso = el.dataset.wkIso; return iso && iso >= todayISO() ? [iso, st.h] : null; };
+      const tgtAt = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest(st.r ? '#d2Week [data-wk-iso]' : '#d2Week [data-wk-s], #d2Week [data-wk-iso]'); };
+      const tgtSlot = el => { if(!el) return null;
+        if(st.r){ const di = wkDays().indexOf(el.dataset.wkIso); return di >= 0 && di !== st.r.d ? [el.dataset.wkIso, di] : null; }
+        if(el.dataset.wkS) return el.dataset.wkS.split('|'); const iso = el.dataset.wkIso; return iso && iso >= todayISO() ? [iso, st.h] : null; };
       function begin(){
         st.on = true; wkDragged = true; const r = st.el.getBoundingClientRect(), g = st.el.cloneNode(true);
         st.el.classList.add('lp-dragsrc'); box.classList.add('wk-dragging');
-        g.className = st.el.className + ' lp-ghost'; g.removeAttribute('data-wk-s'); g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
+        g.className = st.el.className + ' lp-ghost'; g.removeAttribute('data-wk-s'); g.removeAttribute('data-wk-r'); g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
         st.dx = st.x - r.left; st.dy = st.y - r.top; document.body.appendChild(g); st.g = g; move(st.x, st.y);
         if(navigator.vibrate && st.touch) try{ navigator.vibrate(12); }catch(e){}
       }
       function move(x, y){
         st.g.style.transform = `translate(${x - st.dx}px, ${y - st.dy}px)`;
         let t = tgtAt(x, y); const ts = tgtSlot(t);
-        if(!ts || (ts[0] === st.iso && ts[1] === st.h)) t = null;
+        if(!ts || (!st.r && ts[0] === st.iso && ts[1] === st.h)) t = null;
         if(t !== st.over){ if(st.over) st.over.classList.remove('lp-dropover'); st.over = t; if(t) t.classList.add('lp-dropover'); }
       }
       function end(drop){
@@ -9169,7 +9172,9 @@ SOFTWARE.`;
           swallow = true; setTimeout(() => { swallow = false; wkDragged = false; }, 400);
           st.g.remove(); st.el.classList.remove('lp-dragsrc'); box.classList.remove('wk-dragging');
           const ts = drop && st.over ? tgtSlot(st.over) : null; if(st.over) st.over.classList.remove('lp-dropover');
-          if(ts){
+          if(ts && st.r){
+            const r = rt.r.find(x => x.id === st.r.id); if(r){ r.d = ts[1]; wkSel = ts[1]; saveRt(); trackEvent('week-drag-routine'); renderWeek(); applyLang(lang); }
+          } else if(ts){
             const [iso2, h2] = ts, h1 = st.h, d1 = study.plan[st.iso] = study.plan[st.iso] || {}, d2 = study.plan[iso2] = study.plan[iso2] || {};
             ['', 'd', 's'].forEach(k => { const a = d1[h1 + k], b = d2[h2 + k]; if(b === undefined) delete d1[h1 + k]; else d1[h1 + k] = b; if(a === undefined) delete d2[h2 + k]; else d2[h2 + k] = a; });
             [st.iso, iso2].forEach(i => { const d = study.plan[i]; if(d && !HALVES.some(h => (d[h] || []).length)) delete study.plan[i]; });
@@ -9187,9 +9192,12 @@ SOFTWARE.`;
       const onUp = e => { if(st && e.pointerId === st.id) end(true); };
       const onCancel = e => { if(st && e.pointerId === st.id) end(false); };
       box.addEventListener('pointerdown', e => {
-        const el = e.target.closest('[data-wk-s]'); if(!el || e.target.closest('[data-wk-r]') || e.button > 0 || st) return;
-        const [iso, h] = el.dataset.wkS.split('|');
-        st = { el, iso, h, id:e.pointerId, x:e.clientX, y:e.clientY, touch:e.pointerType !== 'mouse', on:false, over:null };
+        if(e.button > 0 || st) return;
+        const re = e.target.closest('[data-wk-r]'), rr = re && rt.r.find(x => x.id === re.dataset.wkR);
+        if(rr) st = { el:re, r:rr, id:e.pointerId, x:e.clientX, y:e.clientY, touch:e.pointerType !== 'mouse', on:false, over:null };
+        else { const el = e.target.closest('[data-wk-s]'); if(!el) return;
+          const [iso, h] = el.dataset.wkS.split('|');
+          st = { el, iso, h, id:e.pointerId, x:e.clientX, y:e.clientY, touch:e.pointerType !== 'mouse', on:false, over:null }; }
         if(st.touch) st.hold = setTimeout(() => { if(st && !st.on) begin(); }, 350);
         document.addEventListener('pointermove', onMove, { passive:false }); document.addEventListener('pointerup', onUp); document.addEventListener('pointercancel', onCancel);
       });
