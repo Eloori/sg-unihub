@@ -1629,7 +1629,10 @@
   .lp-today{ display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:12px; padding:8px 10px; min-height:44px; box-sizing:border-box; }
   .lp-today.done{ background:var(--bg); }
   .lp-half{ font-size:.68rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--text-2); width:82px; flex:none; }
-  .lp-today-s{ flex:1; display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0; }
+  .lp-today-s{ flex:1; display:flex; align-items:center; gap:6px; flex-wrap:nowrap; min-width:0; overflow:hidden; } .lp-today-s > .lp-chip, .lp-sub{ min-width:0; flex:0 1 auto; } .lp-today-s .lp-then{ flex-shrink:0; }
+  .lp-sub{ display:inline-flex; align-items:center; gap:3px; flex:1 1 0 !important; max-width:max-content; } .lp-sub .lp-chip{ min-width:0; } .lp-sub.on .lp-chip{ opacity:.5; }
+  .lp-sck{ position:relative; flex-shrink:0; width:26px; height:26px; border:0; background:transparent; padding:0; cursor:pointer; } .lp-sck::before{ content:""; position:absolute; inset:4px; border-radius:50%; border:1.5px solid var(--text-2); box-sizing:border-box; }
+  .lp-sub.on .lp-sck::before{ background:#047857; border-color:#047857; } .lp-sub.on .lp-sck::after{ content:""; position:absolute; left:50%; top:50%; width:7px; height:4px; border:solid #fff; border-width:0 0 2px 2px; transform:translate(-50%, -65%) rotate(-45deg); }
   .lp-then{ color:var(--text-2); font-size:.8rem; }
   .lp-free{ color:var(--text-2); font-size:.84rem; }
   .lp-check, .lp-mini{ min-height:32px; border-radius:8px; border:1px solid var(--line); background:var(--surface); font:inherit; font-size:.76rem; font-weight:700; color:var(--text); padding:0 10px; cursor:pointer; flex:none; }
@@ -2074,7 +2077,7 @@
   .wk-day.today{ border-color:var(--accent); background:color-mix(in srgb, var(--accent) 5%, transparent); }
   .wk-dh{ display:flex; align-items:baseline; gap:4px; font-size:.72rem; padding:0 2px 1px; } .wk-dh span{ color:var(--text-2); font-weight:600; }
   .wk-it{ display:block; width:100%; text-align:left; border:0; font:inherit; color:var(--text); border-radius:6px; padding:3px 6px; min-width:0; box-sizing:border-box; background:color-mix(in srgb, var(--c, #64748B) 13%, transparent); }
-  .wk-it.k{ --c:var(--accent); } .wk-it.x{ --c:#B42318; background:var(--c); color:#fff; } .wk-it.x small{ color:rgba(255,255,255,.85); } .wk-it.f{ --c:#BE123C; background:var(--surface); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, #BE123C 50%, transparent); } .wk-it.r, .wk-sub{ --c:#C2570C; background:var(--surface); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, #C2570C 55%, transparent); } button.wk-it, .wk-sub{ cursor:pointer; } button.wk-it:hover, .wk-sub:hover{ background:color-mix(in srgb, var(--c) 22%, transparent); }
+  .wk-it.k{ --c:var(--accent); } .wk-it b.wk-done{ opacity:.5; text-decoration:line-through; } .wk-it.x{ --c:#B42318; background:var(--c); color:#fff; } .wk-it.x small{ color:rgba(255,255,255,.85); } .wk-it.f{ --c:#BE123C; background:var(--surface); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, #BE123C 50%, transparent); } .wk-it.r, .wk-sub{ --c:#C2570C; background:var(--surface); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, #C2570C 55%, transparent); } button.wk-it, .wk-sub{ cursor:pointer; } button.wk-it:hover, .wk-sub:hover{ background:color-mix(in srgb, var(--c) 22%, transparent); }
   .wk-it small, .wk-sub small{ display:block; font-size:.6rem; font-weight:700; color:color-mix(in srgb, var(--c) 70%, var(--text)); line-height:1.3; }
   .wk-it b, .wk-sub b{ display:block; font-size:.7rem; font-weight:700; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .wk-sub{ display:block; width:100%; text-align:left; border:0; font:inherit; color:var(--text); margin-top:3px; border-radius:5px; padding:2px 5px; box-sizing:border-box; }
@@ -2286,7 +2289,7 @@
     .lp-wrow{ display:grid; grid-template-columns:minmax(0, 1fr); gap:6px; padding:10px 0; border-top:1px solid var(--line); } .lp-wrow:first-child{ border-top:0; padding-top:0; }
     .lp-wrow > span{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:block; } .lp-wrow > span .lp-dot{ display:inline-block; vertical-align:middle; margin-right:8px; }
     .lp-wrow .d2-seg{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); } .lp-wlist{ gap:0; }
-    .lp-today-s{ flex-direction:column; align-items:flex-start; gap:4px; } .lp-today-s .lp-then{ display:none; }
+    .lp-today-s{ gap:4px; } .lp-today-s .lp-then{ display:none; }
     .lp-today-s .lp-chip{ font-size:.84rem; padding:2px 8px; }
     .lp-links{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin-right:-16px; padding-right:16px; mask:linear-gradient(90deg, #000 85%, transparent); }
     .lp-links::-webkit-scrollbar{ display:none; } .lp-links > *{ flex:none; }
@@ -7767,13 +7770,24 @@ SOFTWARE.`;
     const slotDone = (iso, h) => !!(study.plan[iso] || {})[h + 'd'];
     function setSlot(iso, h, ids, done){
       const d = study.plan[iso] = study.plan[iso] || {};
-      d[h] = ids.filter(id => subj(id)).slice(0, 2); const was = !!d[h + 'd']; d[h + 'd'] = !!done && d[h].length > 0; delete d[h + 's']; if(d[h + 'd'] && !was && iso <= todayISO()) study.lastAt = Date.now();
+      d[h] = ids.filter(id => subj(id)).slice(0, 2); const was = !!d[h + 'd']; d[h + 'd'] = !!done && d[h].length > 0; delete d[h + 's']; delete d[h + 'x']; if(d[h + 'd'] && !was && iso <= todayISO()) study.lastAt = Date.now();
       if(!HALVES.some(x => (d[x] || []).length)) delete study.plan[iso];
       saveStudy();
     }
+    const subDone = (iso, h, id) => slotDone(iso, h) || ((study.plan[iso] || {})[h + 'x'] || []).includes(id);
+    // tick off one subject of a half day; when every subject is done, the half day is done
+    function setSubDone(iso, h, id, on){
+      const d = study.plan[iso]; if(!d) return; const ids = d[h] || []; if(!ids.includes(id)) return;
+      let x = d[h + 'd'] ? ids.slice() : (d[h + 'x'] || []).filter(y => ids.includes(y));
+      x = on ? [...new Set(x.concat(id))] : x.filter(y => y !== id);
+      const all = ids.every(y => x.includes(y)), was = !!d[h + 'd'];
+      d[h + 'd'] = all; if(all || !x.length) delete d[h + 'x']; else d[h + 'x'] = x; delete d[h + 's'];
+      if(on && iso <= todayISO()) study.lastAt = Date.now();
+      saveStudy(); return { all, was };
+    }
     function progress(id){
       let plan = 0, done = 0;
-      Object.keys(study.plan).forEach(iso => HALVES.forEach(h => { if(slot(iso, h).includes(id)){ plan++; if(slotDone(iso, h)) done++; } }));
+      Object.keys(study.plan).forEach(iso => HALVES.forEach(h => { if(slot(iso, h).includes(id)){ plan++; if(subDone(iso, h, id)) done++; } }));
       return { plan, done };
     }
     const exams = () => study.subjects.filter(s => s.ex).map(s => ({ s, ex:s.ex })).sort((a, b) => a.ex < b.ex ? -1 : 1);
@@ -7810,8 +7824,9 @@ SOFTWARE.`;
       const t = todayISO(), ne = nextExam();
       const row = (h, lab) => { const ids = slot(t, h), done = slotDone(t, h);
         return `<div class="lp-today${done ? ' done' : ''}"><span class="lp-half" ${tx(lab[0], lab[1])}></span>
-          <span class="lp-today-s">${ids.length ? ids.map(chipHtml).join('<span class="lp-then" aria-hidden="true">→</span>') : `<span class="lp-free" ${tx('nichts geplant', 'nothing planned')}></span>`}</span>
-          ${ids.length ? `<button type="button" class="lp-check${done ? ' on' : ''}" data-lp-done="${t}|${h}" aria-pressed="${done}" ${tx(done ? 'Erledigt' : 'Abhaken', done ? 'Done' : 'Mark done')}></button>` : ''}
+          <span class="lp-today-s">${ids.length ? ids.map(id => ids.length > 1 && !done ? (() => { const on = subDone(t, h, id), n = (subj(id) || {}).n || '';
+            return `<span class="lp-sub${on ? ' on' : ''}"><button type="button" class="lp-sck" data-lp-sdone="${t}|${h}|${id}" aria-pressed="${on}" data-de-title="${esc(n)} ${on ? 'nicht mehr erledigt' : 'erledigt'}" data-en-title="${esc(n)} ${on ? 'not done' : 'done'}"></button>${chipHtml(id)}</span>`; })() : chipHtml(id)).join('<span class="lp-then" aria-hidden="true">→</span>') : `<span class="lp-free" ${tx('nichts geplant', 'nothing planned')}></span>`}</span>
+          ${ids.length && (done || ids.length < 2) ? `<button type="button" class="lp-check${done ? ' on' : ''}" data-lp-done="${t}|${h}" aria-pressed="${done}" ${tx(done ? 'Erledigt' : 'Abhaken', done ? 'Done' : 'Mark done')}></button>` : ''}
           <button type="button" class="lp-mini" data-lp-slot="${t}|${h}" ${tx(ids.length ? 'Tauschen' : 'Planen', ids.length ? 'Swap' : 'Plan')}></button></div>`; };
       const ids = [...new Set(HALVES.flatMap(h => slot(t, h)))];
       const seenU = new Set(), lk = [];
@@ -7998,7 +8013,7 @@ SOFTWARE.`;
           cal.querySelectorAll('.lp-droppable, .lp-dropover').forEach(s => s.classList.remove('lp-droppable', 'lp-dropover'));
           if(drop && st.over){
             const [iso2, h2] = st.over.dataset.lpSlot.split('|'), h1 = st.h, d1 = study.plan[st.iso] = study.plan[st.iso] || {}, d2 = study.plan[iso2] = study.plan[iso2] || {};
-            ['', 'd', 's'].forEach(k => { const a = d1[h1 + k], b = d2[h2 + k]; if(b === undefined) delete d1[h1 + k]; else d1[h1 + k] = b; if(a === undefined) delete d2[h2 + k]; else d2[h2 + k] = a; });
+            ['', 'd', 's', 'x'].forEach(k => { const a = d1[h1 + k], b = d2[h2 + k]; if(b === undefined) delete d1[h1 + k]; else d1[h1 + k] = b; if(a === undefined) delete d2[h2 + k]; else d2[h2 + k] = a; });
             [st.iso, iso2].forEach(i => { const d = study.plan[i]; if(d && !HALVES.some(h => (d[h] || []).length)) delete study.plan[i]; });
             saveStudy(); trackEvent(iso2 === st.iso ? 'study-drag' : 'study-drag-day'); renderStudy();
           }
@@ -8691,7 +8706,7 @@ SOFTWARE.`;
           const id = am && prim.some(e => e.s.id === am) && (pr.r === 'day' || elig.find(e => e.s.id === am && dd2(iso, e.ex) === 1)) ? am : pick(am && pr.r === 'half' ? am : null);
           if(!id) return; am = id;
           const d = study.plan[iso] = study.plan[iso] || {}, id2 = second(id, h);
-          d[h] = id2 ? [id, id2] : [id]; d[h + 'd'] = false; d[h + 's'] = 1; seen[id] = iso; made.push(iso + '|' + h);
+          d[h] = id2 ? [id, id2] : [id]; d[h + 'd'] = false; d[h + 's'] = 1; delete d[h + 'x']; seen[id] = iso; made.push(iso + '|' + h);
           if(id2){ got[id] += 0.5; got[id2] += 0.5; seen[id2] = iso; dbl++; } else got[id] += 1;
         });
         // mornings are often the most focused time: don't always give them to the same subject.
@@ -9116,6 +9131,7 @@ SOFTWARE.`;
     // ---------- clicks on the page and on the dashboard card ----------
     document.addEventListener('click', e => {
       const sl = e.target.closest('[data-lp-slot]'); if(sl){ const [iso, h] = sl.dataset.lpSlot.split('|'); openSlot(iso, h); return; }
+      const sd = e.target.closest('[data-lp-sdone]'); if(sd){ const [iso, h, id] = sd.dataset.lpSdone.split('|'); const r = setSubDone(iso, h, id, !subDone(iso, h, id)); trackEvent('study-done-one'); renderStudy(); applyLang(lang); return; }
       const dn = e.target.closest('[data-lp-done]'); if(dn){ const [iso, h] = dn.dataset.lpDone.split('|'); const nowDone = !slotDone(iso, h); setSlot(iso, h, slot(iso, h), nowDone); trackEvent('study-done');
         // ticked without the timer: no Batzen, so point to the study room once a day
         if(nowDone && !Object.values(((study.log || {})[iso]) || {}).some(m => m > 0)){ const k = 'sgunihub-timerhint-' + todayISO(); try{ if(!localStorage.getItem(k)){ localStorage.setItem(k, '1'); toast('Abgehakt. Batzen und Stunden gibt es mit dem Timer im Lernraum.', 'Ticked off. Batzen and hours come with the timer in the study room.'); } }catch(x){} } renderStudy(); return; }
@@ -9179,14 +9195,14 @@ SOFTWARE.`;
         const subs = rts.filter(r => !r.all && !used.has(r.id) && tmin(r.a) < b && tmin(r.b) > a);
         subs.forEach(r => used.add(r.id));
         const nm = ss.map(x => x.n).join(' / ');
-        items.push({ k:'s', s:a, t:[HN[h][0], HN[h][1]], l:[`Lernen: ${nm}`, `Study: ${nm}`], c:scol(ss[0]), subs, slot:iso + '|' + h, past:iso < todayISO() });
+        items.push({ k:'s', s:a, t:[`${HN[h][0]}, Lernen`, `${HN[h][1]}, study`], l:[`Lernen: ${nm}`, `Study: ${nm}`], names:ss.map(x => ({ n:x.n, on:subDone(iso, h, x.id) })), c:scol(ss[0]), subs, slot:iso + '|' + h, past:iso < todayISO() });
       });
       rts.filter(r => !r.all && !used.has(r.id)).forEach(r => items.push({ k:'r', s:tmin(r.a), t:span(r.a, r.b), l:r.n, id:r.id }));
       return items.sort((x, y) => x.s - y.s);
     }
     const wkLab = l => Array.isArray(l) ? `<b ${tx(l[0], l[1])}></b>` : `<b>${esc(l)}</b>`;
     function wkItH(x){
-      const head = `<small ${tx(x.t[0], x.t[1])}></small>${wkLab(x.l)}`;
+      const head = `<small ${tx(x.t[0], x.t[1])}></small>${x.names ? x.names.map(y => `<b${y.on ? ' class="wk-done"' : ''}>${esc(y.n)}</b>`).join('') : wkLab(x.l)}`;
       if(x.k === 'r') return `<button type="button" class="wk-it r" data-wk-r="${esc(x.id)}">${head}</button>`;
       const subs = (x.subs || []).map(r => `<button type="button" class="wk-sub" data-wk-r="${esc(r.id)}"><small ${tx(...span(r.a, r.b))}></small><b>${esc(r.n)}</b></button>`).join('');
       return `<div class="wk-it ${x.k}"${x.c ? ` style="--c:${x.c}"` : ''}${x.slot && !x.past ? ` data-wk-s="${x.slot}" data-de-title="Ziehen, um den Halbtag zu verschieben" data-en-title="Drag to move this half day"` : ''}>${head}${subs}</div>`;
@@ -9250,7 +9266,7 @@ SOFTWARE.`;
             const r = rt.r.find(x => x.id === st.r.id); if(r){ r.d = ts[1]; wkSel = ts[1]; saveRt(); trackEvent('week-drag-routine'); renderWeek(); applyLang(lang); }
           } else if(ts){
             const [iso2, h2] = ts, h1 = st.h, d1 = study.plan[st.iso] = study.plan[st.iso] || {}, d2 = study.plan[iso2] = study.plan[iso2] || {};
-            ['', 'd', 's'].forEach(k => { const a = d1[h1 + k], b = d2[h2 + k]; if(b === undefined) delete d1[h1 + k]; else d1[h1 + k] = b; if(a === undefined) delete d2[h2 + k]; else d2[h2 + k] = a; });
+            ['', 'd', 's', 'x'].forEach(k => { const a = d1[h1 + k], b = d2[h2 + k]; if(b === undefined) delete d1[h1 + k]; else d1[h1 + k] = b; if(a === undefined) delete d2[h2 + k]; else d2[h2 + k] = a; });
             [st.iso, iso2].forEach(i => { const d = study.plan[i]; if(d && !HALVES.some(h => (d[h] || []).length)) delete study.plan[i]; });
             const ni = wkDays().indexOf(iso2); if(ni >= 0) wkSel = ni;
             saveStudy(); trackEvent('week-drag-study'); renderStudy(); applyLang(lang);
