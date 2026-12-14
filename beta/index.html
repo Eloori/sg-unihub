@@ -1659,6 +1659,7 @@
   .lp-tlcard{ padding:16px 22px 14px; }
   .lp-tl-h{ display:flex; justify-content:space-between; font-size:.72rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--text-2); gap:10px; }
   .lp-tl{ position:relative; height:46px; margin:8px 40px 0 6px; }
+  .lp-subjdlg.abg .lp-exonly{ display:none; } .lp-tl-ab{ margin:6px 0 0; font-size:.78rem; color:var(--text-2); } .lp-tl-ab b{ color:var(--text); } .lp-tl-ab i{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--sc); margin:0 5px 0 2px; }
   .lp-tl::before{ content:""; position:absolute; left:0; right:0; top:30px; height:4px; border-radius:99px; background:var(--line); }
   .lp-tl-now{ position:absolute; left:-6px; top:24px; width:16px; height:16px; border-radius:50%; background:var(--accent); border:3px solid var(--surface); box-shadow:0 0 0 1px var(--accent); box-sizing:border-box; }
   .lp-tl-m{ position:absolute; top:0; transform:translateX(-50%); border:0; background:none; padding:0; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:5px; font:inherit; font-size:.7rem; font-weight:800; color:var(--sct); white-space:nowrap; }
@@ -3568,12 +3569,13 @@
       <div class="lp-fgrid">
         <label class="d2-fl lp-span2"><span data-de="Fach" data-en="Subject"></span><input class="d2-input" id="lpSN" maxlength="40" autocomplete="off" data-de-ph="z. B. Makroökonomie" data-en-ph="e.g. Macroeconomics"></label>
         <div class="d2-fl lp-span2"><span data-de="Farbe" data-en="Colour"></span><div class="lp-cols" id="lpSCol" role="radiogroup"></div></div>
-        <label class="d2-fl"><span data-de="Prüfungsdatum" data-en="Exam date"></span><input class="d2-input" id="lpSEx" inputmode="numeric" autocomplete="off" maxlength="10" data-de-ph="TT.MM.JJJJ" data-en-ph="DD.MM.YYYY"></label>
-        <label class="d2-fl"><span data-de="Beginn (optional)" data-en="Start (optional)"></span><input class="d2-input lp-time" id="lpSTm" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="09:15"></label>
-        <div class="d2-fl"><label for="lpSEnd" data-de="Ende (optional)" data-en="End (optional)"></label><input class="d2-input lp-time" id="lpSEnd" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="11:15"><small class="d2-datehint" id="lpSDur"></small></div>
-        <label class="d2-fl"><span data-de="Raum (optional)" data-en="Room (optional)"></span><input class="d2-input" id="lpSRm" maxlength="40" autocomplete="off" data-de-ph="z. B. 01-012" data-en-ph="e.g. 01-012"></label>
-        <label class="d2-fl"><span data-de="Sitzplatz (optional)" data-en="Seat (optional)"></span><input class="d2-input" id="lpSSeat" maxlength="20" autocomplete="off" data-de-ph="z. B. 37" data-en-ph="e.g. 37"></label>
-        <div class="d2-fl"><span data-de="Gewichtung" data-en="Weight"></span><div class="d2-seg" id="lpSW"><button type="button" data-w="0" data-de="Weniger" data-en="Less"></button><button type="button" data-w="1" data-de="Normal" data-en="Normal"></button><button type="button" data-w="2" data-de="Mehr" data-en="More"></button></div></div>
+        <div class="d2-fl lp-span2"><span data-de="Art" data-en="Type"></span><div class="d2-seg" id="lpSK"><button type="button" data-k="ex" data-de="Prüfung" data-en="Exam"></button><button type="button" data-k="abg" data-de="Abgabe (z. B. Arbeit)" data-en="Submission (e.g. paper)"></button></div></div>
+        <label class="d2-fl"><span id="lpSExL" data-de="Prüfungsdatum" data-en="Exam date"></span><input class="d2-input" id="lpSEx" inputmode="numeric" autocomplete="off" maxlength="10" data-de-ph="TT.MM.JJJJ" data-en-ph="DD.MM.YYYY"></label>
+        <label class="d2-fl"><span id="lpSTmL" data-de="Beginn (optional)" data-en="Start (optional)"></span><input class="d2-input lp-time" id="lpSTm" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="09:15"></label>
+        <div class="d2-fl lp-exonly"><label for="lpSEnd" data-de="Ende (optional)" data-en="End (optional)"></label><input class="d2-input lp-time" id="lpSEnd" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="11:15"><small class="d2-datehint" id="lpSDur"></small></div>
+        <label class="d2-fl lp-exonly"><span data-de="Raum (optional)" data-en="Room (optional)"></span><input class="d2-input" id="lpSRm" maxlength="40" autocomplete="off" data-de-ph="z. B. 01-012" data-en-ph="e.g. 01-012"></label>
+        <label class="d2-fl lp-exonly"><span data-de="Sitzplatz (optional)" data-en="Seat (optional)"></span><input class="d2-input" id="lpSSeat" maxlength="20" autocomplete="off" data-de-ph="z. B. 37" data-en-ph="e.g. 37"></label>
+        <div class="d2-fl lp-exonly"><span data-de="Gewichtung" data-en="Weight"></span><div class="d2-seg" id="lpSW"><button type="button" data-w="0" data-de="Weniger" data-en="Less"></button><button type="button" data-w="1" data-de="Normal" data-en="Normal"></button><button type="button" data-w="2" data-de="Mehr" data-en="More"></button></div></div>
       </div>
 
       <div class="lp-sec"><b data-de="Meine Lern-Links" data-en="My study links"></b>
@@ -7844,18 +7846,20 @@ SOFTWARE.`;
     }
     function renderTimeline(){
       const ex = exams(), el = $('lpTimeline'); if(!el) return;
-      if(!ex.length){ el.hidden = true; return; } el.hidden = false;
+      const abs = study.subjects.filter(x => x.ab && x.ab >= todayISO()).sort((a, b) => a.ab < b.ab ? -1 : 1);
+      const abLine = abs.length ? `<p class="lp-tl-ab"><span ${tx(abs.length > 1 ? 'Abgaben:' : 'Abgabe:', abs.length > 1 ? 'Submissions:' : 'Submission:')}></span> ${abs.map(x => `<span style="--sc:${scol(x)}"><i></i><b>${esc(x.n)}</b> ${esc(fmtDay(x.ab, { day:'numeric', month:'long' }))} <span ${tx(`(in ${daysTo(x.ab)} Tagen)`, `(in ${daysTo(x.ab)} days)`)}></span></span>`).join(', ')}</p>` : '';
+      if(!ex.length){ if(abLine){ el.hidden = false; el.innerHTML = abLine; } else el.hidden = true; return; } el.hidden = false;
       const t = todayISO(), end = ex[ex.length - 1].ex, span = Math.max(1, daysTo(end));
       el.innerHTML = `<div class="lp-tl-h"><span>${esc(L() === 'en' ? 'Today, ' : 'Heute, ')}${esc(fmtDay(t, { day:'numeric', month:'short' }))}</span><span ${tx(`Prüfungen ${fmtDay(ex[0].ex, { day:'numeric', month:'short' })} bis ${fmtDay(end, { day:'numeric', month:'short' })}`, `Exams ${fmtDay(ex[0].ex, { day:'numeric', month:'short' })} to ${fmtDay(end, { day:'numeric', month:'short' })}`)}></span></div>
         <div class="lp-tl"><span class="lp-tl-now"></span>${(() => { let lastP = -99, low = false; return ex.filter(e => e.ex >= t).map(e => { const p = Math.min(100, Math.max(0, daysTo(e.ex) / span * 100));
           low = p - lastP < 16 ? !low : false; lastP = p;
-          return `<button type="button" class="lp-tl-m${low ? ' lo' : ''}" style="left:${p}%;--sc:${scol(e.s)}" data-lp-subj="${e.s.id}" title="${esc(e.s.n)}, ${esc(fmtDay(e.ex))}"><span>${esc(e.s.n.length > 14 ? e.s.n.slice(0, 13) + '…' : e.s.n)}</span><i></i></button>`; }).join(''); })()}</div>`;
+          return `<button type="button" class="lp-tl-m${low ? ' lo' : ''}" style="left:${p}%;--sc:${scol(e.s)}" data-lp-subj="${e.s.id}" title="${esc(e.s.n)}, ${esc(fmtDay(e.ex))}"><span>${esc(e.s.n.length > 14 ? e.s.n.slice(0, 13) + '…' : e.s.n)}</span><i></i></button>`; }).join(''); })()}</div>${abLine}`;
     }
     function renderSubjects(){
       const el = $('lpSubjects'); if(!el) return;
       el.innerHTML = study.subjects.map(s => { const p = progress(s.id), open = (s.todos || []).filter(x => !x.d).length;
         return `<button type="button" class="lp-subj" data-lp-subj="${s.id}" style="--sc:${scol(s)}">
-          <span class="lp-subj-h"><span class="lp-dot"></span><b>${esc(s.n)}</b><small>${s.ex ? esc(fmtDay(s.ex)) : ''}</small></span>
+          <span class="lp-subj-h"><span class="lp-dot"></span><b>${esc(s.n)}</b><small>${s.ex ? esc(fmtDay(s.ex)) : s.ab ? esc((L() === 'en' ? 'Due ' : 'Abgabe ') + fmtDay(s.ab)) : ''}</small></span>
           ${(s.links || []).length ? `<span class="lp-subj-l">${s.links.slice(0, 4).map(l => `<span>${esc(l.t)}</span>`).join('')}</span>` : ''}
           <span class="lp-subj-f"><span ${tx(open ? `${open} ToDo${open > 1 ? 's' : ''} offen` : 'Keine offenen ToDos', open ? `${open} open to-do${open > 1 ? 's' : ''}` : 'No open to-dos')}></span><span ${tx(`${p.done} von ${p.plan} Halbtagen`, `${p.done} of ${p.plan} half days`)}></span></span>
           <span class="lp-bar"><i style="width:${p.plan ? Math.round(p.done / p.plan * 100) : 0}%"></i></span></button>`; }).join('');
@@ -7867,6 +7871,7 @@ SOFTWARE.`;
       $('lpMonthT').textContent = new Date(lpMonth + '-15T12:00').toLocaleDateString(L() === 'en' ? 'en-GB' : 'de-CH', { month:'long', year:'numeric' });
       const first = new Date(lpMonth + '-01T12:00'), start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
       const t = todayISO(), exBy = {}; exams().forEach(e => { (exBy[e.ex] = exBy[e.ex] || []).push(e.s); });
+      study.subjects.filter(x => x.ab).forEach(x => { (exBy[x.ab] = exBy[x.ab] || []).push(Object.assign({ _ab:1 }, x)); });
       let html = `<div class="lp-wk lp-wkh"><span></span>${(L() === 'en' ? ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] : ['Mo','Di','Mi','Do','Fr','Sa','So']).map(d => `<span>${d}</span>`).join('')}</div>`;
       for(let w = 0; w < 6; w++){
         const ws = new Date(start); ws.setDate(start.getDate() + w * 7);
@@ -7875,7 +7880,7 @@ SOFTWARE.`;
         for(let d = 0; d < 7; d++){
           const x = new Date(ws); x.setDate(ws.getDate() + d); const iso = dISO(x), other = x.getMonth() !== first.getMonth();
           const cls = ['lp-day', iso < t ? 'past' : '', iso === t ? 'today' : '', other ? 'other' : ''].filter(Boolean).join(' ');
-          const ex = (exBy[iso] || []).map(s => `<span class="lp-ex" style="--sc:${scol(s)}">${esc(L() === 'en' ? 'Exam ' : 'Prüfung ')}${esc(s.n)}</span>`).join('');
+          const ex = (exBy[iso] || []).map(s => `<span class="lp-ex" style="--sc:${scol(s)}">${esc(s._ab ? (L() === 'en' ? 'Due ' : 'Abgabe ') : (L() === 'en' ? 'Exam ' : 'Prüfung '))}${esc(s.n)}</span>`).join('');
           const half = h => { const ids = slot(iso, h), done = slotDone(iso, h);
             return `<button type="button" class="lp-slot${ids.length ? '' : ' empty'}${done ? ' done' : ''}" data-hl="${L() === 'en' ? HN[h][3] : HN[h][2]}" data-lp-slot="${iso}|${h}" aria-label="${esc(fmtDay(iso))} ${L() === 'en' ? HN[h][1] : HN[h][0]}">${ids.map(id => { const s = subj(id); return s ? `<span style="--sc:${scol(s)}">${done ? '✓ ' : ''}${esc(s.n)}</span>` : ''; }).join('')}</button>`; };
           html += `<div class="${cls}"><span class="lp-dn"><span class="lp-wd">${esc(x.toLocaleDateString(L() === 'en' ? 'en-GB' : 'de-CH', { weekday:'short' }))}</span>${x.getDate()}${iso === t ? `<em ${tx('heute', 'today')}></em>` : ''}${dtd(iso).some(y => !y.d) ? `<i class="lp-tdot" title="${dtd(iso).filter(y => !y.d).length} ToDo"></i>` : ''}</span>${ex}${halves().map(half).join('')}</div>`;
@@ -7897,8 +7902,8 @@ SOFTWARE.`;
       c.fillStyle = mut; c.font = '500 11px "IBM Plex Mono"'; const sub = en ? 'PLANNED IN HALF DAYS' : 'GEPLANT IN HALBTAGEN'; c.fillText(sub, W - 40 - c.measureText(sub).width, 82);
       // legend: subjects with exam dates
       let lx = 40, ly = 128; c.font = '700 13px Manrope';
-      study.subjects.forEach(sb => { const exd = sb.ex ? new Date(sb.ex + 'T12:00').toLocaleDateString(loc, { day:'numeric', month:'short' }) : '';
-        const lab = sb.n + (exd ? (en ? ' · exam ' : ' · Prüfung ') + exd : ''), w = 22 + c.measureText(lab).width + 18;
+      study.subjects.forEach(sb => { const exd = (sb.ex || sb.ab) ? new Date((sb.ex || sb.ab) + 'T12:00').toLocaleDateString(loc, { day:'numeric', month:'short' }) : '';
+        const lab = sb.n + (exd ? (sb.ab ? (en ? ' · due ' : ' · Abgabe ') : (en ? ' · exam ' : ' · Prüfung ')) + exd : ''), w = 22 + c.measureText(lab).width + 18;
         if(lx + w > W - 40){ lx = 40; ly += 24; }
         c.fillStyle = scol(sb); c.beginPath(); c.arc(lx + 6, ly - 4, 6, 0, 7); c.fill(); c.fillStyle = ink; c.fillText(lab, lx + 18, ly); lx += w; });
       // grid
@@ -8368,9 +8373,10 @@ SOFTWARE.`;
     const LINK_SUGG = [['Ecoreps','https://ecoreps.de/mycourses'],['Canvas','https://learning.unisg.ch/'],['ready','https://www.ready.ch/de/courses/?university=2'],['Retrievo','https://retrievo.ch'],['Brian Midterms','https://brian-capstone.vercel.app/midterms'],['Notion','https://www.notion.so'],['NotebookLM','https://notebooklm.google.com'],['StudyGroups','https://studygroups.ch']];
     function openSubject(id){
       const s = id ? subj(id) : null;
-      lpS = s ? JSON.parse(JSON.stringify(s)) : { id:'s' + Date.now().toString(36), n:'', c:study.subjects.length % SC.length, ex:'', tm:'', du:'', rm:'', seat:'', chk:['Legi','Taschenrechner'], links:[], w:1, todos:[], notes:'' };
+      lpS = s ? JSON.parse(JSON.stringify(s)) : { id:'s' + Date.now().toString(36), n:'', c:study.subjects.length % SC.length, k:'ex', ex:'', ab:'', tm:'', du:'', rm:'', seat:'', chk:['Legi','Taschenrechner'], links:[], w:1, todos:[], notes:'' };
       lpS.isNew = !s;
-      $('lpSN').value = lpS.n; $('lpSEx').value = lpS.ex ? fmtDl(lpS.ex) : ''; $('lpSTm').value = lpS.tm || ''; $('lpSEnd').value = lpS.te || ''; lpDur();
+      if(lpS.k !== 'abg') lpS.k = 'ex';
+      $('lpSN').value = lpS.n; $('lpSEx').value = (lpS.k === 'abg' ? lpS.ab : lpS.ex) ? fmtDl(lpS.k === 'abg' ? lpS.ab : lpS.ex) : ''; $('lpSTm').value = lpS.tm || ''; $('lpSEnd').value = lpS.te || ''; lpDur();
       $('lpSRm').value = lpS.rm || ''; $('lpSSeat').value = lpS.seat || ''; $('lpSNotes').value = lpS.notes || '';
       $('lpSErr').hidden = true; $('lpSDel').hidden = lpS.isNew;
       $('lpSTitle').dataset.de = lpS.isNew ? 'Fach hinzufügen' : lpS.n; $('lpSTitle').dataset.en = lpS.isNew ? 'Add subject' : lpS.n;
@@ -8385,6 +8391,10 @@ SOFTWARE.`;
     function renderSubjForm(){
       $('lpSCol').innerHTML = SC.map((c, i) => `<button type="button" role="radio" aria-checked="${lpS.c === i}" data-lp-col="${i}" style="--sw:${c}" aria-label="${i + 1}"></button>`).join('');
       $('lpSW').querySelectorAll('[data-w]').forEach(b => b.classList.toggle('on', +b.dataset.w === lpS.w));
+      const abg = lpS.k === 'abg'; $('lpSK').querySelectorAll('[data-k]').forEach(b => b.classList.toggle('on', b.dataset.k === (abg ? 'abg' : 'ex')));
+      $('lpSubjModal').querySelector('.lp-subjdlg').classList.toggle('abg', abg); const cs = $('lpSChk').closest('.lp-sec'); if(cs) cs.hidden = abg;
+      $('lpSExL').dataset.de = abg ? 'Abgabedatum' : 'Prüfungsdatum'; $('lpSExL').dataset.en = abg ? 'Due date' : 'Exam date';
+      $('lpSTmL').dataset.de = abg ? 'Uhrzeit (optional)' : 'Beginn (optional)'; $('lpSTmL').dataset.en = abg ? 'Time (optional)' : 'Start (optional)';
       $('lpSChk').innerHTML = lpS.chk.map((c, i) => `<span class="lp-tag">${esc(c)}<button type="button" data-lp-chkdel="${i}" aria-label="Entfernen">×</button></span>`).join('');
       $('lpSLinks').innerHTML = lpS.links.map((l, i) => `<div class="lp-lrow"><a href="${esc(l.u)}" target="_blank" rel="noopener"><b>${esc(l.t)}</b><small>${esc(l.u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 34))}</small></a><button type="button" data-lp-ldel="${i}" aria-label="Entfernen">×</button></div>`).join('');
       $('lpSSugg').innerHTML = LINK_SUGG.filter(([t]) => !lpS.links.some(l => l.t === t)).map(([t, u]) => `<button type="button" data-lp-sugg="${esc(t)}|${esc(u)}">+ ${esc(t)}</button>`).join('');
@@ -8414,7 +8424,9 @@ SOFTWARE.`;
       lpS.n = $('lpSN').value.trim().slice(0, 40); lpS.tm = parseTm($('lpSTm').value) || ''; lpS.te = parseTm($('lpSEnd').value) || '';
       lpS.du = durOf(lpS.tm, lpS.te) || '';
       lpS.rm = $('lpSRm').value.trim().slice(0, 40); lpS.seat = $('lpSSeat').value.trim().slice(0, 20); lpS.notes = $('lpSNotes').value.slice(0, 2000);
-      const v = $('lpSEx').value.trim(); if(!v) lpS.ex = ''; else { const pd = parseDl(v); if(pd.iso) lpS.ex = pd.iso; else return pd.err; }
+      // a submission keeps its date in "ab", so every exam feature (plan suggestion, timeline, exam card) leaves it alone
+      const v = $('lpSEx').value.trim(); let iso = ''; if(v){ const pd = parseDl(v); if(pd.iso) iso = pd.iso; else return pd.err; }
+      if(lpS.k === 'abg'){ lpS.ab = iso; lpS.ex = ''; lpS.te = ''; lpS.du = ''; } else { lpS.ex = iso; lpS.ab = ''; }
       return null;
     }
     function lpErr(de, en){ const e = $('lpSErr'); e.dataset.de = de; e.dataset.en = en; e.hidden = false; applyLang(lang); }
@@ -8422,6 +8434,7 @@ SOFTWARE.`;
       if(e.target === $('lpSubjModal')){ closeSubjectKeep(); return; }
       const c = e.target.closest('[data-lp-col]'); if(c){ lpS.c = +c.dataset.lpCol; renderSubjForm(); return; }
       const w = e.target.closest('[data-w]'); if(w && w.closest('#lpSW')){ lpS.w = +w.dataset.w; renderSubjForm(); return; }
+      const kb = e.target.closest('[data-k]'); if(kb && kb.closest('#lpSK')){ lpS.k = kb.dataset.k; renderSubjForm(); applyLang(lang); return; }
       const cd = e.target.closest('[data-lp-chkdel]'); if(cd){ lpS.chk.splice(+cd.dataset.lpChkdel, 1); renderSubjForm(); return; }
       const ld = e.target.closest('[data-lp-ldel]'); if(ld){ lpS.links.splice(+ld.dataset.lpLdel, 1); renderSubjForm(); return; }
       const sg = e.target.closest('[data-lp-sugg]'); if(sg){ const [t, u] = sg.dataset.lpSugg.split('|'); lpS.links.push({ t, u }); renderSubjForm(); return; }
@@ -8550,9 +8563,10 @@ SOFTWARE.`;
       const dt = s.ex ? daysTo(s.ex) : null;
       const time = s.tm ? esc(s.tm) + (s.te ? (L() === 'en' ? ' to ' : ' bis ') + esc(s.te) : '') : '';
       $('lpFFacts').innerHTML =
-        box('Prüfung', 'Exam', s.ex ? esc(fmtDay(s.ex, { weekday:'short', day:'numeric', month:'long' })) : '<span class="lp-na">offen</span>', dt != null ? `<small ${tx(dt > 0 ? `in ${dt} Tagen` : dt === 0 ? 'heute' : 'vorbei', dt > 0 ? `in ${dt} days` : dt === 0 ? 'today' : 'over')}></small>` : '')
-        + box('Zeit', 'Time', time || '<span class="lp-na">offen</span>', s.du ? `<small ${tx(`${s.du} Minuten`, `${s.du} minutes`)}></small>` : '')
-        + box('Raum und Sitzplatz', 'Room and seat', (s.rm ? esc(s.rm) : '<span class="lp-na">offen</span>') + (s.seat ? ` · ${esc(s.seat)}` : ''), s.rm || s.seat ? '' : `<small><a href="${esc($('lpExamLink').href)}" target="_blank" rel="noopener" ${tx('In der Prüfungsübersicht ↗', 'In the exam overview ↗')}></a></small>`)
+        (s.k === 'abg' ? box('Abgabe', 'Due', s.ab ? esc(fmtDay(s.ab, { weekday:'short', day:'numeric', month:'long' })) + (s.tm ? ', ' + esc(s.tm) : '') : '<span class="lp-na">offen</span>', s.ab ? `<small ${tx(daysTo(s.ab) > 0 ? `in ${daysTo(s.ab)} Tagen` : daysTo(s.ab) === 0 ? 'heute' : 'vorbei', daysTo(s.ab) > 0 ? `in ${daysTo(s.ab)} days` : daysTo(s.ab) === 0 ? 'today' : 'over')}></small>` : '') : '') +
+        (s.k === 'abg' ? '' : box('Prüfung', 'Exam', s.ex ? esc(fmtDay(s.ex, { weekday:'short', day:'numeric', month:'long' })) : '<span class="lp-na">offen</span>', dt != null ? `<small ${tx(dt > 0 ? `in ${dt} Tagen` : dt === 0 ? 'heute' : 'vorbei', dt > 0 ? `in ${dt} days` : dt === 0 ? 'today' : 'over')}></small>` : '')
+        + box('Zeit', 'Time', time || '<span class="lp-na">offen</span>', s.du ? `<small ${tx(`${s.du} Minuten`, `${s.du} minutes`)}></small>` : ''))
+        + (s.k === 'abg' ? '' : box('Raum und Sitzplatz', 'Room and seat', (s.rm ? esc(s.rm) : '<span class="lp-na">offen</span>') + (s.seat ? ` · ${esc(s.seat)}` : ''), s.rm || s.seat ? '' : `<small><a href="${esc($('lpExamLink').href)}" target="_blank" rel="noopener" ${tx('In der Prüfungsübersicht ↗', 'In the exam overview ↗')}></a></small>`))
         + box('Halbtage gelernt', 'Half days studied', `${p.done} <span class="lp-of" ${tx(`von ${p.plan}`, `of ${p.plan}`)}></span>`, `<span class="lp-bar" style="--sc:${scol(s)}"><i style="width:${p.plan ? Math.round(p.done / p.plan * 100) : 0}%"></i></span>`)
         + box('Lernzeit mit Timer', 'Time with timer', lmin ? (lmin >= 60 ? Math.floor(lmin / 60) + ' h ' + (lmin % 60) + ' min' : lmin + ' min') : '<span class="lp-na">0 min</span>')
         + box('Altklausuren', 'Past exams', String(px.length), px.length && px[px.length - 1].r ? `<small ${tx(`zuletzt ${RT[px[px.length - 1].r][0]}`, `last ${RT[px[px.length - 1].r][1]}`)}></small>` : '');
@@ -8698,7 +8712,7 @@ SOFTWARE.`;
       lpSnap = JSON.stringify(study.plan);
       // replace: earlier suggestions (not your own entries, nothing ticked off) from today on; all: every open half day from today on
       if(lpP.pm !== 'fill'){ const t = todayISO(); Object.keys(study.plan).forEach(iso => { if(iso < t) return; const d = study.plan[iso];
-        HALVES.forEach(h => { if((d[h] || []).length && !d[h + 'd'] && (lpP.pm === 'all' || d[h + 's'])){ d[h] = []; delete d[h + 's']; } });
+        HALVES.forEach(h => { if((d[h] || []).length && !d[h + 'd'] && (lpP.pm === 'all' || d[h + 's']) && !d[h].some(id => (subj(id) || {}).k === 'abg')){ d[h] = []; delete d[h + 's']; } });   // half days for a submission are always yours
         if(!HALVES.some(h => (d[h] || []).length)) delete study.plan[iso]; }); }
       lpLastGen = suggestPlan(Object.assign({ w:lpP.w }, pr)); saveStudy(); trackEvent('study-suggest-' + lpP.pm);
       closePlan(); renderStudy();
@@ -9155,6 +9169,7 @@ SOFTWARE.`;
       rts.filter(r => r.all).forEach(r => items.push({ k:'r', s:-1, t:['Ganztägig', 'All day'], l:r.n, id:r.id }));
       // exams from the study plan (subject colour, filled); Compass exam entries are skipped on such a day to avoid doubles
       const exs = study.subjects.filter(x => x.ex === iso);
+      study.subjects.filter(x => x.ab === iso).forEach(x => items.push({ k:'f', s:x.tm ? tmin(x.tm) : -0.45, t:x.tm ? [`${x.tm} Abgabe`, `${x.tm} Due`] : ['Abgabe', 'Due'], l:x.n }));
       exs.forEach(x => items.push({ k:'x', s:x.tm ? tmin(x.tm) : -0.4, c:scol(x), t:x.tm ? [`${x.tm}${x.te ? ' bis ' + x.te : ''} Prüfung${x.rm ? ', ' + x.rm : ''}`, `${x.tm}${x.te ? ' to ' + x.te : ''} Exam${x.rm ? ', ' + x.rm : ''}`] : ['Prüfung', 'Exam'], l:x.n }));
       wkCourses(iso).filter(c => !(c.exam && exs.length)).forEach(c => items.push(c.exam ? { k:'x', s:c.s, t:[`${tstr(c.s)} bis ${tstr(c.e)} Prüfung`, `${tstr(c.s)} to ${tstr(c.e)} Exam`], l:c.n } : { k:'k', s:c.s, t:span(tstr(c.s), tstr(c.e)), l:c.n }));
       wkDeadlines(iso).forEach(x => items.push(x));
