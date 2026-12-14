@@ -9683,7 +9683,7 @@ SOFTWARE.`;
     }
     function myProfile(){
       const sh = fr.me.sh || {}, p = { v:1, n:fr.me.name, c:fr.me.c, a:avFace(fr.me) };
-      if(sh.wk){ const w = weekStats(0), t = todayISO(), mon = mondayOf(t); let em = 0; for(let i = 0; i < 7; i++) em += dayStudy(addDays(mon, i)).m; p.wk = { d:w.done, p:w.plan, m:w.min, h:Math.round(w.min / 6) / 10 }; p.st = streakDays();
+      if(sh.wk){ const w = weekStats(0), t = todayISO(), mon = mondayOf(t); let em = 0; for(let i = 0; i < 7; i++) em += dayStudy(addDays(mon, i)).m; p.wk = { d:w.done, p:w.plan, m:w.min, h:Math.round(w.min / 6) / 10, w:mon }; p.st = streakDays();
         p.hm = [...Array(28)].map((_, i) => heatLvl(dayStudy(addDays(t, i - 27)).m)); }
       if(sh.last){ p.last = lastStudied(); p.live = tm && !tm.paused ? Date.now() + 6 * 60000 : 0; }
       if(sh.subj){ const isos = [...new Set(Object.keys(study.plan).concat(Object.keys(study.log || {})))]; p.sj = study.subjects.slice(0, 12).map(s => ({ n:s.n, c:s.c || 0, h:progress(s.id).done, m:isos.reduce((a, iso) => a + subjMinOn(iso, s.id), 0), ht:Math.round(isos.reduce((a, iso) => a + subjHtOn(iso, s.id), 0) * 10) / 10 })); }
@@ -9761,6 +9761,10 @@ SOFTWARE.`;
       if(d.last != null) return agoText(d.last);
       return d.wk ? [`${d.st || 0} ${d.st === 1 ? 'Tag' : 'Tage'} in Folge`, `${d.st || 0} day${d.st === 1 ? '' : 's'} in a row`] : ['teilt keine Lernzeiten', 'shares no study times'];
     }
+    // a friend who has not opened sg/unihub since Monday still carries last week's numbers: this week counts as 0
+    function frFix(d){ if(!d || !d.wk) return d; const mon = mondayOf(todayISO()), w = d.wk.w;
+      const old = w ? w !== mon : !!(d.last && d.last < new Date(mon + 'T00:00').getTime());
+      return old ? Object.assign({}, d, { wk:{ d:0, p:0, m:0, h:0, w:mon } }) : d; }
     function renderFriends(){
       const el = $('lpFrBody'); if(!el) return;
       let tab = 'friends'; try{ tab = frTab; }catch(e){}
@@ -9772,7 +9776,7 @@ SOFTWARE.`;
           <p ${tx('Lernt zusammen: Lade Freunde ein und seht gegenseitig, wie eure Lernwoche läuft. Du bestimmst, was du teilst.', 'Study together: invite friends and see how each other\'s study week is going. You decide what you share.')}></p></div>`;
         applyLang(lang); return;
       }
-      const me = myProfile(), rows = [{ id:'me', d:me, me:true }].concat(fr.list.map(f => ({ id:f.id, d:frData[f.id], f })));
+      const me = myProfile(), rows = [{ id:'me', d:me, me:true }].concat(fr.list.map(f => ({ id:f.id, d:frFix(frData[f.id]), f })));
       const score = r => !(r.d && r.d.wk) ? -1 : (r.d.wk.m != null ? (+r.d.wk.m || 0) / 60 : +r.d.wk.h || 0) + (+r.d.wk.d || 0) / 1000;
       const fmtH = x => { const v = (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, ''); return L() === 'en' ? v : v.replace('.', ','); };
       rows.sort((a, b) => score(b) - score(a) || (a.me ? -1 : b.me ? 1 : 0));
@@ -9875,7 +9879,7 @@ SOFTWARE.`;
     let frOpen = null;
     function openFriend(id){
       const me = id === 'me', f = me ? null : fr.list.find(x => x.id === id); if(!me && !f) return;
-      const d = me ? myProfile() : frData[id]; frOpen = id;
+      const d = me ? myProfile() : frFix(frData[id]); frOpen = id;
       const name = me ? fr.me.name : (d && d.n) || f.n || '?';
       $('lpFrAv').outerHTML = avHTML({ n:name, c:me ? fr.me.c : d && d.c, a:me ? fr.me.a : d && d.a }, 'xl', 'lpFrAv', me ? !!tm : isLive(d));
       $('lpFrN').textContent = me ? (L() === 'en' ? `${name} (you)` : `${name} (du)`) : name;
