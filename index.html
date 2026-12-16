@@ -9193,7 +9193,7 @@ SOFTWARE.`;
     // ---------- a study tool from quick access or all tools: offer to join the study room first ----------
     const ASK_KEY = 'sgunihub-joinask-off';
     const askHost = u => { try{ return new URL(u, location.href).hostname.replace(/^www\./, ''); }catch(e){ return ''; } };
-    function studyHosts(){ const hs = new Set(LINK_SUGG.map(([, u]) => askHost(u))); study.subjects.forEach(x => (x.links || []).forEach(l => hs.add(askHost(l.u)))); hs.delete(''); return hs; }
+    // a tool counts only when it is one of the study links of a subject planned today
     let ask = null;
     function renderAsk(){
       const en = L() === 'en', sb = subj(ask.sid) || { n:'' };
@@ -9210,11 +9210,12 @@ SOFTWARE.`;
     document.addEventListener('click', e => {
       const a = e.target.closest('#d2Quick a.d2-tool[href], #tools a.d2-tool[href]'); if(!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
       try{ if(localStorage.getItem(ASK_KEY)) return; }catch(x){ return; }
-      const th = askHost(a.href), base = h => h.split('.').slice(-2).join('.');
-      // same site, also on a subdomain (checkout.ready.ch); HSG pages only exactly (Canvas yes, Compass no)
-      if(tm || remoteAct() || ![...studyHosts()].some(h => h === th || (!/unisg\.ch$/.test(h) && base(h) === base(th)))) return;
-      const t = todayISO(), ids = [...new Set(halves().flatMap(h => slotDone(t, h) ? [] : slot(t, h).filter(id => !subDone(t, h, id))))].filter(id => subj(id));
-      if(!ids.length) return;
+      if(tm || remoteAct()) return;
+      const th = askHost(a.href), base = h => h.split('.').slice(-2).join('.'), same = h => h === th || (!/unisg\.ch$/.test(h) && base(h) === base(th));
+      const t = todayISO(), open = [...new Set(halves().flatMap(h => slotDone(t, h) ? [] : slot(t, h).filter(id => !subDone(t, h, id))))].filter(id => subj(id));
+      const hit = open.filter(id => (subj(id).links || []).some(l => same(askHost(l.u))));
+      if(!hit.length) return;
+      const ids = hit.concat(open.filter(id => !hit.includes(id)));
       e.preventDefault();
       const pm = study.prefs && study.prefs.tm;
       ask = { url:a.href, ids, sid:ids[0], mode:['p25','p50','p90','free'].includes(pm) ? pm : 'p50', name:((a.querySelector('.d2-name') || a).textContent || '').trim().slice(0, 30) || askHost(a.href) };
