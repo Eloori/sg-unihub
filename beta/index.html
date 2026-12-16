@@ -8907,10 +8907,10 @@ SOFTWARE.`;
     }
     function startTick(){ clearInterval(tmTick); renderTimer(); tmTick = setInterval(onTick, 1000); armEnd(); if(typeof scheduleFr === 'function') scheduleFr(1500); try{ cpWake(); cpTimerPush(); }catch(e){} }
     let beatAt = 0;
-    // free timer guards: time while sg/unihub was not open, a check-in every 3 hours, auto stop without an answer
+    // free timer guards: time while sg/unihub was not open, a check-in every 10 hours, auto stop without an answer
     const hhmmOf = ts => new Date(ts).toLocaleTimeString(L() === 'en' ? 'en-GB' : 'de-CH', { hour:'2-digit', minute:'2-digit' });
     const durOfMs = ms => { const h = Math.floor(ms / 3600000), m = Math.round(ms % 3600000 / 60000); return h ? `${h} h ${m} min` : `${m} min`; };
-    function askStill(){ toast('Lernst du noch? Der freie Timer läuft seit 3 Stunden. Ohne Antwort stoppt er in 15 Minuten.', 'Still studying? The free timer has been running for 3 hours. Without an answer it stops in 15 minutes.',
+    function askStill(){ toast('Lernst du noch? Der freie Timer läuft seit 10 Stunden. Ohne Antwort stoppt er in 15 Minuten.', 'Still studying? The free timer has been running for 10 hours. Without an answer it stops in 15 minutes.',
       { de:'Ja, weiter', en:'Yes, go on', keep:true, fn:() => { if(tm){ delete tm.ask; tm.ck = now(); saveTm(); trackEvent('room-still'); } } }); }
     function tmGuard(){
       if(!tm) return false; const n = now();
@@ -8923,7 +8923,7 @@ SOFTWARE.`;
         trackEvent('room-gap'); saveTm();
       }
       tm.lt = n; if(!tm.ck) tm.ck = n;
-      if(!tm.ask && n - tm.ck > 3 * 3600000){ tm.ask = n; saveTm(); notify('Lernst du noch? Ohne Antwort stoppt der Timer in 15 Minuten.', 'Still studying? Without an answer the timer stops in 15 minutes.'); askStill(); }
+      if(!tm.ask && n - tm.ck > 10 * 3600000){ tm.ask = n; saveTm(); notify('Lernst du noch? Ohne Antwort stoppt der Timer in 15 Minuten.', 'Still studying? Without an answer the timer stops in 15 minutes.'); askStill(); }
       else if(tm.ask && $('lpToast').hidden && n - tm.ask < 15 * 60000) askStill();
       if(tm.ask && n - tm.ask > 15 * 60000){ const at = tm.ask; tm.paused = true; tm.pauseAt = at; delete tm.ask; stopTimer();
         toast(`Timer gestoppt, weil keine Antwort kam. Gezählt bis ${hhmmOf(at)}.`, `Timer stopped because there was no answer. Counted until ${hhmmOf(at)}.`); trackEvent('room-autostop'); return true; }
