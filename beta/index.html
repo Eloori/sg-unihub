@@ -1914,6 +1914,7 @@
   .lp-tm-live{ flex:none; } .lp-tm-t{ min-width:0; flex:1 1 auto; }
   @media (max-width:560px){ .lp-tm-live{ padding:4px 8px; gap:4px; } .lp-tm-live svg{ display:none; } .lp-timer{ gap:8px; } }
   /* study friends */
+  .lp-logl{ display:flex; flex-direction:column; gap:6px; } .lp-logrow{ display:flex; align-items:center; gap:10px; } .lp-logn{ flex:1; min-width:0; display:flex; align-items:center; gap:7px; font-weight:700; font-size:.88rem; } .lp-logv{ display:flex; align-items:center; gap:5px; } .lp-logv input{ width:84px; } .lp-logv small{ color:var(--text-2); font-weight:700; } .lp-logrow .d2-btn{ padding:8px 12px; }
   .lp-friends{ gap:12px; padding:16px; } .lp-friends .d2-h{ margin:0; }
   /* at most about three friends visible, the rest scrolls, so the subjects keep their space */
   .lp-frlist{ display:flex; flex-direction:column; max-height:150px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
@@ -3565,6 +3566,7 @@
       <p class="lp-muted" data-de="Ein Fach oder zwei nacheinander, zum Beispiel zuerst Makro, dann Statistik." data-en="One subject or two in a row, for example macro first, then statistics."></p>
       <div class="lp-picks" id="lpSlotSubs"></div>
       <div class="lp-donerow"><span data-de="Erledigt" data-en="Done"></span><button type="button" class="d2-switch" role="switch" aria-checked="false" id="lpSlotDone" aria-label="Erledigt"></button></div>
+      <div class="lp-sec lp-logfix" id="lpSlotLogS" hidden><b data-de="Lernzeit mit Timer an diesem Tag" data-en="Timer study time on this day"></b><small class="lp-muted" data-de="Lief der Timer zu lange? Hier kannst du die Zeit kürzen. Die Batzen dafür werden wieder abgezogen." data-en="Did the timer run too long? You can shorten the time here. The Batzen for it are taken back."></small><div class="lp-logl" id="lpSlotLog"></div></div>
       <div class="lp-sec lp-daytd"><b data-de="ToDos für diesen Tag" data-en="To-dos for this day"></b><small class="lp-muted" data-de="Erscheinen nur an diesem Tag auf dem Dashboard und im Lernraum." data-en="Only show on this day, on the dashboard and in the study room."></small>
         <div class="lp-todos" id="lpSlotTd"></div>
         <div class="lp-addrow"><input class="d2-input" id="lpSlotTdIn" maxlength="120" autocomplete="off" data-de-ph="z. B. Altklausur 2024 rechnen" data-en-ph="e.g. do the 2024 past exam"><button type="button" class="d2-btn ghost" id="lpSlotTdAdd" data-de="Hinzufügen" data-en="Add"></button></div></div>
@@ -8368,12 +8370,28 @@ SOFTWARE.`;
     function renderSlotTd(){
       $('lpSlotTd').innerHTML = dtd(lpPick.iso).map(x => `<div class="lp-trow${x.d ? ' done' : ''}"><label><input type="checkbox" data-sl-tchk="${esc(x.id)}"${x.d ? ' checked' : ''}><span>${esc(x.t)}</span></label><button type="button" data-sl-tdel="${esc(x.id)}" aria-label="Löschen">×</button></div>`).join('');
     }
+    function renderSlotLog(){
+      const lg = ((study.log || {})[lpPick.iso]) || {}, ids = Object.keys(lg).filter(id => lg[id] > 0);
+      $('lpSlotLogS').hidden = !ids.length;
+      $('lpSlotLog').innerHTML = ids.map(id => { const sb = subj(id) || { n:'?', c:0 }, m = lg[id];
+        return `<div class="lp-logrow"><span class="lp-logn"><span class="lp-dot" style="--sc:${scol(sb)}"></span>${esc(sb.n)}</span><span class="lp-logv"><input class="d2-input" type="number" inputmode="numeric" min="0" max="${m}" step="1" value="${m}" data-sl-log="${esc(id)}" aria-label="${esc(sb.n)}"><small>min</small></span><button type="button" class="d2-btn ghost" data-sl-logfix="${esc(id)}" ${tx('Kürzen', 'Shorten')}></button></div>`; }).join('');
+    }
     function renderSlot(){
-      renderSlotTd();
+      renderSlotTd(); renderSlotLog();
       $('lpSlotSubs').innerHTML = study.subjects.map(s => { const i = lpPick.ids.indexOf(s.id);
         return `<button type="button" class="lp-pick${i >= 0 ? ' on' : ''}" data-lp-pick="${s.id}" style="--sc:${scol(s)}" aria-pressed="${i >= 0}"><span class="lp-dot"></span>${esc(s.n)}${i >= 0 && lpPick.ids.length > 1 ? `<small>${i + 1}</small>` : ''}</button>`; }).join('');
       const d = $('lpSlotDone'); d.classList.toggle('on', lpPick.done); d.setAttribute('aria-checked', lpPick.done); d.disabled = !lpPick.ids.length;
     }
+    $('lpSlotLog').addEventListener('click', e => {
+      const b = e.target.closest('[data-sl-logfix]'); if(!b || !lpPick) return;
+      const id = b.dataset.slLogfix, d = ((study.log || {})[lpPick.iso]) || {}, m = d[id] || 0, inp = $('lpSlotLog').querySelector(`[data-sl-log="${id}"]`);
+      const v = Math.max(0, Math.min(m, Math.floor(+inp.value || 0))); if(v >= m){ inp.value = m; return; }
+      const delta = m - v; if(v) d[id] = v; else delete d[id]; if(!Object.keys(d).length) delete study.log[lpPick.iso];
+      // take back what these minutes earned: minutes plus library bonus, plus the free-mode hour bonus
+      let back = 0; try{ back = Math.round(delta * (1 + (cpVal('lib') || 0) / 100)) + 5 * Math.floor(delta / 60); const had = cp.b; cp.b = Math.max(0, cp.b - back); cp.tot = Math.max(0, cp.tot - back); back = had - cp.b; saveCp(); renderCpBtn(); }catch(x){}
+      saveStudy(); trackEvent('study-time-fix'); renderSlotLog(); renderStudy(); applyLang(lang);
+      toast(`${delta} Min. abgezogen${back ? `, ${back} Batzen zurückgebucht` : ''}.`, `${delta} min removed${back ? `, ${back} Batzen taken back` : ''}.`);
+    });
     function closeSlot(){ $('lpSlotModal').hidden = true; document.body.style.overflow = ''; lpPick = null; }
     $('lpSlotSubs').addEventListener('click', e => { const b = e.target.closest('[data-lp-pick]'); if(!b) return; const id = b.dataset.lpPick, i = lpPick.ids.indexOf(id);
       if(i >= 0) lpPick.ids.splice(i, 1); else { if(lpPick.ids.length >= 2) lpPick.ids.shift(); lpPick.ids.push(id); } if(!lpPick.ids.length) lpPick.done = false; renderSlot(); });
@@ -8783,8 +8801,9 @@ SOFTWARE.`;
     const elapsed = () => tm ? ((tm.paused ? tm.pauseAt : now()) - tm.start - tm.pausedMs) : 0;
     const fmtT = ms => { ms = Math.max(0, ms); const s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(x).padStart(2, '0'); };
     function logWork(ms){
-      const m = ms / 60000, min = m >= 10 ? Math.ceil(m - 0.002) : Math.floor(m); if(min < 1 || !tm) return 0;
+      const m = ms / 60000; let min = m >= 10 ? Math.ceil(m - 0.002) : Math.floor(m); if(min < 1 || !tm) return 0;
       const t = todayISO(); study.log = study.log || {}; const d = study.log[t] = study.log[t] || {};
+      const day = Object.values(d).reduce((a, b) => a + b, 0), cap = Math.max(0, 14 * 60 - day); if(min > cap) min = cap; if(min < 1) return 0;   // at most 14 hours a day
       d[tm.sid] = (d[tm.sid] || 0) + min; study.lastAt = Date.now(); saveStudy(); return min;
     }
     // one audio context, created on the click that starts the timer, so the beep also plays while the tab is in the background
@@ -8800,7 +8819,7 @@ SOFTWARE.`;
     }
     function toast(de, en, act){
       const el = $('lpToast'); el.innerHTML = `<span ${tx(de, en)}></span>${act ? `<button type="button" class="d2-btn" data-toast-act ${tx(act.de, act.en)}></button>` : ''}<button type="button" class="lp-toastx" data-toast-x aria-label="Schliessen">×</button>`;
-      el.hidden = false; el._act = act && act.fn; applyLang(lang); clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, act ? 15000 : 6000);
+      el.hidden = false; el._act = act && act.fn; applyLang(lang); clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, act ? (act.keep ? 15 * 60000 : 15000) : 6000);
     }
     $('lpToast').addEventListener('click', e => { const el = $('lpToast'); if(e.target.closest('[data-toast-act]') && el._act) el._act(); if(e.target.closest('[data-toast-act],[data-toast-x]')) el.hidden = true; });
 
@@ -8888,8 +8907,32 @@ SOFTWARE.`;
     }
     function startTick(){ clearInterval(tmTick); renderTimer(); tmTick = setInterval(onTick, 1000); armEnd(); if(typeof scheduleFr === 'function') scheduleFr(1500); try{ cpWake(); cpTimerPush(); }catch(e){} }
     let beatAt = 0;
+    // free timer guards: time while sg/unihub was not open, a check-in every 3 hours, auto stop without an answer
+    const hhmmOf = ts => new Date(ts).toLocaleTimeString(L() === 'en' ? 'en-GB' : 'de-CH', { hour:'2-digit', minute:'2-digit' });
+    const durOfMs = ms => { const h = Math.floor(ms / 3600000), m = Math.round(ms % 3600000 / 60000); return h ? `${h} h ${m} min` : `${m} min`; };
+    function askStill(){ toast('Lernst du noch? Der freie Timer läuft seit 3 Stunden. Ohne Antwort stoppt er in 15 Minuten.', 'Still studying? The free timer has been running for 3 hours. Without an answer it stops in 15 minutes.',
+      { de:'Ja, weiter', en:'Yes, go on', keep:true, fn:() => { if(tm){ delete tm.ask; tm.ck = now(); saveTm(); trackEvent('room-still'); } } }); }
+    function tmGuard(){
+      if(!tm) return false; const n = now();
+      if(tm.mode !== 'free' || tm.phase !== 'work' || tm.paused){ tm.lt = n; tm.ck = n; delete tm.ask; return false; }
+      const lt = tm.lt || n, gap = n - lt;
+      if(gap > 15 * 60000){
+        if(gap > 3 * 3600000){ tm.pausedMs += gap; tm.ck = n; delete tm.ask;
+          toast(`sg/unihub war seit ${hhmmOf(lt)} nicht offen (${durOfMs(gap)}). Diese Zeit zählt nicht.`, `sg/unihub was not open since ${hhmmOf(lt)} (${durOfMs(gap)}). This time does not count.`, { de:'Doch zählen', en:'Count it', fn:() => { if(tm){ tm.pausedMs = Math.max(0, tm.pausedMs - gap); saveTm(); renderTimer(); } } }); }
+        else toast(`sg/unihub war ${durOfMs(gap)} nicht offen. Die Zeit zählt trotzdem.`, `sg/unihub was not open for ${durOfMs(gap)}. The time still counts.`, { de:'Nicht mitzählen', en:"Don't count it", fn:() => { if(tm){ tm.pausedMs += gap; saveTm(); renderTimer(); } } });
+        trackEvent('room-gap'); saveTm();
+      }
+      tm.lt = n; if(!tm.ck) tm.ck = n;
+      if(!tm.ask && n - tm.ck > 3 * 3600000){ tm.ask = n; saveTm(); notify('Lernst du noch? Ohne Antwort stoppt der Timer in 15 Minuten.', 'Still studying? Without an answer the timer stops in 15 minutes.'); askStill(); }
+      else if(tm.ask && $('lpToast').hidden && n - tm.ask < 15 * 60000) askStill();
+      if(tm.ask && n - tm.ask > 15 * 60000){ const at = tm.ask; tm.paused = true; tm.pauseAt = at; delete tm.ask; stopTimer();
+        toast(`Timer gestoppt, weil keine Antwort kam. Gezählt bis ${hhmmOf(at)}.`, `Timer stopped because there was no answer. Counted until ${hhmmOf(at)}.`); trackEvent('room-autostop'); return true; }
+      if(n - (tm.lts || 0) > 60000){ tm.lts = n; saveTm(); }
+      return false;
+    }
     function onTick(){
       if(!tm){ clearInterval(tmTick); return; }
+      if(tmGuard()) return;
       const len = phaseLen();
       if(!tm.paused && len && elapsed() >= len){
         if(tm.mode === 'exam'){ notify('Die Zeit für die Altklausur ist um.', 'Time is up for the past exam.'); const min = logWork(len); try{ cpEarn(min, 'exam'); }catch(e){} finishExam(min); return; }
@@ -8945,6 +8988,7 @@ SOFTWARE.`;
       const t = todayISO(), h = ['a','p'].find(x => slot(t, x).includes(sid) && !slotDone(t, x)), s = subj(sid);
       const total = ((study.log || {})[t] || {})[sid] || 0;
       if(h && total >= 30) toast(`${min ? min + ' Min. ' : ''}${s ? s.n : ''} gelernt, heute total ${total} Min. Halbtag abhaken?`, `${min ? min + ' min of ' : ''}${s ? s.n : ''} done, ${total} min today. Tick off the half day?`, { de:'Abhaken', en:'Tick off', fn:() => { setSlot(t, h, slot(t, h), true); renderStudy(); } });
+      else if(min >= 240) toast(`${Math.round(min / 6) / 10} Stunden ${s ? s.n : ''} gezählt. Lief der Timer zu lange?`, `${Math.round(min / 6) / 10} hours of ${s ? s.n : ''} counted. Did the timer run too long?`, { de:'Korrigieren', en:'Correct', fn:() => openSlot(t, 'a') });
       else if(min) toast(`${min} Min. ${s ? s.n : ''} gelernt. Stark!`, `${min} min of ${s ? s.n : ''} done. Nice!`);
     }
     $('lpTmPause').addEventListener('click', togglePause);
