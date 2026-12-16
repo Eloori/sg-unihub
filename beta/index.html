@@ -1702,7 +1702,7 @@
   .lp-slotdlg{ max-width:460px; }
   .lp-subjdlg{ max-width:640px; overflow:auto; max-height:86vh; gap:16px; }
   .lp-picks{ display:flex; flex-wrap:wrap; gap:8px; }
-  .lp-askdlg{ max-width:460px; } .lp-askdlg .d2-seg{ flex-wrap:wrap; } .lp-askno{ display:flex; align-items:center; gap:8px; font-size:.84rem; color:var(--text-2); cursor:pointer; } .lp-askno input{ width:17px; height:17px; accent-color:var(--accent); margin:0; }
+  .lp-askdlg{ max-width:460px; } .lp-askdlg .d2-seg{ flex-wrap:wrap; } .lp-askrow{ border-top:1px solid var(--line); padding-top:12px; } .lp-askno{ display:flex; align-items:center; gap:8px; font-size:.84rem; color:var(--text-2); cursor:pointer; } .lp-askno input{ width:17px; height:17px; accent-color:var(--accent); margin:0; }
   .lp-pick{ display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 14px; border-radius:10px; border:1px solid var(--line); background:var(--surface); font:inherit; font-size:.86rem; font-weight:700; color:var(--text); cursor:pointer; }
   .lp-pick .lp-dot{ background:var(--sc); }
   .lp-pick.on{ background:var(--scb); border-color:var(--sc); color:var(--sct); }
@@ -3721,7 +3721,7 @@
       <p class="lp-muted" id="lpAskP"></p>
       <div class="d2-fl" id="lpAskSubW"><span data-de="Fach" data-en="Subject"></span><div class="lp-picks" id="lpAskSub"></div></div>
       <div class="d2-fl"><span data-de="Modus" data-en="Mode"></span><div class="d2-seg" id="lpAskMode"><button type="button" data-ask-mode="p25">25 / 5</button><button type="button" data-ask-mode="p50">50 / 10</button><button type="button" data-ask-mode="p90">90 / 15</button><button type="button" data-ask-mode="free" data-de="Frei" data-en="Free"></button></div></div>
-      <label class="lp-askno"><input type="checkbox" id="lpAskNever"><span data-de="Nicht nochmals anzeigen" data-en="Don't show this again"></span></label>
+      <label class="lp-askno"><input type="checkbox" id="lpAskNever"><span data-de="Nicht nochmals anzeigen (in den Erinnerungen, der Glocke im Lernplan, wieder einschaltbar)" data-en="Don't show this again (you can turn it back on under reminders, the bell in the study plan)"></span></label>
       <div class="lp-foot"><button type="button" class="d2-btn ghost" id="lpAskNo"></button><button type="button" class="d2-btn" id="lpAskYes"></button></div>
     </div>
   </div>
@@ -3748,6 +3748,7 @@
         </div></div>
       <div class="lp-donerow"><span><span data-de="Sonntags-Rückblick" data-en="Sunday review"></span><small class="lp-muted lp-block" data-de="Deine Woche auf einen Blick, nur in Wochen mit Lernplan." data-en="Your week at a glance, only in weeks with a plan."></small></span><button type="button" class="d2-switch" role="switch" aria-checked="false" id="lpPushS" aria-label="Sonntags-Rückblick"></button></div>
       <div class="lp-sec" id="lpPushSOpts"><div class="d2-seg" id="lpPushSh"><button type="button" data-sh="18:00" data-de="18 Uhr" data-en="6 pm"></button><button type="button" data-sh="19:00" data-de="19 Uhr" data-en="7 pm"></button><button type="button" data-sh="20:00" data-de="20 Uhr" data-en="8 pm"></button></div></div>
+      <div class="lp-donerow lp-askrow"><span><span data-de="Verpasse nie mehr den Beitritt in den Lernraum" data-en="Never miss joining the study room"></span><small class="lp-muted lp-block" data-de="Öffnest du einen Lern-Link eines heute geplanten Fachs, fragt sg/unihub, ob der Timer gleich starten soll." data-en="When you open a study link of a subject planned today, sg/unihub asks whether to start the timer right away."></small></span><button type="button" class="d2-switch" role="switch" aria-checked="true" id="lpAskSw" data-de-title="Verpasse nie mehr den Beitritt in den Lernraum" data-en-title="Never miss joining the study room"></button></div>
       <small class="lp-muted" data-de="Gilt für dieses Gerät. Gespeichert werden nur der Push-Kanal dieses Browsers und die Zeitpunkte, ohne Fächer oder Namen." data-en="Applies to this device. Only this browser's push channel and the times are stored, no subjects or names."></small>
       <div class="lp-foot"><span class="lp-pushl"><button type="button" class="d2-qskip" id="lpPushOff" hidden data-de="Ausschalten" data-en="Turn off"></button><button type="button" class="d2-qskip" id="lpPushTest" hidden data-de="Test senden" data-en="Send a test"></button></span><button type="button" class="d2-btn" id="lpPushGo"></button></div>
     </div>
@@ -8284,7 +8285,10 @@ SOFTWARE.`;
     let pd = null;
     function openPush(){ pd = JSON.parse(JSON.stringify(rem)); if(!pushActive()){ pd.m = true; pd.s = true; } renderPush(); $('lpPushModal').hidden = false; document.body.style.overflow = 'hidden'; trackEvent('push-open'); }
     function closePush(){ $('lpPushModal').hidden = true; document.body.style.overflow = ''; }
+    function renderAskSw(){ const sw = $('lpAskSw'); if(!sw) return; let on = true; try{ on = !localStorage.getItem('sgunihub-joinask-off'); }catch(e){} sw.classList.toggle('on', on); sw.setAttribute('aria-checked', on); }
+    $('lpAskSw') && $('lpAskSw').addEventListener('click', () => { let on = true; try{ on = !localStorage.getItem('sgunihub-joinask-off'); if(on) localStorage.setItem('sgunihub-joinask-off', '1'); else localStorage.removeItem('sgunihub-joinask-off'); }catch(e){} trackEvent(on ? 'joinask-off' : 'joinask-on'); renderAskSw(); });
     function renderPush(){
+      renderAskSw();
       const w = pushState(), sw = (id, v) => { const b = $(id); b.classList.toggle('on', v); b.setAttribute('aria-checked', v); };
       $('lpPushWarn').hidden = !w; if(w){ $('lpPushWarn').dataset.de = w[0]; $('lpPushWarn').dataset.en = w[1]; }
       sw('lpPushM', pd.m); sw('lpPushS', pd.s); $('lpPushMOpts').hidden = !pd.m; $('lpPushSOpts').hidden = !pd.s;
