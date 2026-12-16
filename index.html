@@ -8918,7 +8918,7 @@ SOFTWARE.`;
       const lt = tm.lt || n, gap = n - lt;
       if(gap > 15 * 60000){
         if(gap > 3 * 3600000){ tm.pausedMs += gap; tm.ck = n; delete tm.ask;
-          toast(`sg/unihub war seit ${hhmmOf(lt)} nicht offen (${durOfMs(gap)}). Diese Zeit zählt nicht.`, `sg/unihub was not open since ${hhmmOf(lt)} (${durOfMs(gap)}). This time does not count.`, { de:'Doch zählen', en:'Count it', fn:() => { if(tm){ tm.pausedMs = Math.max(0, tm.pausedMs - gap); saveTm(); renderTimer(); } } }); }
+          toast(`sg/unihub war seit ${hhmmOf(lt)} nicht offen (${durOfMs(gap)}). Diese Zeit zählt nicht.`, `sg/unihub was not open since ${hhmmOf(lt)} (${durOfMs(gap)}). This time does not count.`, { de:'Doch zählen', en:'Count it', keep:true, fn:() => { if(tm){ tm.pausedMs = Math.max(0, tm.pausedMs - gap); saveTm(); renderTimer(); } } }); }
         else toast(`sg/unihub war ${durOfMs(gap)} nicht offen. Die Zeit zählt trotzdem.`, `sg/unihub was not open for ${durOfMs(gap)}. The time still counts.`, { de:'Nicht mitzählen', en:"Don't count it", fn:() => { if(tm){ tm.pausedMs += gap; saveTm(); renderTimer(); } } });
         trackEvent('room-gap'); saveTm();
       }
