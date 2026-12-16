@@ -1694,7 +1694,7 @@
   .lp-slot{ height:26px; border-radius:6px; border:0; background:none; padding:0; display:flex; gap:2px; cursor:pointer; font:inherit; min-width:0; overflow:hidden; }
   .lp-slot.empty{ border:1px dashed var(--line); } .lp-slot.empty:hover{ border-color:var(--accent); }
   .lp-slot span{ flex:1 1 0; min-width:0; background:var(--scb); color:var(--sct); font-size:.66rem; font-weight:700; border-radius:6px; padding:0 5px; display:flex; align-items:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .lp-slot.done span{ opacity:.65; }
+  .lp-slot.done span, .lp-slot span.sd{ opacity:.65; }
   .lp-slot:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
   .lp-legend{ font-size:.8rem; }
   /* dialogs */
@@ -7778,7 +7778,8 @@ SOFTWARE.`;
     const slotDone = (iso, h) => !!(study.plan[iso] || {})[h + 'd'];
     function setSlot(iso, h, ids, done){
       const d = study.plan[iso] = study.plan[iso] || {};
-      d[h] = ids.filter(id => subj(id)).slice(0, 2); const was = !!d[h + 'd']; d[h + 'd'] = !!done && d[h].length > 0; delete d[h + 's']; delete d[h + 'x']; if(d[h + 'd'] && !was && iso <= todayISO()) study.lastAt = Date.now();
+      const old = (d[h] || []).join(); d[h] = ids.filter(id => subj(id)).slice(0, 2); const was = !!d[h + 'd']; d[h + 'd'] = !!done && d[h].length > 0; delete d[h + 's'];
+      if(d[h + 'd'] || old !== d[h].join() || (was && !done)) delete d[h + 'x'];   // single ticks stay while the half day keeps its subjects if(d[h + 'd'] && !was && iso <= todayISO()) study.lastAt = Date.now();
       if(!HALVES.some(x => (d[x] || []).length)) delete study.plan[iso];
       saveStudy();
     }
@@ -7905,7 +7906,7 @@ SOFTWARE.`;
           const cls = ['lp-day', iso < t ? 'past' : '', iso === t ? 'today' : '', other ? 'other' : ''].filter(Boolean).join(' ');
           const ex = (exBy[iso] || []).map(s => `<span class="lp-ex" style="--sc:${scol(s)}">${esc(s._ab ? (L() === 'en' ? 'Due ' : 'Abgabe ') : (L() === 'en' ? 'Exam ' : 'Prüfung '))}${esc(s.n)}</span>`).join('');
           const half = h => { const ids = slot(iso, h), done = slotDone(iso, h);
-            return `<button type="button" class="lp-slot${ids.length ? '' : ' empty'}${done ? ' done' : ''}" data-hl="${L() === 'en' ? HN[h][3] : HN[h][2]}" data-lp-slot="${iso}|${h}" aria-label="${esc(fmtDay(iso))} ${L() === 'en' ? HN[h][1] : HN[h][0]}">${ids.map(id => { const s = subj(id); return s ? `<span style="--sc:${scol(s)}">${done ? '✓ ' : ''}${esc(s.n)}</span>` : ''; }).join('')}</button>`; };
+            return `<button type="button" class="lp-slot${ids.length ? '' : ' empty'}${done ? ' done' : ''}" data-hl="${L() === 'en' ? HN[h][3] : HN[h][2]}" data-lp-slot="${iso}|${h}" aria-label="${esc(fmtDay(iso))} ${L() === 'en' ? HN[h][1] : HN[h][0]}">${ids.map(id => { const s = subj(id), sd = subDone(iso, h, id); return s ? `<span style="--sc:${scol(s)}"${sd && !done ? ' class="sd"' : ''}>${sd ? '✓ ' : ''}${esc(s.n)}</span>` : ''; }).join('')}</button>`; };
           html += `<div class="${cls}"><span class="lp-dn"><span class="lp-wd">${esc(x.toLocaleDateString(L() === 'en' ? 'en-GB' : 'de-CH', { weekday:'short' }))}</span>${x.getDate()}${iso === t ? `<em ${tx('heute', 'today')}></em>` : ''}${dtd(iso).some(y => !y.d) ? `<i class="lp-tdot" title="${dtd(iso).filter(y => !y.d).length} ToDo"></i>` : ''}</span>${ex}${halves().map(half).join('')}</div>`;
         }
         html += '</div>';
