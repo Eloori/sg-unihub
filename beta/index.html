@@ -1702,6 +1702,7 @@
   .lp-slotdlg{ max-width:460px; }
   .lp-subjdlg{ max-width:640px; overflow:auto; max-height:86vh; gap:16px; }
   .lp-picks{ display:flex; flex-wrap:wrap; gap:8px; }
+  .lp-askdlg{ max-width:460px; } .lp-askdlg .d2-seg{ flex-wrap:wrap; } .lp-askno{ display:flex; align-items:center; gap:8px; font-size:.84rem; color:var(--text-2); cursor:pointer; } .lp-askno input{ width:17px; height:17px; accent-color:var(--accent); margin:0; }
   .lp-pick{ display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 14px; border-radius:10px; border:1px solid var(--line); background:var(--surface); font:inherit; font-size:.86rem; font-weight:700; color:var(--text); cursor:pointer; }
   .lp-pick .lp-dot{ background:var(--sc); }
   .lp-pick.on{ background:var(--scb); border-color:var(--sc); color:var(--sct); }
@@ -3712,6 +3713,16 @@
         <small class="lp-muted" id="lpRoomFocusHint"></small></div>
       <div class="lp-donerow"><span><span data-de="Hinweis bei Pausen" data-en="Notify me at breaks"></span><small class="lp-muted lp-block" data-de="Mitteilung und kurzer Ton, auch wenn du in einem anderen Tab lernst." data-en="Notification and a short sound, even while you study in another tab."></small></span><button type="button" class="d2-switch" role="switch" aria-checked="false" id="lpRoomNotify" aria-label="Hinweis"></button></div>
       <div class="lp-foot"><span class="lp-muted" data-de="Der Timer läuft im Hintergrund weiter. Du kannst in deinem Lern-Tab bleiben." data-en="The timer keeps running in the background. Stay in your study tab."></span><button type="button" class="d2-btn" id="lpRoomGo" data-de="Lernraum beitreten" data-en="Join study room"></button></div>
+    </div>
+  </div>
+  <div class="d2-modal" id="lpAskModal" hidden>
+    <div class="d2-dialog lp-askdlg" role="dialog" aria-modal="true" aria-labelledby="lpAskT">
+      <div class="lp-dh"><h3 class="d2-h sm" id="lpAskT" data-de="Lernraum beitreten?" data-en="Join the study room?"></h3><button type="button" class="ctrl-btn" id="lpAskClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <p class="lp-muted" id="lpAskP"></p>
+      <div class="d2-fl" id="lpAskSubW"><span data-de="Fach" data-en="Subject"></span><div class="lp-picks" id="lpAskSub"></div></div>
+      <div class="d2-fl"><span data-de="Modus" data-en="Mode"></span><div class="d2-seg" id="lpAskMode"><button type="button" data-ask-mode="p25">25 / 5</button><button type="button" data-ask-mode="p50">50 / 10</button><button type="button" data-ask-mode="p90">90 / 15</button><button type="button" data-ask-mode="free" data-de="Frei" data-en="Free"></button></div></div>
+      <label class="lp-askno"><input type="checkbox" id="lpAskNever"><span data-de="Nicht nochmals anzeigen" data-en="Don't show this again"></span></label>
+      <div class="lp-foot"><button type="button" class="d2-btn ghost" id="lpAskNo"></button><button type="button" class="d2-btn" id="lpAskYes"></button></div>
     </div>
   </div>
   <div class="d2-modal" id="lpExamModal" hidden>
@@ -9178,6 +9189,55 @@ SOFTWARE.`;
     if(tm){ if(!subj(tm.sid)){ tm = null; saveTm(); } else { startTick(); room('beat'); } }
     if(!tm) saveAct(); renderRemote();
     document.addEventListener('visibilitychange', () => { if(!document.hidden) renderRemote(); });
+
+    // ---------- a study tool from quick access or all tools: offer to join the study room first ----------
+    const ASK_KEY = 'sgunihub-joinask-off';
+    const askHost = u => { try{ return new URL(u, location.href).hostname.replace(/^www\./, ''); }catch(e){ return ''; } };
+    function studyHosts(){ const hs = new Set(LINK_SUGG.map(([, u]) => askHost(u))); study.subjects.forEach(x => (x.links || []).forEach(l => hs.add(askHost(l.u)))); hs.delete(''); return hs; }
+    let ask = null;
+    function renderAsk(){
+      const en = L() === 'en', sb = subj(ask.sid) || { n:'' };
+      $('lpAskP').dataset.de = `Heute steht ${sb.n} auf dem Plan. Soll der Timer starten, während du ${ask.name} öffnest?`; $('lpAskP').dataset.en = `${sb.n} is on today's plan. Start the timer while you open ${ask.name}?`;
+      $('lpAskSubW').hidden = ask.ids.length < 2;
+      $('lpAskSub').innerHTML = ask.ids.map(id => { const x = subj(id); return `<button type="button" class="lp-pick${id === ask.sid ? ' on' : ''}" data-ask-sub="${id}" style="--sc:${scol(x)}" aria-pressed="${id === ask.sid}"><span class="lp-dot"></span>${esc(x.n)}</button>`; }).join('');
+      $('lpAskMode').querySelectorAll('[data-ask-mode]').forEach(b => b.classList.toggle('on', b.dataset.askMode === ask.mode));
+      $('lpAskNo').dataset.de = `Nein, nur ${ask.name} öffnen`; $('lpAskNo').dataset.en = `No, just open ${ask.name}`;
+      $('lpAskYes').dataset.de = 'Beitreten und öffnen'; $('lpAskYes').dataset.en = 'Join and open';
+      applyLang(lang);
+    }
+    function closeAsk(){ $('lpAskModal').hidden = true; document.body.style.overflow = ''; }
+    function askDone(){ if($('lpAskNever').checked){ try{ localStorage.setItem(ASK_KEY, '1'); }catch(e){} trackEvent('joinask-never'); } closeAsk(); }
+    document.addEventListener('click', e => {
+      const a = e.target.closest('#d2Quick a.d2-tool[href], #tools a.d2-tool[href]'); if(!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
+      try{ if(localStorage.getItem(ASK_KEY)) return; }catch(x){ return; }
+      const th = askHost(a.href), base = h => h.split('.').slice(-2).join('.');
+      // same site, also on a subdomain (checkout.ready.ch); HSG pages only exactly (Canvas yes, Compass no)
+      if(tm || remoteAct() || ![...studyHosts()].some(h => h === th || (!/unisg\.ch$/.test(h) && base(h) === base(th)))) return;
+      const t = todayISO(), ids = [...new Set(halves().flatMap(h => slotDone(t, h) ? [] : slot(t, h).filter(id => !subDone(t, h, id))))].filter(id => subj(id));
+      if(!ids.length) return;
+      e.preventDefault();
+      const pm = study.prefs && study.prefs.tm;
+      ask = { url:a.href, ids, sid:ids[0], mode:['p25','p50','p90','free'].includes(pm) ? pm : 'p50', name:((a.querySelector('.d2-name') || a).textContent || '').trim().slice(0, 30) || askHost(a.href) };
+      $('lpAskNever').checked = false; renderAsk(); $('lpAskModal').hidden = false; document.body.style.overflow = 'hidden'; trackEvent('joinask-shown');
+    });
+    $('lpAskModal').addEventListener('click', e => {
+      if(e.target === $('lpAskModal')){ closeAsk(); return; }
+      const sb = e.target.closest('[data-ask-sub]'); if(sb){ ask.sid = sb.dataset.askSub; renderAsk(); return; }
+      const m = e.target.closest('[data-ask-mode]'); if(m){ ask.mode = m.dataset.askMode; renderAsk(); }
+    });
+    $('lpAskClose').addEventListener('click', closeAsk);
+    $('lpAskNo').addEventListener('click', () => { const u = ask.url; askDone(); trackEvent('joinask-no'); window.open(u, '_blank', 'noopener'); });
+    $('lpAskYes').addEventListener('click', () => {
+      const u = ask.url; askDone();
+      if(!tm && !remoteAct() && subj(ask.sid)){
+        audioInit(); study.prefs = Object.assign({}, study.prefs || {}, { tm:ask.mode }); saveStudy();
+        // no focus mode here: you are about to switch to another tab on purpose
+        tm = { sid:ask.sid, mode:ask.mode, phase:'work', s0:now(), start:now(), paused:false, pauseAt:0, pausedMs:0, hide:false, notify:!(study.prefs && study.prefs.tn === false), focus:false, rid:Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 8) };
+        saveTm(); trackEvent('room-start-' + tm.mode); trackEvent('joinask-yes'); startTick(); room('beat'); renderStudy();
+      }
+      window.open(u, '_blank', 'noopener');
+    });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('lpAskModal').hidden) closeAsk(); });
 
     // ---------- clicks on the page and on the dashboard card ----------
     document.addEventListener('click', e => {
