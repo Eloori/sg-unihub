@@ -8948,6 +8948,11 @@ SOFTWARE.`;
     }
     function onTick(){
       if(!tm){ clearInterval(tmTick); return; }
+      // the timer was stopped in another tab (or on the new-tab page of the extension): drop it here too, count nothing,
+      // so this tab can never write it back
+      const stT = store.get(TM_KEY, null);
+      if(!stT){ tm = null; clearInterval(tmTick); try{ armEnd(); }catch(e){} renderTimer(); renderStudy(); return; }
+      if(stT.rid && stT.rid !== tm.rid){ tm = stT; renderTimer(); }
       if(tmGuard()) return;
       const len = phaseLen();
       if(!tm.paused && len && elapsed() >= len){
