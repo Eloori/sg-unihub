@@ -974,6 +974,20 @@ function route() {
 }
 addEventListener("hashchange", route); route();
 
+/* ---------- listing photos that fail to load get a few more tries (1.5 s, 4 s, 10 s, 20 s, 40 s, and when back online) ---------- */
+document.addEventListener("error", e => {
+  const img = e.target; if (!(img instanceof HTMLImageElement)) return;
+  const src = img.getAttribute("src") || ""; if (!/^https?:/i.test(src)) return;
+  const n = +(img.dataset.retry || 0); if (n >= 5) return;
+  img.dataset.retry = n + 1;
+  const base = img.dataset.src0 || (img.dataset.src0 = src);
+  setTimeout(() => { if (!img.isConnected) return; try { const u = new URL(base, location.href); u.searchParams.set("r", String(n + 1)); img.src = u.href; } catch (x) {} }, [1500, 4000, 10000, 20000, 40000][n]);
+}, true);
+window.addEventListener("online", () => document.querySelectorAll("img[data-src0]").forEach(img => {
+  if (img.complete && img.naturalWidth) return;
+  img.dataset.retry = 0; try { const u = new URL(img.dataset.src0, location.href); u.searchParams.set("r", "o" + Date.now()); img.src = u.href; } catch (x) {}
+}));
+
 /* ---------- outgoing links (affiliate-ready) ---------- */
 $$("[data-affiliate]").forEach(a => {
   const url = LINKS[a.dataset.affiliate];
