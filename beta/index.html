@@ -1891,6 +1891,16 @@
   .lp-rev{ display:flex; flex-direction:column; gap:16px; }
   .lp-rv-top{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
   .lp-rv-grid{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.2fr); gap:28px; }
+  .lp-rv-hx{ display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start; } .lp-rv-hm{ display:flex; flex-direction:column; gap:10px; flex:0 1 auto; min-width:0; max-width:100%; }
+  .lp-rv-day{ flex:1 1 220px; min-width:0; display:flex; flex-direction:column; gap:10px; border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
+  .lp-rvd-h{ display:flex; align-items:center; gap:4px; } .lp-rvd-h b{ font-size:.88rem; min-width:0; white-space:nowrap; } .lp-rvd-sp{ flex:1; }
+  .lp-rvd-nav{ width:28px; height:28px; border:0; border-radius:8px; background:transparent; color:var(--text); font:inherit; font-size:1.2rem; line-height:1; padding:0 0 2px; cursor:pointer; } .lp-rvd-nav:hover{ background:color-mix(in srgb, var(--text) 7%, transparent); } .lp-rvd-nav:disabled{ opacity:.3; cursor:default; background:transparent; }
+  .lp-rvd-today{ border:0; background:transparent; color:var(--accent); font:inherit; font-size:.78rem; font-weight:700; cursor:pointer; padding:4px 6px; }
+  .lp-rvd-cal{ position:relative; width:30px; height:30px; display:grid; place-items:center; border:1px solid var(--line); border-radius:8px; color:var(--text-2); } .lp-rvd-cal svg{ width:15px; height:15px; } .lp-rvd-cal input{ position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; border:0; padding:0; }
+  .lp-rvd-tot{ display:flex; flex-direction:column; gap:2px; } .lp-rvd-tot b{ font-family:var(--font-display); font-size:1.5rem; line-height:1.1; } .lp-rvd-tot small{ color:var(--text-2); font-size:.76rem; }
+  .lp-rvd-live{ margin:0; display:flex; align-items:center; gap:6px; font-size:.76rem; color:var(--text-2); }
+  .lp-rvd-l{ display:flex; flex-direction:column; gap:8px; } .lp-rvd-l .lp-rv-r{ grid-template-columns:minmax(60px, 110px) 1fr minmax(34px, auto); font-size:.8rem; } .lp-rvd-l .lp-rv-r b{ font-size:.8rem; }
+  .lp-heat i[data-rvd]{ cursor:pointer; } .lp-heat i.sel{ outline:2px solid var(--text); outline-offset:1px; }
   @media (max-width:760px){ .lp-rv-grid{ grid-template-columns:1fr; } .lp-rv-top{ grid-template-columns:repeat(2, minmax(0, 1fr)); } }
   .lp-rv-subs, .lp-rv-heat{ display:flex; flex-direction:column; gap:10px; min-width:0; }
   .lp-rv-r{ display:grid; grid-template-columns:minmax(80px, 140px) 1fr 34px; align-items:center; gap:10px; font-size:.86rem; font-weight:600; } .lp-rv-r b{ text-align:right; font-size:.86rem; } .lp-rv-r .lp-bar{ height:8px; } .lp-rv-r span:first-child{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -8189,11 +8199,36 @@ SOFTWARE.`;
           <div class="lp-fact"><small ${tx('Lernzeit mit Timer', 'Time with timer')}></small><b>${fmtMin(w.min)}</b></div>
           <div class="lp-fact"><small ${tx('Altklausuren', 'Past exams')}></small><b>${w.px}</b></div></div>
         <div class="lp-rv-grid"><div class="lp-rv-subs"><span class="lp-lab"><span>${esc(fmtDay(w.mon, { day:'numeric', month:'short' }))}${L() === 'en' ? ' to ' : ' bis '}${esc(fmtDay(w.sun, { day:'numeric', month:'short' }))}</span><small ${tx('Stunden mit Timer, sonst Halbtage', 'Hours with timer, else half days')}></small></span>${rows || `<p class="lp-muted" ${tx('In dieser Woche noch nichts abgehakt.', 'Nothing ticked off this week yet.')}></p>`}</div>
-          <div class="lp-rv-heat"><span class="lp-lab"><span ${tx('Lernphase', 'Study phase')}></span><small ${tx('Lernzeit pro Tag', 'Study time per day')}></small></span>
-            <div class="lp-heat">${hm.map(wk => `<div class="lp-heat-w">${wk.map(c => `<i class="h${Math.min(3, c.n)}${c.ex ? ' ex' : ''}${c.fut ? ' fut' : ''}${c.iso === todayISO() ? ' now' : ''}" title="${esc(fmtDay(c.iso))}: ${esc([c.t ? fmtMin(c.t) + (L() === 'en' ? ' with timer' : ' mit Timer') : '', c.h ? c.h + (L() === 'en' ? ' half day' + (c.h > 1 ? 's' : '') + ' done' : (c.h > 1 ? ' Halbtage' : ' Halbtag') + ' erledigt') : ''].filter(Boolean).join(', ') || '–')}"></i>`).join('')}</div>`).join('')}</div>
-            <div class="lp-heat-l" ${tx('Farbe nach Lernzeit: unter 2 h, 2 bis 5 h, ab 5 h', 'Colour by study time: under 2 h, 2 to 5 h, 5 h and more').replace(/data-(de|en)=/g, 'data-$1-title=')}><span ${tx('weniger', 'less')}></span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><span ${tx('mehr', 'more')}></span><i class="ex"></i><span ${tx('Prüfung', 'Exam')}></span></div></div></div>`;
+          <div class="lp-rv-heat"><div class="lp-rv-hx"><div class="lp-rv-hm"><span class="lp-lab"><span ${tx('Lernphase', 'Study phase')}></span></span>
+            <div class="lp-heat">${hm.map(wk => `<div class="lp-heat-w">${wk.map(c => `<i class="h${Math.min(3, c.n)}${c.ex ? ' ex' : ''}${c.fut ? ' fut' : ''}${c.iso === todayISO() ? ' now' : ''}${c.iso === rvDay ? ' sel' : ''}"${c.iso <= todayISO() ? ` data-rvd="${c.iso}"` : ''} title="${esc(fmtDay(c.iso))}: ${esc([c.t ? fmtMin(c.t) + (L() === 'en' ? ' with timer' : ' mit Timer') : '', c.h ? c.h + (L() === 'en' ? ' half day' + (c.h > 1 ? 's' : '') + ' done' : (c.h > 1 ? ' Halbtage' : ' Halbtag') + ' erledigt') : ''].filter(Boolean).join(', ') || '–')}"></i>`).join('')}</div>`).join('')}</div>
+            <div class="lp-heat-l" ${tx('Farbe nach Lernzeit: unter 2 h, 2 bis 5 h, ab 5 h', 'Colour by study time: under 2 h, 2 to 5 h, 5 h and more').replace(/data-(de|en)=/g, 'data-$1-title=')}><span ${tx('weniger', 'less')}></span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><span ${tx('mehr', 'more')}></span><i class="ex"></i><span ${tx('Prüfung', 'Exam')}></span></div></div><div class="lp-rv-day" id="lpRvDay"></div></div></div></div>`;
+      renderRvDay();
       applyLang(lang);
     }
+    // ---------- review: one day (today by default), live while the timer runs ----------
+    let rvDay = null;
+    function renderRvDay(){
+      const el = $('lpRvDay'); if(!el) return; const t = todayISO(); if(!rvDay || rvDay > t) rvDay = t;
+      const d = rvDay, en = L() === 'en', lg = Object.assign({}, ((study.log || {})[d]) || {}); let live = 0;
+      try{ if(d === t && tm && tm.phase === 'work' && !tm.paused && subj(tm.sid)){ live = Math.floor(elapsed() / 60000); if(live > 0) lg[tm.sid] = (lg[tm.sid] || 0) + live; } }catch(e){}
+      const planned = [...new Set(HALVES.flatMap(h => slot(d, h)))].filter(id => subj(id));
+      const ids = [...new Set(Object.keys(lg).filter(id => lg[id] > 0 && subj(id)).concat(planned))].sort((a, b) => (lg[b] || 0) - (lg[a] || 0));
+      const tot = ids.reduce((a, id) => a + (lg[id] || 0), 0), mx = Math.max(1, ...ids.map(id => lg[id] || 0));
+      const hs = HALVES.filter(h => slot(d, h).length), hd = hs.filter(h => slotDone(d, h)).length;
+      const lab = d === t ? ['Heute', 'Today'] : d === addDays(t, -1) ? ['Gestern', 'Yesterday'] : [fmtDay(d, { weekday:'short', day:'numeric', month:'short' }), new Date(d + 'T12:00').toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' })];
+      const cal = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+      el.innerHTML = `<div class="lp-rvd-h"><button type="button" class="lp-rvd-nav" data-rvd-step="-1" data-de-title="Tag davor" data-en-title="Previous day">&#8249;</button><b ${tx(lab[0], lab[1])}></b><button type="button" class="lp-rvd-nav" data-rvd-step="1"${d >= t ? ' disabled' : ''} data-de-title="Tag danach" data-en-title="Next day">&#8250;</button><span class="lp-rvd-sp"></span>${d !== t ? `<button type="button" class="lp-rvd-today" data-rvd-step="0" ${tx('Heute', 'Today')}></button>` : ''}<span class="lp-rvd-cal" data-de-title="Tag auswählen" data-en-title="Pick a day">${cal}<input type="date" id="lpRvDate" max="${t}" value="${d}" aria-label="${en ? 'Pick a day' : 'Tag auswählen'}"></span></div>
+        <div class="lp-rvd-tot"><b>${fmtMin(tot)}</b><small ${tx(hs.length ? `mit Timer, ${hd} von ${hs.length} ${hs.length === 1 ? 'Halbtag' : 'Halbtagen'} erledigt` : 'mit Timer', hs.length ? `with timer, ${hd} of ${hs.length} half day${hs.length === 1 ? '' : 's'} done` : 'with timer')}></small></div>
+        ${live > 0 ? `<p class="lp-rvd-live"><i class="lp-tm-ld"></i><span ${tx(`Timer läuft, ${live} Min. in dieser Runde schon mitgezählt`, `Timer running, ${live} min of this round already included`)}></span></p>` : ''}
+        <div class="lp-rvd-l">${ids.length ? ids.map(id => { const sb = subj(id), m = lg[id] || 0; return `<div class="lp-rv-r" style="--sc:${scol(sb)}"><span>${esc(sb.n)}</span><span class="lp-bar"><i style="width:${Math.round(m / mx * 100)}%"></i></span><b>${m ? fmtMin(m) : `<span class="lp-muted" ${tx('geplant', 'planned')}></span>`}</b></div>`; }).join('') : `<p class="lp-muted" ${tx('An diesem Tag keine Lernzeit.', 'No study time on this day.')}></p>`}</div>`;
+      applyLang(lang);
+    }
+    $('lpReview').addEventListener('click', e => {
+      const st = e.target.closest('[data-rvd-step]'); if(st){ const t = todayISO(), k = +st.dataset.rvdStep; rvDay = k ? addDays(rvDay || t, k) : t; if(rvDay > t) rvDay = t; renderReview(); return; }
+      const c = e.target.closest('[data-rvd]'); if(c){ rvDay = c.dataset.rvd; renderReview(); trackEvent('review-day'); }
+    });
+    $('lpReview').addEventListener('change', e => { if(e.target.id !== 'lpRvDate') return; const v = e.target.value; if(/^\d{4}-\d{2}-\d{2}$/.test(v)){ rvDay = v > todayISO() ? todayISO() : v; renderReview(); trackEvent('review-day-pick'); } });
+    setInterval(() => { try{ if(tm && rvDay === todayISO() && location.hash === '#lernplan' && !document.hidden && !$('lpReview').hidden) renderRvDay(); }catch(e){} }, 30000);
     $('lpRevWk').addEventListener('click', e => { const b = e.target.closest('[data-wk]'); if(b){ revWk = +b.dataset.wk; renderReview(); } });
     async function drawReview(){
       const en = L() === 'en', w = weekStats(revWk), hm = heat(), ne = nextExam();
