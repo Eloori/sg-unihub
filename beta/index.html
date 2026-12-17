@@ -8956,7 +8956,10 @@ SOFTWARE.`;
       try{ if(!tmW){ tmW = new Worker(URL.createObjectURL(new Blob(["let t;onmessage=e=>{clearTimeout(t);if(e.data>=0)t=setTimeout(()=>postMessage(1),e.data)}"], { type:'text/javascript' }))); tmW.onmessage = () => onTick(); } tmW.postMessage(ms); }catch(e){ tmW = null; }
       if(ms >= 0) tmEnd = setTimeout(onTick, ms);
     }
-    function startTick(){ clearInterval(tmTick); renderTimer(); tmTick = setInterval(onTick, 1000); armEnd(); if(typeof scheduleFr === 'function') scheduleFr(1500); try{ cpWake(); cpTimerPush(); }catch(e){} }
+    // presence heartbeat from a worker: background tabs throttle their own timers, a worker keeps the minute beat going
+    let beatW = null;
+    function beatOn(){ try{ if(beatW) return; beatW = new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(1),50000)"], { type:'text/javascript' }))); beatW.onmessage = () => { if(tm && now() - beatAt > 45000){ beatAt = now(); room('beat'); } }; }catch(e){} }
+    function startTick(){ beatOn(); clearInterval(tmTick); renderTimer(); tmTick = setInterval(onTick, 1000); armEnd(); if(typeof scheduleFr === 'function') scheduleFr(1500); try{ cpWake(); cpTimerPush(); }catch(e){} }
     let beatAt = 0;
     // free timer guards: time while sg/unihub was not open, a check-in every 10 hours, auto stop without an answer
     const hhmmOf = ts => new Date(ts).toLocaleTimeString(L() === 'en' ? 'en-GB' : 'de-CH', { hour:'2-digit', minute:'2-digit' });
@@ -8998,7 +9001,7 @@ SOFTWARE.`;
         if(tm.wait){ delete tm.wait; tm.paused = true; tm.pauseAt = now(); try{ cpUnwake(); }catch(e){} }
         saveTm(); armEnd(); try{ cpTimerPush(); }catch(e){}
       }
-      if(now() - beatAt > 60000 && !document.hidden){ beatAt = now(); room('beat'); }
+      if(now() - beatAt > 60000){ beatAt = now(); room('beat'); }   // also while the tab is in the background (you study in another tab)
       if(now() - actAt > 4 * 60000) saveAct();
       renderTimer();
     }
