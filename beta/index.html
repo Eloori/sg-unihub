@@ -7122,7 +7122,7 @@ SOFTWARE.`;
     // ---------- Events + jobs ----------
     function renderEvents(){
       const now = new Date(), wk = new Date(now.getTime() + 14 * DAY), en = L() === 'en';
-      const list = EVENTS.filter(ev => { const d = new Date(new Date(ev.date + 'T' + (ev.time || '22:00')).getTime() + 2 * 3600000); return d >= now && new Date(ev.date + 'T00:00') <= wk; }).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 4);
+      const list = EVENTS.filter(ev => { const d = new Date(new Date(ev.date + 'T' + (ev.time || '22:00')).getTime() + 2 * 3600000); return d >= now; })   // the next ones, however far away.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 4);
       $('d2Events').innerHTML = list.length ? list.map(ev => { const d = new Date(ev.date + 'T00:00');
         return `<a class="d2-ev${ev.featured ? ' feat' : ''}" style="display:block;color:var(--text);text-decoration:none" href="${ev.url || 'https://uniclubs.ch/'}" target="_blank" rel="noopener" data-goatcounter-click="event-${slug(ev.title)}">
           <small><span>${d.toLocaleDateString(en ? 'en-GB' : 'de-CH', { weekday:'short', day:'numeric', month:'short' })}${ev.time ? ' · ' + ev.time : ''}</span>${ev.featured ? '<span class="d2-evtag">Featured</span>' : ''}</small>
