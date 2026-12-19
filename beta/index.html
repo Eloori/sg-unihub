@@ -2954,7 +2954,7 @@
               <div class="lp-lab"><span data-de="Fächer" data-en="Subjects"></span><small id="lpSubHint"><span data-de="Antippen für Details" data-en="Tap for details"></span></small></div>
               <div id="lpSubjects" class="lp-subjects"></div>
               <button type="button" class="lp-addsubj" data-lp-add data-de="+ Fach mit Prüfungsdatum" data-en="+ Subject with exam date"></button>
-              <button type="button" class="lp-textlink lp-akalt" data-lp-akimp hidden data-de="+ Lernplan-Datei importieren (.ics)" data-en="+ Import a study plan file (.ics)"></button>
+              <button type="button" class="lp-textlink lp-akalt" data-lp-akimp hidden data-de="+ Lernplan von Akono importieren (.ics)" data-en="+ Import a study plan from Akono (.ics)"></button>
               <div class="lp-ak sm" id="lpAkSide">
                 <button type="button" class="lp-ak-x" id="lpAkHide" aria-label="Ausblenden" data-de-title="Ausblenden" data-en-title="Hide">×</button>
                 <div class="lp-ak-b">
@@ -4081,9 +4081,6 @@
         { name:"ready", sub:"UNIHUB15", copyCode:"UNIHUB15", valueDe:"-15%", valueEn:"-15%", url:"https://checkout.ready.ch/discount/UNIHUB15", tag:"ready.ch",
           de:"Mit dem Code <strong>UNIHUB15</strong> gibt's 15% Rabatt auf Kurse bei ready, einem weiteren beliebten Anbieter zur Prüfungsvorbereitung. Code beim Klick automatisch in der Zwischenablage.",
           en:"Use the code <strong>UNIHUB15</strong> for 15% off courses at ready, another popular exam-prep provider. The code is copied to your clipboard automatically when you click." },
-        { name:"Akono", sub:"UNIHUB10", copyCode:"UNIHUB10", valueDe:"-10%", valueEn:"-10%", url:"https://www.akono.ai/de/lernplan-erstellen?utm_source=sgunihub&utm_medium=referral&utm_campaign=lernplan", tag:"akono.ai",
-          de:"Partner von sg/unihub: Mit dem Code <strong>UNIHUB10</strong> gibt's 10% Rabatt auf jedes Monats- oder Jahresabo des Akono-Tutors, solange es läuft. Der Lernplan-Generator ist gratis. Code beim Klick automatisch in der Zwischenablage.",
-          en:"sg/unihub partner: use the code <strong>UNIHUB10</strong> for 10% off any monthly or yearly Akono tutor plan, for as long as it runs. The study-plan generator is free. The code is copied to your clipboard automatically when you click." },
         { name:"Delta Lektorat", sub:"DL-UNIHUB10", copyCode:"DL-UNIHUB10", valueDe:"-10%", valueEn:"-10%", url:"https://www.deltalektorat.ch/starter-partner/", tag:"deltalektorat.ch",
           de:"Partner von sg/unihub: Mit dem Code <strong>DL-UNIHUB10</strong> gibt's 10% Rabatt auf Lektorat, Korrekturlesen und Coaching für Seminar-, Bachelor- und Masterarbeiten. Code beim Klick automatisch in der Zwischenablage.",
           en:"sg/unihub partner: use the code <strong>DL-UNIHUB10</strong> for 10% off editing, proofreading and coaching for seminar papers, Bachelor's and Master's theses. The code is copied to your clipboard automatically when you click." },
@@ -4198,6 +4195,9 @@
         { name:"My Thesis", icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></svg>', url:"https://businessplatform.unisg.ch/csp?id=ww_my_thesis", tag:"businessplatform.unisg.ch/my-thesis",
           de:"Anmeldung, Fristen und Verwaltung deiner Bachelor- oder Masterarbeit an einem Ort.",
           en:"Register, track deadlines and manage your Bachelor's or Master's thesis in one place." },
+        { name:"Studyond", icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M254.3,107.91,228.78,56.85a16,16,0,0,0-21.47-7.15L182.44,62.13,130.05,48.27a8.14,8.14,0,0,0-4.1,0L73.56,62.13,48.69,49.7a16,16,0,0,0-21.47,7.15L1.7,107.9a16,16,0,0,0,7.15,21.47l27,13.51,55.49,39.63a8.06,8.06,0,0,0,2.71,1.25l64,16a8,8,0,0,0,7.6-2.1l55.07-55.08,26.42-13.21a16,16,0,0,0,7.15-21.46Zm-54.89,33.37L165,113.72a8,8,0,0,0-10.68.61C136.51,132.27,116.66,130,104,122L147.24,80h31.81l27.21,54.41ZM41.53,64,62,74.22,36.43,125.27,16,115.06Zm116,119.13L99.42,168.61l-49.2-35.14,28-56L128,64.28l9.8,2.59-45,43.68-.08.09a16,16,0,0,0,2.72,24.81c20.56,13.13,45.37,11,64.91-5L188,152.66Zm62-57.87-25.52-51L214.47,64,240,115.06Zm-87.75,92.67a8,8,0,0,1-7.75,6.06,8.13,8.13,0,0,1-1.95-.24L80.41,213.33a7.89,7.89,0,0,1-2.71-1.25L51.35,193.26a8,8,0,0,1,9.3-13l25.11,17.94L126,208.24A8,8,0,0,1,131.82,217.94Z"/></svg>', url:"https://studyond.com/", tag:"studyond.com",
+          de:"Vermittelt Themen für Abschlussarbeiten in Zusammenarbeit mit Unternehmen: Praxisthema finden, Firmenpartner und Betreuung an einem Ort.",
+          en:"Matches thesis topics with companies: find a practical topic, a company partner and supervision in one place." },
         { name:"EndNote", icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M100,56H40A16,16,0,0,0,24,72v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,100,56Zm0,80H40V72h60ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Zm0,80H156V72h60Z"/></svg>', url:"https://www.unisg.ch/en/university/library/research-and-publishing/academic-research-and-writing/reference-management-with-endnote/", tag:"unisg.ch/endnote",
           de:"Kostenlose Literaturverwaltungssoftware für HSG-Studierende, spart viel manuelle Zitierarbeit.",
           en:"Free reference-management software for HSG students, saving a lot of manual citation work." },
@@ -4217,6 +4217,9 @@
           promo:{ value:"-10%", code:"DL-UNIHUB10" },
           de:"Partner von sg/unihub: professionelles Lektorat, Korrekturlesen und Coaching für Seminar-, Bachelor- und Masterarbeiten. Mit dem Code <strong>DL-UNIHUB10</strong> gibt es 10 % Rabatt, der Code wird beim Klick kopiert.",
           en:"sg/unihub partner: professional editing, proofreading and coaching for seminar papers, Bachelor's and Master's theses. The code <strong>DL-UNIHUB10</strong> gets you 10% off and is copied when you click." },
+        { name:"Korrekturdienst.at", icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M200 224H56a8 8 0 0 1-8-8V40a8 8 0 0 1 8-8h96l56 56v128a8 8 0 0 1-8 8Z"/><path d="M152 32v56h56"/><path d="M92 156l24 24 48-52"/></svg>', url:"https://korrekturdienst.at/", tag:"korrekturdienst.at",
+          de:"Lektoratsbüro für die sprachliche Schlusskorrektur von deutsch- und englischsprachigen Bachelor- und Masterarbeiten.",
+          en:"Editing office for the final language check of German and English Bachelor's and Master's theses." },
       ]},
     { de:"Wohnungssuche", en:"Housing Search",
       subDe:"Zimmer, Wohnungen und mehr für den Umzug nach St.Gallen", subEn:"Rooms, apartments and more for your move to St.Gallen",
