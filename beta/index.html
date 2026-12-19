@@ -2322,6 +2322,28 @@
   .lp-improw.off{ opacity:.5; } .lp-impn{ display:flex; flex-direction:column; gap:2px; min-width:0; }
   .lp-impn .d2-input{ min-height:34px; padding:4px 8px; font-size:.9rem; font-weight:700; background:transparent; border-color:transparent; } .lp-impn .d2-input:hover, .lp-impn .d2-input:focus{ border-color:var(--line); background:var(--surface); }
   .lp-impn small{ font-size:.74rem; color:var(--text-2); padding-left:9px; }
+  /* Akono partner box (study plan from your slides) and calendar-file import */
+  .lp-ak{ display:grid; grid-template-columns:auto minmax(0, 1fr); gap:14px; align-items:start; border:1px solid var(--line); border-radius:14px; padding:16px; background:var(--bg); margin-top:6px; }
+  .lp-ak-ic{ width:40px; height:40px; border-radius:11px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center; } .lp-ak-ic svg{ width:22px; height:22px; }
+  .lp-ak-b{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .lp-ak-b b{ font-size:.98rem; line-height:1.35; } .lp-ak-b p{ margin:0; font-size:.86rem; line-height:1.55; color:var(--text-2); }
+  .lp-ak-tag{ align-self:flex-start; font-size:.66rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--text-2); border:1px solid var(--line); border-radius:999px; padding:2px 8px; }
+  .lp-ak-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:6px; }
+  .lp-ak-row .d2-btn{ min-height:40px; font-size:.86rem; text-decoration:none; } .lp-empty .lp-ak .d2-btn{ align-self:center; }
+  .lp-ak-code:empty{ display:none; }
+  .lp-ak-code button{ display:inline-flex; align-items:center; gap:8px; border:1px dashed var(--accent); border-radius:999px; background:transparent; color:var(--text); font:inherit; font-size:.8rem; padding:5px 12px; cursor:pointer; }
+  .lp-ak-code b{ color:var(--accent); font-size:.82rem; letter-spacing:.04em; } .lp-ak-code span{ color:var(--text-2); } .lp-ak-code em{ font-style:normal; font-weight:700; color:var(--accent); }
+  .lp-ak.sm{ grid-template-columns:minmax(0, 1fr); padding:12px 14px; gap:6px; margin:0; } .lp-ak.sm .lp-ak-ic{ display:none; } .lp-ak.sm .lp-ak-b b{ font-size:.88rem; } .lp-ak.sm .lp-ak-b p{ font-size:.8rem; }
+  .lp-ak.sm .lp-ak-row{ margin-top:2px; } .lp-ak.sm .lp-ak-row .d2-btn{ min-height:34px; font-size:.8rem; padding:0 12px; }
+  .lp-akrow{ display:flex; flex-direction:column; gap:6px; border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+  .lp-akrow.off{ opacity:.5; }
+  .lp-akhead{ display:grid; grid-template-columns:auto auto minmax(0, 1fr); align-items:center; gap:10px; }
+  .lp-akhead input[type=checkbox]{ width:18px; height:18px; accent-color:var(--accent); margin:0; } .lp-akhead .lp-dot{ background:var(--sc); }
+  .lp-akhead .d2-input{ min-height:34px; padding:4px 8px; font-size:.9rem; font-weight:700; }
+  .lp-akto{ display:flex; align-items:center; gap:8px; padding-left:46px; font-size:.8rem; color:var(--text-2); } .lp-akto select{ min-height:34px; padding:4px 8px; font-size:.84rem; flex:1 1 auto; min-width:0; }
+  .lp-akrow small{ padding-left:46px; font-size:.76rem; color:var(--text-2); line-height:1.45; } .lp-akrow small.ok{ color:var(--accent); font-weight:700; }
+  .lp-aknote{ font-size:.78rem; }
+  @media (max-width:560px){ .lp-ak:not(.sm){ grid-template-columns:minmax(0, 1fr); padding:14px; } .lp-ak:not(.sm) .lp-ak-ic{ display:none; } .lp-ak:not(.sm) .lp-ak-row .d2-btn{ flex:1 1 100%; } }
   .d2-guidedlg{ max-width:560px; max-height:94vh; max-height:94dvh; overflow:auto; gap:10px; padding:18px 20px; }
   .d2-guidedlg .d2-h{ font-size:1.2rem; margin:0; }
   .d2-gprogrow{ display:flex; align-items:center; gap:10px; } .d2-gprogrow small{ font-size:.74rem; font-weight:700; color:var(--text-2); white-space:nowrap; } .d2-gprogrow .d2-ghint{ font-weight:500; }
@@ -2902,6 +2924,16 @@
           <p class="lp-muted" data-de="Die Prüfungsdaten stehen nicht im Compass-Kalender. Du findest sie in der Prüfungsübersicht der HSG und trägst sie hier einmal ein. Alles bleibt in deinem Browser." data-en="Exam dates are not in the Compass calendar. You find them in the HSG exam overview and enter them here once. Everything stays in your browser."></p>
           <button type="button" class="d2-btn" data-lp-add data-de="Erstes Fach hinzufügen" data-en="Add your first subject"></button>
           <button type="button" class="lp-textlink" data-lp-cmp data-goatcounter-click="study-import-empty" data-de="Oder Fächer aus deinem Compass-Kalender übernehmen" data-en="Or take your subjects from your Compass calendar"></button>
+          <div class="lp-ak">
+            <span class="lp-ak-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8.5 15.5l2 2 4-4"/></svg></span>
+            <div class="lp-ak-b">
+              <span class="lp-ak-tag" data-de="Partner" data-en="Partner"></span>
+              <b data-de="Lernplan aus deinen Folien, automatisch erstellt" data-en="A study plan from your slides, made for you"></b>
+              <p data-de="Lade bei Akono deine Folien oder dein Skript hoch und wähle das Prüfungsdatum. Du bekommst gratis einen Plan Tag für Tag mit Seitenangaben und Aufgaben, ohne Konto und ohne Kreditkarte. Exportiere ihn unter «Zum Kalender hinzufügen» als Halbtagesblöcke und importiere die Datei hier: Fächer, Halbtage und ToDos werden übernommen." data-en="Upload your slides or script to Akono and pick your exam date. You get a free day-by-day plan with page references and tasks, no account and no credit card. Export it under &quot;Add to calendar&quot; as half-day blocks and import the file here: subjects, half days and to-dos are taken over."></p>
+              <div class="lp-ak-row"><a class="d2-btn" href="https://www.akono.ai/de/lernplan-erstellen?utm_source=sgunihub&amp;utm_medium=referral&amp;utm_campaign=lernplan" target="_blank" rel="noopener" data-goatcounter-click="akono-open-empty" data-de="Gratis Plan bei Akono erstellen" data-en="Create a free plan on Akono"></a><button type="button" class="d2-btn ghost" data-lp-akimp data-de="Datei importieren (.ics)" data-en="Import file (.ics)"></button></div>
+              <div class="lp-ak-code" data-ak-code></div>
+            </div>
+          </div>
         </div>
 
         <div id="lpMain" hidden>
@@ -2912,6 +2944,14 @@
               <div class="lp-lab"><span data-de="Fächer" data-en="Subjects"></span><small id="lpSubHint"><span data-de="Antippen für Details" data-en="Tap for details"></span></small></div>
               <div id="lpSubjects" class="lp-subjects"></div>
               <button type="button" class="lp-addsubj" data-lp-add data-de="+ Fach mit Prüfungsdatum" data-en="+ Subject with exam date"></button>
+              <div class="lp-ak sm">
+                <div class="lp-ak-b">
+                  <b data-de="Plan aus deinen Folien?" data-en="A plan from your slides?"></b>
+                  <p data-de="Akono erstellt ihn gratis. Exportiere ihn als Halbtagesblöcke und importiere die Datei hier, bestehende Fächer werden erkannt." data-en="Akono makes it for free. Export it as half-day blocks and import the file here, existing subjects are recognised."></p>
+                  <div class="lp-ak-row"><a class="d2-btn ghost" href="https://www.akono.ai/de/lernplan-erstellen?utm_source=sgunihub&amp;utm_medium=referral&amp;utm_campaign=lernplan" target="_blank" rel="noopener" data-goatcounter-click="akono-open-main" data-de="Zu Akono" data-en="Go to Akono"></a><button type="button" class="lp-textlink" data-lp-akimp data-de="Datei importieren" data-en="Import file"></button></div>
+                  <div class="lp-ak-code" data-ak-code></div>
+                </div>
+              </div>
             </aside>
             <section class="d2-card lp-calcard">
               <div class="lp-calhead"><h3 class="d2-h" id="lpMonthT"></h3><div class="lp-calr"><button type="button" class="d2-qskip" id="lpUndo" hidden></button><button type="button" class="d2-btn ghost lp-sharebtn" id="lpPdf" data-goatcounter-click="study-pdf" data-de-title="Lernplan als PDF, zum Teilen oder Drucken" data-en-title="Study plan as a PDF, to share or print"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg><span>PDF</span></button><div class="d2-seg lp-months" id="lpMonths"></div></div></div>
@@ -3676,6 +3716,16 @@
       <p class="d2-adderr" id="lpRkErr" hidden></p>
       <p class="lp-muted lp-rknote" data-de="Den Namen kannst du jederzeit ändern, und mit einem Klick bist du wieder raus." data-en="You can change the name any time, and one click takes you out again."></p>
       <div class="lp-foot"><span></span><span class="lp-foot-r"><button type="button" class="d2-btn ghost" id="lpRkCancel" data-de="Abbrechen" data-en="Cancel"></button><button type="button" class="d2-btn" id="lpRkGo"></button></span></div>
+    </div>
+  </div>
+  <input type="file" id="lpAkFile" accept=".ics,text/calendar" hidden>
+  <div class="d2-modal" id="lpAkModal" hidden>
+    <div class="d2-dialog lp-subjdlg lp-impdlg" role="dialog" aria-modal="true" aria-labelledby="lpAkT">
+      <div class="lp-dh"><h3 class="d2-h sm" id="lpAkT" data-de="Lernplan importieren" data-en="Import study plan"></h3><button type="button" class="ctrl-btn" id="lpAkClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div>
+      <p class="lp-muted" data-de="Aus deiner Datei erkannt. Prüfe, zu welchem Fach die Einträge gehören. Halbtage, die schon mit einem anderen Fach belegt sind, bleiben unverändert." data-en="Found in your file. Check which subject the entries belong to. Half days that already hold another subject stay as they are."></p>
+      <div class="lp-implist" id="lpAkList"></div>
+      <p class="lp-muted lp-aknote" id="lpAkNote" hidden></p>
+      <div class="lp-foot"><span></span><span class="lp-foot-r"><button type="button" class="d2-btn ghost" id="lpAkCancel" data-de="Abbrechen" data-en="Cancel"></button><button type="button" class="d2-btn" id="lpAkGo" data-de="Importieren" data-en="Import"></button></span></div>
     </div>
   </div>
   <div class="d2-modal" id="lpImpModal" hidden>
@@ -8636,6 +8686,133 @@ SOFTWARE.`;
       const show = !cmpUrl() || cmpCourses().length > 0;
       h.innerHTML = show ? `<button type="button" class="lp-textlink" data-lp-cmp ${tx('+ aus Compass-Kalender', '+ from Compass calendar')}></button>` : `<span ${tx('Antippen für Details', 'Tap for details')}></span>`;
     }
+
+    // ---------- study plan from a calendar file (Akono export, or any .ics with "Subject: task" titles) ----------
+    const AK_URL = 'https://www.akono.ai/de/lernplan-erstellen';
+    const AK_CODE = '';   // set to 'UNIHUB10' once Akono confirms the code works; empty hides the code everywhere
+    const T2 = (de, en) => L() === 'en' ? en : de;
+    function akParse(txt){
+      const lines = String(txt).replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '').split(/\r?\n/), out = []; let ev = null, cal = '';
+      const un = v => v.replace(/\\n/gi, '\n').replace(/\\([,;\\])/g, '$1');
+      const toD = (k, v) => { if(/VALUE=DATE(?!-)/.test(k) || /^\d{8}$/.test(v)) return { d:new Date(+v.slice(0, 4), +v.slice(4, 6) - 1, +v.slice(6, 8), 12), all:true };
+        const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})?(Z?)$/.exec(v); if(!m) return null;
+        return { d:m[7] ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5])) : new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]), all:false }; };
+      for(const ln of lines){
+        if(ln === 'BEGIN:VEVENT'){ ev = {}; continue; }
+        if(ln === 'END:VEVENT'){ if(ev && ev.d && ev.t) out.push(ev); ev = null; continue; }
+        const i = ln.indexOf(':'); if(i < 0) continue;
+        const k = ln.slice(0, i), v = ln.slice(i + 1), name = k.split(';')[0];
+        if(!ev){ if(name === 'X-WR-CALNAME') cal = un(v).trim(); continue; }
+        if(name === 'SUMMARY') ev.t = un(v).trim();
+        else if(name === 'DESCRIPTION') ev.desc = un(v);
+        else if(name === 'DTSTART'){ const r = toD(k, v); if(r){ ev.d = r.d; ev.all = r.all; } }
+      }
+      return { ev:out.slice(0, 600), cal:cal.replace(/^(lernplan|study plan)\s*[·:|–-]\s*/i, '').trim() };
+    }
+    const AK_EXAM = /^(prüfung|pruefung|exam|examination|klausur|final exam|endklausur)$/i;
+    function akBuild(txt){
+      const { ev, cal } = akParse(txt), t = todayISO(), g = {}; let past = 0;
+      ev.forEach(e => {
+        const m = /^(.+?)\s*:\s+(.+)$/.exec(e.t), n = (m ? m[1] : (cal || e.t)).trim().slice(0, 40), part = m ? m[2].trim() : (cal ? e.t : '');
+        const k = cmpKey(n); if(k.length < 2) return;
+        const iso = isoOf(e.d), o = g[k] = g[k] || { n, k, slots:[], ex:'' };
+        if(AK_EXAM.test(part) || (!m && e.all && /prüfung|exam|klausur/i.test(e.t) && !/probe|mock|practice/i.test(e.t))){ if(iso >= t && (!o.ex || iso < o.ex)) o.ex = iso; return; }
+        if(iso < t){ past++; return; }
+        const hr = e.all ? 8 : e.d.getHours(), h = hr < 12 ? 'a' : hr < 18 ? 'p' : 'e';
+        const tasks = String(e.desc || '').split('\n').map(x => x.trim()).filter(x => x && !/^https?:\/\//i.test(x) && !/^(geschätzte|geschaetzte|estimated)\b/i.test(x)).map(x => x.slice(0, 120));
+        o.slots.push({ iso, h, tasks:tasks.length ? tasks : (part ? [part.slice(0, 120)] : []) });
+      });
+      return { groups:Object.values(g).filter(o => o.slots.length || o.ex).sort((a, b) => (a.ex || '9') < (b.ex || '9') ? -1 : 1), past };
+    }
+    // same subject? 1) same or contained name ("Mikro" in "Mikroökonomik I", never I vs II), 2) same exam date and a similar name
+    const akGrams = k => { const x = new Set(); for(let i = 0; i < k.length - 1; i++) x.add(k.slice(i, i + 2)); return x; };
+    const akSim = (a, b) => { const x = akGrams(a), y = akGrams(b); if(!x.size || !y.size) return 0; let n = 0; x.forEach(v => { if(y.has(v)) n++; }); return 2 * n / (x.size + y.size); };
+    const akNum = n => ((/\s(i{1,3}|iv|v|vi|\d+)$/i.exec(String(n).trim()) || [])[1] || '').toLowerCase();
+    function akMatch(o){
+      const subs = study.subjects.filter(s => s.k !== 'abg');
+      const s = subs.find(x => cmpKey(x.n) === o.k) || subs.find(x => cmpSame(cmpKey(x.n), o.k));
+      if(s) return { to:s.id, why:'name' };
+      if(o.ex){
+        const c = subs.filter(x => x.ex === o.ex && !(akNum(x.n) && akNum(o.n) && akNum(x.n) !== akNum(o.n)))
+          .map(x => ({ x, v:Math.max(akSim(cmpKey(x.n), o.k), cmpKey(x.n).slice(0, 4) === o.k.slice(0, 4) ? .5 : 0) })).filter(y => y.v >= .25).sort((a, b) => b.v - a.v);
+        if(c.length) return { to:c[0].x.id, why:'exam' };
+      }
+      return { to:'', why:'' };
+    }
+    let lpAk = null;
+    function renderAk(){
+      const L2 = $('lpAkList'), go = $('lpAkGo'), note = $('lpAkNote'); if(!lpAk) return;
+      note.hidden = !lpAk.past; note.textContent = lpAk.past ? T2(`${lpAk.past} ${lpAk.past === 1 ? 'Eintrag liegt' : 'Einträge liegen'} in der Vergangenheit und ${lpAk.past === 1 ? 'wird' : 'werden'} übersprungen.`, `${lpAk.past} past ${lpAk.past === 1 ? 'entry is' : 'entries are'} skipped.`) : '';
+      if(!lpAk.groups.length){ L2.innerHTML = `<p class="lp-muted">${esc(T2('In dieser Datei wurden keine kommenden Lerneinträge gefunden. Die Titel sollten so aussehen: «Fach: Aufgabe».', 'No upcoming study entries were found in this file. Titles should look like "Subject: task".'))}</p>`; go.disabled = true; return; }
+      let nc = 0;
+      L2.innerHTML = lpAk.groups.map((o, i) => {
+        const tgt = o.to ? subj(o.to) : null, col = tgt ? scol(tgt) : SC[(study.subjects.length + (o.on ? nc++ : nc)) % SC.length];
+        const days = o.slots.map(x => x.iso).sort(), nt = o.slots.reduce((a, x) => a + x.tasks.length, 0);
+        const info = [tgt && cmpKey(tgt.n) !== o.k ? T2(`«${o.n}» in der Datei`, `"${o.n}" in the file`) : '', o.slots.length ? T2(`${o.slots.length} ${o.slots.length === 1 ? 'Halbtag' : 'Halbtage'} ab ${fmtDay(days[0])}`, `${o.slots.length} half day${o.slots.length === 1 ? '' : 's'} from ${fmtDay(days[0])}`) : '', nt ? T2(`${nt} ToDos`, `${nt} to-dos`) : '', o.ex ? T2(`Prüfung ${fmtDay(o.ex)}`, `exam ${fmtDay(o.ex)}`) : ''].filter(Boolean).join(' · ');
+        const why = o.why === 'name' ? T2('Erkannt: gleicher Name wie dein Fach', 'Matched: same name as your subject') : o.why === 'exam' ? T2('Erkannt: gleiches Prüfungsdatum und ähnlicher Name', 'Matched: same exam date and a similar name') : '';
+        const opts = `<option value="">${esc(T2('Neues Fach anlegen', 'Create a new subject'))}</option>` + study.subjects.map(s => `<option value="${esc(s.id)}"${s.id === o.to ? ' selected' : ''}>${esc(s.n)}</option>`).join('');
+        return `<div class="lp-akrow${o.on ? '' : ' off'}"><label class="lp-akhead"><input type="checkbox" data-ak-on="${i}"${o.on ? ' checked' : ''}><span class="lp-dot" style="--sc:${col}"></span>`
+          + `<input class="d2-input" data-ak-n="${i}" value="${esc(tgt ? tgt.n : o.n)}" maxlength="40" autocomplete="off" spellcheck="false"${tgt ? ' disabled' : ''}></label>`
+          + `<div class="lp-akto"><span>${esc(T2('Fach', 'Subject'))}</span><select class="d2-input" data-ak-to="${i}">${opts}</select></div>`
+          + `<small>${esc(info)}</small>${why && o.to ? `<small class="ok">${esc(why)}</small>` : ''}</div>`;
+      }).join('');
+      go.disabled = !lpAk.groups.some(o => o.on && (o.to || o.n.trim()));
+    }
+    function openAk(txt){
+      if(!/BEGIN:VCALENDAR/.test(txt)){ toast('Das ist keine Kalenderdatei (.ics).', "That isn't a calendar file (.ics)."); return; }
+      const r = akBuild(txt);
+      lpAk = { groups:r.groups.map(o => Object.assign({ on:true }, o, akMatch(o))), past:r.past };
+      trackEvent(lpAk.groups.length ? 'akono-import-shown' : 'akono-import-none');
+      const m = $('lpAkModal'); if(m.parentElement.closest('[hidden]')) document.body.appendChild(m);
+      renderAk(); m.hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang);
+    }
+    function closeAk(){ $('lpAkModal').hidden = true; document.body.style.overflow = ''; lpAk = null; }
+    document.addEventListener('click', e => { if(e.target.closest('[data-lp-akimp]')){ e.preventDefault(); trackEvent('akono-import-open'); $('lpAkFile').click(); } });
+    $('lpAkFile').addEventListener('change', () => {
+      const f = $('lpAkFile').files[0]; if(!f) return;
+      if(f.size > 2e6){ $('lpAkFile').value = ''; toast('Die Datei ist zu gross.', 'The file is too large.'); return; }
+      f.text().then(openAk).catch(() => toast('Die Datei konnte nicht gelesen werden.', "The file couldn't be read.")).finally(() => { $('lpAkFile').value = ''; });
+    });
+    $('lpAkList').addEventListener('change', e => {
+      if(!lpAk) return; const c = e.target.closest('[data-ak-on]'), s = e.target.closest('[data-ak-to]');
+      if(c) lpAk.groups[+c.dataset.akOn].on = c.checked;
+      if(s){ const o = lpAk.groups[+s.dataset.akTo]; o.to = s.value; o.why = ''; }
+      renderAk();
+    });
+    $('lpAkList').addEventListener('input', e => { const c = e.target.closest('[data-ak-n]'); if(c && lpAk){ lpAk.groups[+c.dataset.akN].n = c.value; $('lpAkGo').disabled = !lpAk.groups.some(o => o.on && (o.to || o.n.trim())); } });
+    $('lpAkGo').addEventListener('click', () => {
+      if(!lpAk) return;
+      const snap = JSON.stringify(study); let nS = 0, nH = 0, nT = 0, skip = 0, k = 0;
+      lpAk.groups.filter(o => o.on).forEach(o => {
+        let s = o.to ? subj(o.to) : null;
+        if(!s){ const n = o.n.trim().slice(0, 40); if(!n) return;
+          s = { id:'s' + Date.now().toString(36) + (k++), n, c:study.subjects.length % SC.length, k:'ex', ex:o.ex || '', ab:'', tm:'', te:'', du:'', rm:'', seat:'', chk:['Legi','Taschenrechner'], links:[], w:1, todos:[], notes:'' };
+          study.subjects.push(s); nS++; }
+        else if(o.ex && !s.ex) s.ex = o.ex;
+        s.links = s.links || []; if(!s.links.some(l => /akono\.ai/i.test(l.u)) && s.links.length < 12) s.links.push({ t:'Akono', u:AK_URL });
+        o.slots.forEach(x => {
+          const d = study.plan[x.iso] = study.plan[x.iso] || {}, ids = d[x.h] || [];
+          if(!ids.includes(s.id)){ if(ids.length){ skip++; return; } d[x.h] = [s.id]; nH++; }
+          if(!x.tasks.length) return;
+          study.dtd = study.dtd || {}; const l = (study.dtd[x.iso] || []).slice();
+          x.tasks.forEach(t => { if(l.length < 30 && !l.some(y => y.t === t)){ l.push({ id:'d' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t, d:false }); nT++; } });
+          if(l.length) study.dtd[x.iso] = l;
+        });
+      });
+      Object.keys(study.plan).forEach(iso => { const d = study.plan[iso]; if(!HALVES.some(h => (d[h] || []).length)) delete study.plan[iso]; });
+      gFlag('lp'); saveStudy(); trackEvent('akono-import'); closeAk(); renderStudy();
+      const de = `${nH} ${nH === 1 ? 'Halbtag' : 'Halbtage'}${nS ? `, ${nS} ${nS === 1 ? 'neues Fach' : 'neue Fächer'}` : ''} und ${nT} ToDos übernommen.${skip ? ` ${skip} schon ${skip === 1 ? 'belegter Halbtag blieb' : 'belegte Halbtage blieben'} unverändert.` : ''}`;
+      const en = `${nH} half day${nH === 1 ? '' : 's'}${nS ? `, ${nS} new subject${nS === 1 ? '' : 's'}` : ''} and ${nT} to-dos imported.${skip ? ` ${skip} half day${skip === 1 ? '' : 's'} already planned stayed as ${skip === 1 ? 'it was' : 'they were'}.` : ''}`;
+      toast(de, en, { de:'Rückgängig', en:'Undo', fn:() => { const o = JSON.parse(snap); Object.keys(study).forEach(x => { delete study[x]; }); Object.assign(study, o); saveStudy(); trackEvent('akono-import-undo'); renderStudy(); } });
+    });
+    $('lpAkClose').addEventListener('click', closeAk); $('lpAkCancel').addEventListener('click', closeAk);
+    $('lpAkModal').addEventListener('click', e => { if(e.target === $('lpAkModal')) closeAk(); });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('lpAkModal').hidden) closeAk(); });
+    // the discount code shows only once AK_CODE is set
+    document.querySelectorAll('[data-ak-code]').forEach(el => { el.innerHTML = AK_CODE ? `<button type="button" data-ak-copy><b>${esc(AK_CODE)}</b><span data-de="10 % auf jedes Akono-Abo" data-en="10% off any Akono plan"></span><em data-de="Kopieren" data-en="Copy"></em></button>` : ''; });
+    document.addEventListener('click', e => { if(!e.target.closest('[data-ak-copy]')) return; trackEvent('akono-code-copy');
+      const ok = () => toast(`Code ${AK_CODE} kopiert. Gib ihn bei Akono beim Abo ein.`, `Code ${AK_CODE} copied. Enter it at Akono when you subscribe.`);
+      try{ navigator.clipboard.writeText(AK_CODE).then(ok, ok); }catch(x){ ok(); } });
     $('lpSClose').addEventListener('click', closeSubjectKeep); $('lpSCancel').addEventListener('click', closeSubject);
     document.addEventListener('keydown', e => { if(e.key !== 'Escape') return; if(!$('lpSlotModal').hidden) closeSlot(); else if(!$('lpSubjModal').hidden) closeSubjectKeep(); else if(!$('lpPlanModal').hidden) closePlan(); else if(!$('lpFactModal').hidden) closeFact(); });
 
