@@ -2343,6 +2343,16 @@
   .lp-akto{ display:flex; align-items:center; gap:8px; padding-left:46px; font-size:.8rem; color:var(--text-2); } .lp-akto select{ min-height:34px; padding:4px 8px; font-size:.84rem; flex:1 1 auto; min-width:0; }
   .lp-akrow small{ padding-left:46px; font-size:.76rem; color:var(--text-2); line-height:1.45; } .lp-akrow small.ok{ color:var(--accent); font-weight:700; }
   .lp-aknote{ font-size:.78rem; }
+  .lp-ak.sm{ position:relative; } .lp-ak.sm .lp-ak-b b{ padding-right:22px; }
+  .lp-ak-x{ position:absolute; top:6px; right:6px; width:26px; height:26px; border:0; border-radius:8px; background:transparent; color:var(--text-2); font-size:1.05rem; line-height:1; cursor:pointer; display:grid; place-items:center; }
+  .lp-ak-x:hover{ background:var(--accent-soft); color:var(--text); }
+  .lp-ak.sm .lp-ak-code button{ display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:2px 10px; width:100%; border-radius:10px; text-align:left; padding:7px 10px; }
+  .lp-ak.sm .lp-ak-code span{ grid-column:1 / -1; grid-row:2; font-size:.74rem; } .lp-ak.sm .lp-ak-code em{ grid-column:2; grid-row:1; }
+  .lp-akalt{ align-self:flex-start; } .lp-akalt[hidden], .lp-ak[hidden]{ display:none; }
+  .lp-akopt{ display:flex; align-items:flex-start; gap:8px; font-size:.8rem; color:var(--text-2); line-height:1.4; cursor:pointer; }
+  .lp-akopt input{ width:16px; height:16px; margin:1px 0 0; accent-color:var(--accent); flex:none; }
+  .lp-akrow .lp-akopt{ padding-left:46px; }
+  .lp-aktip{ font-size:.8rem; border:1px dashed var(--accent); border-radius:10px; padding:8px 10px; color:var(--text); } .lp-aktip b{ color:var(--accent); }
   @media (max-width:560px){ .lp-ak:not(.sm){ grid-template-columns:minmax(0, 1fr); padding:14px; } .lp-ak:not(.sm) .lp-ak-ic{ display:none; } .lp-ak:not(.sm) .lp-ak-row .d2-btn{ flex:1 1 100%; } }
   .d2-guidedlg{ max-width:560px; max-height:94vh; max-height:94dvh; overflow:auto; gap:10px; padding:18px 20px; }
   .d2-guidedlg .d2-h{ font-size:1.2rem; margin:0; }
@@ -2944,7 +2954,9 @@
               <div class="lp-lab"><span data-de="Fächer" data-en="Subjects"></span><small id="lpSubHint"><span data-de="Antippen für Details" data-en="Tap for details"></span></small></div>
               <div id="lpSubjects" class="lp-subjects"></div>
               <button type="button" class="lp-addsubj" data-lp-add data-de="+ Fach mit Prüfungsdatum" data-en="+ Subject with exam date"></button>
-              <div class="lp-ak sm">
+              <button type="button" class="lp-textlink lp-akalt" data-lp-akimp hidden data-de="+ Lernplan-Datei importieren (.ics)" data-en="+ Import a study plan file (.ics)"></button>
+              <div class="lp-ak sm" id="lpAkSide">
+                <button type="button" class="lp-ak-x" id="lpAkHide" aria-label="Ausblenden" data-de-title="Ausblenden" data-en-title="Hide">×</button>
                 <div class="lp-ak-b">
                   <b data-de="Plan aus deinen Folien?" data-en="A plan from your slides?"></b>
                   <p data-de="Akono erstellt ihn gratis. Exportiere ihn als Halbtagesblöcke und importiere die Datei hier, bestehende Fächer werden erkannt." data-en="Akono makes it for free. Export it as half-day blocks and import the file here, existing subjects are recognised."></p>
@@ -3724,7 +3736,9 @@
       <div class="lp-dh"><h3 class="d2-h sm" id="lpAkT" data-de="Lernplan importieren" data-en="Import study plan"></h3><button type="button" class="ctrl-btn" id="lpAkClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div>
       <p class="lp-muted" data-de="Aus deiner Datei erkannt. Prüfe, zu welchem Fach die Einträge gehören. Halbtage, die schon mit einem anderen Fach belegt sind, bleiben unverändert." data-en="Found in your file. Check which subject the entries belong to. Half days that already hold another subject stay as they are."></p>
       <div class="lp-implist" id="lpAkList"></div>
+      <label class="lp-akopt" id="lpAkOverL"><input type="checkbox" id="lpAkOver"><span data-de="Halbtage überschreiben, auf denen schon ein anderes Fach steht (abgehakte bleiben)" data-en="Overwrite half days that already hold another subject (ticked-off ones stay)"></span></label>
       <p class="lp-muted lp-aknote" id="lpAkNote" hidden></p>
+      <p class="lp-aktip" id="lpAkTip" hidden></p>
       <div class="lp-foot"><span></span><span class="lp-foot-r"><button type="button" class="d2-btn ghost" id="lpAkCancel" data-de="Abbrechen" data-en="Cancel"></button><button type="button" class="d2-btn" id="lpAkGo" data-de="Importieren" data-en="Import"></button></span></div>
     </div>
   </div>
@@ -4067,6 +4081,9 @@
         { name:"ready", sub:"UNIHUB15", copyCode:"UNIHUB15", valueDe:"-15%", valueEn:"-15%", url:"https://checkout.ready.ch/discount/UNIHUB15", tag:"ready.ch",
           de:"Mit dem Code <strong>UNIHUB15</strong> gibt's 15% Rabatt auf Kurse bei ready, einem weiteren beliebten Anbieter zur Prüfungsvorbereitung. Code beim Klick automatisch in der Zwischenablage.",
           en:"Use the code <strong>UNIHUB15</strong> for 15% off courses at ready, another popular exam-prep provider. The code is copied to your clipboard automatically when you click." },
+        { name:"Akono", sub:"UNIHUB10", copyCode:"UNIHUB10", valueDe:"-10%", valueEn:"-10%", url:"https://www.akono.ai/de/lernplan-erstellen?utm_source=sgunihub&utm_medium=referral&utm_campaign=lernplan", tag:"akono.ai",
+          de:"Partner von sg/unihub: Mit dem Code <strong>UNIHUB10</strong> gibt's 10% Rabatt auf jedes Monats- oder Jahresabo des Akono-Tutors, solange es läuft. Der Lernplan-Generator ist gratis. Code beim Klick automatisch in der Zwischenablage.",
+          en:"sg/unihub partner: use the code <strong>UNIHUB10</strong> for 10% off any monthly or yearly Akono tutor plan, for as long as it runs. The study-plan generator is free. The code is copied to your clipboard automatically when you click." },
         { name:"Delta Lektorat", sub:"DL-UNIHUB10", copyCode:"DL-UNIHUB10", valueDe:"-10%", valueEn:"-10%", url:"https://www.deltalektorat.ch/starter-partner/", tag:"deltalektorat.ch",
           de:"Partner von sg/unihub: Mit dem Code <strong>DL-UNIHUB10</strong> gibt's 10% Rabatt auf Lektorat, Korrekturlesen und Coaching für Seminar-, Bachelor- und Masterarbeiten. Code beim Klick automatisch in der Zwischenablage.",
           en:"sg/unihub partner: use the code <strong>DL-UNIHUB10</strong> for 10% off editing, proofreading and coaching for seminar papers, Bachelor's and Master's theses. The code is copied to your clipboard automatically when you click." },
@@ -4164,9 +4181,9 @@
           promo:{ value:"-15%", code:"UNIHUB15" },
           de:"Kommerzieller Anbieter von Zusammenfassungen, Karteikarten und Musterlösungen zur Prüfungsvorbereitung – jeder Kurs lässt sich vor dem Kauf gratis anschauen.",
           en:"Commercial provider of summaries, flashcards and past-exam solutions for exam prep, some put together for specific HSG courses – every course can be previewed for free before you buy it." },
-        { name:"Akono Lernplan", icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z"/></svg>', url:"https://www.akono.ai/de/lernplan-erstellen", tag:"akono.ai",
-          de:"Kostenloser Lernplan-Generator: Folien oder Skript hochladen, Prüfungsdatum wählen, und du bekommst einen Plan Tag für Tag mit Seitenangaben und Lernaufgaben aus deinem eigenen Material. Ohne Konto und ohne Kreditkarte. Die Lektionen im Plan sind Teil des kostenpflichtigen Akono-Tutors.",
-          en:"Free study-plan generator: upload your slides or script, pick your exam date and get a day-by-day plan with page references and study tasks from your own material. No account, no credit card. The lessons inside the plan are part of the paid Akono tutor." },
+        { name:"Akono Lernplan", promo:{ value:"-10%", code:"UNIHUB10" }, icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z"/></svg>', url:"https://www.akono.ai/de/lernplan-erstellen", tag:"akono.ai",
+          de:"Kostenloser Lernplan-Generator: Folien oder Skript hochladen, Prüfungsdatum wählen, und du bekommst einen Plan Tag für Tag mit Seitenangaben und Lernaufgaben aus deinem eigenen Material. Ohne Konto und ohne Kreditkarte. Die Lektionen im Plan sind Teil des Akono-Tutors: Mit dem Code UNIHUB10 gibt's 10% Rabatt auf jedes Monats- oder Jahresabo, solange es läuft. Den fertigen Plan importierst du direkt in den sg/unihub-Lernplan.",
+          en:"Free study-plan generator: upload your slides or script, pick your exam date and get a day-by-day plan with page references and study tasks from your own material. No account, no credit card. The lessons inside the plan are part of the Akono tutor: the code UNIHUB10 gives you 10% off any monthly or yearly plan for as long as it runs. Import the finished plan straight into the sg/unihub study plan." },
         { name:"Brian Midterms", icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M72 104a16 16 0 1 1 16 16a16 16 0 0 1-16-16m96 16a16 16 0 1 0-16-16a16 16 0 0 0 16 16m68-40v112a36 36 0 0 1-36 36H56a36 36 0 0 1-36-36V80a36 36 0 0 1 36-36h60V16a12 12 0 0 1 24 0v28h60a36 36 0 0 1 36 36m-24 0a12 12 0 0 0-12-12H56a12 12 0 0 0-12 12v112a12 12 0 0 0 12 12h144a12 12 0 0 0 12-12Zm-12 82a30 30 0 0 1-30 30H86a30 30 0 0 1 0-60h84a30 30 0 0 1 30 30m-80-6v12h16v-12Zm-34 12h10v-12H86a6 6 0 0 0 0 12m90-6a6 6 0 0 0-6-6h-10v12h10a6 6 0 0 0 6-6"/></svg>', url:"https://brian-capstone.vercel.app/midterms", tag:"brian-capstone.vercel.app",
           de:"Kostenlose Probeprüfungen aus deinem eigenen Kursmaterial, korrigiert mit Begründung durch Gemini 4 Argon, inkl. Frage-Chat zum Material. Im Gegenzug wertet ein studentisches Capstone-Projekt aus, wie du lernst, und stellt dir gelegentlich sehr kurze Fragen.",
           en:"Free practice exams generated from your own course material, graded with reasoning by Gemini 4 Argon, plus a chat to ask questions about the material. In exchange, a student capstone project analyzes how you study and occasionally asks you very short questions." },
@@ -8689,7 +8706,7 @@ SOFTWARE.`;
 
     // ---------- study plan from a calendar file (Akono export, or any .ics with "Subject: task" titles) ----------
     const AK_URL = 'https://www.akono.ai/de/lernplan-erstellen';
-    const AK_CODE = '';   // set to 'UNIHUB10' once Akono confirms the code works; empty hides the code everywhere
+    const AK_CODE = 'UNIHUB10';   // set to 'UNIHUB10' once Akono confirms the code works; empty hides the code everywhere
     const T2 = (de, en) => L() === 'en' ? en : de;
     function akParse(txt){
       const lines = String(txt).replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '').split(/\r?\n/), out = []; let ev = null, cal = '';
@@ -8718,9 +8735,10 @@ SOFTWARE.`;
         const iso = isoOf(e.d), o = g[k] = g[k] || { n, k, slots:[], ex:'' };
         if(AK_EXAM.test(part) || (!m && e.all && /prüfung|exam|klausur/i.test(e.t) && !/probe|mock|practice/i.test(e.t))){ if(iso >= t && (!o.ex || iso < o.ex)) o.ex = iso; return; }
         if(iso < t){ past++; return; }
-        const hr = e.all ? 8 : e.d.getHours(), h = hr < 12 ? 'a' : hr < 18 ? 'p' : 'e';
+        const hr = e.d.getHours(), hs = e.all ? ['a', 'p'] : [hr < 12 ? 'a' : hr < 18 ? 'p' : 'e'];
         const tasks = String(e.desc || '').split('\n').map(x => x.trim()).filter(x => x && !/^https?:\/\//i.test(x) && !/^(geschätzte|geschaetzte|estimated)\b/i.test(x)).map(x => x.slice(0, 120));
-        o.slots.push({ iso, h, tasks:tasks.length ? tasks : (part ? [part.slice(0, 120)] : []) });
+        const tk = tasks.length ? tasks : (part ? [part.slice(0, 120)] : []);
+        hs.forEach(h => o.slots.push({ iso, h, tasks:tk }));
       });
       return { groups:Object.values(g).filter(o => o.slots.length || o.ex).sort((a, b) => (a.ex || '9') < (b.ex || '9') ? -1 : 1), past };
     }
@@ -8747,21 +8765,24 @@ SOFTWARE.`;
       let nc = 0;
       L2.innerHTML = lpAk.groups.map((o, i) => {
         const tgt = o.to ? subj(o.to) : null, col = tgt ? scol(tgt) : SC[(study.subjects.length + (o.on ? nc++ : nc)) % SC.length];
-        const days = o.slots.map(x => x.iso).sort(), nt = o.slots.reduce((a, x) => a + x.tasks.length, 0);
+        const days = o.slots.map(x => x.iso).sort(), nt = new Set(o.slots.flatMap(x => x.tasks.map(t => x.iso + '|' + t))).size;
         const info = [tgt && cmpKey(tgt.n) !== o.k ? T2(`«${o.n}» in der Datei`, `"${o.n}" in the file`) : '', o.slots.length ? T2(`${o.slots.length} ${o.slots.length === 1 ? 'Halbtag' : 'Halbtage'} ab ${fmtDay(days[0])}`, `${o.slots.length} half day${o.slots.length === 1 ? '' : 's'} from ${fmtDay(days[0])}`) : '', nt ? T2(`${nt} ToDos`, `${nt} to-dos`) : '', o.ex ? T2(`Prüfung ${fmtDay(o.ex)}`, `exam ${fmtDay(o.ex)}`) : ''].filter(Boolean).join(' · ');
         const why = o.why === 'name' ? T2('Erkannt: gleicher Name wie dein Fach', 'Matched: same name as your subject') : o.why === 'exam' ? T2('Erkannt: gleiches Prüfungsdatum und ähnlicher Name', 'Matched: same exam date and a similar name') : '';
         const opts = `<option value="">${esc(T2('Neues Fach anlegen', 'Create a new subject'))}</option>` + study.subjects.map(s => `<option value="${esc(s.id)}"${s.id === o.to ? ' selected' : ''}>${esc(s.n)}</option>`).join('');
         return `<div class="lp-akrow${o.on ? '' : ' off'}"><label class="lp-akhead"><input type="checkbox" data-ak-on="${i}"${o.on ? ' checked' : ''}><span class="lp-dot" style="--sc:${col}"></span>`
           + `<input class="d2-input" data-ak-n="${i}" value="${esc(tgt ? tgt.n : o.n)}" maxlength="40" autocomplete="off" spellcheck="false"${tgt ? ' disabled' : ''}></label>`
           + `<div class="lp-akto"><span>${esc(T2('Fach', 'Subject'))}</span><select class="d2-input" data-ak-to="${i}">${opts}</select></div>`
-          + `<small>${esc(info)}</small>${why && o.to ? `<small class="ok">${esc(why)}</small>` : ''}</div>`;
+          + `<small>${esc(info)}</small>${why && o.to ? `<small class="ok">${esc(why)}</small>` : ''}`
+          + (tgt && o.on ? `<label class="lp-akopt"><input type="checkbox" data-ak-rep="${i}"${o.rep ? ' checked' : ''}><span>${esc(T2(`Bisherige Halbtage von «${tgt.n}» ab heute ersetzen (abgehakte bleiben)`, `Replace the earlier half days of "${tgt.n}" from today (ticked-off ones stay)`))}</span></label>` : '') + `</div>`;
       }).join('');
       go.disabled = !lpAk.groups.some(o => o.on && (o.to || o.n.trim()));
     }
     function openAk(txt){
       if(!/BEGIN:VCALENDAR/.test(txt)){ toast('Das ist keine Kalenderdatei (.ics).', "That isn't a calendar file (.ics)."); return; }
       const r = akBuild(txt);
-      lpAk = { groups:r.groups.map(o => Object.assign({ on:true }, o, akMatch(o))), past:r.past };
+      lpAk = { groups:r.groups.map(o => Object.assign({ on:true, rep:false }, o, akMatch(o))), past:r.past };
+      $('lpAkOver').checked = false;
+      $('lpAkTip').hidden = !AK_CODE; $('lpAkTip').innerHTML = AK_CODE ? esc(T2('Lernen mit dem Akono-Tutor? Mit dem Code ', 'Studying with the Akono tutor? The code ')) + `<b>${esc(AK_CODE)}</b>` + esc(T2(' gibt es 10 % auf jedes Monats- oder Jahresabo.', ' gives you 10% off any monthly or yearly plan.')) : '';
       trackEvent(lpAk.groups.length ? 'akono-import-shown' : 'akono-import-none');
       const m = $('lpAkModal'); if(m.parentElement.closest('[hidden]')) document.body.appendChild(m);
       renderAk(); m.hidden = false; document.body.style.overflow = 'hidden'; applyLang(lang);
@@ -8776,23 +8797,26 @@ SOFTWARE.`;
     $('lpAkList').addEventListener('change', e => {
       if(!lpAk) return; const c = e.target.closest('[data-ak-on]'), s = e.target.closest('[data-ak-to]');
       if(c) lpAk.groups[+c.dataset.akOn].on = c.checked;
-      if(s){ const o = lpAk.groups[+s.dataset.akTo]; o.to = s.value; o.why = ''; }
+      if(s){ const o = lpAk.groups[+s.dataset.akTo]; o.to = s.value; o.why = ''; o.rep = false; }
+      const r = e.target.closest('[data-ak-rep]'); if(r) lpAk.groups[+r.dataset.akRep].rep = r.checked;
       renderAk();
     });
     $('lpAkList').addEventListener('input', e => { const c = e.target.closest('[data-ak-n]'); if(c && lpAk){ lpAk.groups[+c.dataset.akN].n = c.value; $('lpAkGo').disabled = !lpAk.groups.some(o => o.on && (o.to || o.n.trim())); } });
     $('lpAkGo').addEventListener('click', () => {
       if(!lpAk) return;
-      const snap = JSON.stringify(study); let nS = 0, nH = 0, nT = 0, skip = 0, k = 0;
+      const snap = JSON.stringify(study), over = $('lpAkOver').checked, t0 = todayISO(); let nS = 0, nH = 0, nT = 0, skip = 0, k = 0;
       lpAk.groups.filter(o => o.on).forEach(o => {
         let s = o.to ? subj(o.to) : null;
         if(!s){ const n = o.n.trim().slice(0, 40); if(!n) return;
           s = { id:'s' + Date.now().toString(36) + (k++), n, c:study.subjects.length % SC.length, k:'ex', ex:o.ex || '', ab:'', tm:'', te:'', du:'', rm:'', seat:'', chk:['Legi','Taschenrechner'], links:[], w:1, todos:[], notes:'' };
           study.subjects.push(s); nS++; }
         else if(o.ex && !s.ex) s.ex = o.ex;
+        if(o.rep && o.to) Object.keys(study.plan).forEach(iso => { if(iso < t0) return; const d = study.plan[iso];
+          HALVES.forEach(h => { if(d[h + 'd'] || !(d[h] || []).includes(s.id)) return; d[h] = d[h].filter(y => y !== s.id); if(d[h + 'x']) d[h + 'x'] = d[h + 'x'].filter(y => y !== s.id); delete d[h + 's']; }); });
         s.links = s.links || []; if(!s.links.some(l => /akono\.ai/i.test(l.u)) && s.links.length < 12) s.links.push({ t:'Akono', u:AK_URL });
         o.slots.forEach(x => {
           const d = study.plan[x.iso] = study.plan[x.iso] || {}, ids = d[x.h] || [];
-          if(!ids.includes(s.id)){ if(ids.length){ skip++; return; } d[x.h] = [s.id]; nH++; }
+          if(!ids.includes(s.id)){ if(ids.length && (!over || d[x.h + 'd'])){ skip++; return; } d[x.h] = [s.id]; delete d[x.h + 'x']; delete d[x.h + 's']; nH++; }
           if(!x.tasks.length) return;
           study.dtd = study.dtd || {}; const l = (study.dtd[x.iso] || []).slice();
           x.tasks.forEach(t => { if(l.length < 30 && !l.some(y => y.t === t)){ l.push({ id:'d' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t, d:false }); nT++; } });
@@ -8803,13 +8827,18 @@ SOFTWARE.`;
       gFlag('lp'); saveStudy(); trackEvent('akono-import'); closeAk(); renderStudy();
       const de = `${nH} ${nH === 1 ? 'Halbtag' : 'Halbtage'}${nS ? `, ${nS} ${nS === 1 ? 'neues Fach' : 'neue Fächer'}` : ''} und ${nT} ToDos übernommen.${skip ? ` ${skip} schon ${skip === 1 ? 'belegter Halbtag blieb' : 'belegte Halbtage blieben'} unverändert.` : ''}`;
       const en = `${nH} half day${nH === 1 ? '' : 's'}${nS ? `, ${nS} new subject${nS === 1 ? '' : 's'}` : ''} and ${nT} to-dos imported.${skip ? ` ${skip} half day${skip === 1 ? '' : 's'} already planned stayed as ${skip === 1 ? 'it was' : 'they were'}.` : ''}`;
-      toast(de, en, { de:'Rückgängig', en:'Undo', fn:() => { const o = JSON.parse(snap); Object.keys(study).forEach(x => { delete study[x]; }); Object.assign(study, o); saveStudy(); trackEvent('akono-import-undo'); renderStudy(); } });
+      const tipDe = AK_CODE ? ` Tipp: Mit ${AK_CODE} gibt es 10 % auf das Akono-Abo mit Tutor.` : '', tipEn = AK_CODE ? ` Tip: ${AK_CODE} gives you 10% off the Akono tutor plan.` : '';
+      toast(de + tipDe, en + tipEn, { de:'Rückgängig', en:'Undo', fn:() => { const o = JSON.parse(snap); Object.keys(study).forEach(x => { delete study[x]; }); Object.assign(study, o); saveStudy(); trackEvent('akono-import-undo'); renderStudy(); } });
     });
     $('lpAkClose').addEventListener('click', closeAk); $('lpAkCancel').addEventListener('click', closeAk);
     $('lpAkModal').addEventListener('click', e => { if(e.target === $('lpAkModal')) closeAk(); });
     document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('lpAkModal').hidden) closeAk(); });
+    const AK_HIDE = 'sgunihub-akono-hide';
+    const akSide = () => { const h = !!store.get(AK_HIDE, false), b = $('lpAkSide'), a = document.querySelector('.lp-akalt'); if(b) b.hidden = h; if(a) a.hidden = !h; };
+    $('lpAkHide').addEventListener('click', () => { store.set(AK_HIDE, true); trackEvent('akono-box-hide'); akSide(); try{ fitAside(); }catch(x){} });
+    akSide();
     // the discount code shows only once AK_CODE is set
-    document.querySelectorAll('[data-ak-code]').forEach(el => { el.innerHTML = AK_CODE ? `<button type="button" data-ak-copy><b>${esc(AK_CODE)}</b><span data-de="10 % auf jedes Akono-Abo" data-en="10% off any Akono plan"></span><em data-de="Kopieren" data-en="Copy"></em></button>` : ''; });
+    document.querySelectorAll('[data-ak-code]').forEach(el => { el.innerHTML = AK_CODE ? `<button type="button" data-ak-copy><b>${esc(AK_CODE)}</b><span data-de="10 % auf das Akono-Abo mit Tutor" data-en="10% off the Akono tutor plan"></span><em data-de="Kopieren" data-en="Copy"></em></button>` : ''; });
     document.addEventListener('click', e => { if(!e.target.closest('[data-ak-copy]')) return; trackEvent('akono-code-copy');
       const ok = () => toast(`Code ${AK_CODE} kopiert. Gib ihn bei Akono beim Abo ein.`, `Code ${AK_CODE} copied. Enter it at Akono when you subscribe.`);
       try{ navigator.clipboard.writeText(AK_CODE).then(ok, ok); }catch(x){ ok(); } });
