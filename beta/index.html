@@ -1890,6 +1890,7 @@
   .lp-sharebtn{ gap:7px; min-height:36px; font-size:.84rem; } .lp-sharebtn svg{ width:16px; height:16px; }
   .lp-rev{ display:flex; flex-direction:column; gap:16px; }
   .lp-rv-top{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
+  .lp-rv-hist{ margin-top:16px; display:flex; flex-direction:column; gap:8px; } .lp-rv-hl{ display:flex; flex-direction:column; gap:8px; max-height:236px; overflow-y:auto; padding-right:4px; } .lp-rv-hl .lp-rv-r{ font-size:.8rem; } .lp-rv-hl .lp-rv-r b{ font-size:.8rem; }
   .lp-rv-grid{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.2fr); gap:28px; }
   .lp-rv-hx{ display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start; } .lp-rv-hm{ display:flex; flex-direction:column; gap:10px; flex:0 1 auto; min-width:0; max-width:100%; }
   .lp-rv-day{ flex:1 1 220px; min-width:0; display:flex; flex-direction:column; gap:10px; border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
@@ -2975,7 +2976,7 @@
           </div>
           <section class="d2-card lp-review" id="lpReview" hidden>
             <div class="lp-calhead"><h3 class="d2-h" data-de="Rückblick" data-en="Review"></h3>
-              <div class="lp-calr"><div class="d2-seg" id="lpRevWk"><button type="button" data-wk="0" data-de="Diese Woche" data-en="This week"></button><button type="button" data-wk="1" data-de="Letzte Woche" data-en="Last week"></button></div>
+              <div class="lp-calr"><div class="d2-seg" id="lpRevWk"><button type="button" data-wk="0" data-de="Diese Woche" data-en="This week"></button><button type="button" data-wk="1" data-de="Letzte Woche" data-en="Last week"></button><button type="button" data-wk="-1" data-de="Gesamt" data-en="All time"></button></div>
               <button type="button" class="d2-btn ghost lp-sharebtn" id="lpRevShare" data-goatcounter-click="study-review-share"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"/></svg><span data-de="Als Story teilen" data-en="Share as story"></span></button></div></div>
             <div class="lp-rev" id="lpRevBody"></div>
           </section>
@@ -8242,14 +8243,18 @@ SOFTWARE.`;
     const fmtHrs = m => { const h = Math.round(m / 6) / 10; return (L() === 'en' ? String(h) : String(h).replace('.', ',')) + ' h'; };
     const fmtLoad = (m, ht) => { if(m > 0) return fmtHrs(m); const n = Math.round(ht * 10) / 10, v = L() === 'en' ? String(n) : String(n).replace('.', ','); return L() === 'en' ? `${v} half day${n === 1 ? '' : 's'}` : `${v} ${n === 1 ? 'Halbtag' : 'Halbtage'}`; };
     const loadW = (m, ht) => m > 0 ? m : ht * 60;   // bar length only
+    // first day with anything planned or measured (for the all-time view)
+    function firstStudyDay(){ const t = todayISO(); const k = Object.keys(study.plan).concat(Object.keys(study.log || {})).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x) && x <= t).sort(); return k[0] || t; }
     function weekStats(off){
-      const mon = addDays(mondayOf(todayISO()), -7 * off), days = [...Array(7)].map((_, i) => addDays(mon, i));
+      let mon, days;
+      if(off < 0){ const t = todayISO(); mon = firstStudyDay(); days = []; for(let d = mon; d <= t && days.length < 1500; d = addDays(d, 1)) days.push(d); }   // all time, up to today
+      else { mon = addDays(mondayOf(todayISO()), -7 * off); days = [...Array(7)].map((_, i) => addDays(mon, i)); }
       const per = {}; let done = 0, plan = 0, min = 0, px = 0;
       days.forEach(iso => { HALVES.forEach(h => { const ids = slot(iso, h); if(!ids.length) return; plan++; if(slotDone(iso, h)){ done++; ids.forEach(id => { per[id] = (per[id] || 0) + 1 / ids.length; }); } });
         const lg = (study.log || {})[iso] || {}; Object.values(lg).forEach(m => { min += m; }); });
       study.subjects.forEach(s => (s.px || []).forEach(x => { if(days.includes(x.d)) px++; }));
       const perMin = {}; study.subjects.forEach(s => { const m = days.reduce((a, iso) => a + subjMinOn(iso, s.id), 0); if(m || per[s.id]) perMin[s.id] = loadW(m, per[s.id] || 0); if(m) per['m' + s.id] = m; });
-      return { mon, sun:days[6], per, perMin, done, plan, min, px };
+      return { mon, sun:days[days.length - 1], per, perMin, done, plan, min, px, days };
     }
     // heatmap level from study time: timer minutes, or 90 min per ticked half day if that is more (for days without timer)
     function dayStudy(iso){ const t = Object.values(((study.log || {})[iso]) || {}).reduce((a, b) => a + b, 0), h = HALVES.filter(x => slotDone(iso, x)).length; return { t, h, m:Math.max(t, h * 90) }; }
@@ -8269,12 +8274,16 @@ SOFTWARE.`;
       $('lpRevWk').querySelectorAll('[data-wk]').forEach(b => b.classList.toggle('on', +b.dataset.wk === revWk));
       const w = weekStats(revWk), mx = Math.max(1, ...Object.values(w.perMin));
       const rows = study.subjects.filter(s => w.perMin[s.id]).sort((a, b) => w.perMin[b.id] - w.perMin[a.id]).map(s => `<div class="lp-rv-r" style="--sc:${scol(s)}"><span>${esc(s.n)}</span><span class="lp-bar"><i style="width:${Math.round(w.perMin[s.id] / mx * 100)}%"></i></span><b>${fmtLoad(w.per['m' + s.id] || 0, w.per[s.id] || 0)}</b></div>`).join('');
-      const hm = heat();
+      const hm = heat(), all = revWk < 0;
+      let hist = '';
+      if(all){ const t = todayISO(), wks = []; for(let m = mondayOf(w.mon); m <= t; m = addDays(m, 7)){ let tm = 0, hd = 0, ld = 0; for(let i = 0; i < 7; i++){ const iso = addDays(m, i); if(iso > t) break; const d = dayStudy(iso); tm += d.t; hd += d.h; ld += d.m; } wks.push({ m, tm, hd, ld }); }
+        const wm = Math.max(1, ...wks.map(x => x.ld)), fd = (iso, o) => esc(fmtDay(iso, o || { day:'numeric', month:'short' }));
+        hist = `<div class="lp-rv-hist"><span class="lp-lab"><span ${tx('Pro Woche', 'Per week')}></span><small ${tx(`${wks.length} ${wks.length === 1 ? 'Woche' : 'Wochen'}`, `${wks.length} week${wks.length === 1 ? '' : 's'}`)}></small></span><div class="lp-rv-hl">${wks.reverse().map(x => `<div class="lp-rv-r" style="--sc:var(--accent)"><span>${fd(x.m)}</span><span class="lp-bar"><i style="width:${Math.round(x.ld / wm * 100)}%"></i></span><b>${x.tm || x.hd ? fmtLoad(x.tm, x.hd) : '<span class="lp-muted">0</span>'}</b></div>`).join('')}</div></div>`; }
       $('lpRevBody').innerHTML = `<div class="lp-rv-top">
           <div class="lp-fact"><small ${tx('Halbtage erledigt', 'Half days done')}></small><b>${w.done} <span class="lp-of" ${tx(`von ${w.plan}`, `of ${w.plan}`)}></span></b></div>
           <div class="lp-fact"><small ${tx('Lernzeit mit Timer', 'Time with timer')}></small><b>${fmtMin(w.min)}</b></div>
           <div class="lp-fact"><small ${tx('Altklausuren', 'Past exams')}></small><b>${w.px}</b></div></div>
-        <div class="lp-rv-grid"><div class="lp-rv-subs"><span class="lp-lab"><span>${esc(fmtDay(w.mon, { day:'numeric', month:'short' }))}${L() === 'en' ? ' to ' : ' bis '}${esc(fmtDay(w.sun, { day:'numeric', month:'short' }))}</span><small ${tx('Stunden mit Timer, sonst Halbtage', 'Hours with timer, else half days')}></small></span>${rows || `<p class="lp-muted" ${tx('In dieser Woche noch nichts abgehakt.', 'Nothing ticked off this week yet.')}></p>`}</div>
+        <div class="lp-rv-grid"><div class="lp-rv-subs"><span class="lp-lab"><span>${all ? (L() === 'en' ? 'Since ' : 'Seit ') + esc(fmtDay(w.mon, { day:'numeric', month:'short', year:'numeric' })) : esc(fmtDay(w.mon, { day:'numeric', month:'short' })) + (L() === 'en' ? ' to ' : ' bis ') + esc(fmtDay(w.sun, { day:'numeric', month:'short' }))}</span><small ${tx('Stunden mit Timer, sonst Halbtage', 'Hours with timer, else half days')}></small></span>${rows || `<p class="lp-muted" ${all ? tx('Noch nichts abgehakt.', 'Nothing ticked off yet.') : tx('In dieser Woche noch nichts abgehakt.', 'Nothing ticked off this week yet.')}></p>`}${hist}</div>
           <div class="lp-rv-heat"><div class="lp-rv-hx"><div class="lp-rv-hm"><span class="lp-lab"><span ${tx('Lernphase', 'Study phase')}></span></span>
             <div class="lp-heat">${hm.map(wk => `<div class="lp-heat-w">${wk.map(c => `<i class="h${Math.min(3, c.n)}${c.ex ? ' ex' : ''}${c.fut ? ' fut' : ''}${c.iso === todayISO() ? ' now' : ''}${c.iso === rvDay ? ' sel' : ''}"${c.iso <= todayISO() ? ` data-rvd="${c.iso}"` : ''} title="${esc(fmtDay(c.iso))}: ${esc([c.t ? fmtMin(c.t) + (L() === 'en' ? ' with timer' : ' mit Timer') : '', c.h ? c.h + (L() === 'en' ? ' half day' + (c.h > 1 ? 's' : '') + ' done' : (c.h > 1 ? ' Halbtage' : ' Halbtag') + ' erledigt') : ''].filter(Boolean).join(', ') || '–')}"></i>`).join('')}</div>`).join('')}</div>
             <div class="lp-heat-l" ${tx('Farbe nach Lernzeit: unter 2 h, 2 bis 5 h, ab 5 h', 'Colour by study time: under 2 h, 2 to 5 h, 5 h and more').replace(/data-(de|en)=/g, 'data-$1-title=')}><span ${tx('weniger', 'less')}></span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><span ${tx('mehr', 'more')}></span><i class="ex"></i><span ${tx('Prüfung', 'Exam')}></span></div></div><div class="lp-rv-day" id="lpRvDay"></div></div></div></div>`;
@@ -8312,7 +8321,7 @@ SOFTWARE.`;
       const S = 2, C = document.createElement('canvas'); C.width = 1080 * S; C.height = 1920 * S; const c = C.getContext('2d'); c.scale(S, S);
       c.fillStyle = '#0F1A2B'; c.fillRect(0, 0, 1080, 1920);
       c.fillStyle = '#FFFFFF'; c.font = '700 54px Fraunces, Georgia, serif'; c.fillText('sg/unihub', 90, 160);
-      c.fillStyle = '#9FB2CC'; c.font = '500 30px "IBM Plex Mono", monospace'; c.fillText((en ? 'MY STUDY WEEK · ' : 'MEINE LERNWOCHE · ') + fmtDay(w.mon, { day:'numeric', month:'short' }).toUpperCase() + (en ? ' TO ' : ' BIS ') + fmtDay(w.sun, { day:'numeric', month:'short' }).toUpperCase(), 90, 260);
+      c.fillStyle = '#9FB2CC'; c.font = '500 30px "IBM Plex Mono", monospace'; c.fillText(revWk < 0 ? (en ? 'MY STUDY HISTORY · SINCE ' : 'MEIN LERNVERLAUF · SEIT ') + fmtDay(w.mon, { day:'numeric', month:'short' }).toUpperCase() : (en ? 'MY STUDY WEEK · ' : 'MEINE LERNWOCHE · ') + fmtDay(w.mon, { day:'numeric', month:'short' }).toUpperCase() + (en ? ' TO ' : ' BIS ') + fmtDay(w.sun, { day:'numeric', month:'short' }).toUpperCase(), 90, 260);
       c.fillStyle = '#FFFFFF'; c.font = '700 230px Fraunces, Georgia, serif'; c.fillText(String(w.done), 82, 500);
       const nw = c.measureText(String(w.done)).width; c.font = '600 52px Fraunces, Georgia, serif'; c.fillStyle = '#C9D6E6';
       c.fillText(en ? (w.done === 1 ? 'half day' : 'half days') : (w.done === 1 ? 'Halbtag' : 'Halbtage'), 110 + nw, 430); c.fillText(en ? 'studied' : 'gelernt', 110 + nw, 495);
