@@ -102,5 +102,16 @@
         "se": "Teaching ends on 19 Dec. This is when exam hints drop."
       }
     ]
-  }
+  },
+  "pin": [
+    {
+      "kind": "frist",
+      "t": "Master-Bewerbung bis 31. März",
+      "te": "Master application by 31 March",
+      "s": "MGM, MBI, MiMM, MACFin und MEcon bis 31.3., die übrigen HSG-Master bis 30.4.",
+      "se": "MGM, MBI, MiMM, MACFin and MEcon by 31 Mar, the other HSG Masters by 30 Apr.",
+      "u": "https://www.unisg.ch/de/studium/zulassung/zulassung-master/",
+      "until": "2027-03-31"
+    }
+  ]
 }

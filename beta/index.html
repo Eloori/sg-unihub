@@ -7350,15 +7350,17 @@ SOFTWARE.`;
     function renderWeekly(){
       const el = $('d2Weekly'), now = new Date();
       const ok = WEEK && Array.isArray(WEEK.items) && WEEK.items.length && new Date(WEEK.from + 'T00:00') <= now && now <= new Date(WEEK.to + 'T23:59');
+      // pinned items (woche.json "pin") run across weeks until their `until` date
+      const pin = WEEK && Array.isArray(WEEK.pin) ? WEEK.pin.filter(it => (!it.until || now <= new Date(it.until + 'T23:59')) && (!it.from || now >= new Date(it.from + 'T00:00'))) : [];
       const open = layout.hidden['card-todos'] || layout.hidden.three ? [] : todos.filter(t => !t.done);
       let gi = null; try{ gi = guideOpen() ? guideItem() : null; }catch(e){}
-      el.dataset.empty = ok || open.length || gi ? '' : '1';
+      el.dataset.empty = ok || pin.length || open.length || gi ? '' : '1';
       applyLayout();
-      if(!ok && !open.length && !gi) return;
+      if(!ok && !pin.length && !open.length && !gi) return;
       $('d2WeeklyKw').textContent = (L() === 'en' ? 'Week ' : 'KW ') + (ok ? WEEK.kw : isoWeek(now));
       const icon = { frist:IC.clock, news:IC.news, tipp:IC.bulb, umfrage:IC.pen, guide:IC.sparkle };
       // the setup guide comes first, the survey last
-      const wk = ok ? WEEK.items.filter(it => (!it.until || now <= new Date(it.until + 'T23:59')) && (!it.from || now >= new Date(it.from + 'T00:00'))) : [];
+      const wk = pin.concat(ok ? WEEK.items : []).filter(it => (!it.until || now <= new Date(it.until + 'T23:59')) && (!it.from || now >= new Date(it.from + 'T00:00')));
       const pollSeen = it => { try{ return !!localStorage.getItem('sgunihub-poll-' + slug(it.u || it.t)); }catch(e){ return false; } };   // a survey you opened once doesn't come back
       const all = (gi ? [gi] : []).concat(wk.filter(it => it.kind !== 'umfrage'), wk.filter(it => it.kind === 'umfrage' && !pollSeen(it)));
       // up to 4 boxes in total (your to-do takes one); if there is more news, it rotates every few seconds
@@ -7429,7 +7431,7 @@ SOFTWARE.`;
       if(e.target.closest('[data-guide-link]')) closeGuide();
     });
     document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('d2GuideModal').hidden) closeGuide(); });
-    fetch('woche.json', { cache:'no-cache' }).then(r => r.ok ? r.json() : null).then(d => { if(d){ if(d.next && new Date(d.next.from + 'T00:00') <= new Date()) d = d.next; WEEK = d; renderWeekly(); applyLang(lang); } }).catch(() => {});
+    fetch('woche.json', { cache:'no-cache' }).then(r => r.ok ? r.json() : null).then(d => { if(d){ const pin = d.pin; if(d.next && new Date(d.next.from + 'T00:00') <= new Date()) d = d.next; if(!d.pin) d.pin = pin; WEEK = d; renderWeekly(); applyLang(lang); } }).catch(() => {});
 
     // ---------- Layout: order, visibility, accent, density ----------
     const ACCENTS = {
