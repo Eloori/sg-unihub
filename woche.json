@@ -1,9 +1,33 @@
 {
-  "kw": 50,
-  "from": "2026-12-07",
-  "to": "2026-12-13",
+  "kw": 52,
+  "from": "2026-12-21",
+  "to": "2026-12-27",
   "url": "",
   "items": [
+    {
+      "kind": "frist",
+      "t": "Bibliothek: letzter Tag Mi 23.12.",
+      "te": "Library: last day Wed 23 Dec",
+      "s": "Bis 22 Uhr offen, dann zu bis und mit 3. Januar. Bücher jetzt ausleihen.",
+      "se": "Open until 10 pm, then closed up to and including 3 January. Borrow books now.",
+      "u": "https://www.unisg.ch/de/universitaet/bibliothek/ueberuns/oeffnungszeiten",
+      "until": "2026-12-23"
+    },
+    {
+      "kind": "tipp",
+      "t": "Noch 4 Wochen bis zu den Prüfungen",
+      "te": "4 weeks until exams",
+      "s": "Ab 18.1. wird geprüft. Plane die Feiertage im Lernplan und blocke Weihnachten ehrlich.",
+      "se": "Exams start 18 Jan. Plan the holidays in your study plan and block Christmas honestly.",
+      "u": "#lernplan"
+    },
+    {
+      "kind": "frist",
+      "t": "Semesterrechnung bis Fr 15.1.",
+      "te": "Semester invoice due Fri 15 Jan",
+      "s": "Ohne Zahlung kein Bidding im Frühling.",
+      "se": "No payment, no bidding in spring."
+    },
     {
       "kind": "news",
       "t": "Sankt Ready: Übungspartner für Interviews",
@@ -11,65 +35,37 @@
       "s": "Finde HSG-Studis, die sich auf dieselben Firmen vorbereiten, und übt Case-, Technical- und Fit-Interviews zusammen. Gratis.",
       "se": "Find HSG students preparing for the same firms and practise case, technical and fit interviews together. Free.",
       "u": "https://sanktready.ch"
-    },
-    {
-      "kind": "frist",
-      "t": "Austausch: Bewerbung bis Do 10.12.",
-      "te": "Exchange: apply by Thu 10 Dec",
-      "s": "Herbst 27 oder Frühling 28, bis 16 Uhr. Am selben Tag kommt dein Prüfungsplan in Compass.",
-      "se": "Autumn 27 or spring 28, by 4 pm. Same day your exam schedule appears in Compass.",
-      "u": "https://www.unisg.ch/de/studium/austauschprogramm/outgoing-hsg-studierende/",
-      "until": "2026-12-10"
-    },
-    {
-      "kind": "news",
-      "t": "HSG auf Platz 7 in Europa",
-      "te": "HSG ranks 7th in Europe",
-      "s": "FT-Ranking der Business Schools 2026, ein Platz besser als im Vorjahr.",
-      "se": "FT European Business School Ranking 2026, up one place.",
-      "u": "https://www.unisg.ch/en/university/about-us/quality-development/ranking-results/",
-      "until": "2026-12-13"
-    },
-    {
-      "kind": "umfrage",
-      "t": "Wie findest du sg/unihub?",
-      "te": "How do you like sg/unihub?",
-      "s": "3 Minuten, anonym. Hilft mir sehr weiter.",
-      "se": "3 minutes, anonymous. Helps me a lot.",
-      "u": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WS4mp1YbWk-kEm8HGB9I7ryt-GP3o5FIp9hcG2ODYN9URVRJTFkyWEJNNVNSQks3UFFIQTBQSjdUSy4u",
-      "until": "2026-12-20"
-    },
-    {
-      "kind": "news",
-      "t": "87 Mio. vom Kanton für die HSG",
-      "te": "CHF 87m from the canton for HSG",
-      "s": "Von rund 323 Mio. Budget 2027. Der Kantonsrat sagte 105 zu 7 Ja.",
-      "se": "Out of a budget of about CHF 323m for 2027. Parliament said yes 105 to 7.",
-      "until": "2026-12-10"
-    },
-    {
-      "kind": "frist",
-      "t": "Semesterrechnung FS 2027",
-      "te": "Spring 2027 semester invoice",
-      "s": "Kommt am Fr 11.12., zahlbar bis 15. Januar.",
-      "se": "Arrives Fri 11 Dec, due by 15 January.",
-      "from": "2026-12-11"
-    },
-    {
-      "kind": "tipp",
-      "t": "Letzte Vorlesungswoche",
-      "te": "Last week of lectures",
-      "s": "Der Lehrbetrieb endet am 19.12. Jetzt fallen die Prüfungstipps.",
-      "se": "Teaching ends on 19 Dec. This is when exam hints drop.",
-      "from": "2026-12-11"
     }
   ],
   "next": {
-    "kw": 51,
-    "from": "2026-12-14",
-    "to": "2026-12-20",
+    "kw": 53,
+    "from": "2026-12-28",
+    "to": "2027-01-03",
     "url": "",
     "items": [
+      {
+        "kind": "tipp",
+        "t": "Bibliothek wieder ab Mo 4.1.",
+        "te": "Library reopens Mon 4 Jan",
+        "s": "Bis dahin geschlossen. Richte dir zu Hause einen festen Lernplatz ein.",
+        "se": "Closed until then. Set up a fixed study spot at home.",
+        "u": "https://www.unisg.ch/de/universitaet/bibliothek/ueberuns/oeffnungszeiten"
+      },
+      {
+        "kind": "tipp",
+        "t": "Probeprüfung vor Neujahr",
+        "te": "Mock exam before New Year",
+        "s": "Eine Altklausur unter echten Bedingungen schreiben, dann weisst du, wo du stehst.",
+        "se": "Write one past exam under real conditions, then you know where you stand.",
+        "u": "#lernen"
+      },
+      {
+        "kind": "frist",
+        "t": "Semesterrechnung bis Fr 15.1.",
+        "te": "Semester invoice due Fri 15 Jan",
+        "s": "Ohne Zahlung kein Bidding im Frühling.",
+        "se": "No payment, no bidding in spring."
+      },
       {
         "kind": "news",
         "t": "Sankt Ready: Übungspartner für Interviews",
@@ -77,29 +73,6 @@
         "s": "Finde HSG-Studis, die sich auf dieselben Firmen vorbereiten, und übt Case-, Technical- und Fit-Interviews zusammen. Gratis.",
         "se": "Find HSG students preparing for the same firms and practise case, technical and fit interviews together. Free.",
         "u": "https://sanktready.ch"
-      },
-      {
-        "kind": "umfrage",
-        "t": "Wie findest du sg/unihub?",
-        "te": "How do you like sg/unihub?",
-        "s": "3 Minuten, anonym. Hilft mir sehr weiter.",
-        "se": "3 minutes, anonymous. Helps me a lot.",
-        "u": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WS4mp1YbWk-kEm8HGB9I7ryt-GP3o5FIp9hcG2ODYN9URVRJTFkyWEJNNVNSQks3UFFIQTBQSjdUSy4u",
-        "until": "2026-12-20"
-      },
-      {
-        "kind": "frist",
-        "t": "Semesterrechnung FS 2027",
-        "te": "Spring 2027 semester invoice",
-        "s": "Kommt am Fr 11.12., zahlbar bis 15. Januar.",
-        "se": "Arrives Fri 11 Dec, due by 15 January."
-      },
-      {
-        "kind": "tipp",
-        "t": "Letzte Vorlesungswoche",
-        "te": "Last week of lectures",
-        "s": "Der Lehrbetrieb endet am 19.12. Jetzt fallen die Prüfungstipps.",
-        "se": "Teaching ends on 19 Dec. This is when exam hints drop."
       }
     ]
   },
