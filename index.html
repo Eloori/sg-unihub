@@ -1685,13 +1685,13 @@
   .lp-cal{ display:flex; flex-direction:column; gap:6px; overflow-x:auto; }
   .lp-wk{ display:grid; grid-template-columns:24px repeat(7, minmax(78px, 1fr)); gap:6px; }
   .lp-wkh{ font-size:.74rem; font-weight:700; color:var(--text-2); }
-  .lp-hl{ display:flex; flex-direction:column; justify-content:flex-end; gap:4px; padding-bottom:7px; } .lp-hl i{ font-style:normal; font-size:.6rem; font-weight:800; color:var(--text-2); height:26px; line-height:26px; }
+  .lp-hl{ display:flex; flex-direction:column; justify-content:flex-end; gap:4px; padding-bottom:7px; } .lp-hl i{ font-style:normal; font-size:.6rem; font-weight:800; color:var(--text-2); height:var(--lpsh, 26px); line-height:var(--lpsh, 26px); }
   .lp-day{ border:1px solid var(--line); border-radius:10px; padding:5px 6px 7px; display:flex; flex-direction:column; gap:4px; min-width:0; background:var(--surface); }
   .lp-day.past{ background:var(--bg); } .lp-day.past .lp-dn{ color:var(--text-2); } .lp-day.other{ opacity:.55; }
   .lp-day.today{ border:2px solid var(--accent); padding:4px 5px 6px; }
   .lp-dn{ display:flex; justify-content:space-between; font-size:.74rem; font-weight:700; } .lp-dn em{ font-style:normal; font-size:.58rem; font-weight:800; text-transform:uppercase; color:var(--accent); }
   .lp-ex{ font-size:.62rem; font-weight:800; color:var(--sct); border:1.5px solid var(--sc); border-radius:6px; padding:1px 5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .lp-slot{ height:26px; border-radius:6px; border:0; background:none; padding:0; display:flex; gap:2px; cursor:pointer; font:inherit; min-width:0; overflow:hidden; }
+  .lp-slot{ height:var(--lpsh, 26px); border-radius:6px; border:0; background:none; padding:0; display:flex; gap:2px; cursor:pointer; font:inherit; min-width:0; overflow:hidden; }
   .lp-slot.empty{ border:1px dashed var(--line); } .lp-slot.empty:hover{ border-color:var(--accent); }
   .lp-slot span{ flex:1 1 0; min-width:0; background:var(--scb); color:var(--sct); font-size:.66rem; font-weight:700; border-radius:6px; padding:0 5px; display:flex; align-items:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .lp-slot.done span, .lp-slot span.sd{ opacity:.65; }
@@ -2347,8 +2347,9 @@
   .lp-ak.sm{ position:relative; } .lp-ak.sm .lp-ak-b b{ padding-right:22px; }
   .lp-ak-x{ position:absolute; top:6px; right:6px; width:26px; height:26px; border:0; border-radius:8px; background:transparent; color:var(--text-2); font-size:1.05rem; line-height:1; cursor:pointer; display:grid; place-items:center; }
   .lp-ak-x:hover{ background:var(--accent-soft); color:var(--text); }
-  .lp-ak.sm .lp-ak-code button{ display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:2px 10px; width:100%; border-radius:10px; text-align:left; padding:7px 10px; }
-  .lp-ak.sm .lp-ak-code span{ grid-column:1 / -1; grid-row:2; font-size:.74rem; } .lp-ak.sm .lp-ak-code em{ grid-column:2; grid-row:1; }
+  .lp-ak.sm .lp-ak-code button{ display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:baseline; gap:8px; width:100%; border-radius:8px; text-align:left; padding:4px 9px; font-size:.72rem; }
+  .lp-ak.sm .lp-ak-code b{ font-size:.74rem; } .lp-ak.sm .lp-ak-code span{ font-size:.7rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .lp-ak.sm .lp-ak-code em{ font-size:.72rem; }
+  .lp-ak.sm{ padding:10px 12px; gap:4px; } .lp-ak.sm .lp-ak-b{ gap:5px; } .lp-ak.sm .lp-ak-b b{ font-size:.84rem; } .lp-ak.sm .lp-ak-b p{ font-size:.76rem; line-height:1.45; } .lp-ak.sm .lp-ak-row{ margin-top:0; } .lp-ak.sm .lp-ak-row .d2-btn{ min-height:30px; font-size:.78rem; padding:0 11px; } .lp-ak.sm .lp-ak-row .lp-textlink{ font-size:.78rem; }
   .lp-akalt{ align-self:flex-start; } .lp-akalt[hidden], .lp-ak[hidden]{ display:none; }
   .lp-akopt{ display:flex; align-items:flex-start; gap:8px; font-size:.8rem; color:var(--text-2); line-height:1.4; cursor:pointer; }
   .lp-akopt input{ width:16px; height:16px; margin:1px 0 0; accent-color:var(--accent); flex:none; }
@@ -2960,7 +2961,7 @@
                 <button type="button" class="lp-ak-x" id="lpAkHide" aria-label="Ausblenden" data-de-title="Ausblenden" data-en-title="Hide">×</button>
                 <div class="lp-ak-b">
                   <b data-de="Plan aus deinen Folien?" data-en="A plan from your slides?"></b>
-                  <p data-de="Akono erstellt ihn gratis. Exportiere ihn als Halbtagesblöcke und importiere die Datei hier, bestehende Fächer werden erkannt. Bei einem Abo über den Link erhält sg/unihub eine Provision." data-en="Akono makes it for free. Export it as half-day blocks and import the file here, existing subjects are recognised. If you subscribe through the link, sg/unihub earns a commission."></p>
+                  <p data-de="Akono erstellt ihn gratis, als Halbtage exportieren und hier importieren. Bei einem Abo über den Link erhält sg/unihub eine Provision." data-en="Akono makes it for free, export it as half days and import it here. If you subscribe via the link, sg/unihub earns a commission."></p>
                   <div class="lp-ak-row"><a class="d2-btn ghost" href="https://www.akono.ai/de/lernplan-erstellen?partner=unihub" target="_blank" rel="noopener" data-goatcounter-click="akono-open-main" data-de="Zu Akono" data-en="Go to Akono"></a><button type="button" class="lp-textlink" data-lp-akimp data-de="Datei importieren" data-en="Import file"></button></div>
                   <div class="lp-ak-code" data-ak-code></div>
                 </div>
@@ -3212,7 +3213,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.53): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.54): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -3949,7 +3950,7 @@
         <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.5.53</p>
+      <p class="credit">Eloori Interactive · v1.5.54</p>
     </div>
   </footer>
 
@@ -8478,9 +8479,14 @@ SOFTWARE.`;
       const a = document.querySelector('#lpMain .lp-aside'), c = document.querySelector('#lpMain .lp-calcard'), l = $('lpSubjects'); if(!a || !c || !l) return;
       const side = !$('lpMain').hidden && Math.abs(a.getBoundingClientRect().top - c.getBoundingClientRect().top) < 4 && innerWidth > 760;
       a.classList.toggle('fit', side);
-      if(!side){ a.style.height = ''; l.style.maxHeight = ''; fadeSubj(); return; }
+      if(!side){ a.style.height = ''; l.style.maxHeight = ''; c.style.removeProperty('--lpsh'); fadeSubj(); return; }
       const others = [...a.children].filter(x => x !== l).reduce((h, x) => h + x.getBoundingClientRect().height, 0) + 10 * (a.children.length - 1);
       const one = (l.firstElementChild ? l.firstElementChild.getBoundingClientRect().height : 120) + 4;
+      // if the left column would be longer than the calendar, make the calendar's half days taller (up to 44px) instead of leaving a gap
+      const sl = c.querySelectorAll('#lpCal .lp-slot'), rows = sl.length / 7, cur = parseFloat(c.style.getPropertyValue('--lpsh')) || 26;
+      const natH = c.getBoundingClientRect().height - rows * (cur - 26), need = others + Math.min(l.scrollHeight, one * 2);
+      const sh = rows ? Math.min(44, Math.max(26, 26 + (need - natH) / rows)) : 26;
+      if(Math.abs(sh - cur) > .5){ if(sh > 26.5) c.style.setProperty('--lpsh', sh.toFixed(1) + 'px'); else c.style.removeProperty('--lpsh'); }
       const avail = Math.max(one, c.getBoundingClientRect().height - others);
       l.style.maxHeight = avail + 'px'; a.style.height = ''; fadeSubj();
     }
