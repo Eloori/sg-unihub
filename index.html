@@ -9106,6 +9106,30 @@ SOFTWARE.`;
       }catch(e){ roomN = null; }
       renderLive();
     }
+    // browser tab while the timer runs: how many study right now (you included), and the same number as a badge on the tab icon
+    function tabTitle(t){
+      if(!tm) return; const s = subj(tm.sid) || { n:'?' }, n = roomN != null ? Math.max(1, roomN) : null, en = L() === 'en';
+      document.title = (n != null ? (en ? `${n} studying` : `${n} ${n === 1 ? 'lernt' : 'lernen'}`) + ' · ' : tm.hide ? '' : `(${t || timeLabel()}) `) + s.n + ' · sg/unihub';
+      tabIcon(n);
+    }
+    let tabIcoN = undefined, tabIcoOrig = null;
+    function tabIcon(n){
+      if(n === tabIcoN) return; tabIcoN = n;
+      const links = [...document.querySelectorAll('link[rel="icon"]')];
+      if(!tabIcoOrig) tabIcoOrig = links.map(l => l.getAttribute('href'));
+      if(n == null){ links.forEach((l, i) => l.setAttribute('href', tabIcoOrig[i])); return; }
+      try{
+        const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
+        x.fillStyle = '#17395E'; x.beginPath(); x.roundRect(0, 0, 64, 64, 14); x.fill();
+        x.fillStyle = '#FFFFFF'; x.beginPath(); x.arc(24, 21, 10, 0, 7); x.fill();   // a little person
+        x.beginPath(); x.moveTo(6, 54); x.quadraticCurveTo(6, 34, 24, 34); x.quadraticCurveTo(42, 34, 42, 54); x.closePath(); x.fill();
+        const tx_ = n > 99 ? '99+' : String(n), r = tx_.length > 1 ? 19 : 16;
+        x.fillStyle = '#10B981'; x.strokeStyle = '#17395E'; x.lineWidth = 4; x.beginPath(); x.arc(64 - r + 1, 64 - r + 1, r, 0, 7); x.fill(); x.stroke();
+        x.fillStyle = '#FFFFFF'; x.font = `800 ${tx_.length > 2 ? 15 : tx_.length > 1 ? 20 : 24}px -apple-system, system-ui, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+        x.fillText(tx_, 64 - r + 1, 64 - r + 2);
+        const u = c.toDataURL('image/png'); links.forEach(l => l.setAttribute('href', u));
+      }catch(e){}
+    }
     function liveText(){
       if(roomN == null) return null;
       if(tm && tm.phase){ const o = Math.max(0, roomN - 1); return o ? [`Du und ${o} ${o === 1 ? 'weitere Person lernen' : 'weitere lernen'} gerade mit sg/unihub`, `You and ${o} other${o === 1 ? '' : 's'} are studying with sg/unihub right now`] : ['Du lernst gerade mit sg/unihub', 'You are studying with sg/unihub']; }
@@ -9117,6 +9141,7 @@ SOFTWARE.`;
       // live badge in the timer bar, like a livestream: green dot, person, number of people studying right now (you included)
       const b = $('lpTmLive'), n = tm && roomN != null ? Math.max(1, roomN) : null;
       if(b){ b.hidden = n == null; if(n != null){ $('lpTmLiveN').textContent = n; b.title = L() === 'en' ? `${n} ${n === 1 ? 'person is' : 'people are'} studying right now` : `${n} ${n === 1 ? 'Person lernt' : 'Personen lernen'} gerade`; b.setAttribute('aria-label', b.title); } }
+      try{ tabTitle(); }catch(e){}
       if(pip) renderPip(); if(vp) drawVp();
     }
 
@@ -9247,7 +9272,7 @@ SOFTWARE.`;
     function renderTimer(){
       const el = $('lpTimer');
       renderRoomBtns();
-      if(!tm){ el.hidden = true; document.title = baseTitle; if(pip){ try{ pip.close(); }catch(e){} } closeVp(); renderFz(); return; }
+      if(!tm){ el.hidden = true; document.title = baseTitle; tabIcon(null); if(pip){ try{ pip.close(); }catch(e){} } closeVp(); renderFz(); return; }
       const s = subj(tm.sid) || { n:'?', c:0 }, pl = phaseLabel(), t = timeLabel();
       el.hidden = false; el.style.setProperty('--sc', scol(s));
       el.classList.toggle('brk', tm.phase === 'break'); el.classList.toggle('free', tm.mode === 'free'); el.classList.toggle('hid', !!tm.hide); el.classList.toggle('mini', !!tm.mini);
@@ -9256,7 +9281,7 @@ SOFTWARE.`;
       $('lpTmPause').classList.toggle('on', tm.paused); $('lpTmPause').setAttribute('aria-label', tm.paused ? 'Weiter' : 'Pause');
       $('lpTmPause').innerHTML = tm.paused ? '&#9654;' : '&#10073;&#10073;';
       $('lpTmHide').setAttribute('aria-pressed', !!tm.hide);
-      document.title = (tm.hide ? '' : `(${t}) `) + s.n + ' · sg/unihub';
+      tabTitle(t);
       if(pip) renderPip(); if(vp) drawVp(); renderFz();
     }
     function togglePause(){ if(!tm) return; if(tm.paused){ tm.pausedMs += now() - tm.pauseAt; tm.paused = false; } else { tm.paused = true; tm.pauseAt = now(); } saveTm(); renderTimer(); armEnd(); syncVp(); try{ if(tm.paused) cpUnwake(); else cpWake(); cpTimerPush(); }catch(e){} }
