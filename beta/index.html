@@ -1682,8 +1682,9 @@
   .lp-addsubj{ min-height:46px; border-radius:14px; border:1px dashed var(--line); background:transparent; font:inherit; font-size:.86rem; font-weight:700; color:var(--accent); cursor:pointer; }
   .lp-calcard{ flex:999 1 560px; min-width:0; gap:12px; }
   .lp-calhead{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
-  .lp-cal{ display:flex; flex-direction:column; gap:6px; overflow-x:auto; }
+  .lp-cal{ display:flex; flex-direction:column; gap:var(--lpgap, 6px); overflow-x:auto; }
   .lp-wk{ display:grid; grid-template-columns:24px repeat(7, minmax(78px, 1fr)); gap:6px; }
+  .lp-cal > .lp-wkh{ margin-bottom:calc(6px - var(--lpgap, 6px)); }
   .lp-wkh{ font-size:.74rem; font-weight:700; color:var(--text-2); }
   .lp-hl{ display:flex; flex-direction:column; justify-content:flex-end; gap:4px; padding-bottom:7px; } .lp-hl i{ font-style:normal; font-size:.6rem; font-weight:800; color:var(--text-2); height:var(--lpsh, 26px); line-height:var(--lpsh, 26px); }
   .lp-day{ border:1px solid var(--line); border-radius:10px; padding:5px 6px 7px; display:flex; flex-direction:column; gap:4px; min-width:0; background:var(--surface); }
@@ -8480,14 +8481,18 @@ SOFTWARE.`;
       const a = document.querySelector('#lpMain .lp-aside'), c = document.querySelector('#lpMain .lp-calcard'), l = $('lpSubjects'); if(!a || !c || !l) return;
       const side = !$('lpMain').hidden && Math.abs(a.getBoundingClientRect().top - c.getBoundingClientRect().top) < 4 && innerWidth > 760;
       a.classList.toggle('fit', side);
-      if(!side){ a.style.height = ''; l.style.maxHeight = ''; c.style.removeProperty('--lpsh'); fadeSubj(); return; }
+      if(!side){ a.style.height = ''; l.style.maxHeight = ''; c.style.removeProperty('--lpsh'); c.style.removeProperty('--lpgap'); fadeSubj(); return; }
       const others = [...a.children].filter(x => x !== l).reduce((h, x) => h + x.getBoundingClientRect().height, 0) + 10 * (a.children.length - 1);
       const one = (l.firstElementChild ? l.firstElementChild.getBoundingClientRect().height : 120) + 4;
       // if the left column would be longer than the calendar, make the calendar's half days taller (up to 44px) instead of leaving a gap
-      const sl = c.querySelectorAll('#lpCal .lp-slot'), rows = sl.length / 7, cur = parseFloat(c.style.getPropertyValue('--lpsh')) || 26;
-      const natH = c.getBoundingClientRect().height - rows * (cur - 26), need = others + Math.min(l.scrollHeight, one * 2);
-      const sh = rows ? Math.min(44, Math.max(26, 26 + (need - natH) / rows)) : 26;
-      if(Math.abs(sh - cur) > .5){ if(sh > 26.5) c.style.setProperty('--lpsh', sh.toFixed(1) + 'px'); else c.style.removeProperty('--lpsh'); }
+      // half days grow a little (up to 32px), the rest goes into more space between the weeks
+      const cal = $('lpCal'), sl = c.querySelectorAll('#lpCal .lp-slot'), rows = sl.length / 7, gaps = cal ? Math.max(1, cal.children.length - 1 - cal.querySelectorAll(':scope > .lp-wkh').length) : 1;
+      const cur = parseFloat(c.style.getPropertyValue('--lpsh')) || 26, curG = parseFloat(c.style.getPropertyValue('--lpgap')) || 6;
+      const natH = c.getBoundingClientRect().height - rows * (cur - 26) - gaps * (curG - 6), extra = Math.max(0, others + Math.min(l.scrollHeight, one * 2) - natH);
+      const sh = rows ? Math.min(32, 26 + extra / rows) : 26, gp = Math.min(40, 6 + Math.max(0, extra - rows * (sh - 26)) / gaps);
+      if(Math.abs(sh - cur) > .5 || Math.abs(gp - curG) > .5){
+        if(sh > 26.5) c.style.setProperty('--lpsh', sh.toFixed(1) + 'px'); else c.style.removeProperty('--lpsh');
+        if(gp > 6.5) c.style.setProperty('--lpgap', gp.toFixed(1) + 'px'); else c.style.removeProperty('--lpgap'); }
       const avail = Math.max(one, c.getBoundingClientRect().height - others);
       l.style.maxHeight = avail + 'px'; a.style.height = ''; fadeSubj();
     }
