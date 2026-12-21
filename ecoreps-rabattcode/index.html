@@ -19,12 +19,13 @@
 <link rel="icon" href="../favicon.ico">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"WebPage","name":"Ecoreps Rabattcode UNIHUB10","url":"https://sgunihub.ch/ecoreps-rabattcode/","inLanguage":"de","dateModified":"2026-11-29",
+ {"@type":"WebPage","name":"Ecoreps Rabattcode UNIHUB10","url":"https://sgunihub.ch/ecoreps-rabattcode/","inLanguage":"de","dateModified":"2026-12-21",
   "isPartOf":{"@type":"WebSite","name":"sg/unihub","url":"https://sgunihub.ch/"},
   "publisher":{"@type":"Organization","name":"Eloori Interactive","url":"https://eloori-interactive.com"}},
  {"@type":"BreadcrumbList","itemListElement":[
   {"@type":"ListItem","position":1,"name":"sg/unihub","item":"https://sgunihub.ch/"},
-  {"@type":"ListItem","position":2,"name":"Ecoreps Rabattcode","item":"https://sgunihub.ch/ecoreps-rabattcode/"}]},
+  {"@type":"ListItem","position":2,"name":"Rabattcodes","item":"https://sgunihub.ch/rabattcodes/"},
+  {"@type":"ListItem","position":3,"name":"Ecoreps Rabattcode","item":"https://sgunihub.ch/ecoreps-rabattcode/"}]},
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"Wie lautet der Ecoreps Rabattcode?","acceptedAnswer":{"@type":"Answer","text":"Der Ecoreps Rabattcode lautet UNIHUB10. Damit erhältst du CHF 10 Rabatt auf deinen Kurs."}},
   {"@type":"Question","name":"Gilt der Code nur an der HSG?","acceptedAnswer":{"@type":"Answer","text":"Nein. UNIHUB10 gilt für alle Studierenden und alle Ecoreps Kurse, egal an welcher Uni du studierst."}},
@@ -70,17 +71,29 @@
   footer{margin-top:40px;font-size:.82rem;color:var(--text-2);display:flex;flex-wrap:wrap;gap:14px}
   footer a{color:var(--text-2)}
   @media (max-width:560px){h1{font-size:1.9rem}.code b{font-size:1.6rem}}
+
+  .more{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:6px}
+  .more a,.tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:4px}
+  .more a:hover,.tile:hover{border-color:var(--accent)}
+  .more b,.tile b{font-size:1rem}
+  .more span,.tile span{font-size:.85rem;color:var(--text-2)}
+  .more em,.tile em{font-style:normal;font-family:var(--font-mono);font-size:.8rem;font-weight:600;color:var(--accent)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:10px}
+  .tile{padding:20px 22px;gap:6px}
+  .tile .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .tile .val{background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:99px;white-space:nowrap}
+  .tile .go{margin-top:6px;font-weight:700;font-size:.88rem;color:var(--accent)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <a class="logo" href="../">sg/unihub</a>
-    <a class="back" href="../">Zum Dashboard</a>
+    <a class="back" href="../rabattcodes/">Alle Rabattcodes</a>
   </header>
 
   <main>
-    <p class="crumb">Studi-Deals · Prüfungsvorbereitung</p>
+    <p class="crumb">Rabattcodes · Prüfungsvorbereitung</p>
     <h1>Ecoreps Rabattcode: UNIHUB10</h1>
     <p class="lead">Mit dem Code <strong>UNIHUB10</strong> erhältst du <strong>CHF 10 Rabatt</strong> auf alle Repetitorien und Kurse bei Ecoreps. Der Code gilt für alle Studierenden, egal an welcher Uni.</p>
 
@@ -112,11 +125,14 @@
       <div><h3>Was mache ich, wenn der Code nicht funktioniert?</h3><p>Prüfe, ob du UNIHUB10 ohne Leerzeichen eingegeben hast. Klappt es trotzdem nicht, schreib an <a href="mailto:contact@sgunihub.ch">contact@sgunihub.ch</a>.</p></div>
     </div>
 
+    <h2>Weitere Rabattcodes für Studierende</h2>
+    <div class="more"><a href="../akono-rabattcode/" data-goatcounter-click="more-akono"><b>Akono</b><em>UNIHUB10</em><span>10 % auf jedes Abo</span></a><a href="../ready-rabattcode/" data-goatcounter-click="more-ready"><b>ready</b><em>UNIHUB15</em><span>15 % Rabatt</span></a><a href="../delta-lektorat-rabattcode/" data-goatcounter-click="more-delta-lektorat"><b>Delta Lektorat</b><em>DL-UNIHUB10</em><span>10 % Rabatt</span></a><a href="../rabattcodes/" data-goatcounter-click="more-all"><b>Alle Rabattcodes</b><span>Übersicht aller Codes und Studi-Deals</span></a></div>
     <p class="note">Transparenz: Wenn du den Code einlöst, erhält sg/unihub eine kleine Provision. Für dich gilt der volle Rabatt, und der Preis wird nicht höher. So finanzieren wir sg/unihub, die kostenlose Übersicht über alle Tools, Fristen und Angebote der HSG.</p>
   </main>
 
   <footer>
     <a href="../">sg/unihub</a>
+    <a href="../rabattcodes/">Alle Rabattcodes</a>
     <a href="../#impressum">Impressum</a>
     <a href="../#datenschutz">Datenschutz</a>
     <span>sg/unihub ist ein inoffizielles Studierendenprojekt.</span>
