@@ -7144,26 +7144,30 @@ SOFTWARE.`;
     const BLOG_PRESETS = [
       { n:'BankingHub', i:['Fachportal der Bankenberatung zeb: Strategie, Regulierung, Digitalisierung und Trends im europäischen Banking. Deutsch und Englisch.', 'Portal of the banking consultancy zeb: strategy, regulation, digitalisation and trends in European banking. German and English.'], u:'https://bankinghub.eu/feed' },
       { n:'Finanz-Szene', i:['Branchendienst zu deutschen Banken und Fintechs: Insider-News, Zahlen, Personalien. Ein Teil ist hinter einer Bezahlschranke.', 'Industry news on German banks and fintechs: insider news, figures, people moves. Some of it is behind a paywall.'], u:'https://finanz-szene.de/feed/' },
-      { n:'Swiss Banking', i:['Schweizerische Bankiervereinigung: News und Positionen zum Finanzplatz Schweiz. Jährlich erscheint der Bankenbarometer zu Erträgen, Stellen und Ausblick der Banken.', "Swiss Bankers Association: news and positions on the Swiss financial centre. Every year it publishes the Banking Barometer on banks' income, jobs and outlook."], u:'https://www.swissbanking.ch', de:'Bankiervereinigung, u. a. Bankenbarometer', en:'Bankers Association, incl. Banking Barometer' },
-      { n:'McKinsey Insights', i:['Studien und Artikel der Beratung McKinsey zu Strategie, Branchen, Technologie und Management. Englisch.', 'Studies and articles by McKinsey on strategy, industries, technology and management.'], u:'https://www.mckinsey.com/insights' },
-      { n:'BCG', i:['Publikationen der Boston Consulting Group zu Strategie, Branchen und Transformation, oft mit vielen Daten. Englisch.', 'Publications by the Boston Consulting Group on strategy, industries and transformation, often data-heavy.'], u:'https://www.bcg.com' },
-      { n:'Harvard Business Review', i:['Artikel zu Führung, Management, Strategie und Karriere. Englisch, ein Teil nur mit Abo.', 'Articles on leadership, management, strategy and careers. Some only with a subscription.'], u:'https://hbr.org' },
-      { n:'finews.ch', i:['Schweizer Finanzportal: Banken, Versicherungen, Vermögensverwaltung und Personalien.', 'Swiss finance news: banks, insurers, wealth management and people moves.'], u:'https://www.finews.ch' },
+      { n:'Swiss Banking', f:'https://news.google.com/rss/search?q=site:swissbanking.ch&hl=de&gl=CH&ceid=CH:de', i:['Schweizerische Bankiervereinigung: News und Positionen zum Finanzplatz Schweiz. Jährlich erscheint der Bankenbarometer zu Erträgen, Stellen und Ausblick der Banken.', "Swiss Bankers Association: news and positions on the Swiss financial centre. Every year it publishes the Banking Barometer on banks' income, jobs and outlook."], u:'https://www.swissbanking.ch', de:'Bankiervereinigung, u. a. Bankenbarometer', en:'Bankers Association, incl. Banking Barometer' },
+      { n:'McKinsey Insights', f:'https://news.google.com/rss/search?q=site:mckinsey.com&hl=de&gl=CH&ceid=CH:de', i:['Studien und Artikel der Beratung McKinsey zu Strategie, Branchen, Technologie und Management. Englisch.', 'Studies and articles by McKinsey on strategy, industries, technology and management.'], u:'https://www.mckinsey.com/insights' },
+      { n:'BCG', f:'https://news.google.com/rss/search?q=site:bcg.com&hl=de&gl=CH&ceid=CH:de', i:['Publikationen der Boston Consulting Group zu Strategie, Branchen und Transformation, oft mit vielen Daten. Englisch.', 'Publications by the Boston Consulting Group on strategy, industries and transformation, often data-heavy.'], u:'https://www.bcg.com' },
+      { n:'Harvard Business Review', f:'https://news.google.com/rss/search?q=site:hbr.org&hl=de&gl=CH&ceid=CH:de', i:['Artikel zu Führung, Management, Strategie und Karriere. Englisch, ein Teil nur mit Abo.', 'Articles on leadership, management, strategy and careers. Some only with a subscription.'], u:'https://hbr.org' },
+      { n:'finews.ch', f:'https://www.finews.ch/news?format=feed&type=rss', i:['Schweizer Finanzportal: Banken, Versicherungen, Vermögensverwaltung und Personalien.', 'Swiss finance news: banks, insurers, wealth management and people moves.'], u:'https://www.finews.ch' },
       { n:'NZZ Wirtschaft', i:['Wirtschaftsressort der NZZ: Schweizer und internationale Wirtschaft, Unternehmen und Märkte. Ein Teil ist hinter einer Bezahlschranke.', 'Business section of the NZZ: Swiss and international economy, companies and markets. Some of it is behind a paywall.'], u:'https://www.nzz.ch/wirtschaft.rss' },
-      { n:'Startupticker.ch', i:['News aus der Schweizer Startup-Szene: Finanzierungsrunden, Gründungen, Wettbewerbe und Events.', 'News from the Swiss startup scene: funding rounds, new companies, competitions and events.'], u:'https://www.startupticker.ch' },
-      { n:'HSG Newsroom', i:['Neuigkeiten der Universität St.Gallen: Forschung, Rankings, Personalien und Campus.', 'News from the University of St.Gallen: research, rankings, people and campus life.'], u:'https://www.unisg.ch/de/newsroom/' },
+      { n:'Startupticker.ch', f:'https://news.google.com/rss/search?q=site:startupticker.ch&hl=de&gl=CH&ceid=CH:de', i:['News aus der Schweizer Startup-Szene: Finanzierungsrunden, Gründungen, Wettbewerbe und Events.', 'News from the Swiss startup scene: funding rounds, new companies, competitions and events.'], u:'https://www.startupticker.ch' },
+      { n:'HSG Newsroom', f:'https://news.google.com/rss/search?q=site:unisg.ch&hl=de&gl=CH&ceid=CH:de', i:['Neuigkeiten der Universität St.Gallen: Forschung, Rankings, Personalien und Campus.', 'News from the University of St.Gallen: research, rankings, people and campus life.'], u:'https://www.unisg.ch/de/newsroom/' },
     ];
     let blogs = store.get(BLOG_KEY, null); if(!blogs || !Array.isArray(blogs.s)) blogs = { s:[], r:{} }; if(!blogs.r || typeof blogs.r !== 'object') blogs.r = {};
     let blogCache = store.get(BLOGC_KEY, {}) || {}; const blogBusy = {};
     const saveBlogs = () => store.set(BLOG_KEY, blogs);
     const blogHost = u => { try{ return new URL(u).hostname.replace(/^www\./, ''); }catch(e){ return String(u); } };
     const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    let blogRun = 0; const blogWait = [];
+    const blogSlot = () => blogRun < 2 ? (blogRun++, Promise.resolve()) : new Promise(res => blogWait.push(res));
+    const blogSlotFree = () => { const n = blogWait.shift(); if(n) n(); else blogRun--; };
     function loadBlog(u, force){
       const c = blogCache[u]; if(!force && c && Date.now() - c.at < 2 * 3600000) return Promise.resolve(c);
       if(blogBusy[u]) return blogBusy[u];
       return blogBusy[u] = (async () => {
         try{
-          const r = await fetch(FN + 'blogfeed', { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ u }) });
+          const p = BLOG_PRESETS.find(x => x.u === u); await blogSlot();
+          let r; try{ r = await fetch(FN + 'blogfeed', { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ u:(p && p.f) || u }) }); } finally{ blogSlotFree(); }
           if(!r.ok) throw 0; const j = await r.json();
           const items = (Array.isArray(j.items) ? j.items : []).filter(x => x && x.t && /^https?:/.test(x.u || '')).slice(0, 12).map(x => ({ t:String(x.t).slice(0, 220), u:String(x.u), d:String(x.d || '') }));
           blogCache[u] = { at:items.length ? Date.now() : Date.now() - 1.75 * 3600000, n:String(j.name || '').slice(0, 60), items };   // nothing found: look again in 15 minutes
