@@ -1189,6 +1189,9 @@
   .d2-ev{ padding:8px 0; border-top:1px solid var(--line); }
   .d2-bloghead{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; } .d2-bloghead .d2-h{ margin:0; }
   .d2-blogset{ width:32px; height:32px; border-radius:9px; border:1px solid var(--line); background:transparent; color:var(--text-2); display:grid; place-items:center; cursor:pointer; flex:none; } .d2-blogset svg{ width:17px; height:17px; } .d2-blogset:hover{ color:var(--text); border-color:var(--accent); }
+  .d2-bloglist{ flex:1 1 auto; max-height:262px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; padding-right:4px; }
+  .d2-blognew{ display:inline-block; margin-left:8px; padding:2px 8px; border-radius:99px; background:var(--accent-soft); color:var(--accent); font-family:var(--font-body, inherit); font-size:.7rem; font-weight:800; vertical-align:3px; } .d2-blognew[hidden]{ display:none; }
+  .d2-blog.first-rd{ border-top:1px dashed var(--line); margin-top:4px; }
   .d2-blog{ display:block; color:var(--text); text-decoration:none; } .d2-blog small span{ text-decoration:none; }
   .d2-blog b{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.35; } .d2-blog small span:first-child{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .d2-blog:hover b{ color:var(--accent); } .d2-blog.rd b{ color:var(--text-2); font-weight:600; }
@@ -2534,8 +2537,8 @@
             </div>
           </section>
           <section class="d2-card" data-card="blogs">
-            <div class="d2-bloghead"><h2 class="d2-h sm" data-de="Blogs" data-en="Blogs"></h2><button type="button" class="d2-blogset" id="d2BlogSet" data-goatcounter-click="blogs-settings" data-de-title="Blogs auswählen" data-en-title="Choose blogs" aria-label="Blogs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></svg></button></div>
-            <div style="flex:1" id="d2Blogs"></div>
+            <div class="d2-bloghead"><h2 class="d2-h sm"><span data-de="Blogs" data-en="Blogs"></span><span class="d2-blognew" id="d2BlogNew" hidden></span></h2><button type="button" class="d2-blogset" id="d2BlogSet" data-goatcounter-click="blogs-settings" data-de-title="Blogs auswählen" data-en-title="Choose blogs" aria-label="Blogs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></svg></button></div>
+            <div class="d2-bloglist" id="d2Blogs"></div>
           </section>
         </div>
 
@@ -3202,7 +3205,7 @@
             <h2>Warum sg/unihub?</h2>
             <p>An der HSG gibt es unterdessen extrem viele verschiedene Websites und Tools, die von Studierenden gebaut wurden – Biddit, Studienplan, prisma, UniClubs, und viele mehr. Einzeln sind das alles super Angebote. Das Problem: Man verliert schnell den Überblick, welche es überhaupt gibt und wofür sie da sind. Gleichzeitig gibt es an der HSG auch offizielle Angebote, die man einfach nicht findet, weil sie irgendwo auf einer der vielen HSG-Websites versteckt sind.</p>
             <p>sg/unihub bündelt all diese Tools und Angebote – offizielle wie von Studierenden gebaute – an einem Ort: minimalistisch, übersichtlich und auf Deutsch und Englisch verfügbar. Kein Ersatz für die einzelnen Tools, sondern die zentrale Anlaufstelle, die einem zeigt, welches Tool man wann braucht.</p>
-            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.57): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
+            <p>Gebaut habe ich sg/unihub als Nebenprojekt neben dem Studium – über Eloori Interactive, meine kleine Software-Schmiede. Die Seite ist noch in aktiver Entwicklung (aktuell v1.5.58): Feedback, Kritik und Vorschläge sind jederzeit willkommen (siehe Kontakt).</p>
           </div>
           <div class="legal-block">
             <h2>So nutzt du sg/unihub am besten</h2>
@@ -3949,7 +3952,7 @@
         <a href="/ecoreps-rabattcode/" data-goatcounter-click="footer-ecoreps" data-de="Ecoreps Rabattcode" data-en="Ecoreps discount code"></a>
       </div>
       <div class="footer-social"><a href="https://www.linkedin.com/company/eloori-interactive/" target="_blank" rel="noopener" data-goatcounter-click="footer-linkedin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><span>LinkedIn</span></a><a href="https://www.instagram.com/sgunihub/" target="_blank" rel="noopener" data-goatcounter-click="footer-instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span>Instagram</span></a></div>
-      <p class="credit">Eloori Interactive · v1.5.57</p>
+      <p class="credit">Eloori Interactive · v1.5.58</p>
     </div>
   </footer>
 
@@ -7140,7 +7143,7 @@ SOFTWARE.`;
         : `<p class="d2-empty" ${tx('Gerade sind hier keine Events eingetragen. Dein Club möchte hier erscheinen? Melde dich.', 'No upcoming events listed right now. Want your club to show up here? Get in touch.')}></p>`;
     }
     // ---------- Blogs: newest posts of the blogs you follow. Feeds come through the "blogfeed" function (it stores nothing), what you follow and read stays in the browser ----------
-    const BLOG_KEY = 'sgunihub-blogs-v1', BLOGC_KEY = 'sgunihub-blogcache-v1', BLOG_N = 4;
+    const BLOG_KEY = 'sgunihub-blogs-v1', BLOGC_KEY = 'sgunihub-blogcache-v1', BLOG_N = 40;   // the box scrolls
     const BLOG_PRESETS = [
       { n:'BankingHub', i:['Fachportal der Bankenberatung zeb: Strategie, Regulierung, Digitalisierung und Trends im europäischen Banking. Deutsch und Englisch.', 'Portal of the banking consultancy zeb: strategy, regulation, digitalisation and trends in European banking. German and English.'], u:'https://bankinghub.eu/feed' },
       { n:'Finanz-Szene', i:['Branchendienst zu deutschen Banken und Fintechs: Insider-News, Zahlen, Personalien. Ein Teil ist hinter einer Bezahlschranke.', 'Industry news on German banks and fintechs: insider news, figures, people moves. Some of it is behind a paywall.'], u:'https://finanz-szene.de/feed/' },
@@ -7184,18 +7187,21 @@ SOFTWARE.`;
       return all.sort((a, b) => (Date.parse(b.d) || 0) - (Date.parse(a.d) || 0));
     }
     function renderBlogs(){
-      const el = $('d2Blogs'); if(!el) return; const en = L() === 'en';
+      const el = $('d2Blogs'); if(!el) return; const en = L() === 'en', nw = $('d2BlogNew');
+      if(nw) nw.hidden = true;
       if(!blogs.s.length){
         el.innerHTML = `<p class="d2-empty" ${tx('Folge Blogs und sieh hier ihre neusten Artikel.', 'Follow blogs and see their newest posts here.')}></p>
           <div class="d2-blogsug">${BLOG_PRESETS.slice(0, 3).map((p, i) => `<button type="button" class="d2-chip" data-blog-add="${i}">+ ${esc(p.n)}</button>`).join('')}<button type="button" class="d2-chip ghost" data-blog-more ${tx('Mehr', 'More')}></button></div>`;
         return;
       }
-      const list = blogItems().slice(0, BLOG_N), loading = blogs.s.some(b => !blogCache[b.u] || blogBusy[b.u]);
+      const all = blogItems(), unread = all.filter(x => !blogs.r[x.u]), list = unread.concat(all.filter(x => blogs.r[x.u])).slice(0, BLOG_N), loading = blogs.s.some(b => !blogCache[b.u] || blogBusy[b.u]);
       el.innerHTML = list.length ? list.map(it => { const d = Date.parse(it.d), rd = !!blogs.r[it.u];
         return `<a class="d2-ev d2-blog${rd ? ' rd' : ''}" href="${esc(it.u)}" target="_blank" rel="noopener" data-blog-open="${esc(it.u)}" data-goatcounter-click="blog-${slug(blogHost(it.u))}">
           <small><span>${esc(it.src)}</span><span>${d ? new Date(d).toLocaleDateString(en ? 'en-GB' : 'de-CH', { day:'2-digit', month:'2-digit', year:'numeric' }) : ''}</span></small>
           <b>${esc(it.t)}${rd ? `<i class="d2-blogeye" ${tx('Gelesen', 'Read').replace(/data-(de|en)=/g, 'data-$1-title=')}>${EYE}</i>` : ''}</b></a>`; }).join('')
         : `<p class="d2-empty" ${loading ? tx('Artikel werden geladen ...', 'Loading posts ...') : blogs.s.every(b => blogCache[b.u] && blogCache[b.u].err) ? tx('Die Blogs konnten gerade nicht geladen werden. Später nochmals versuchen.', 'The blogs could not be loaded right now. Try again later.') : tx('Bei diesen Blogs wurden keine Artikel gefunden.', 'No posts found for these blogs.')}></p>`;
+      if(nw && unread.length){ nw.hidden = false; nw.dataset.de = `${unread.length} neu`; nw.dataset.en = `${unread.length} new`; nw.textContent = en ? nw.dataset.en : nw.dataset.de; }
+      if(unread.length && list.length > unread.length) el.querySelectorAll('.d2-blog.rd')[0]?.classList.add('first-rd');
     }
     function refreshBlogs(force){ const ps = blogs.s.map(b => loadBlog(b.u, force)); renderBlogs(); applyLang(lang); return Promise.all(ps).then(() => { renderBlogs(); applyLang(lang); }); }
     function addBlog(u, n){ if(blogs.s.some(b => b.u === u)) return; blogs.s.push({ u, n }); saveBlogs(); trackEvent('blog-follow-' + slug(n || blogHost(u))); refreshBlogs(); }
