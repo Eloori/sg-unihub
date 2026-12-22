@@ -857,22 +857,6 @@
   .footer-legal .nl-link{all:unset; cursor:pointer; color:inherit;}
   .footer-legal .nl-link:hover{text-decoration:underline;}
 
-  /* ---------- Offene Stellen & Praktika (paid job slots, max. 4) ---------- */
-  .jobs-grid{ display:grid; gap:.8rem; grid-template-columns:repeat(4, minmax(0, 1fr)); }
-  @media (max-width: 1000px){ .jobs-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); } }
-  .job-card{
-    display:flex; flex-direction:column; gap:.45rem; min-width:0;
-    padding:1rem 1.1rem; border:1px solid var(--line); border-radius:12px;
-    background:var(--bg); color:var(--text); text-decoration:none;
-    transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
-  }
-  .job-card:hover, .job-card:focus-visible{ border-color:var(--accent); transform:translateY(-2px); box-shadow:0 8px 20px -12px var(--shadow); outline:none; }
-  .job-company{ font-family:var(--font-mono); font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); }
-  .job-title{ font-family:var(--font-display); font-weight:700; font-size:1.02rem; line-height:1.3; overflow-wrap:break-word; hyphens:auto; }
-  .job-meta{ display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.15rem; }
-  .job-meta span{ font-size:.74rem; color:var(--text-2); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:.15rem .55rem; white-space:nowrap; }
-  .job-cta{ margin-top:auto; padding-top:.35rem; font-size:.8rem; font-weight:700; color:var(--accent); }
-  @media (max-width: 640px){ .jobs-grid{ grid-template-columns:1fr; } }
   .legal-address{ font-style:normal; line-height:1.6; }
 
   /* ---------- Dashboard quick links into Journey / Bachelorarbeit-Guide / Arriving ---------- */
@@ -1203,14 +1187,20 @@
   .d2-btn.ghost{ background:transparent; color:var(--accent); border:1px solid var(--accent); }
   .d2-btn[aria-disabled="true"]{ opacity:.55; cursor:default; }
   .d2-ev{ padding:8px 0; border-top:1px solid var(--line); }
+  .d2-bloghead{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; } .d2-bloghead .d2-h{ margin:0; }
+  .d2-blogset{ width:32px; height:32px; border-radius:9px; border:1px solid var(--line); background:transparent; color:var(--text-2); display:grid; place-items:center; cursor:pointer; flex:none; } .d2-blogset svg{ width:17px; height:17px; } .d2-blogset:hover{ color:var(--text); border-color:var(--accent); }
+  .d2-blog{ display:block; color:var(--text); text-decoration:none; } .d2-blog small span{ text-decoration:none; }
+  .d2-blog b{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.35; } .d2-blog small span:first-child{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .d2-blog:hover b{ color:var(--accent); } .d2-blog.rd b{ color:var(--text-2); font-weight:600; }
+  .d2-blogeye{ display:inline-block; width:15px; height:15px; margin-left:6px; vertical-align:-2px; color:var(--text-2); } .d2-blogeye svg{ width:100%; height:100%; display:block; }
+  .d2-blogsug{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; } .d2-blogsug .d2-chip{ cursor:pointer; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; font-size:.76rem; font-weight:700; padding:5px 10px; border-radius:99px; } .d2-blogsug .d2-chip:hover{ border-color:var(--accent); } .d2-blogsug .d2-chip.ghost{ background:transparent; color:var(--text-2); }
+  .blog-dlg{ max-width:460px; display:flex; flex-direction:column; gap:12px; } .blog-list{ display:flex; flex-direction:column; max-height:min(46vh, 420px); overflow-y:auto; border:1px solid var(--line); border-radius:12px; }
+  .blog-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 12px; border-top:1px solid var(--line); } .blog-row:first-child{ border-top:0; }
+  .blog-row > span{ display:flex; flex-direction:column; gap:1px; min-width:0; } .blog-row b{ font-size:.88rem; } .blog-row small{ font-size:.74rem; color:var(--text-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .blog-form{ margin:0; } .blog-msg{ margin:0; font-size:.8rem; } .blog-msg[hidden]{ display:none; }
   .d2-ev small{ display:flex; justify-content:space-between; gap:8px; font-family:var(--font-mono); font-size:.7rem; color:var(--text-2); }
   .d2-ev b{ display:block; font-size:.88rem; margin-top:2px; }
   .d2-ev b span{ font-weight:500; color:var(--text-2); }
-  .d2-job{ display:flex; align-items:flex-start; gap:12px; padding:12px; border:1px solid var(--line); border-radius:14px; background:var(--bg); color:var(--text); text-decoration:none; margin-bottom:10px; transition:border-color .2s; }
-  .d2-job:hover{ border-color:var(--accent); }
-  .d2-job .d2-ico{ width:36px; height:36px; }
-  .d2-job b{ display:block; font-size:.85rem; line-height:1.35; }
-  .d2-job span span{ display:block; font-size:.75rem; color:var(--text-2); margin-top:3px; }
   .d2-foot{ margin-top:auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 10px; font-size:.82rem; font-weight:700; }
   .d2-foot a{ color:var(--accent); text-decoration:none; }
   .d2-foot a.muted{ color:var(--text-2); }
@@ -1293,7 +1283,7 @@
   @media (max-width:640px){ .d2-greet .d2-hello{ font-size:1.8rem; } }
   /* Same playful hover as the previous tiles: the icon fills and tilts slightly. */
   .d2-ico{ transition:background .35s ease, color .35s ease, transform .35s cubic-bezier(.34,1.56,.64,1); }
-  .d2-tool:hover .d2-ico, .d2-tool:focus-visible .d2-ico, .d2-job:hover .d2-ico, .d2-more a:hover .d2-ico, .d2-pick button:hover .d2-ico{
+  .d2-tool:hover .d2-ico, .d2-tool:focus-visible .d2-ico, .d2-more a:hover .d2-ico, .d2-pick button:hover .d2-ico{
     background:var(--accent); color:var(--accent-contrast); transform:scale(1.08) rotate(-4deg);
   }
   .d2-feat:hover .d2-ico{ transform:scale(1.08) rotate(-4deg); }
@@ -2541,13 +2531,9 @@
               <a class="muted" href="#contact" data-view-link="contact" data-de="Event eintragen" data-en="Add your event"></a>
             </div>
           </section>
-          <section class="d2-card" data-card="jobs">
-            <h2 class="d2-h sm" style="margin-bottom:8px" data-de="Offene Stellen" data-en="Open positions"></h2>
-            <div style="flex:1" id="d2Jobs"></div>
-            <div class="d2-foot" style="margin-top:10px">
-              <a href="https://hsgcareer.ch/fuer-studierende/" target="_blank" rel="noopener" data-goatcounter-click="jobs-csc" data-de="Alle Stellen bei CSC" data-en="All jobs at CSC"></a>
-              <a class="muted" href="#contact" data-view-link="contact" data-de="Stelle inserieren" data-en="Post a job"></a>
-            </div>
+          <section class="d2-card" data-card="blogs">
+            <div class="d2-bloghead"><h2 class="d2-h sm" data-de="Blogs" data-en="Blogs"></h2><button type="button" class="d2-blogset" id="d2BlogSet" data-goatcounter-click="blogs-settings" data-de-title="Blogs auswählen" data-en-title="Choose blogs" aria-label="Blogs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></svg></button></div>
+            <div style="flex:1" id="d2Blogs"></div>
           </section>
         </div>
 
@@ -3793,6 +3779,15 @@
       <div class="lp-foot"><span class="lp-muted" data-de="Der Timer läuft im Hintergrund weiter. Du kannst in deinem Lern-Tab bleiben." data-en="The timer keeps running in the background. Stay in your study tab."></span><button type="button" class="d2-btn" id="lpRoomGo" data-de="Lernraum beitreten" data-en="Join study room"></button></div>
     </div>
   </div>
+  <div class="d2-modal" id="blogModal" hidden>
+    <div class="d2-dialog blog-dlg" role="dialog" aria-modal="true" aria-labelledby="blogT">
+      <div class="lp-dh"><h3 class="d2-h sm" id="blogT" data-de="Blogs abonnieren" data-en="Follow blogs"></h3><button type="button" class="ctrl-btn" id="blogClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <p class="lp-muted" data-de="Die neusten Artikel erscheinen auf dem Dashboard. Was du abonnierst und gelesen hast, bleibt in deinem Browser." data-en="The newest posts show up on the dashboard. What you follow and have read stays in your browser."></p>
+      <div class="blog-list" id="blogList"></div>
+      <form class="d2-add blog-form" id="blogForm"><input class="d2-input" id="blogUrl" type="text" inputmode="url" autocomplete="off" maxlength="300" aria-label="Link" data-de-ph="Eigener Blog: Link einfügen" data-en-ph="Your own blog: paste a link"><button class="d2-btn" type="submit" id="blogAdd" data-de="Hinzufügen" data-en="Add"></button></form>
+      <p class="lp-muted blog-msg" id="blogMsg" hidden></p>
+    </div>
+  </div>
   <div class="d2-modal" id="lpAskModal" hidden>
     <div class="d2-dialog lp-askdlg" role="dialog" aria-modal="true" aria-labelledby="lpAskT">
       <div class="lp-dh"><h3 class="d2-h sm" id="lpAskT" data-de="Lernraum beitreten?" data-en="Join the study room?"></h3><button type="button" class="ctrl-btn" id="lpAskClose" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -4146,7 +4141,6 @@
       ]},
     { de:"Rabatte & Vergünstigungen", en:"Discounts & Perks",
       subDe:"Mehr Budget für alles andere", subEn:"More budget for everything else",
-      jobsAfter:true, // the "Offene Stellen & Praktika" box follows this row
       // Sits in its own grid cell right beside Karriere.
       items:[
         { name:"Student Beans", icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a48,48,0,0,1-96,0,8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0Z"/></svg>', url:"https://www.studentbeans.com/ch", tag:"studentbeans.com/ch",
@@ -4652,57 +4646,6 @@
     return box;
   }
 
-  // ---------- Offene Stellen & Praktika ----------
-  // Paid job slots (CHF 120 / 80 / 30 per 30 days by company size, see sgunihub-preise.pdf; max. 4 at once). Each entry hides
-  // itself automatically after `until` (inclusive), and the whole box
-  // disappears when nothing is active, so an expired listing never lingers.
-  // `track` is the GoatCounter event used for the click report to the company.
-  const JOBS_MAX = 4;
-  const JOBS = [
-    { company:"St.Galler Kantonalbank",
-      titleDe:"Studentische*r Mitarbeiter*in Bereichsentwicklung Marktleistungen", titleEn:"Student Assistant, Business Development Market Services",
-      metaDe:["St. Gallen", "60 %", "Befristet, mind. 18 Monate", "Für Masterstudierende"],
-      metaEn:["St. Gallen", "60%", "Fixed-term, min. 18 months", "For Master's students"],
-      url:"https://www.sgkb.ch/de/ueber-uns/karriere/stellenangebote/3841-studentische-r-mitarbeiter-in-bereichsentwicklung-marktleistungen-60-,-befristet-fuer-mindestens-18-monate-st.-gallen?utm_source=sgunihub&utm_medium=referral&utm_campaign=stellen",
-      track:"job-sgkb-bereichsentwicklung", from:"2026-11-23", until:"2026-12-22" },
-  ];
-  function activeJobs(){
-    const today = new Date().toISOString().slice(0, 10);
-    return JOBS.filter(j => (!j.from || j.from <= today) && (!j.until || j.until >= today)).slice(0, JOBS_MAX);
-  }
-  function makeJobsBox(boxNum){
-    const jobs = activeJobs();
-    if(!jobs.length) return null;
-    const esc = s => String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-    const num = String(boxNum).padStart(2,'0');
-    const box = document.createElement('section');
-    box.className = 'category-box wide jobs-section';
-    box.id = 'jobs';
-    box.innerHTML = `
-      <div class="cat-head">
-        <span class="cat-index">${num}</span>
-        <div>
-          <h2 class="cat-title" data-de="Offene Stellen &amp; Praktika" data-en="Open Jobs &amp; Internships"></h2>
-          <p class="cat-sub" data-de="Ausgewählte Stellen für HSG-Studierende" data-en="Hand-picked openings for HSG students"></p>
-        </div>
-      </div>
-      <div class="jobs-grid">
-        ${jobs.map(j => `
-          <a class="job-card" href="${esc(j.url)}" target="_blank" rel="noopener" data-goatcounter-click="${esc(j.track)}">
-            <span class="job-company">${esc(j.company)}</span>
-            <span class="job-title" data-de="${esc(j.titleDe)}" data-en="${esc(j.titleEn)}"></span>
-            <span class="job-meta">${j.metaDe.map((m,i) => `<span data-de="${esc(m)}" data-en="${esc(j.metaEn[i] || m)}"></span>`).join('')}</span>
-            <span class="job-cta" data-de="Zur Ausschreibung →" data-en="View posting →"></span>
-          </a>`).join('')}
-      </div>
-      <p class="cat-foot">
-        <span data-de="Unternehmen: Stelle für HSG-Studierende ausschreiben?" data-en="Companies: want to reach HSG students?"></span>
-        <a href="mailto:contact@sgunihub.ch?subject=Stelle%20auf%20sgunihub.ch" data-goatcounter-click="jobs-contact" data-de="contact@sgunihub.ch" data-en="contact@sgunihub.ch"></a>
-      </p>
-    `;
-    return box;
-  }
-
   function renderCategories(){
     main.innerHTML = '';
     const solo = [];
@@ -4743,11 +4686,6 @@
       } else {
         main.appendChild(box);
         prevBox = box;
-      }
-
-      if(cat.jobsAfter){
-        const jb = makeJobsBox(boxNum + 1);
-        if(jb){ boxNum++; main.appendChild(jb); prevBox = jb; }
       }
 
       if(cat.poolHere && solo.length){
@@ -5975,14 +5913,6 @@
         });
       });
     });
-    activeJobs().forEach(j => {
-      idx.push({
-        titleDe: j.titleDe, titleEn: j.titleEn,
-        bodyDe: [j.company].concat(j.metaDe).join(' '), bodyEn: [j.company].concat(j.metaEn).join(' '),
-        metaDe: 'Stelle', metaEn: 'Job',
-        view: 'dashboard', selector: '#jobs',
-      });
-    });
     GUIDE.forEach(topic => {
       const partsDe = [topic.introDe, topic.noteDe, topic.tableNoteDe, topic.footnoteDe];
       const partsEn = [topic.introEn, topic.noteEn, topic.tableNoteEn, topic.footnoteEn];
@@ -6568,7 +6498,7 @@ SOFTWARE.`;
 
   // ================= v1.3.0: new dashboard =================
   // Renders the dashboard sections (quick access, coming up, to-dos, events,
-  // jobs, deals, all tools) from DATA, JOBS and the HSG calendar below. Text
+  // blogs, deals, all tools) from DATA, feeds and the HSG calendar below. Text
   // goes in as data-de/data-en and applyLang() fills it, like everywhere else.
   (function(){
     const $ = id => document.getElementById(id);
@@ -7197,7 +7127,7 @@ SOFTWARE.`;
     $('d2TodoForm').addEventListener('submit', e => { e.preventDefault(); const v = $('d2TodoInput').value.trim(); if(!v) return;
       todos.push({ id: Date.now(), text: v.slice(0, 120), done: false }); store.set(TODO_KEY, todos); $('d2TodoInput').value = ''; renderTodos(); renderWeekly(); applyLang(lang); const tl = $('d2Todos'); tl.scrollTop = tl.scrollHeight; });
 
-    // ---------- Events + jobs ----------
+    // ---------- Events ----------
     function renderEvents(){
       const now = new Date(), wk = new Date(now.getTime() + 14 * DAY), en = L() === 'en';
       const list = EVENTS.filter(ev => { const d = new Date(new Date(ev.date + 'T' + (ev.time || '22:00')).getTime() + 2 * 3600000); return d >= now; })   // the next ones, however far away.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 4);
@@ -7207,13 +7137,97 @@ SOFTWARE.`;
           <b>${esc(ev.title)} <span>· ${esc(ev.org)}</span></b></a>`; }).join('')
         : `<p class="d2-empty" ${tx('Gerade sind hier keine Events eingetragen. Dein Club möchte hier erscheinen? Melde dich.', 'No upcoming events listed right now. Want your club to show up here? Get in touch.')}></p>`;
     }
-    function renderJobs(){
-      const jobs = activeJobs().slice(0, 2);
-      $('d2Jobs').innerHTML = jobs.length ? jobs.map(j => `<a class="d2-job" href="${j.url}" target="_blank" rel="noopener" data-goatcounter-click="${j.track}">
-          <span class="d2-ico" aria-hidden="true">${IC.briefcase}</span>
-          <span style="min-width:0"><b ${tx(j.titleDe, j.titleEn)}></b><span>${esc(j.company)} · <span style="display:inline;margin:0" ${tx(j.metaDe.join(' · '), j.metaEn.join(' · '))}></span></span></span></a>`).join('')
-        : `<p class="d2-empty" ${tx('Gerade keine offenen Stellen. Unternehmen können hier inserieren.', 'No open positions right now. Companies can post here.')}></p>`;
+    // ---------- Blogs: newest posts of the blogs you follow. Feeds come through the "blogfeed" function (it stores nothing), what you follow and read stays in the browser ----------
+    const BLOG_KEY = 'sgunihub-blogs-v1', BLOGC_KEY = 'sgunihub-blogcache-v1', BLOG_N = 4;
+    const BLOG_PRESETS = [
+      { n:'BankingHub', u:'https://bankinghub.eu/feed' },
+      { n:'Finanz-Szene', u:'https://finanz-szene.de/feed/' },
+      { n:'Swiss Banking', u:'https://www.swissbanking.ch', de:'Bankiervereinigung, u. a. Bankenbarometer', en:'Bankers Association, incl. Banking Barometer' },
+      { n:'McKinsey Insights', u:'https://www.mckinsey.com/insights' },
+      { n:'BCG', u:'https://www.bcg.com' },
+      { n:'Harvard Business Review', u:'https://hbr.org' },
+      { n:'finews.ch', u:'https://www.finews.ch' },
+      { n:'NZZ Wirtschaft', u:'https://www.nzz.ch/wirtschaft.rss' },
+      { n:'Startupticker.ch', u:'https://www.startupticker.ch' },
+      { n:'HSG Newsroom', u:'https://www.unisg.ch/de/newsroom/' },
+    ];
+    let blogs = store.get(BLOG_KEY, null); if(!blogs || !Array.isArray(blogs.s)) blogs = { s:[], r:{} }; if(!blogs.r || typeof blogs.r !== 'object') blogs.r = {};
+    let blogCache = store.get(BLOGC_KEY, {}) || {}; const blogBusy = {};
+    const saveBlogs = () => store.set(BLOG_KEY, blogs);
+    const blogHost = u => { try{ return new URL(u).hostname.replace(/^www\./, ''); }catch(e){ return String(u); } };
+    const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    function loadBlog(u, force){
+      const c = blogCache[u]; if(!force && c && Date.now() - c.at < 2 * 3600000) return Promise.resolve(c);
+      if(blogBusy[u]) return blogBusy[u];
+      return blogBusy[u] = (async () => {
+        try{
+          const r = await fetch(FN + 'blogfeed', { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ u }) });
+          if(!r.ok) throw 0; const j = await r.json();
+          const items = (Array.isArray(j.items) ? j.items : []).filter(x => x && x.t && /^https?:/.test(x.u || '')).slice(0, 12).map(x => ({ t:String(x.t).slice(0, 220), u:String(x.u), d:String(x.d || '') }));
+          blogCache[u] = { at:Date.now(), n:String(j.name || '').slice(0, 60), items };
+        }catch(e){ blogCache[u] = Object.assign({ items:[] }, c || {}, { at:Date.now() - 1.75 * 3600000, err:1 }); }   // try again in 15 minutes
+        delete blogBusy[u];
+        Object.keys(blogCache).forEach(k => { if(k !== u && !blogs.s.some(b => b.u === k)) delete blogCache[k]; });
+        try{ store.set(BLOGC_KEY, blogCache); }catch(e){}
+        return blogCache[u];
+      })();
     }
+    function blogItems(){
+      const all = [], seen = new Set();
+      blogs.s.forEach(b => { const c = blogCache[b.u]; ((c && c.items) || []).forEach(it => { if(!seen.has(it.u)){ seen.add(it.u); all.push(Object.assign({ src:b.n || (c && c.n) || blogHost(b.u) }, it)); } }); });
+      return all.sort((a, b) => (Date.parse(b.d) || 0) - (Date.parse(a.d) || 0));
+    }
+    function renderBlogs(){
+      const el = $('d2Blogs'); if(!el) return; const en = L() === 'en';
+      if(!blogs.s.length){
+        el.innerHTML = `<p class="d2-empty" ${tx('Folge Blogs und sieh hier ihre neusten Artikel.', 'Follow blogs and see their newest posts here.')}></p>
+          <div class="d2-blogsug">${BLOG_PRESETS.slice(0, 3).map((p, i) => `<button type="button" class="d2-chip" data-blog-add="${i}">+ ${esc(p.n)}</button>`).join('')}<button type="button" class="d2-chip ghost" data-blog-more ${tx('Mehr', 'More')}></button></div>`;
+        return;
+      }
+      const list = blogItems().slice(0, BLOG_N), loading = blogs.s.some(b => !blogCache[b.u] || blogBusy[b.u]);
+      el.innerHTML = list.length ? list.map(it => { const d = Date.parse(it.d), rd = !!blogs.r[it.u];
+        return `<a class="d2-ev d2-blog${rd ? ' rd' : ''}" href="${esc(it.u)}" target="_blank" rel="noopener" data-blog-open="${esc(it.u)}" data-goatcounter-click="blog-${slug(blogHost(it.u))}">
+          <small><span>${esc(it.src)}</span><span>${d ? new Date(d).toLocaleDateString(en ? 'en-GB' : 'de-CH', { day:'2-digit', month:'2-digit', year:'numeric' }) : ''}</span></small>
+          <b>${esc(it.t)}${rd ? `<i class="d2-blogeye" ${tx('Gelesen', 'Read').replace(/data-(de|en)=/g, 'data-$1-title=')}>${EYE}</i>` : ''}</b></a>`; }).join('')
+        : `<p class="d2-empty" ${loading ? tx('Artikel werden geladen ...', 'Loading posts ...') : tx('Gerade keine Artikel gefunden.', 'No posts found right now.')}></p>`;
+    }
+    function refreshBlogs(force){ const ps = blogs.s.map(b => loadBlog(b.u, force)); renderBlogs(); applyLang(lang); return Promise.all(ps).then(() => { renderBlogs(); applyLang(lang); }); }
+    function addBlog(u, n){ if(blogs.s.some(b => b.u === u)) return; blogs.s.push({ u, n }); saveBlogs(); trackEvent('blog-follow-' + slug(n || blogHost(u))); refreshBlogs(); }
+    function delBlog(u){ blogs.s = blogs.s.filter(b => b.u !== u); saveBlogs(); renderBlogs(); applyLang(lang); }
+    $('d2Blogs').addEventListener('click', e => {
+      const o = e.target.closest('[data-blog-open]');
+      if(o){ blogs.r[o.dataset.blogOpen] = Date.now(); const ks = Object.keys(blogs.r); if(ks.length > 500) ks.sort((a, b) => blogs.r[a] - blogs.r[b]).slice(0, ks.length - 500).forEach(k => delete blogs.r[k]); saveBlogs(); setTimeout(() => { renderBlogs(); applyLang(lang); }, 400); return; }
+      const a = e.target.closest('[data-blog-add]'); if(a){ const p = BLOG_PRESETS[+a.dataset.blogAdd]; addBlog(p.u, p.n); return; }
+      if(e.target.closest('[data-blog-more]')) openBlogs();
+    });
+    // settings: well-known blogs to switch on, or your own link
+    function renderBlogList(){
+      const on = u => blogs.s.some(b => b.u === u), own = blogs.s.filter(b => !BLOG_PRESETS.some(p => p.u === b.u));
+      $('blogList').innerHTML = BLOG_PRESETS.map(p => `<div class="blog-row"><span><b>${esc(p.n)}</b><small ${p.de ? tx(p.de, p.en) : ''}>${p.de ? '' : esc(blogHost(p.u))}</small></span><button type="button" class="d2-switch${on(p.u) ? ' on' : ''}" role="switch" aria-checked="${on(p.u)}" aria-label="${esc(p.n)}" data-blog-tog="${esc(p.u)}"></button></div>`).join('')
+        + own.map(b => `<div class="blog-row own"><span><b>${esc(b.n || blogHost(b.u))}</b><small>${esc(blogHost(b.u))}</small></span><button type="button" class="d2-qskip" data-blog-del="${esc(b.u)}" ${tx('Entfernen', 'Remove')}></button></div>`).join('');
+      applyLang(lang);
+    }
+    function openBlogs(){ renderBlogList(); $('blogMsg').hidden = true; $('blogUrl').value = ''; $('blogModal').hidden = false; document.body.style.overflow = 'hidden'; trackEvent('blogs-open'); }
+    function closeBlogs(){ $('blogModal').hidden = true; document.body.style.overflow = ''; }
+    $('d2BlogSet').addEventListener('click', openBlogs);
+    $('blogModal').addEventListener('click', e => {
+      if(e.target === $('blogModal') || e.target.closest('#blogClose')){ closeBlogs(); return; }
+      const t = e.target.closest('[data-blog-tog]'); if(t){ const u = t.dataset.blogTog, p = BLOG_PRESETS.find(x => x.u === u); if(blogs.s.some(b => b.u === u)) delBlog(u); else addBlog(u, p ? p.n : ''); renderBlogList(); return; }
+      const d = e.target.closest('[data-blog-del]'); if(d){ delBlog(d.dataset.blogDel); renderBlogList(); }
+    });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('blogModal').hidden) closeBlogs(); });
+    $('blogForm').addEventListener('submit', async e => {
+      e.preventDefault(); let v = $('blogUrl').value.trim(); if(!v) return; if(!/^https?:\/\//i.test(v)) v = 'https://' + v;
+      const msg = (de, en) => { const m = $('blogMsg'); m.hidden = false; m.dataset.de = de; m.dataset.en = en; m.textContent = L() === 'en' ? en : de; };
+      let u; try{ u = new URL(v).href; }catch(x){ msg('Das ist kein gültiger Link.', 'That is not a valid link.'); return; }
+      if(blogs.s.some(b => b.u === u)){ msg('Diesen Blog hast du schon abonniert.', 'You already follow this blog.'); return; }
+      msg('Blog wird gesucht ...', 'Looking for the blog ...'); $('blogAdd').disabled = true;
+      const c = await loadBlog(u, true); $('blogAdd').disabled = false;
+      if(!c || !c.items || !c.items.length){ delete blogCache[u]; msg('Dort wurden keine Artikel gefunden. Versuch den Link der Blog-Übersicht oder des RSS-Feeds.', 'No posts found there. Try the link of the blog overview or its RSS feed.'); return; }
+      addBlog(u, c.n || blogHost(u)); $('blogUrl').value = ''; msg(`Abonniert: ${c.n || blogHost(u)}`, `Following: ${c.n || blogHost(u)}`); renderBlogList();
+    });
+    setInterval(() => { if(!document.hidden && blogs.s.length) refreshBlogs(); }, 30 * 60000);
+    document.addEventListener('visibilitychange', () => { if(!document.hidden && blogs.s.some(b => !blogCache[b.u] || Date.now() - blogCache[b.u].at > 2 * 3600000)) refreshBlogs(); });
 
     // ---------- Deals ----------
     function renderDeals(){
@@ -7769,7 +7783,7 @@ SOFTWARE.`;
     // ---------- Customize panel ----------
     const BLOCK_NAMES = { weekly:['Diese Woche','This week'], study:['Lernplan','Study plan'], week:['Meine Woche','My week'], top:['Schnellzugriff und Als Nächstes','Quick access and Coming up'], three:['ToDos, Events, Stellen','To-dos, events, jobs'],
       tools:['Alle Tools','All tools'], deals:['Studi-Deals','Student deals'], always:['Immer dabei','Always with you'], more:['Mehr auf sg/unihub','More on sg/unihub'] };
-    const CARD_NAMES = { todos:['ToDos','To-dos'], events:['Events','Events'], jobs:['Stellen','Jobs'] };
+    const CARD_NAMES = { todos:['ToDos','To-dos'], events:['Events','Events'], blogs:['Blogs','Blogs'] };
     let lastFocus = null;
     function renderPanel(){
       $('d2PName').value = layout.name || '';
@@ -7799,7 +7813,7 @@ SOFTWARE.`;
     $('d2PBlocks').addEventListener('click', e => {
       const t = e.target.closest('[data-tog]'), c = e.target.closest('[data-card-t]'), mv = e.target.closest('[data-mv]');
       if(t){ const b = t.dataset.tog; if(b === 'study') layout.hidden.study = studyShown(); else layout.hidden[b] = !layout.hidden[b]; trackEvent('layout-toggle-' + b); commit(); }
-      else if(c){ const k = 'card-' + c.dataset.cardT; layout.hidden[k] = !layout.hidden[k]; if(['todos','events','jobs'].every(x => layout.hidden['card-' + x])) layout.hidden[k] = false; commit(); }
+      else if(c){ const k = 'card-' + c.dataset.cardT; layout.hidden[k] = !layout.hidden[k]; if(['todos','events','blogs'].every(x => layout.hidden['card-' + x])) layout.hidden[k] = false; commit(); }
       else if(mv){ const b = mv.closest('[data-blk]').dataset.blk, i = layout.order.indexOf(b), j = i + +mv.dataset.mv;
         if(j < 0 || j >= layout.order.length) return; layout.order.splice(i, 1); layout.order.splice(j, 0, b); commit();
         const btn = $('d2PBlocks').querySelector(`[data-blk="${b}"] [data-mv="${mv.dataset.mv}"]`); if(btn) btn.focus(); }
@@ -9869,7 +9883,7 @@ SOFTWARE.`;
     document.addEventListener('keydown', e => { if(e.key !== 'Escape') return; if(!$('wkModal').hidden) closeWk(); else if(!$('wkInfo').hidden) closeWkInfo(); });
     renderWeek();
 
-    const SYNC_KEYS = ['sgunihub-study-v1', 'sgunihub-friends-v1', 'sgunihub-campus-v1', QUICK_KEY, TODO_KEY, CUSTOM_KEY, LAYOUT_KEY, DL_KEY, 'sgunihub-calsub-v1', 'sgunihub-compass-v1', 'sgunihub-todos-showdone', 'sgunihub-theme', ACT_KEY, 'sgunihub-rank-v1', 'sgunihub-routines-v1'];
+    const SYNC_KEYS = ['sgunihub-blogs-v1', 'sgunihub-study-v1', 'sgunihub-friends-v1', 'sgunihub-campus-v1', QUICK_KEY, TODO_KEY, CUSTOM_KEY, LAYOUT_KEY, DL_KEY, 'sgunihub-calsub-v1', 'sgunihub-compass-v1', 'sgunihub-todos-showdone', 'sgunihub-theme', ACT_KEY, 'sgunihub-rank-v1', 'sgunihub-routines-v1'];
     const QRGEN = function(){var t=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();return t.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},t}();
     const sy = { st: store.get(SYNC_KEY, null), cred: null, dirty: new Set(), timer: null, applying: false, busy: false, lastPull: 0, err: false };
     const enc = new TextEncoder(), dec = new TextDecoder();
@@ -10087,7 +10101,7 @@ SOFTWARE.`;
     window.matchMedia('(min-width: 901px)').addEventListener('change', applyLayout);
     if(!layout.quizDone && isDesktop() && !layout.hidden.top) quiz = { step:1, phase:'', needs:[] };
 
-    function renderAll(){ renderGreeting(); renderQuick(); renderNext(); renderTodos(); renderEvents(); renderJobs(); renderDeals(); renderTools(); renderWeekly(); renderQuiz(); }
+    function renderAll(){ renderGreeting(); renderQuick(); renderNext(); renderTodos(); renderEvents(); renderBlogs(); renderDeals(); renderTools(); renderWeekly(); renderQuiz(); }
     renderAll(); applyLang(lang); syncLangButtons(); deepLink();
     // ---------- study friends (end-to-end encrypted) ----------
     // Everyone has a random id, a write token and an AES key. Your profile (only what you choose to share) is
