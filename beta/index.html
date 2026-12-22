@@ -1195,7 +1195,9 @@
   .d2-blogeye{ display:inline-block; width:15px; height:15px; margin-left:6px; vertical-align:-2px; color:var(--text-2); } .d2-blogeye svg{ width:100%; height:100%; display:block; }
   .d2-blogsug{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; } .d2-blogsug .d2-chip{ cursor:pointer; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; font-size:.76rem; font-weight:700; padding:5px 10px; border-radius:99px; } .d2-blogsug .d2-chip:hover{ border-color:var(--accent); } .d2-blogsug .d2-chip.ghost{ background:transparent; color:var(--text-2); }
   .blog-dlg{ max-width:460px; display:flex; flex-direction:column; gap:12px; } .blog-list{ display:flex; flex-direction:column; max-height:min(46vh, 420px); overflow-y:auto; border:1px solid var(--line); border-radius:12px; }
-  .blog-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 12px; border-top:1px solid var(--line); } .blog-row:first-child{ border-top:0; }
+  .blog-row{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 12px; padding:9px 12px; border-top:1px solid var(--line); }
+  .blog-ib{ display:inline-grid; place-items:center; width:20px; height:20px; margin-left:4px; vertical-align:-4px; border:0; background:none; padding:0; color:var(--text-2); cursor:pointer; border-radius:6px; } .blog-ib svg{ width:16px; height:16px; } .blog-ib:hover, .blog-row.open .blog-ib{ color:var(--accent); }
+  .blog-info{ display:none; flex-basis:100%; margin:2px 0 2px; font-size:.78rem; line-height:1.45; color:var(--text-2); } .blog-row.open .blog-info{ display:block; } .blog-row:first-child{ border-top:0; }
   .blog-row > span{ display:flex; flex-direction:column; gap:1px; min-width:0; } .blog-row b{ font-size:.88rem; } .blog-row small{ font-size:.74rem; color:var(--text-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .blog-form{ margin:0; } .blog-msg{ margin:0; font-size:.8rem; } .blog-msg[hidden]{ display:none; }
   .d2-ev small{ display:flex; justify-content:space-between; gap:8px; font-family:var(--font-mono); font-size:.7rem; color:var(--text-2); }
@@ -7140,16 +7142,16 @@ SOFTWARE.`;
     // ---------- Blogs: newest posts of the blogs you follow. Feeds come through the "blogfeed" function (it stores nothing), what you follow and read stays in the browser ----------
     const BLOG_KEY = 'sgunihub-blogs-v1', BLOGC_KEY = 'sgunihub-blogcache-v1', BLOG_N = 4;
     const BLOG_PRESETS = [
-      { n:'BankingHub', u:'https://bankinghub.eu/feed' },
-      { n:'Finanz-Szene', u:'https://finanz-szene.de/feed/' },
-      { n:'Swiss Banking', u:'https://www.swissbanking.ch', de:'Bankiervereinigung, u. a. Bankenbarometer', en:'Bankers Association, incl. Banking Barometer' },
-      { n:'McKinsey Insights', u:'https://www.mckinsey.com/insights' },
-      { n:'BCG', u:'https://www.bcg.com' },
-      { n:'Harvard Business Review', u:'https://hbr.org' },
-      { n:'finews.ch', u:'https://www.finews.ch' },
-      { n:'NZZ Wirtschaft', u:'https://www.nzz.ch/wirtschaft.rss' },
-      { n:'Startupticker.ch', u:'https://www.startupticker.ch' },
-      { n:'HSG Newsroom', u:'https://www.unisg.ch/de/newsroom/' },
+      { n:'BankingHub', i:['Fachportal der Bankenberatung zeb: Strategie, Regulierung, Digitalisierung und Trends im europäischen Banking. Deutsch und Englisch.', 'Portal of the banking consultancy zeb: strategy, regulation, digitalisation and trends in European banking. German and English.'], u:'https://bankinghub.eu/feed' },
+      { n:'Finanz-Szene', i:['Branchendienst zu deutschen Banken und Fintechs: Insider-News, Zahlen, Personalien. Ein Teil ist hinter einer Bezahlschranke.', 'Industry news on German banks and fintechs: insider news, figures, people moves. Some of it is behind a paywall.'], u:'https://finanz-szene.de/feed/' },
+      { n:'Swiss Banking', i:['Schweizerische Bankiervereinigung: News und Positionen zum Finanzplatz Schweiz. Jährlich erscheint der Bankenbarometer zu Erträgen, Stellen und Ausblick der Banken.', "Swiss Bankers Association: news and positions on the Swiss financial centre. Every year it publishes the Banking Barometer on banks' income, jobs and outlook."], u:'https://www.swissbanking.ch', de:'Bankiervereinigung, u. a. Bankenbarometer', en:'Bankers Association, incl. Banking Barometer' },
+      { n:'McKinsey Insights', i:['Studien und Artikel der Beratung McKinsey zu Strategie, Branchen, Technologie und Management. Englisch.', 'Studies and articles by McKinsey on strategy, industries, technology and management.'], u:'https://www.mckinsey.com/insights' },
+      { n:'BCG', i:['Publikationen der Boston Consulting Group zu Strategie, Branchen und Transformation, oft mit vielen Daten. Englisch.', 'Publications by the Boston Consulting Group on strategy, industries and transformation, often data-heavy.'], u:'https://www.bcg.com' },
+      { n:'Harvard Business Review', i:['Artikel zu Führung, Management, Strategie und Karriere. Englisch, ein Teil nur mit Abo.', 'Articles on leadership, management, strategy and careers. Some only with a subscription.'], u:'https://hbr.org' },
+      { n:'finews.ch', i:['Schweizer Finanzportal: Banken, Versicherungen, Vermögensverwaltung und Personalien.', 'Swiss finance news: banks, insurers, wealth management and people moves.'], u:'https://www.finews.ch' },
+      { n:'NZZ Wirtschaft', i:['Wirtschaftsressort der NZZ: Schweizer und internationale Wirtschaft, Unternehmen und Märkte. Ein Teil ist hinter einer Bezahlschranke.', 'Business section of the NZZ: Swiss and international economy, companies and markets. Some of it is behind a paywall.'], u:'https://www.nzz.ch/wirtschaft.rss' },
+      { n:'Startupticker.ch', i:['News aus der Schweizer Startup-Szene: Finanzierungsrunden, Gründungen, Wettbewerbe und Events.', 'News from the Swiss startup scene: funding rounds, new companies, competitions and events.'], u:'https://www.startupticker.ch' },
+      { n:'HSG Newsroom', i:['Neuigkeiten der Universität St.Gallen: Forschung, Rankings, Personalien und Campus.', 'News from the University of St.Gallen: research, rankings, people and campus life.'], u:'https://www.unisg.ch/de/newsroom/' },
     ];
     let blogs = store.get(BLOG_KEY, null); if(!blogs || !Array.isArray(blogs.s)) blogs = { s:[], r:{} }; if(!blogs.r || typeof blogs.r !== 'object') blogs.r = {};
     let blogCache = store.get(BLOGC_KEY, {}) || {}; const blogBusy = {};
@@ -7164,8 +7166,8 @@ SOFTWARE.`;
           const r = await fetch(FN + 'blogfeed', { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ u }) });
           if(!r.ok) throw 0; const j = await r.json();
           const items = (Array.isArray(j.items) ? j.items : []).filter(x => x && x.t && /^https?:/.test(x.u || '')).slice(0, 12).map(x => ({ t:String(x.t).slice(0, 220), u:String(x.u), d:String(x.d || '') }));
-          blogCache[u] = { at:Date.now(), n:String(j.name || '').slice(0, 60), items };
-        }catch(e){ blogCache[u] = Object.assign({ items:[] }, c || {}, { at:Date.now() - 1.75 * 3600000, err:1 }); }   // try again in 15 minutes
+          blogCache[u] = { at:items.length ? Date.now() : Date.now() - 1.75 * 3600000, n:String(j.name || '').slice(0, 60), items };   // nothing found: look again in 15 minutes
+        }catch(e){ blogCache[u] = Object.assign({ items:[] }, c || {}, { at:Date.now() - 1.95 * 3600000, err:1 }); }   // try again in 3 minutes
         delete blogBusy[u];
         Object.keys(blogCache).forEach(k => { if(k !== u && !blogs.s.some(b => b.u === k)) delete blogCache[k]; });
         try{ store.set(BLOGC_KEY, blogCache); }catch(e){}
@@ -7189,7 +7191,7 @@ SOFTWARE.`;
         return `<a class="d2-ev d2-blog${rd ? ' rd' : ''}" href="${esc(it.u)}" target="_blank" rel="noopener" data-blog-open="${esc(it.u)}" data-goatcounter-click="blog-${slug(blogHost(it.u))}">
           <small><span>${esc(it.src)}</span><span>${d ? new Date(d).toLocaleDateString(en ? 'en-GB' : 'de-CH', { day:'2-digit', month:'2-digit', year:'numeric' }) : ''}</span></small>
           <b>${esc(it.t)}${rd ? `<i class="d2-blogeye" ${tx('Gelesen', 'Read').replace(/data-(de|en)=/g, 'data-$1-title=')}>${EYE}</i>` : ''}</b></a>`; }).join('')
-        : `<p class="d2-empty" ${loading ? tx('Artikel werden geladen ...', 'Loading posts ...') : tx('Gerade keine Artikel gefunden.', 'No posts found right now.')}></p>`;
+        : `<p class="d2-empty" ${loading ? tx('Artikel werden geladen ...', 'Loading posts ...') : blogs.s.every(b => blogCache[b.u] && blogCache[b.u].err) ? tx('Die Blogs konnten gerade nicht geladen werden. Später nochmals versuchen.', 'The blogs could not be loaded right now. Try again later.') : tx('Bei diesen Blogs wurden keine Artikel gefunden.', 'No posts found for these blogs.')}></p>`;
     }
     function refreshBlogs(force){ const ps = blogs.s.map(b => loadBlog(b.u, force)); renderBlogs(); applyLang(lang); return Promise.all(ps).then(() => { renderBlogs(); applyLang(lang); }); }
     function addBlog(u, n){ if(blogs.s.some(b => b.u === u)) return; blogs.s.push({ u, n }); saveBlogs(); trackEvent('blog-follow-' + slug(n || blogHost(u))); refreshBlogs(); }
@@ -7203,7 +7205,7 @@ SOFTWARE.`;
     // settings: well-known blogs to switch on, or your own link
     function renderBlogList(){
       const on = u => blogs.s.some(b => b.u === u), own = blogs.s.filter(b => !BLOG_PRESETS.some(p => p.u === b.u));
-      $('blogList').innerHTML = BLOG_PRESETS.map(p => `<div class="blog-row"><span><b>${esc(p.n)}</b><small ${p.de ? tx(p.de, p.en) : ''}>${p.de ? '' : esc(blogHost(p.u))}</small></span><button type="button" class="d2-switch${on(p.u) ? ' on' : ''}" role="switch" aria-checked="${on(p.u)}" aria-label="${esc(p.n)}" data-blog-tog="${esc(p.u)}"></button></div>`).join('')
+      $('blogList').innerHTML = BLOG_PRESETS.map(p => `<div class="blog-row"><span><b>${esc(p.n)}${p.i ? `<button type="button" class="blog-ib" data-blog-info aria-label="Info" data-de-title="Worum geht es?" data-en-title="What is it about?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg></button>` : ''}</b><small ${p.de ? tx(p.de, p.en) : ''}>${p.de ? '' : esc(blogHost(p.u))}</small></span><button type="button" class="d2-switch${on(p.u) ? ' on' : ''}" role="switch" aria-checked="${on(p.u)}" aria-label="${esc(p.n)}" data-blog-tog="${esc(p.u)}"></button>${p.i ? `<p class="blog-info" ${tx(p.i[0], p.i[1])}></p>` : ''}</div>`).join('')
         + own.map(b => `<div class="blog-row own"><span><b>${esc(b.n || blogHost(b.u))}</b><small>${esc(blogHost(b.u))}</small></span><button type="button" class="d2-qskip" data-blog-del="${esc(b.u)}" ${tx('Entfernen', 'Remove')}></button></div>`).join('');
       applyLang(lang);
     }
@@ -7212,6 +7214,7 @@ SOFTWARE.`;
     $('d2BlogSet').addEventListener('click', openBlogs);
     $('blogModal').addEventListener('click', e => {
       if(e.target === $('blogModal') || e.target.closest('#blogClose')){ closeBlogs(); return; }
+      const ib = e.target.closest('[data-blog-info]'); if(ib){ const row = ib.closest('.blog-row'); row.classList.toggle('open'); return; }
       const t = e.target.closest('[data-blog-tog]'); if(t){ const u = t.dataset.blogTog, p = BLOG_PRESETS.find(x => x.u === u); if(blogs.s.some(b => b.u === u)) delBlog(u); else addBlog(u, p ? p.n : ''); renderBlogList(); return; }
       const d = e.target.closest('[data-blog-del]'); if(d){ delBlog(d.dataset.blogDel); renderBlogList(); }
     });
